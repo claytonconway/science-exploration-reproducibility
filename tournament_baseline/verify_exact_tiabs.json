@@ -1,0 +1,99 @@
+{
+  "C1_TUR_x_SolidElectrolyte": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C1b_TUR_x_Battery_Keyword": {
+    "count_2020_2026": 1,
+    "top3": [
+      {
+        "title": "Large deviations of ionic currents in dilute electrolytes",
+        "year": 2025,
+        "cites": 0,
+        "url": "https://doi.org/10.1063/5.0297861"
+      }
+    ]
+  },
+  "C2_ActivityCliff_x_Electrolyte": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C2b_MMPA_x_Electrolyte": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C3_Foldseek_x_PFAS": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C3b_AlphaFold_x_Defluorinase": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C3c_Defluorinase_x_PFAS": {
+    "count_2020_2026": 9,
+    "top3": [
+      {
+        "title": "A method for detecting perfluorooctanoic acid and perfluorooctane sulfonate in water samples using genetically engineered bacterial biosensor",
+        "year": 2020,
+        "cites": 58,
+        "url": "https://doi.org/10.1016/j.scitotenv.2020.143544"
+      },
+      {
+        "title": "Enzymatic carbon\u2013fluorine bond cleavage by human gut microbes",
+        "year": 2025,
+        "cites": 26,
+        "url": "https://doi.org/10.1073/pnas.2504122122"
+      },
+      {
+        "title": "A Fluoride-Specific Riboswitch Biosensor for High-Throughput Enzymatic Defluorination Screening",
+        "year": 2025,
+        "cites": 7,
+        "url": "https://doi.org/10.1021/acssynbio.5c00561"
+      }
+    ]
+  },
+  "C4_EP_x_RadiativeCooling": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C4b_NonHermitian_x_NonreciprocalThermal": {
+    "count_2020_2026": 5,
+    "top3": [
+      {
+        "title": "Convective Thermal Metamaterials: Exploring High\u2010Efficiency, Directional, and Wave\u2010Like Heat Transfer",
+        "year": 2023,
+        "cites": 79,
+        "url": "https://doi.org/10.1002/adma.202209123"
+      },
+      {
+        "title": "Thermal metamaterials: From static to dynamic heat manipulation",
+        "year": 2024,
+        "cites": 69,
+        "url": "https://doi.org/10.1016/j.physrep.2024.05.004"
+      },
+      {
+        "title": "Non-Hermitian Thermophotonic Funneling via Nonreciprocal Surface Waves",
+        "year": 2025,
+        "cites": 15,
+        "url": "https://doi.org/10.1103/physrevlett.134.196901"
+      }
+    ]
+  },
+  "C5_Foldseek_x_DrugRepurposing_AMR": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C5b_Foldseek_x_AMR": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C6_Foldseek_x_PETase_Plastics": {
+    "count_2020_2026": 0,
+    "top3": []
+  },
+  "C7_TUR_x_EnzymeCatalysis": {
+    "count_2020_2026": 0,
+    "top3": []
+  }
+}

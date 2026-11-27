@@ -1,0 +1,236 @@
+{
+  "H1_TUR_SolidElectrolyte": {
+    "count_2020_2026": 127,
+    "top3": [
+      {
+        "title": "Irreversible entropy production: From classical to quantum",
+        "year": 2021,
+        "cites": 483,
+        "id": "https://openalex.org/W3085399439",
+        "doi": "https://doi.org/10.1103/revmodphys.93.035008"
+      },
+      {
+        "title": "Ultra-stable charging of fast-scrambling SYK quantum batteries",
+        "year": 2020,
+        "cites": 158,
+        "id": "https://openalex.org/W3099124081",
+        "doi": "https://doi.org/10.1007/jhep11(2020)067"
+      },
+      {
+        "title": "Thermally driven quantum refrigerator autonomously resets a superconducting qubit",
+        "year": 2025,
+        "cites": 141,
+        "id": "https://openalex.org/W4406221829",
+        "doi": "https://doi.org/10.1038/s41567-024-02708-5"
+      }
+    ]
+  },
+  "H1b_Noise_Haven_Electrolyte": {
+    "count_2020_2026": 39,
+    "top3": [
+      {
+        "title": "Electrolyte design for Li-ion batteries under extreme operating conditions",
+        "year": 2023,
+        "cites": 1117,
+        "id": "https://openalex.org/W4319591926",
+        "doi": "https://doi.org/10.1038/s41586-022-05627-8"
+      },
+      {
+        "title": "Operando optical tracking of single-particle ion dynamics in batteries",
+        "year": 2021,
+        "cites": 311,
+        "id": "https://openalex.org/W3109969864",
+        "doi": "https://doi.org/10.1038/s41586-021-03584-2"
+      },
+      {
+        "title": "A review of the recent progress in battery informatics",
+        "year": 2022,
+        "cites": 231,
+        "id": "https://openalex.org/W4213140999",
+        "doi": "https://doi.org/10.1038/s41524-022-00713-x"
+      }
+    ]
+  },
+  "H2_MMPA_ActivityCliff_Electrolyte": {
+    "count_2020_2026": 994,
+    "top3": [
+      {
+        "title": "Augmenting large language models with chemistry tools",
+        "year": 2024,
+        "cites": 2455,
+        "id": "https://openalex.org/W4396723768",
+        "doi": "https://doi.org/10.1038/s42256-024-00832-8"
+      },
+      {
+        "title": "Artificial intelligence to deep learning: machine intelligence approach for drug discovery",
+        "year": 2021,
+        "cites": 1828,
+        "id": "https://openalex.org/W3153418506",
+        "doi": "https://doi.org/10.1007/s11030-021-10217-3"
+      },
+      {
+        "title": "Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction",
+        "year": 2025,
+        "cites": 1399,
+        "id": "https://openalex.org/W4411463597",
+        "doi": "https://doi.org/10.1101/2025.06.14.659707"
+      }
+    ]
+  },
+  "H3_Foldseek_PFAS_Defluorinase": {
+    "count_2020_2026": 3124,
+    "top3": [
+      {
+        "title": "Altered TMPRSS2 usage by SARS-CoV-2 Omicron impacts infectivity and fusogenicity",
+        "year": 2022,
+        "cites": 1220,
+        "id": "https://openalex.org/W4210665241",
+        "doi": "https://doi.org/10.1038/s41586-022-04474-x"
+      },
+      {
+        "title": "The AI Index 2021 Annual Report",
+        "year": 2021,
+        "cites": 414,
+        "id": "https://openalex.org/W3135482977",
+        "doi": "https://doi.org/10.48550/arxiv.2103.06312"
+      },
+      {
+        "title": "A phosphoinositide signalling pathway mediates rapid lysosomal repair",
+        "year": 2022,
+        "cites": 403,
+        "id": "https://openalex.org/W4294904414",
+        "doi": "https://doi.org/10.1038/s41586-022-05164-4"
+      }
+    ]
+  },
+  "H3b_PFAS_Enzyme_Broad": {
+    "count_2020_2026": 431,
+    "top3": [
+      {
+        "title": "Chemical Aspects of Human and Environmental Overload with Fluorine",
+        "year": 2021,
+        "cites": 588,
+        "id": "https://openalex.org/W3137918382",
+        "doi": "https://doi.org/10.1021/acs.chemrev.0c01263"
+      },
+      {
+        "title": "Challenges and Current Status of the Biological Treatment of PFAS-Contaminated Soils",
+        "year": 2021,
+        "cites": 279,
+        "id": "https://openalex.org/W3119765225",
+        "doi": "https://doi.org/10.3389/fbioe.2020.602040"
+      },
+      {
+        "title": "Microbial Cleavage of C\u2013F Bonds in Two C6 Per- and Polyfluorinated Compounds via Reductive Defluorination",
+        "year": 2020,
+        "cites": 179,
+        "id": "https://openalex.org/W3097353906",
+        "doi": "https://doi.org/10.1021/acs.est.0c04483"
+      }
+    ]
+  },
+  "H4_NonHermitian_EP_RadiativeCooling": {
+    "count_2020_2026": 593,
+    "top3": [
+      {
+        "title": "Non-Hermitian physics",
+        "year": 2020,
+        "cites": 2602,
+        "id": "https://openalex.org/W3034071862",
+        "doi": "https://doi.org/10.1080/00018732.2021.1876991"
+      },
+      {
+        "title": "Exceptional topology of non-Hermitian systems",
+        "year": 2021,
+        "cites": 2230,
+        "id": "https://openalex.org/W2994665279",
+        "doi": "https://doi.org/10.1103/revmodphys.93.015005"
+      },
+      {
+        "title": "Generalized bulk\u2013boundary correspondence in non-Hermitian topolectrical circuits",
+        "year": 2020,
+        "cites": 1177,
+        "id": "https://openalex.org/W2966349242",
+        "doi": "https://doi.org/10.1038/s41567-020-0922-9"
+      }
+    ]
+  },
+  "H5_Foldseek_AMR_Repurposing": {
+    "count_2020_2026": 882,
+    "top3": [
+      {
+        "title": "Empowering biomedical discovery with AI agents",
+        "year": 2024,
+        "cites": 578,
+        "id": "https://openalex.org/W4403925918",
+        "doi": "https://doi.org/10.1016/j.cell.2024.09.022"
+      },
+      {
+        "title": "Database resources of the National Center for Biotechnology Information in 2023",
+        "year": 2022,
+        "cites": 466,
+        "id": "https://openalex.org/W4308834638",
+        "doi": "https://doi.org/10.1093/nar/gkac1032"
+      },
+      {
+        "title": "Clustering predicted structures at the scale of the known protein universe",
+        "year": 2023,
+        "cites": 427,
+        "id": "https://openalex.org/W4386708656",
+        "doi": "https://doi.org/10.1038/s41586-023-06510-w"
+      }
+    ]
+  },
+  "H6_TUR_Enzyme_Engineering": {
+    "count_2020_2026": 5,
+    "top3": [
+      {
+        "title": "Theoretical perspectives on biological machines",
+        "year": 2020,
+        "cites": 96,
+        "id": "https://openalex.org/W2970261396",
+        "doi": "https://doi.org/10.1103/revmodphys.92.025001"
+      },
+      {
+        "title": "Uncertainty Relations and Fluctuation Theorems for Bayes Nets",
+        "year": 2020,
+        "cites": 50,
+        "id": "https://openalex.org/W2987859050",
+        "doi": "https://doi.org/10.1103/physrevlett.125.200602"
+      },
+      {
+        "title": "Thermodynamic bounds for diffusion in nonequilibrium systems with multiple timescales",
+        "year": 2023,
+        "cites": 16,
+        "id": "https://openalex.org/W4367312707",
+        "doi": "https://doi.org/10.1103/physreve.107.044132"
+      }
+    ]
+  },
+  "H7_Foldseek_Plastic_Degrading": {
+    "count_2020_2026": 134,
+    "top3": [
+      {
+        "title": "One-shot design of functional protein binders with BindCraft",
+        "year": 2025,
+        "cites": 527,
+        "id": "https://openalex.org/W4413759428",
+        "doi": "https://doi.org/10.1038/s41586-025-09429-6"
+      },
+      {
+        "title": "Machine Learning-Guided Protein Engineering",
+        "year": 2023,
+        "cites": 242,
+        "id": "https://openalex.org/W4387601539",
+        "doi": "https://doi.org/10.1021/acscatal.3c02743"
+      },
+      {
+        "title": "A Candida auris \u2013specific adhesin, Scf1, governs surface association, colonization, and virulence",
+        "year": 2023,
+        "cites": 148,
+        "id": "https://openalex.org/W4387128705",
+        "doi": "https://doi.org/10.1126/science.adf8972"
+      }
+    ]
+  }
+}

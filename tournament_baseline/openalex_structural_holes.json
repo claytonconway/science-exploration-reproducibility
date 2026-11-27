@@ -1,0 +1,304 @@
+{
+  "topics": {
+    "T10044": {
+      "name": "Protein Structure & Dynamics",
+      "c_2020_2021": 40190,
+      "c_2024_2025": 40781,
+      "c_2020_2026": 147393,
+      "growth_ratio": 1.015
+    },
+    "T10211": {
+      "name": "Computational Drug Discovery",
+      "c_2020_2021": 40693,
+      "c_2024_2025": 61187,
+      "c_2020_2026": 195558,
+      "growth_ratio": 1.504
+    },
+    "T10404": {
+      "name": "Enzyme Catalysis & Immobilization",
+      "c_2020_2021": 19514,
+      "c_2024_2025": 21009,
+      "c_2020_2026": 69993,
+      "growth_ratio": 1.077
+    },
+    "T11869": {
+      "name": "PFAS Research",
+      "c_2020_2021": 5233,
+      "c_2024_2025": 11015,
+      "c_2020_2026": 31048,
+      "growth_ratio": 2.105
+    },
+    "T10753": {
+      "name": "Microplastics & Plastic Pollution",
+      "c_2020_2021": 14274,
+      "c_2024_2025": 33673,
+      "c_2020_2026": 89121,
+      "growth_ratio": 2.359
+    },
+    "T10195": {
+      "name": "Antimicrobial Resistance (Staph/AMR)",
+      "c_2020_2021": 13961,
+      "c_2024_2025": 14852,
+      "c_2020_2026": 51766,
+      "growth_ratio": 1.064
+    },
+    "T10281": {
+      "name": "Solid Electrolytes & Li-Metal/Li-S",
+      "c_2020_2021": 32481,
+      "c_2024_2025": 51953,
+      "c_2020_2026": 148035,
+      "growth_ratio": 1.599
+    },
+    "T11784": {
+      "name": "CO2 Reduction & Catalysts",
+      "c_2020_2021": 20730,
+      "c_2024_2025": 40878,
+      "c_2020_2026": 112676,
+      "growth_ratio": 1.972
+    },
+    "T10096": {
+      "name": "Metal-Organic Frameworks (MOFs)",
+      "c_2020_2021": 23165,
+      "c_2024_2025": 35615,
+      "c_2020_2026": 105050,
+      "growth_ratio": 1.537
+    },
+    "T11262": {
+      "name": "Non-Hermitian Physics",
+      "c_2020_2021": 5023,
+      "c_2024_2025": 6093,
+      "c_2020_2026": 21304,
+      "growth_ratio": 1.213
+    },
+    "T11520": {
+      "name": "Stochastic/Advanced Thermodynamics",
+      "c_2020_2021": 7922,
+      "c_2024_2025": 9390,
+      "c_2020_2026": 37900,
+      "growth_ratio": 1.185
+    },
+    "T12442": {
+      "name": "Radiative Cooling & Thermal Radiation",
+      "c_2020_2021": 5454,
+      "c_2024_2025": 8842,
+      "c_2020_2026": 26345,
+      "growth_ratio": 1.621
+    },
+    "T10657": {
+      "name": "Topological Materials",
+      "c_2020_2021": 16158,
+      "c_2024_2025": 18392,
+      "c_2020_2026": 65580,
+      "growth_ratio": 1.138
+    },
+    "T10142": {
+      "name": "Formal Methods in Verification",
+      "c_2020_2021": 11997,
+      "c_2024_2025": 12270,
+      "c_2020_2026": 50586,
+      "growth_ratio": 1.023
+    }
+  },
+  "pairs": [
+    {
+      "pair": "T11520+T10281",
+      "desc": "Stochastic Thermodynamics x Solid Electrolytes (non-equilibrium ion transport & dissipation bounds)",
+      "c_2020_2026": 0,
+      "c_2024_2026": 0,
+      "geom_vol": 74903.4,
+      "geom_growth": 1.377,
+      "overlap_ppm": 0.0,
+      "hole_score": 6.71
+    },
+    {
+      "pair": "T10281+T10211",
+      "desc": "Solid Electrolytes x Comp Drug Discovery/Cheminformatics (molecular solvation / ML-SAR)",
+      "c_2020_2026": 7,
+      "c_2024_2026": 5,
+      "geom_vol": 170145.3,
+      "geom_growth": 1.551,
+      "overlap_ppm": 41.1,
+      "hole_score": 6.593
+    },
+    {
+      "pair": "T10753+T10044",
+      "desc": "Plastics x Protein Structure (AlphaFold/Foldseek plastic-degrading enzymes)",
+      "c_2020_2026": 21,
+      "c_2024_2026": 19,
+      "geom_vol": 114611.6,
+      "geom_growth": 1.547,
+      "overlap_ppm": 183.2,
+      "hole_score": 5.249
+    },
+    {
+      "pair": "T11520+T10404",
+      "desc": "Stochastic Thermodynamics x Enzyme Catalysis (thermodynamic uncertainty relations in enzyme efficiency)",
+      "c_2020_2026": 1,
+      "c_2024_2026": 1,
+      "geom_vol": 51504.7,
+      "geom_growth": 1.13,
+      "overlap_ppm": 19.4,
+      "hole_score": 5.111
+    },
+    {
+      "pair": "T10142+T10044",
+      "desc": "Formal Methods x Protein Structure (formally verified biophysical / structural constraints)",
+      "c_2020_2026": 2,
+      "c_2024_2026": 1,
+      "geom_vol": 86348.3,
+      "geom_growth": 1.019,
+      "overlap_ppm": 23.2,
+      "hole_score": 4.661
+    },
+    {
+      "pair": "T10142+T11262",
+      "desc": "Formal Methods x Non-Hermitian/Quantum Physics (certified spectral / stability bounds)",
+      "c_2020_2026": 5,
+      "c_2024_2026": 5,
+      "geom_vol": 32828.1,
+      "geom_growth": 1.114,
+      "overlap_ppm": 152.3,
+      "hole_score": 4.278
+    },
+    {
+      "pair": "T11869+T10404",
+      "desc": "PFAS x Enzyme Catalysis (enzymatic C-F defluorination)",
+      "c_2020_2026": 54,
+      "c_2024_2026": 49,
+      "geom_vol": 46617.0,
+      "geom_growth": 1.506,
+      "overlap_ppm": 1158.4,
+      "hole_score": 3.892
+    },
+    {
+      "pair": "T11262+T12442",
+      "desc": "Non-Hermitian Physics x Radiative Cooling/Thermal Radiation (EP thermal emitters & non-reciprocal thermal diodes)",
+      "c_2020_2026": 28,
+      "c_2024_2026": 13,
+      "geom_vol": 23690.8,
+      "geom_growth": 1.402,
+      "overlap_ppm": 1181.9,
+      "hole_score": 3.883
+    },
+    {
+      "pair": "T11869+T10044",
+      "desc": "PFAS x Protein Structure (3D binding / fold-search for C-F binders & toxicity)",
+      "c_2020_2026": 65,
+      "c_2024_2026": 52,
+      "geom_vol": 67648.0,
+      "geom_growth": 1.462,
+      "overlap_ppm": 960.9,
+      "hole_score": 3.765
+    },
+    {
+      "pair": "T10753+T10404",
+      "desc": "Plastics x Enzyme Catalysis (PET/PE/PVC depolymerase kinetics)",
+      "c_2020_2026": 119,
+      "c_2024_2026": 83,
+      "geom_vol": 78980.0,
+      "geom_growth": 1.594,
+      "overlap_ppm": 1506.7,
+      "hole_score": 3.699
+    },
+    {
+      "pair": "T11869+T10096",
+      "desc": "PFAS x MOFs (selective capture & degradation sorbents)",
+      "c_2020_2026": 216,
+      "c_2024_2026": 187,
+      "geom_vol": 57110.4,
+      "geom_growth": 1.799,
+      "overlap_ppm": 3782.2,
+      "hole_score": 3.634
+    },
+    {
+      "pair": "T11869+T10211",
+      "desc": "PFAS x Comp Drug Discovery (QSAR / docking for PFAS-binding proteins & sorbents)",
+      "c_2020_2026": 308,
+      "c_2024_2026": 235,
+      "geom_vol": 77921.0,
+      "geom_growth": 1.779,
+      "overlap_ppm": 3952.7,
+      "hole_score": 3.478
+    },
+    {
+      "pair": "T10657+T12442",
+      "desc": "Topological Materials x Radiative Cooling/Thermal Radiation (topological thermal routing)",
+      "c_2020_2026": 95,
+      "c_2024_2026": 58,
+      "geom_vol": 41565.7,
+      "geom_growth": 1.358,
+      "overlap_ppm": 2285.5,
+      "hole_score": 3.104
+    },
+    {
+      "pair": "T10281+T10096",
+      "desc": "Solid Electrolytes x MOFs (ion-conducting MOF solid electrolytes)",
+      "c_2020_2026": 383,
+      "c_2024_2026": 226,
+      "geom_vol": 124704.0,
+      "geom_growth": 1.568,
+      "overlap_ppm": 3071.3,
+      "hole_score": 3.079
+    },
+    {
+      "pair": "T11784+T10404",
+      "desc": "CO2 Reduction x Enzyme Catalysis (bio-inspired metalloenzyme CO2R)",
+      "c_2020_2026": 300,
+      "c_2024_2026": 174,
+      "geom_vol": 88806.1,
+      "geom_growth": 1.457,
+      "overlap_ppm": 3378.1,
+      "hole_score": 2.895
+    },
+    {
+      "pair": "T10195+T10044",
+      "desc": "AMR x Protein Structure (Foldseek dark-homolog antibiotic targets)",
+      "c_2020_2026": 57,
+      "c_2024_2026": 31,
+      "geom_vol": 87349.6,
+      "geom_growth": 1.039,
+      "overlap_ppm": 652.6,
+      "hole_score": 2.812
+    },
+    {
+      "pair": "T11784+T10096",
+      "desc": "CO2 Reduction x MOFs (integrated capture + electroreduction)",
+      "c_2020_2026": 2302,
+      "c_2024_2026": 1275,
+      "geom_vol": 108796.2,
+      "geom_growth": 1.741,
+      "overlap_ppm": 21158.8,
+      "hole_score": 2.607
+    },
+    {
+      "pair": "T10195+T10211",
+      "desc": "AMR x Comp Drug Discovery (off-patent repurposing & efflux inhibitors)",
+      "c_2020_2026": 342,
+      "c_2024_2026": 196,
+      "geom_vol": 100614.4,
+      "geom_growth": 1.265,
+      "overlap_ppm": 3399.1,
+      "hole_score": 2.485
+    },
+    {
+      "pair": "T11262+T11520",
+      "desc": "Non-Hermitian Physics x Stochastic Thermodynamics (EP thermodynamic cost & sensing limits)",
+      "c_2020_2026": 330,
+      "c_2024_2026": 217,
+      "geom_vol": 28415.2,
+      "geom_growth": 1.199,
+      "overlap_ppm": 11613.5,
+      "hole_score": 2.109
+    },
+    {
+      "pair": "T11520+T10142",
+      "desc": "Stochastic Thermodynamics x Formal Verification (verified reversible/thermodynamic computing bounds)",
+      "c_2020_2026": 416,
+      "c_2024_2026": 416,
+      "geom_vol": 43785.9,
+      "geom_growth": 1.101,
+      "overlap_ppm": 9500.8,
+      "hole_score": 1.943
+    }
+  ]
+}
