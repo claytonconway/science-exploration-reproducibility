@@ -1,0 +1,49 @@
+{
+  "study_slug": "nonreciprocal-ep-sum-rule",
+  "domain": "photonics",
+  "pdf_filename": "nonreciprocal-ep-sum-rule.pdf",
+  "metadata": {
+    "title": "Exact 1/N Exceptional-Point Bandwidth Sum-Rule No-Go Theorem for Broadband Radiative Cooling and Narrowband Zero-Ripple Infrared Thermal Rectification",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Magneto-optic semiconductors and topological Weyl metals break Kirchhoff's directional radiation symmetry, acting as one-way mirrors for infrared heat, while non-Hermitian Exceptional Points (EPs) merge coupled optical cavities into flat-topped filters. Testing whether combining both effects boosts passive sky radiative cooling across Earth's 8 to 13 um atmospheric window revealed a decisive mathematical no-go (recorded as CLM-WS02-RET-01): tuning N coupled lossless cavities to an order-N scattering-zero Exceptional Point (Zero-EP_N) flattens the emission peak only by compressing total spectral bandwidth by a factor of 1/N, causing net heating on a 300 K vertical wall facing 325 K ground in full 3D unpolarized light (-0.483 and -0.549 W/m^2 vs. +1.388 W/m^2 for non-EP staggered split-doublets). Conversely, that exact 1/N bandwidth squeeze makes Zero-EP2 and Zero-EP3 stacks optimal for 500 K narrowband thermal diodes and thermophotovoltaics, concentrating 90.0% of stopband heat into a ripple-free 3% passband (92.1% above-bandgap efficiency) at 95.4% one-way contrast.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves exact Hurwitz contour monotonicity dI/d(kappa^2) &gt; 0 for general gamma_1 &gt;= 0 two-cavity emitters, the N-resonator lossless-ladder Fano-Bode bound J_FB &lt;= 4*pi*min(gamma_r, gamma_N) and exact Takahashi-Butterworth area law I_{Zero-EP_N} = (2*pi/N)*gamma_N, SU(1,1) Poincare-disk Mobius invariance of peak directional Kirchhoff contrast (0.954359 across N = 1, 2, 3), and causal Magneto-Drude Kramers-Kronig analyticity, verified via 55-digit mpmath 2x2 Voigt and 3D 4x4 Berreman expm TMM vs. Redheffer block S-matrix solvers, unclamped Rytov Green's-function Kirchhoff checks, and 500-trial layer-thickness Monte Carlo. Attached files include the 23-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "nonreciprocal thermal radiation",
+      "Kirchhoff law violation",
+      "exceptional points",
+      "Fano-Bode sum rules",
+      "radiative cooling",
+      "thermophotovoltaics",
+      "thermal rectification",
+      "magnetic Weyl semimetals",
+      "Berreman transfer matrix",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/photonics/nonreciprocal-ep-sum-rule",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24651465,
+  "doi": "10.5281/zenodo.24651465",
+  "conceptdoi": "10.5281/zenodo.24651464",
+  "zenodo_url": "https://zenodo.org/record/24651465"
+}

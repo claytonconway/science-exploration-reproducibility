@@ -1,6 +1,9 @@
 # Protocol-Locked MMPA, 3D Li+-Chelate Ring-Expansion Cliffs & PFAS-Free Battery Solvents
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651455.svg)](https://doi.org/10.5281/zenodo.24651455)
+
 **Scientific Realm:** Cheminformatics & Energy Materials (`domains/cheminformatics/`)  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24651455`](https://doi.org/10.5281/zenodo.24651455) | `v1.0.0` Record [`10.5281/zenodo.24651456`](https://zenodo.org/records/24651456)  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`21` pages, `112` synced macros, `37` references)  
 **Candidate Dataset:** [pfas_free_candidate_dossier.csv](pfas_free_candidate_dossier.csv)  
 **Ledger Claims:** `CLM-WS03-01` (`PROVEN_ANALYTIC`), `CLM-WS03-02` (`CAVEATED`), `CLM-WS03-RET-01` (`RETRACTED`)

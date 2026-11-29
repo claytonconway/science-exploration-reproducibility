@@ -1,0 +1,49 @@
+{
+  "study_slug": "superionic-shot-noise-tur",
+  "domain": "condensed-matter",
+  "pdf_filename": "superionic-shot-noise-tur.pdf",
+  "metadata": {
+    "title": "Exact Non-Equilibrium String-Parity Theorem, Carrier-Multiplicity Shot Noise, Floquet Grain-Boundary Unjamming, and Nanopore Observability in Concerted Solid Electrolytes",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Next-generation solid-state batteries replace flammable liquid electrolytes with ceramic crystals through which lithium ions hop from site to site. In the fastest superionic ceramics, several ions slide forward together like linked train cars (m = 2, 3, 4) rather than hopping one by one (m = 1), yet standard alternating-current impedance tests cannot tell the two mechanisms apart. While naive direct-current shot-noise tests on millimeter-thick battery pellets fail due to resistive crystal grain-boundary traffic pile-ups and per-hop voltage dilution (permanently recorded as retracted claim CLM-WS01-RET-01), we prove mathematically and verify in computer simulations that driving an ultrathin nanoscale crystal (15 to 30 nm thick) with a fast, zero-average alternating voltage unjams the grain-boundary pile-up and causes high-frequency current noise to count the exact number of linked ions in milliseconds without overheating the crystal.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Establishes an exact multi-lane cyclic string-boundary parity theorem (W 1 = 0 for arbitrary affinities), hypergeometric string expectations, flat equilibrium bond noise, the asymptotic MacDonald carrier-multiplicity plateau (lim F_HF = m_max), 55-digit mpmath cumulants cross-checked against 524,288-trajectory Gillespie KMC at matched linear diffusivity D_sigma = 5/9, screened soft-Coulomb survival, self-consistent Gauss-Poisson Floquet grain-boundary unjamming (+819.3% square-wave excess vs. -44.7% DC quenching), and an exact 3D Kohlrausch elliptic supertemperature bound (&lt;= 37.1 mK at 0.35 V) across LGPS, Li6PS5Cl, and LLZO nanopores and flared nanovias. Attached files include the 19-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "solid electrolytes",
+      "superionic conductors",
+      "concerted ion migration",
+      "shot noise",
+      "thermodynamic uncertainty relation",
+      "Haven ratio",
+      "Floquet transport",
+      "solid-state nanopores",
+      "open science",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/condensed-matter/superionic-shot-noise-tur",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24651459,
+  "doi": "10.5281/zenodo.24651459",
+  "conceptdoi": "10.5281/zenodo.24651457",
+  "zenodo_url": "https://zenodo.org/record/24651459"
+}

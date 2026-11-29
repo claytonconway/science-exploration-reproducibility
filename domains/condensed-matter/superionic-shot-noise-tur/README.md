@@ -1,6 +1,9 @@
 # Superionic Shot Noise, Exact String-Parity Theorem & Nanopore Observability
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651457.svg)](https://doi.org/10.5281/zenodo.24651457)
+
 **Scientific Realm:** Condensed Matter & Solid-State Ionics (`domains/condensed-matter/`)  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24651457`](https://doi.org/10.5281/zenodo.24651457) | `v1.0.0` Record [`10.5281/zenodo.24651459`](https://zenodo.org/records/24651459)  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`20` pages, `101` synced macros, `35` references)  
 **Ledger Claims:** `CLM-WS01-01` (`PROVEN_ANALYTIC`), `CLM-WS01-02` (`CAVEATED`), `CLM-WS01-RET-01` (`RETRACTED`)
 

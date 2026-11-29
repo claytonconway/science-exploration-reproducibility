@@ -1,6 +1,9 @@
 # Exact 1/N Exceptional-Point Sum-Rule No-Go for Radiative Cooling & Narrowband Thermal Rectification
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651464.svg)](https://doi.org/10.5281/zenodo.24651464)
+
 **Scientific Realm:** Thermal Photonics & Non-Hermitian Electrodynamics (`domains/photonics/`)  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24651464`](https://doi.org/10.5281/zenodo.24651464) | `v1.0.0` Record [`10.5281/zenodo.24651465`](https://zenodo.org/records/24651465)  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`23` pages, `464` synced macros, `52` references)  
 **Ledger Claims:** `CLM-WS02-01` (`PROVEN_ANALYTIC`), `CLM-WS02-02` (`CAVEATED`), `CLM-WS02-RET-01` (`RETRACTED`)
 

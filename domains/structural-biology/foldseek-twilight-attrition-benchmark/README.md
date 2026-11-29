@@ -1,6 +1,9 @@
 # Sequence-Twilight 3D Foldseek Recall vs. Four-Wall Functional-Transfer Attrition (`8,222` Alignments)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651468.svg)](https://doi.org/10.5281/zenodo.24651468)
+
 **Scientific Realm:** Structural Biology & Computational Pharmacology (`domains/structural-biology/`)  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24651468`](https://doi.org/10.5281/zenodo.24651468) | `v1.0.0` Record [`10.5281/zenodo.24651469`](https://zenodo.org/records/24651469)  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`20` pages, `834` synced macros, `62` references)  
 **Ledger Claims:** `CLM-WS0405-01` (`PROVEN_ANALYTIC`), `CLM-WS0405-02` (`CAVEATED`), `CLM-WS04-RET-01` (`RETRACTED`), `CLM-WS05-RET-01` (`RETRACTED`)
 

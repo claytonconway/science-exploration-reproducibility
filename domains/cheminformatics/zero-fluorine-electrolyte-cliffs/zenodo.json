@@ -1,0 +1,49 @@
+{
+  "study_slug": "zero-fluorine-electrolyte-cliffs",
+  "domain": "cheminformatics",
+  "pdf_filename": "zero-fluorine-electrolyte-cliffs.pdf",
+  "metadata": {
+    "title": "Protocol-Locked Matched Molecular Pair Analysis, 3D Li+-Chelate Ring-Expansion Cliffs, Cliff-Aware Kernel Learning, and PFAS-Free Candidate Screening in Anode-Free Battery Electrolytes",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Anode-free lithium batteries boost energy density by eliminating excess metallic lithium foil at assembly, yet normally rely on environmentally persistent fluorinated (PFAS) solvents to prevent rapid capacity loss. Designing fluorine-free (0% F) replacements is challenging because single-atom edits inside a solvent molecule can flip cell retention from 70% to under 10% ('property cliffs') while leaving global textbook descriptors like molecular weight and oxygen-to-carbon ratio unchanged. Auditing three public battery-electrolyte datasets revealed that pooling unstratified papers creates illusory cliffs that vanish completely under protocol locking (recorded as CLM-WS03-RET-01) and uncovered 76 virtual-space placeholder copies in an active-learning archive. Within strictly matched 1.0 M LiFSI coin cells, 48 genuine soluble cliffs survived (22 at 0% F): lengthening an ether's inter-oxygen bridge by one carbon (from 5-ring 1,2-glymes to 6-ring 1,3-diethers) loosens its grip on Li+ just enough to promote protective salt-anion interphases, identifying eight fluorine-free 1,3-diether solvent candidates led by 1-ethoxy-3-methoxypropane.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves exact single-cut Hussain-Rea graph-stitching reconstruction across 529 strict MMPs, a complete six-class ethereal spacer partition (R_chel = k_top + 3) with exact 1D descriptor degeneracy across 321 C_n H_{2n+2} O_2 regioisomers, conformer-pre-screened 3D [Li(solvent)]+ bite-angle and pinch-strain mechanics (96.17 deg, 5.14 kcal/mol for 6-rings vs. 90.14 deg, 1.76 kcal/mol for 5-rings; Benjamini-Hochberg q &lt;= 0.0324), nested GroupKFold QSAR rescue via 3D coordination and antisymmetric Mercer MMP kernels (Butina R^2 = +0.253 and +0.244 vs. -0.091 hybrid 2D control), and a 6-gate PFAS-free candidate dossier (pfas_free_candidate_dossier.csv). Attached files include the 21-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "anode-free lithium batteries",
+      "liquid electrolytes",
+      "PFAS-free solvents",
+      "matched molecular pair analysis",
+      "activity cliffs",
+      "lithium chelation",
+      "1,3-diethers",
+      "cheminformatics",
+      "kernel machine learning",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/cheminformatics/zero-fluorine-electrolyte-cliffs",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24651456,
+  "doi": "10.5281/zenodo.24651456",
+  "conceptdoi": "10.5281/zenodo.24651455",
+  "zenodo_url": "https://zenodo.org/record/24651456"
+}

@@ -1,0 +1,49 @@
+{
+  "study_slug": "foldseek-twilight-attrition-benchmark",
+  "domain": "structural-biology",
+  "pdf_filename": "foldseek-twilight-attrition-benchmark.pdf",
+  "metadata": {
+    "title": "Sequence-Twilight 3D Structural Homology Recall Versus Four-Wall Functional-Transfer Attrition: Exact SO(3) Chiral-Gap and Bayesian Covariance Bounds Across 8,222 Foldseek Alignments",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Ultra-fast 3D protein structure search (Foldseek) retrieves thousands of distant structural cousins in the &lt; 25% sequence-identity 'twilight zone' where sequence search goes blind, inspiring hopes of finding ready-made enzymes to degrade persistent PFAS pollutants or repurposable off-patent FDA generic drugs against bacterial targets. Across 8,222 Foldseek alignments, 3D search genuinely amplified &lt; 25% PDB scaffold recall 16.21-fold over sequence search (1,135 vs. 70 unique PDBs), yet 0 out of 7,712 strict twilight alignments (and 0 out of 7,849 evaluated &lt; 30% alignments) worked off the shelf (recorded as CLM-WS04-RET-01 and CLM-WS05-RET-01), even when pocket side chains were allowed to flex. Four independent walls explained the 100% attrition: default cluster masking of holo crystals and off-site multi-domain hits, evolutionary coupling between fluoride-extracting cages and tight caps that block bulky C6 to C8 PFAS tails, loss of drug-binding side-chain contacts below 15% sequence identity, and human toxicity plus Gram-negative outer-membrane eNTRy accumulation rules (met by only 4.56% of non-antibiotic FDA Phase-4 drugs). A 4-step pre-filter screens all 8,222 alignments in 886 ms (2,494x faster than brute-force 3D docking) while retaining 100% of positive controls.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves exact SO(3) Kabsch-Umeyama SVD optimality with chiral-reflection gap Delta E_chiral = 4*sigma_3, a positivity-free M-gate telescoping covariance decomposition, Clopper-Pearson zero-numerator ceiling 1 - alpha^(1/N), and full E(3) invariance of 3D molecular globularity g = lambda_1/lambda_3 in [0, 1], verified in SymPy and 55-digit mpmath across 51 mmCIF structures, 1,951 UniProt-expanded PDB entries, 20-structure chi_1/chi_2 Dunbrack rotamer repacking across a 4x4 clash-by-strain grid, and de-replicated docked-only ROC-PR benchmarks (ROC-AUC 0.9778 vs. 0.8926 global; PR-AUC 0.9167 vs. 0.5528). Attached files include the 20-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "structural bioinformatics",
+      "Foldseek",
+      "AlphaFold",
+      "sequence twilight zone",
+      "Kabsch superposition",
+      "perfluoroalkyl carboxylic acids",
+      "dehalogenase",
+      "drug repurposing",
+      "Gram-negative accumulation",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/structural-biology/foldseek-twilight-attrition-benchmark",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24651469,
+  "doi": "10.5281/zenodo.24651469",
+  "conceptdoi": "10.5281/zenodo.24651468",
+  "zenodo_url": "https://zenodo.org/record/24651469"
+}
