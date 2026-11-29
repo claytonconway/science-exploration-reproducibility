@@ -3,6 +3,7 @@ message: "If you use this verification suite, datasets, Claim Ledger, or technic
 title: "Cross-Disciplinary Science Exploration: Falsification-First Open Reproducibility Archive, Verification Suite, Claim Ledger, and Technical Reports"
 type: software
 version: 1.0.0
+doi: "10.5281/zenodo.24641734"
 date-released: 2026-11-28
 license: MIT
 repository-code: "https://github.com/claytonconway/science-exploration-reproducibility"

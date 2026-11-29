@@ -1,6 +1,7 @@
 # Cross-Disciplinary Science Exploration: Open Reproducibility Archive (`v1.0.0`)
 
 [![Domain Smoke Tests](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml/badge.svg)](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641734.svg)](https://doi.org/10.5281/zenodo.24641734)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An open, domain-organized, self-verifying computational research archive containing executable verification scripts, deterministic JSON datasets, a permanent Claim Ledger (preserving falsified dead ends alongside verified theorems), and standalone technical reports with **Plain-Language Summaries** across **Condensed Matter**, **Cheminformatics**, **Photonics**, and **Structural Biology**.
