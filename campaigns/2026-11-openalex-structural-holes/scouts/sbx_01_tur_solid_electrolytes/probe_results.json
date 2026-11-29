@@ -1,0 +1,410 @@
+{
+  "lane_id": "WS-01",
+  "session_status": "NARROWED",
+  "elapsed_seconds": 17.64,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "baseline_recovery": {
+    "reference": "Compaan & Haven (1956) Trans. Faraday Soc. 52, 786; Murch (1982) Solid State Ionics 7, 177",
+    "target_metric": 0.46694220692425986,
+    "computed_metric": 0.46692529864367227,
+    "abs_or_rel_error": 3.62106494912195e-05,
+    "passed": true,
+    "additional_exact_baselines": {
+      "dilute_nernst_einstein_H_R_target": 1.0,
+      "dilute_nernst_einstein_H_R_computed": 1.0,
+      "dilute_nernst_einstein_abs_error": 0.0,
+      "single_file_1d_ring_H_R_target": 0.3333333333333333,
+      "single_file_1d_ring_H_R_computed": 0.3333333333333338,
+      "single_file_1d_ring_abs_error": 4.996003610813204e-16
+    }
+  },
+  "invariants": {
+    "prob_norm_residual_float64": 2.6645352591003757e-15,
+    "prob_norm_residual_mpmath55": 1.0195788231247695e-56,
+    "generator_nullspace_residual_float64": 4.3368086899420177e-16,
+    "generator_nullspace_residual_mpmath55": 1.1435060554438815e-56,
+    "noneq_uniform_measure_theorem_residual": 5.551115123125783e-17,
+    "fdt_tur_equilibrium_limit_residual": 5.92579318947628e-11,
+    "schnakenberg_entropy_residual_mpmath55": 0.0,
+    "lebowitz_spohn_bulk_residual_mpmath55": 5.2253414685144435e-55,
+    "lebowitz_spohn_inhomogeneous_gb_residual_mpmath55": 3.8234205867178855e-57,
+    "shockley_ramo_gb_current_conservation_residual": 1.6237011735142914e-15
+  },
+  "solver_cross_check": {
+    "method_a": "55-digit mpmath tilted-generator exact LU perturbation (Z_2 quotient, A_elem = 1.5, m = 3)",
+    "method_b": "Independent vectorized continuous-time Gillespie KMC (32,768 trajectories, t in [30, 150])",
+    "max_discrepancy": 0.00869823570454673,
+    "float64_vs_mpmath55_discrepancy": 1.7155483580535796e-14,
+    "passed": true,
+    "details": {
+      "mpmath_J": 8.5832604222705,
+      "kmc_J": 8.574972788492838,
+      "rel_err_J": 0.0009655577682530815,
+      "mpmath_D_J": 72.06700728770487,
+      "kmc_D_J": 72.62367297939059,
+      "rel_err_D_J": 0.0077242792872390265,
+      "mpmath_F_bond": 16.79245502110519,
+      "kmc_F_bond": 16.938519752936763,
+      "rel_err_F": 0.00869823570454673
+    }
+  },
+  "matched_control": {
+    "control_description": "Uncorrelated single-ion exclusion channel (m = 1, H_R = 0.6848) vs. cooperative 3-ion concerted superionic channel (m = 3, H_R = 0.3315) on 2x5 ladder at exact matched equilibrium DC conductivity D_sigma = 0.555556 (identical linear Z(omega) and Q_TUR(0) = 1).",
+    "candidate_haven_ratio": 0.33147605143634834,
+    "control_haven_ratio": 0.6847693913157283,
+    "candidate_signal": 2.999521724168804,
+    "control_signal": 1.3130352854993315,
+    "contrast_ratio": 2.2844182157893207,
+    "dc_fano_bunching_contrast_A1p5": 10.04009587005259,
+    "dc_fano_bunching_contrast_A2p0": 19.794424383282518,
+    "hf_excess_to_nyquist_snr_candidate_A2p0": 8.852239362107367,
+    "hf_excess_to_nyquist_snr_control_A2p0": 0.5430806348152446,
+    "hf_excess_snr_contrast_A2p0": 16.300046060598145
+  },
+  "kill_test": {
+    "attack_description": "Insert a series single-ion Grain-Boundary (GB) bottleneck dominating 85.0% of total DC resistance at matched linear Z(omega) (identical Y(0) and Y(inf) across m = 1, 2, 3), with self-consistent Gauss--Poisson space-charge electrostatics and 300 K Nyquist floor.",
+    "threshold_for_survival": "Unqualified pellet survival requires either F_DC(m=3)/F_DC(m=1) >= 1.5 across an 85% GB or positive bulk excess HF shot noise dS_HF / S_Nyquist(300 K) >= 0.05 under DC bias.",
+    "observed_value": -0.4486241508311918,
+    "survived": false,
+    "narrowed_nanoscale_gb_free_survived": true,
+    "diagnosis": "NARROWED: Naive polycrystalline pellet diagnostics are KILLED by two exact physical walls: (1) at DC, an 85% single-ion GB bottleneck collapses F_DC from super-Poissonian to sub-Poissonian 0.5675 (m=3) vs 0.7297 (m=1) under self-consistent Gauss--Poisson screening (kappa=2.0); (2) under DC bias at omega >> omega_GB, macroscopic grains (L_grain=1000 hops, 0.5 um) dilute per-hop bulk affinity to A_hop = 0.0015, burying excess HF shot noise at 1.16e-06 (-59.4 dB) below the 300 K Nyquist floor, while nanoscale GB-bounded grains suffer upstream cation pile-up that starves '1^m 0' clusters of right-hand vacancies and quenches S_HF by -44.9% below Nyquist. However, the mechanism SURVIVES cleanly in GB-free single-crystal nanojunctions / epitaxial ultrathin films (d <= 10--15 nm, E ~ 50--100 MV/m, A_hop ~ 1--2 at V <= 0.5 V), where F_HF -> 3.000 (vs 1.313 for m=1) with +885.2% excess noise above 300 K Nyquist and 19.8x DC Q_TUR contrast.",
+    "sub_tests": {
+      "dc_gb_fano_ratio_m3_over_m1_kappa2": 0.7777549851698855,
+      "macro_grain_1000hops_dS_HF_over_Nyquist_300K_m3": 1.1585067421411274e-06,
+      "macro_grain_1000hops_dS_HF_over_Nyquist_300K_m1": 2.812500132787221e-07,
+      "nanoscale_gb_dS_HF_over_Nyquist_kappa2_m3": -0.4486241508311918,
+      "nanoscale_gb_free_dS_HF_over_Nyquist_A2p0_m3": 8.852239362107367,
+      "characteristic_field_300K_MV_per_m": 51.70399957287106
+    }
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex tiab: \"thermodynamic uncertainty\" AND (\"electrolyte\" OR \"superionic\" OR \"ion transport\" OR \"nanochannel\" OR \"nanopore\") -> 7 hits (1 relevant fluid PNP paper, 0 solid electrolyte)",
+      "OpenAlex tiab: \"Haven ratio\" AND (\"Fano\" OR \"shot noise\" OR \"current fluctuations\" OR \"large deviations\" OR \"thermodynamic uncertainty\") -> 0 hits",
+      "OpenAlex tiab: \"concerted migration\" AND (\"shot noise\" OR \"Fano\" OR \"current fluctuations\") -> 0 hits",
+      "OpenAlex tiab: (\"Fano factor\" OR \"shot noise\") AND (\"superionic\" OR \"solid electrolyte\") -> 2 hits (1990 conductivity fluctuations; 2018 PEDOT:PSS textile capacitor)",
+      "arXiv API: all:\"Haven ratio\" AND (all:Fano OR all:noise OR all:fluctuations OR all:cumulant) -> 0 hits",
+      "arXiv API: all:\"thermodynamic uncertainty\" AND (all:electrolyte OR all:superionic OR all:\"ion transport\" OR all:\"exclusion process\") -> 2 hits (arXiv:1903.01972v2; arXiv:2507.18556v1)",
+      "Local book-shelf FTS5: \"Haven ratio Nernst Einstein tracer diffusion conductivity\" & \"thermodynamic uncertainty relation Fano factor Markov jump\" -> 0 solid-state ionics or TUR textbooks indexed"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Farhadi & Limmer (2025), J. Chem. Phys. / arXiv:2507.18556v1",
+        "url": "https://doi.org/10.1063/5.0297861",
+        "scope": "Macroscopic fluctuation theory & TUR/Gallavotti--Cohen bounds in dilute continuum Poisson--Nernst--Planck fluid electrolytes (obeying Nernst--Einstein H_R = 1, no lattice exclusion or concerted m-ion string hopping)."
+      },
+      {
+        "citation": "He, Zhu, Epstein & Mo (2017), Nat. Commun. 8, 15893",
+        "url": "https://doi.org/10.1038/ncomms15893",
+        "scope": "AIMD proof of concerted multi-ion migration in superionic LGPS/LLZO/LATP lowering activation barriers, without non-equilibrium current cumulants, Fano factors, or TUR bounds."
+      },
+      {
+        "citation": "Murch (1982), Solid State Ionics 7, 177",
+        "url": "https://doi.org/10.1016/0167-2738(82)90050-9",
+        "scope": "Equilibrium Haven ratio H_R = D*/D_sigma theory in fast ionic conductors, limited strictly to linear equilibrium response."
+      },
+      {
+        "citation": "Barato & Seifert (2015), Phys. Rev. Lett. 114, 158101; Lebowitz & Spohn (1999), J. Stat. Phys. 95, 333; Derrida & Lebowitz (1998), Phys. Rev. Lett. 80, 209",
+        "url": "https://doi.org/10.1103/physrevlett.114.158101",
+        "scope": "Foundational TUR, fluctuation symmetry, and single-ion ASEP large deviations, without cooperative m-ion string shifts, Haven ratio correspondence, or series grain-boundary impedance/noise analysis."
+      }
+    ],
+    "exact_unreported_delta": "First exact master-equation link between equilibrium superionic Haven-ratio suppression (H_R ~ f_tr / m < 1 from concerted m-ion string hopping) and far-from-equilibrium current cumulants / TUR quality ratios at matched linear impedance Z(omega): (i) proof that uniform measure remains exact NESS for all driving affinities A on periodic mixed single/concerted channels (yielding exact closed-form nonlinear sinh(m A/2) current and F_HF -> m shot-noise multiplicity plus cooperative string-bunching super-Poissonian F_DC >> m); and (ii) quantitative no-go boundary proving series grain boundaries and the E* = k_B T/(q a) ~ 52 MV/m per-hop field scale restrict experimental observability to GB-free nanoscale (< 15 nm) junctions."
+  },
+  "haven_ratio_table": {
+    "dilute_N1_m1": {
+      "D_star": 1.0,
+      "D_sigma": 1.0,
+      "H_R": 1.0,
+      "rel_nullspace_residual": 0.0
+    },
+    "single_file_1d_L6_N3_m1": {
+      "H_R": 0.3333333333333338,
+      "target_1_over_N": 0.3333333333333333
+    },
+    "control_2x5_N5_m1": {
+      "D_star": 0.3804274396198491,
+      "D_sigma": 0.5555555555555556,
+      "H_R": 0.6847693913157283,
+      "rel_nullspace_residual": 0.0
+    },
+    "concerted_2x5_N5_m2_matched": {
+      "D_star": 0.24372419723945704,
+      "D_sigma": 0.5555555555555584,
+      "H_R": 0.4387035550310205,
+      "rel_nullspace_residual": 2.7755575615628914e-17
+    },
+    "concerted_2x5_N5_m3_matched": {
+      "D_star": 0.18415336190908557,
+      "D_sigma": 0.5555555555555651,
+      "H_R": 0.33147605143634834,
+      "rel_nullspace_residual": 1.0408340855860843e-17
+    }
+  },
+  "nonlinear_bulk_scan": [
+    {
+      "A_elem": 1e-06,
+      "J_m1": 2.7777777779115964e-06,
+      "F_DC_bond_m1": 1999999.9999039709,
+      "F_HF_bond_m1": 1999999.9999039024,
+      "Q_TUR_m1": 0.9999999999519854,
+      "C3_over_C2_m1": 7.054673721740902e-07,
+      "J_m2": 2.7777777776152327e-06,
+      "F_DC_bond_m2": 2000000.000118516,
+      "F_HF_bond_m2": 2000000.0001180412,
+      "Q_TUR_m2": 1.000000000059258,
+      "J_m3": 2.7777777778317348e-06,
+      "F_DC_bond_m3": 1999999.999969412,
+      "F_HF_bond_m3": 1999999.9999633809,
+      "Q_TUR_m3": 0.999999999984706,
+      "C3_over_C2_m3": 2.2492750747546196e-05,
+      "F_DC_contrast_m3_vs_m1": 1.0000000000327207,
+      "F_HF_contrast_m3_vs_m1": 1.0000000000297393
+    },
+    {
+      "A_elem": 0.25,
+      "J_m1": 0.6962543068950859,
+      "F_DC_bond_m1": 8.058714359960636,
+      "F_HF_bond_m1": 8.041623328375598,
+      "Q_TUR_m1": 1.0073392949950795,
+      "C3_over_C2_m1": 0.17483138418910257,
+      "J_m2": 0.7015680367756796,
+      "F_DC_bond_m2": 8.280760414536527,
+      "F_HF_bond_m2": 8.162966302277903,
+      "Q_TUR_m2": 1.0350950518170658,
+      "J_m3": 0.7104668379244611,
+      "F_DC_bond_m3": 9.876337418769602,
+      "F_HF_bond_m3": 8.363360572058621,
+      "Q_TUR_m3": 1.2345421773462002,
+      "C3_over_C2_m3": 3.4833119119199822,
+      "F_DC_contrast_m3_vs_m1": 1.2255475225477337,
+      "F_HF_contrast_m3_vs_m1": 1.0400089920337034
+    },
+    {
+      "A_elem": 0.5,
+      "J_m1": 1.4034017600453788,
+      "F_DC_bond_m1": 4.1169915001031985,
+      "F_HF_bond_m1": 4.082988165073598,
+      "Q_TUR_m1": 1.0292478750257996,
+      "C3_over_C2_m1": 0.3408488333539369,
+      "J_m2": 1.4464117109326915,
+      "F_DC_bond_m2": 4.553523502743729,
+      "F_HF_bond_m2": 4.3221108310429655,
+      "Q_TUR_m2": 1.1383808756859322,
+      "J_m3": 1.5197912573582504,
+      "F_DC_bond_m3": 7.798895149476898,
+      "F_HF_bond_m3": 4.708359495203917,
+      "Q_TUR_m3": 1.9497237873692246,
+      "C3_over_C2_m3": 0.0646715125679336,
+      "F_DC_contrast_m3_vs_m1": 1.8943189825097786,
+      "F_HF_contrast_m3_vs_m1": 1.1531651096811462
+    },
+    {
+      "A_elem": 1.0,
+      "J_m1": 2.8949739194097104,
+      "F_DC_bond_m1": 2.2307552178926704,
+      "F_HF_bond_m1": 2.163953413738653,
+      "Q_TUR_m1": 1.1153776089463352,
+      "C3_over_C2_m1": 0.6211131235270224,
+      "J_m2": 3.2554362030311887,
+      "F_DC_bond_m2": 3.0696265137935725,
+      "F_HF_bond_m2": 2.6160474331549555,
+      "Q_TUR_m2": 1.5348132568967863,
+      "J_m3": 3.9166229060768742,
+      "F_DC_bond_m3": 10.394730204842782,
+      "F_HF_bond_m3": 3.2928855909522214,
+      "Q_TUR_m3": 5.197365102421391,
+      "C3_over_C2_m3": -18.920915169451337,
+      "F_DC_contrast_m3_vs_m1": 4.659735914307255,
+      "F_HF_contrast_m3_vs_m1": 1.5216989284732878
+    },
+    {
+      "A_elem": 1.5,
+      "J_m1": 4.568426288532389,
+      "F_DC_bond_m1": 1.672539310226419,
+      "F_HF_bond_m1": 1.5744338335777364,
+      "Q_TUR_m1": 1.2544044826698142,
+      "C3_over_C2_m1": 0.817453886574925,
+      "J_m2": 5.881830058784921,
+      "F_DC_bond_m2": 2.91083419427834,
+      "F_HF_bond_m2": 2.1975505627838605,
+      "Q_TUR_m2": 2.1831256457087553,
+      "J_m3": 8.583260422270513,
+      "F_DC_bond_m3": 16.792455021104878,
+      "F_HF_bond_m3": 3.04732184707875,
+      "Q_TUR_m3": 12.59434126582866,
+      "C3_over_C2_m3": -50.85509433099945,
+      "F_DC_contrast_m3_vs_m1": 10.04009587005259,
+      "F_HF_contrast_m3_vs_m1": 1.9355032787589617
+    },
+    {
+      "A_elem": 2.0,
+      "J_m1": 6.528895520243346,
+      "F_DC_bond_m1": 1.4416945116588484,
+      "F_HF_bond_m1": 1.3130352854993315,
+      "Q_TUR_m1": 1.4416945116588484,
+      "C3_over_C2_m1": 0.938684913790582,
+      "J_m2": 9.988131348317772,
+      "F_DC_bond_m2": 3.1451586999693015,
+      "F_HF_bond_m2": 2.0624873019017067,
+      "Q_TUR_m2": 3.1451586999693015,
+      "J_m3": 18.2477968676777,
+      "F_DC_bond_m3": 28.537512994824493,
+      "F_HF_bond_m3": 2.999521724168804,
+      "Q_TUR_m3": 28.537512994824493,
+      "C3_over_C2_m3": -101.37296196773538,
+      "F_DC_contrast_m3_vs_m1": 19.794424383282518,
+      "F_HF_contrast_m3_vs_m1": 2.2844182157893207
+    },
+    {
+      "A_elem": 3.0,
+      "J_m1": 11.829330306082316,
+      "F_DC_bond_m1": 1.2982435205196687,
+      "F_HF_bond_m1": 1.1047913929825117,
+      "Q_TUR_m1": 1.947365280779503,
+      "C3_over_C2_m1": 1.0178338673434946,
+      "J_m2": 27.437232791774452,
+      "F_DC_bond_m2": 4.590741388352435,
+      "F_HF_bond_m2": 2.000421427219148,
+      "Q_TUR_m2": 6.886112082528653,
+      "J_m3": 81.53180826042909,
+      "F_DC_bond_m3": 88.50960919743213,
+      "F_HF_bond_m3": 2.9937890579807034,
+      "Q_TUR_m3": 132.7644137961482,
+      "C3_over_C2_m3": -299.3778372910221,
+      "F_DC_contrast_m3_vs_m1": 68.17643053747187,
+      "F_HF_contrast_m3_vs_m1": 2.7098229376123437
+    }
+  ],
+  "eis_v0_matched_spectrum": {
+    "omegas": [
+      0.0,
+      0.05,
+      0.2,
+      1.0,
+      5.0,
+      25.0,
+      100.0
+    ],
+    "R_gb_fraction": 0.8499999987730116,
+    "S_ext_v0_m1": [
+      0.026845,
+      0.028842,
+      0.053283,
+      0.149496,
+      0.175976,
+      0.178826,
+      0.178958
+    ],
+    "S_ext_v0_m2": [
+      0.026845,
+      0.028525,
+      0.047662,
+      0.140507,
+      0.174664,
+      0.178676,
+      0.178948
+    ],
+    "S_ext_v0_m3": [
+      0.026845,
+      0.028542,
+      0.044457,
+      0.123542,
+      0.16511,
+      0.177176,
+      0.178842
+    ]
+  },
+  "gb_kill_test_scan": [
+    {
+      "kappa_coulomb": 0.0,
+      "A_cell": 10.0,
+      "F_DC_ext_m1": 0.8866786613685846,
+      "F_DC_ext_m2": 0.8131388200467223,
+      "F_DC_ext_m3": 0.569751023765542,
+      "Q_TUR_cell_m1": 4.433393306842923,
+      "Q_TUR_cell_m3": 2.84875511882771,
+      "L_times_F_HF_m1": 3.564496000581163,
+      "L_times_F_HF_m3": 2.9369021455323168,
+      "dS_HF_over_Nyquist_m1": -0.4679939769874722,
+      "dS_HF_over_Nyquist_m2": -0.5258629949830759,
+      "dS_HF_over_Nyquist_m3": -0.6539236787061478,
+      "A_bonds_m3": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "density_profile_m3": [
+        0.7411,
+        0.3204,
+        0.8896,
+        1.4923,
+        1.5565
+      ]
+    },
+    {
+      "kappa_coulomb": 2.0,
+      "A_cell": 10.0,
+      "F_DC_ext_m1": 0.7297016375861287,
+      "F_DC_ext_m2": 0.7933530722634635,
+      "F_DC_ext_m3": 0.5675290863192407,
+      "Q_TUR_cell_m1": 3.6485081879306436,
+      "Q_TUR_cell_m3": 2.8376454315962034,
+      "L_times_F_HF_m1": 2.937244411987574,
+      "L_times_F_HF_m3": 3.2935318403714473,
+      "dS_HF_over_Nyquist_m1": -0.16653158584842753,
+      "dS_HF_over_Nyquist_m2": -0.2173881867336985,
+      "dS_HF_over_Nyquist_m3": -0.4486241508311918,
+      "A_bonds_m3": [
+        2.4865,
+        1.3372,
+        1.2509,
+        2.034,
+        2.8914
+      ],
+      "density_profile_m3": [
+        0.7976,
+        0.4253,
+        0.9568,
+        1.3916,
+        1.4287
+      ]
+    },
+    {
+      "kappa_coulomb": 5.0,
+      "A_cell": 10.0,
+      "F_DC_ext_m1": 0.5624773269887017,
+      "F_DC_ext_m2": 0.7715997942439428,
+      "F_DC_ext_m3": 0.6290921805157955,
+      "Q_TUR_cell_m1": 2.8123866349435085,
+      "Q_TUR_cell_m3": 3.1454609025789777,
+      "L_times_F_HF_m1": 2.5562861041366935,
+      "L_times_F_HF_m3": 3.595587534920402,
+      "dS_HF_over_Nyquist_m1": 0.008393785104061155,
+      "dS_HF_over_Nyquist_m2": 0.003912697022001047,
+      "dS_HF_over_Nyquist_m3": -0.23423585228201935,
+      "A_bonds_m3": [
+        2.8748,
+        0.7074,
+        0.6427,
+        2.1552,
+        3.6199
+      ],
+      "density_profile_m3": [
+        0.851,
+        0.5665,
+        0.9871,
+        1.3025,
+        1.2929
+      ]
+    }
+  ]
+}

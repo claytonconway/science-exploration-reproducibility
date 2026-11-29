@@ -1,0 +1,945 @@
+{
+  "stream_id": "ws_04_05_foldseek_twilight_attrition_benchmark",
+  "stage": "02_solve",
+  "elapsed_seconds": 16.698,
+  "python_env": {
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "rdkit_version": "2026.09.2"
+  },
+  "unified_corpus_summary": {
+    "total_foldseek_alignments": 8222,
+    "ws04_foldseek_alignments": 4525,
+    "ws05_foldseek_alignments": 3697,
+    "ws04_mmseqs2_uniref_a3m_hits": 3826,
+    "ws04_mmseqs2_top300_seq_id_range_pct": [
+      35.7,
+      72.8
+    ],
+    "ws04_mmseqs2_top300_lt30_hits": 0,
+    "ws05_per_query_breakdown": {
+      "1GX1": {
+        "raw_alignments": 677,
+        "qualifying_twilight_alignments": 3,
+        "unique_twilight_pdbs": 3,
+        "rcsb_seq_E10_total_entities": 73,
+        "rcsb_seq_E10_unique_pdbs": 73,
+        "twilight_pdbs_detected_by_seq_E10": 0
+      },
+      "1INI": {
+        "raw_alignments": 676,
+        "qualifying_twilight_alignments": 471,
+        "unique_twilight_pdbs": 291,
+        "rcsb_seq_E10_total_entities": 69,
+        "rcsb_seq_E10_unique_pdbs": 69,
+        "twilight_pdbs_detected_by_seq_E10": 15
+      },
+      "5VO3": {
+        "raw_alignments": 643,
+        "qualifying_twilight_alignments": 156,
+        "unique_twilight_pdbs": 109,
+        "rcsb_seq_E10_total_entities": 41,
+        "rcsb_seq_E10_unique_pdbs": 40,
+        "twilight_pdbs_detected_by_seq_E10": 20
+      },
+      "1ZUW": {
+        "raw_alignments": 275,
+        "qualifying_twilight_alignments": 24,
+        "unique_twilight_pdbs": 21,
+        "rcsb_seq_E10_total_entities": 38,
+        "rcsb_seq_E10_unique_pdbs": 38,
+        "twilight_pdbs_detected_by_seq_E10": 0
+      },
+      "1QJC": {
+        "raw_alignments": 562,
+        "qualifying_twilight_alignments": 118,
+        "unique_twilight_pdbs": 86,
+        "rcsb_seq_E10_total_entities": 128,
+        "rcsb_seq_E10_unique_pdbs": 128,
+        "twilight_pdbs_detected_by_seq_E10": 0
+      },
+      "1NQU": {
+        "raw_alignments": 864,
+        "qualifying_twilight_alignments": 62,
+        "unique_twilight_pdbs": 50,
+        "rcsb_seq_E10_total_entities": 84,
+        "rcsb_seq_E10_unique_pdbs": 83,
+        "twilight_pdbs_detected_by_seq_E10": 4
+      }
+    },
+    "seq_identity_bin_distributions": {
+      "ws04_4525_alignments": {
+        "lt_15pct": {
+          "count": 1318,
+          "fraction": 0.291271,
+          "mean_prob": 0.9217,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.8809,
+          "mean_score_bits": 159.58,
+          "mean_qcov": 0.8613
+        },
+        "15_to_20pct": {
+          "count": 2113,
+          "fraction": 0.466961,
+          "mean_prob": 0.9961,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9953,
+          "mean_score_bits": 343.18,
+          "mean_qcov": 0.9291
+        },
+        "20_to_25pct": {
+          "count": 837,
+          "fraction": 0.184972,
+          "mean_prob": 0.9998,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9988,
+          "mean_score_bits": 454.07,
+          "mean_qcov": 0.9176
+        },
+        "25_to_30pct": {
+          "count": 123,
+          "fraction": 0.027182,
+          "mean_prob": 0.9925,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9919,
+          "mean_score_bits": 567.77,
+          "mean_qcov": 0.803
+        },
+        "ge_30pct": {
+          "count": 134,
+          "fraction": 0.029613,
+          "mean_prob": 1.0,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 1.0,
+          "mean_score_bits": 1227.31,
+          "mean_qcov": 0.8235
+        }
+      },
+      "ws05_3697_alignments_with_tCa_tm": {
+        "lt_15pct": {
+          "count": 2868,
+          "fraction": 0.775764,
+          "mean_prob": 0.3724,
+          "median_prob": 0.196,
+          "frac_prob_ge_0p90": 0.19,
+          "mean_score_bits": 54.96,
+          "mean_qcov": 0.6325,
+          "mean_tm_max": 0.2767,
+          "frac_tm_ge_0p50": 0.0722
+        },
+        "15_to_20pct": {
+          "count": 485,
+          "fraction": 0.131187,
+          "mean_prob": 0.5407,
+          "median_prob": 0.411,
+          "frac_prob_ge_0p90": 0.466,
+          "mean_score_bits": 130.5,
+          "mean_qcov": 0.6963,
+          "mean_tm_max": 0.3862,
+          "frac_tm_ge_0p50": 0.3918
+        },
+        "20_to_25pct": {
+          "count": 91,
+          "fraction": 0.024615,
+          "mean_prob": 0.7238,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.6923,
+          "mean_score_bits": 281.55,
+          "mean_qcov": 0.7342,
+          "mean_tm_max": 0.5167,
+          "frac_tm_ge_0p50": 0.6044
+        },
+        "25_to_30pct": {
+          "count": 15,
+          "fraction": 0.004057,
+          "mean_prob": 0.9347,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9333,
+          "mean_score_bits": 531.53,
+          "mean_qcov": 0.9383,
+          "mean_tm_max": 0.7754,
+          "frac_tm_ge_0p50": 0.9333
+        },
+        "ge_30pct": {
+          "count": 238,
+          "fraction": 0.064377,
+          "mean_prob": 0.9963,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9958,
+          "mean_score_bits": 800.23,
+          "mean_qcov": 0.953,
+          "mean_tm_max": 0.8543,
+          "frac_tm_ge_0p50": 0.9748
+        }
+      },
+      "combined_8222_alignments": {
+        "lt_15pct": {
+          "count": 4186,
+          "fraction": 0.509122,
+          "mean_prob": 0.5454,
+          "median_prob": 0.505,
+          "frac_prob_ge_0p90": 0.4075,
+          "mean_score_bits": 87.9,
+          "mean_qcov": 0.7045
+        },
+        "15_to_20pct": {
+          "count": 2598,
+          "fraction": 0.315982,
+          "mean_prob": 0.9111,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.8965,
+          "mean_score_bits": 303.48,
+          "mean_qcov": 0.8856
+        },
+        "20_to_25pct": {
+          "count": 928,
+          "fraction": 0.112868,
+          "mean_prob": 0.9728,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9688,
+          "mean_score_bits": 437.16,
+          "mean_qcov": 0.8996
+        },
+        "25_to_30pct": {
+          "count": 138,
+          "fraction": 0.016784,
+          "mean_prob": 0.9862,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9855,
+          "mean_score_bits": 563.83,
+          "mean_qcov": 0.8177
+        },
+        "ge_30pct": {
+          "count": 372,
+          "fraction": 0.045244,
+          "mean_prob": 0.9977,
+          "median_prob": 1.0,
+          "frac_prob_ge_0p90": 0.9973,
+          "mean_score_bits": 954.07,
+          "mean_qcov": 0.9064
+        }
+      }
+    },
+    "twilight_lt25_pdb_recall_amplification": {
+      "ws04_foldseek_unique_pdbs": 575,
+      "ws04_seq_E10_detected_pdbs": 31,
+      "ws04_recall_ratio": 18.548387096774192,
+      "ws05_foldseek_unique_pdbs": 560,
+      "ws05_seq_E10_detected_pdbs": 39,
+      "ws05_recall_ratio": 14.35897435897436,
+      "combined_arm_sum_foldseek_pdbs": 1135,
+      "combined_arm_sum_seq_detected_pdbs": 70,
+      "combined_arm_sum_recall_ratio": 16.214285714285715,
+      "cross_arm_pdb_overlap_count": 0,
+      "deduplicated_global_unique_foldseek_pdbs": 1135,
+      "deduplicated_global_unique_seq_detected_pdbs": 70,
+      "deduplicated_global_recall_ratio": 16.214285714285715,
+      "ws04_pdb100_twilight_alignment_rows": 743,
+      "ws05_pdb100_qualifying_twilight_alignment_rows": 834
+    }
+  },
+  "wall_1_apo_masking_and_locus_offset": {
+    "pdb100_strict_560_representatives": {
+      "total_pdbs": 560,
+      "apo_no_nonpolymer_pdbs": 79,
+      "buffer_or_ion_only_pdbs": 224,
+      "apo_or_buffer_masked_pdbs": 303,
+      "druglike_150_600Da_holo_pdbs": 257,
+      "druglike_holo_fraction": 0.4589,
+      "noncofactor_druglike_holo_pdbs": 161,
+      "strict_us_phase4_bound_pdbs": 1,
+      "unique_nonbuffer_150_600Da_ligands": 141,
+      "unique_noncofactor_150_600Da_ligands": 116,
+      "wave1_drugbank_nonmetabolite_150_600Da_ligands": null
+    },
+    "pdb100_prob50_856_representatives": {
+      "total_pdbs": 856,
+      "apo_no_nonpolymer_pdbs": 119,
+      "buffer_or_ion_only_pdbs": 305,
+      "apo_or_buffer_masked_pdbs": 424,
+      "druglike_150_600Da_holo_pdbs": 432,
+      "druglike_holo_fraction": 0.5047,
+      "noncofactor_druglike_holo_pdbs": 248,
+      "strict_us_phase4_bound_pdbs": 1,
+      "unique_nonbuffer_150_600Da_ligands": 216,
+      "unique_noncofactor_150_600Da_ligands": 180,
+      "wave1_drugbank_nonmetabolite_150_600Da_ligands": null
+    },
+    "uniprot_chain_exact_1393_expanded": {
+      "total_pdbs": 1393,
+      "apo_no_nonpolymer_pdbs": 187,
+      "buffer_or_ion_only_pdbs": 518,
+      "apo_or_buffer_masked_pdbs": 705,
+      "druglike_150_600Da_holo_pdbs": 688,
+      "druglike_holo_fraction": 0.4939,
+      "noncofactor_druglike_holo_pdbs": 438,
+      "strict_us_phase4_bound_pdbs": 7,
+      "unique_nonbuffer_150_600Da_ligands": 309,
+      "unique_noncofactor_150_600Da_ligands": 275,
+      "wave1_drugbank_nonmetabolite_150_600Da_ligands": 241
+    },
+    "uniprot_prob50_plus_drugbank_1951_expanded": {
+      "total_pdbs": 1951,
+      "apo_no_nonpolymer_pdbs": 266,
+      "buffer_or_ion_only_pdbs": 665,
+      "apo_or_buffer_masked_pdbs": 931,
+      "druglike_150_600Da_holo_pdbs": 1020,
+      "druglike_holo_fraction": 0.5228,
+      "noncofactor_druglike_holo_pdbs": 592,
+      "strict_us_phase4_bound_pdbs": 7,
+      "unique_nonbuffer_150_600Da_ligands": 421,
+      "unique_noncofactor_150_600Da_ligands": 378,
+      "wave1_drugbank_nonmetabolite_150_600Da_ligands": null
+    },
+    "holo_expansion_gain_1393_vs_560": 2.677,
+    "us_phase4_off_locus_count": 6,
+    "us_phase4_total_count": 7,
+    "us_phase4_off_locus_distance_range_A": [
+      14.16,
+      120.05
+    ],
+    "locus_offset_taxonomy": {
+      "ribosomal_multi_chain_bystanders": [
+        {
+          "id": "Chloramphenicol_7PHB",
+          "dist_active_A": 120.05,
+          "min_dist_chain_A": 95.46
+        },
+        {
+          "id": "Spectinomycin_7PIB",
+          "dist_active_A": 83.79,
+          "min_dist_chain_A": 51.02
+        }
+      ],
+      "non_catalytic_insertion_domain": [
+        {
+          "id": "Thioguanine_4M5M",
+          "dist_active_A": 22.63,
+          "bb_clashes": 0
+        }
+      ],
+      "quaternary_intradimer_interface_core_clash": [
+        {
+          "id": "Colchicine_5NM5",
+          "dist_active_A": 14.16,
+          "bb_clashes": 20
+        },
+        {
+          "id": "Podofilox_1SA1",
+          "dist_active_A": 14.91,
+          "bb_clashes": 20
+        },
+        {
+          "id": "Mebendazole_7ODN",
+          "dist_active_A": 14.69,
+          "bb_clashes": 17
+        }
+      ]
+    }
+  },
+  "wall_2_cap_vs_cradle_anticorrelation": {
+    "n_3d_structures_total": 32,
+    "n_3d_twilight_lt30": 20,
+    "n_3d_twilight_lt25": 15,
+    "pocket_volume_range_all32_A3": [
+      0.3,
+      582.4
+    ],
+    "pocket_volume_range_lt30_cradle_intact_A3": [
+      77.9,
+      115.9
+    ],
+    "lt30_3d_gate_rates_and_covariance": {
+      "p_cradle_plus_clamp": 0.1,
+      "p_open_pfhxa_0clash": 0.3,
+      "p_open_joint_pfhxa_ftca": 0.2,
+      "p_vol_ge_120A3": 0.75,
+      "naive_product_cradle_x_open_pfhxa": 0.03,
+      "observed_joint_cradle_and_open_pfhxa": 0.0,
+      "covariance_cradle_vs_open_pfhxa": -0.03,
+      "covariance_cradle_vs_vol120": -0.075,
+      "contingency_cradle_vs_vol120": {
+        "both": 0,
+        "cradle_only": 2,
+        "vol120_only": 15,
+        "neither": 3
+      },
+      "fisher_exact_vol120_one_sided_p": 0.05263157894736842,
+      "fisher_exact_vol120_two_sided_p": 0.05263157894736842,
+      "spearman_rho_vol_vs_electrostatic_count_lt30": -0.138948,
+      "spearman_two_sided_p_lt30": 0.559067193487148
+    },
+    "all32_cradle_clamp_vs_zero_clamp_volume_test": {
+      "n_3donor_2arg_clamp": 10,
+      "mean_vol_3donor_2arg_A3": 122.78,
+      "median_vol_3donor_2arg_A3": 79.4,
+      "n_zero_clamp": 19,
+      "mean_vol_zero_clamp_A3": 271.68,
+      "median_vol_zero_clamp_A3": 240.8,
+      "n_intermediate_1clamp_or_lt3donor": 3,
+      "intermediate_ids": [
+        "PDB:4NVR",
+        "AF:A0A168AZU0",
+        "AF:A0A7Y1CKH8"
+      ],
+      "mean_vol_intermediate_A3": 333.17,
+      "mann_whitney_u": 37.5,
+      "mann_whitney_one_sided_p": 0.004452739603438927,
+      "mann_whitney_two_sided_p": 0.008905479206877854
+    },
+    "sequence_universe_3955_lt30_motif_rates": {
+      "n_high_conf_lt25": 3870,
+      "full_motif_count_lt25": 0,
+      "n_high_conf_lt30": 3955,
+      "p_asp110_his280": 0.173451,
+      "p_3donor_cradle_residues": 0.006574,
+      "p_di_arg_clamp": 0.000759,
+      "p_full_motif_observed": 0.000759,
+      "full_motif_count": 3,
+      "atomic_3d_evaluated_lt30_motif_hits": [
+        "AF:A0A1Y2E827",
+        "AF:A0A1V8V2V6"
+      ],
+      "unmodeled_metagenomic_grey_zone_25_30_hits": [
+        {
+          "db": "mgnify_esm30",
+          "target": "MGYP000106023060.pdb.gz",
+          "seq_id_pct": 29.0,
+          "motif": "DDH + RR + HWRY (Arg substitution at Trp185 cap-wall locus)",
+          "status": "Excluded from 3D steric survival denominator (no cached all-atom mmCIF in offline Wave-1 archive)"
+        }
+      ]
+    },
+    "method_a_vs_method_b_pfhxa_summary": {
+      "mean_clashes_method_a_rigid": 5.094,
+      "mean_clashes_method_b_lbfgsb": 2.812,
+      "zero_clash_structures_method_a": 0,
+      "zero_clash_structures_method_b": 11,
+      "lt30_full_cradle_survivors_method_a": 0,
+      "lt30_full_cradle_survivors_method_b": 0
+    }
+  },
+  "wall_3_convergent_fold_plif_collapse": {
+    "in_pocket_candidates_count": 3,
+    "superfamily_prob100_controls": [
+      {
+        "id": "Ubenimex_Bestatin_4RUH",
+        "seq_id_pct": 18.0,
+        "aligned_plif_matched": 10,
+        "aligned_plif_total": 19,
+        "plif_frac": 0.5263,
+        "decoy_mean_plif_frac": 0.3684,
+        "hv_clashes_b": 0,
+        "decoy_mean_hv_clashes_b": 1.8
+      },
+      {
+        "id": "Citicoline_3HL4",
+        "seq_id_pct": 18.0,
+        "aligned_plif_matched": 8,
+        "aligned_plif_total": 22,
+        "plif_frac": 0.3636,
+        "decoy_mean_plif_frac": 0.2182,
+        "hv_clashes_b": 2,
+        "decoy_mean_hv_clashes_b": 7.2
+      }
+    ],
+    "convergent_lt15_candidates": [
+      {
+        "id": "Furosemide_8STE",
+        "seq_id_pct": 10.8,
+        "prob": 0.601,
+        "aligned_plif_matched": 0,
+        "aligned_plif_total": 4,
+        "plif_frac": 0.0,
+        "decoy_mean_plif_frac": 0.2
+      }
+    ],
+    "superfamily_mean_plif_frac": 0.4449,
+    "superfamily_matched_decoy_mean_plif_frac": 0.2933,
+    "convergent_furosemide_plif_frac": 0.0
+  },
+  "wall_4_pk_and_entry_orthogonality": {
+    "candidate_pk_entry_table": [
+      {
+        "id": "Chloramphenicol_7PHB",
+        "drug_name": "Chloramphenicol",
+        "max_phase_us": 4,
+        "seq_id_pct": 8.4,
+        "prob": 0.9,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.0,
+        "human_ki_uM": 15.0,
+        "cmax_free_uM": 13.88,
+        "c_urine_uM": 65.0,
+        "log10_ki_over_1uM_selectivity": 1.1761,
+        "log10_fcmax_over_human_ki": -0.0337,
+        "has_primary_amine": false,
+        "globularity_3d": 0.0971,
+        "rotb": 6,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Spectinomycin_7PIB",
+        "drug_name": "Spectinomycin",
+        "max_phase_us": 4,
+        "seq_id_pct": 8.4,
+        "prob": 0.9,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.0,
+        "human_ki_uM": 1000.0,
+        "cmax_free_uM": 270.0,
+        "c_urine_uM": 1500.0,
+        "log10_ki_over_1uM_selectivity": 3.0,
+        "log10_fcmax_over_human_ki": -0.5686,
+        "has_primary_amine": false,
+        "globularity_3d": 0.1678,
+        "rotb": 2,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": true,
+        "gate3_accum": false
+      },
+      {
+        "id": "Thioguanine_4M5M",
+        "drug_name": "Thioguanine",
+        "max_phase_us": 4,
+        "seq_id_pct": 8.9,
+        "prob": 0.912,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.0909,
+        "human_ki_uM": 0.155,
+        "cmax_free_uM": 0.21,
+        "c_urine_uM": 0.05,
+        "log10_ki_over_1uM_selectivity": -0.8097,
+        "log10_fcmax_over_human_ki": 0.1319,
+        "has_primary_amine": false,
+        "globularity_3d": 0.0,
+        "rotb": 0,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Furosemide_8STE",
+        "drug_name": "Furosemide",
+        "max_phase_us": 4,
+        "seq_id_pct": 10.8,
+        "prob": 0.601,
+        "in_pocket": true,
+        "aligned_plif_frac": 0.0,
+        "human_ki_uM": 0.052,
+        "cmax_free_uM": 0.218,
+        "c_urine_uM": 120.0,
+        "log10_ki_over_1uM_selectivity": -1.284,
+        "log10_fcmax_over_human_ki": 0.6225,
+        "has_primary_amine": false,
+        "globularity_3d": 0.0811,
+        "rotb": 5,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": true,
+        "gate3_accum": false
+      },
+      {
+        "id": "Colchicine_5NM5",
+        "drug_name": "Colchicine",
+        "max_phase_us": 4,
+        "seq_id_pct": 5.6,
+        "prob": 0.795,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.0,
+        "human_ki_uM": 0.00028,
+        "cmax_free_uM": 0.0055,
+        "c_urine_uM": 0.45,
+        "log10_ki_over_1uM_selectivity": -3.5528,
+        "log10_fcmax_over_human_ki": 1.2932,
+        "has_primary_amine": false,
+        "globularity_3d": 0.1699,
+        "rotb": 5,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Podofilox_1SA1",
+        "drug_name": "Podofilox",
+        "max_phase_us": 4,
+        "seq_id_pct": 6.9,
+        "prob": 0.692,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.4286,
+        "human_ki_uM": 0.0004,
+        "cmax_free_uM": 0.0024,
+        "c_urine_uM": 0.0,
+        "log10_ki_over_1uM_selectivity": -3.3979,
+        "log10_fcmax_over_human_ki": 0.7782,
+        "has_primary_amine": false,
+        "globularity_3d": 0.1259,
+        "rotb": 4,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Mebendazole_7ODN",
+        "drug_name": "Mebendazole",
+        "max_phase_us": 4,
+        "seq_id_pct": 10.0,
+        "prob": 0.601,
+        "in_pocket": false,
+        "aligned_plif_frac": 0.1667,
+        "human_ki_uM": 0.255,
+        "cmax_free_uM": 0.0143,
+        "c_urine_uM": 0.4,
+        "log10_ki_over_1uM_selectivity": -0.5935,
+        "log10_fcmax_over_human_ki": -1.2512,
+        "has_primary_amine": false,
+        "globularity_3d": 0.023,
+        "rotb": 3,
+        "entry_pass": false,
+        "gate1_b": false,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Ubenimex_Bestatin_4RUH",
+        "drug_name": "Ubenimex (Bestatin)",
+        "max_phase_us": 2,
+        "seq_id_pct": 18.0,
+        "prob": 1.0,
+        "in_pocket": true,
+        "aligned_plif_frac": 0.5263,
+        "human_ki_uM": 0.0005,
+        "cmax_free_uM": 2.04,
+        "c_urine_uM": 45.0,
+        "log10_ki_over_1uM_selectivity": -3.301,
+        "log10_fcmax_over_human_ki": 3.6107,
+        "has_primary_amine": true,
+        "globularity_3d": 0.0443,
+        "rotb": 8,
+        "entry_pass": false,
+        "gate1_b": true,
+        "gate2_pk": false,
+        "gate3_accum": false
+      },
+      {
+        "id": "Citicoline_3HL4",
+        "drug_name": "Citicoline (CDP-choline)",
+        "max_phase_us": 3,
+        "seq_id_pct": 18.0,
+        "prob": 1.0,
+        "in_pocket": true,
+        "aligned_plif_frac": 0.3636,
+        "human_ki_uM": 100.0,
+        "cmax_free_uM": 0.048,
+        "c_urine_uM": 0.1,
+        "log10_ki_over_1uM_selectivity": 2.0,
+        "log10_fcmax_over_human_ki": -3.3188,
+        "has_primary_amine": false,
+        "globularity_3d": 0.2346,
+        "rotb": 10,
+        "entry_pass": false,
+        "gate1_b": true,
+        "gate2_pk": false,
+        "gate3_accum": false
+      }
+    ],
+    "n_bridges_passing_entry": 0,
+    "n_us_phase4_bridges_passing_gate2_pk": 2,
+    "n_joint_gate1_and_gate2_survivors": 0,
+    "n_all3_gates_survivors": 0,
+    "unique_matched_decoys_across_all9_bridges": 37,
+    "active_site_decoy_evaluations_3x5": 15,
+    "unique_active_site_matched_decoys": 12,
+    "fda_phase4_nonantibiotic_pool_entry_audit": {
+      "n_verified_phase4_drugs": 263,
+      "n_has_primary_aliphatic_amine": 20,
+      "frac_primary_amine": 0.076,
+      "n_rotb_le_5": 157,
+      "frac_rotb_le_5": 0.597,
+      "n_globularity_le_0p25": 254,
+      "frac_globularity_le_0p25": 0.9658,
+      "n_passing_all3_entry_rules": 12,
+      "frac_passing_all3_entry_rules": 0.0456
+    }
+  },
+  "survival_waterfalls_with_clopper_pearson": {
+    "raw_corpus_total_alignments": 8222,
+    "raw_corpus_ge30_sequence_regime_alignments": 372,
+    "ws04_lt25_strict_twilight_waterfall": [
+      {
+        "stage": "S0_twilight_lt25_alignments",
+        "k": 4268,
+        "n": 4268,
+        "rate": 1.0,
+        "ci95_two_low": 0.9991360623843228,
+        "ci95_two_high": 1.0,
+        "ci95_one_high": 1.0
+      },
+      {
+        "stage": "S1_high_conf_qcov75_prob99",
+        "k": 3870,
+        "n": 4268,
+        "rate": 0.9067478912839737,
+        "ci95_two_low": 0.89762622750244,
+        "ci95_two_high": 0.9153083228115789,
+        "ci95_one_high": 0.9139787231120128
+      },
+      {
+        "stage": "S2_catalytic_asp_his_dyad",
+        "k": 608,
+        "n": 4268,
+        "rate": 0.14245548266166824,
+        "ci95_two_low": 0.1320998181147099,
+        "ci95_two_high": 0.15330305784695328,
+        "ci95_one_high": 0.1515537826148454
+      },
+      {
+        "stage": "S3_full_ddh_3cradle_rr_clamp",
+        "k": 0,
+        "n": 4268,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.0008639376156771412,
+        "ci95_one_high": 0.0007016591281998608
+      },
+      {
+        "stage": "S4_open_c6_c8_pfas_steric_0clash",
+        "k": 0,
+        "n": 4268,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.0008639376156771412,
+        "ci95_one_high": 0.0007016591281998608
+      }
+    ],
+    "ws04_lt30_evaluated_waterfall": [
+      {
+        "stage": "S0_twilight_lt30_evaluated_alignments",
+        "k": 4390,
+        "n": 4390,
+        "rate": 1.0,
+        "ci95_two_low": 0.9991600614985858,
+        "ci95_two_high": 1.0,
+        "ci95_one_high": 1.0
+      },
+      {
+        "stage": "S1_high_conf_qcov75_prob99",
+        "k": 3954,
+        "n": 4390,
+        "rate": 0.9006833712984055,
+        "ci95_two_low": 0.8914537397953636,
+        "ci95_two_high": 0.9093758809446205,
+        "ci95_one_high": 0.9080233832279101
+      },
+      {
+        "stage": "S2_catalytic_asp_his_dyad",
+        "k": 685,
+        "n": 4390,
+        "rate": 0.1560364464692483,
+        "ci95_two_low": 0.1454193135234938,
+        "ci95_two_high": 0.16711332444674104,
+        "ci95_one_high": 0.16532827597510064
+      },
+      {
+        "stage": "S3_full_ddh_3cradle_rr_clamp_atomic_modeled",
+        "k": 2,
+        "n": 4390,
+        "rate": 0.00045558086560364467,
+        "ci95_two_low": 5.517771908028376e-05,
+        "ci95_two_high": 0.0016447357114030088,
+        "ci95_one_high": 0.0014334200421366014
+      },
+      {
+        "stage": "S4_open_c6_c8_pfas_steric_0clash",
+        "k": 0,
+        "n": 4390,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.0008399385014141597,
+        "ci95_one_high": 0.0006821663698034497
+      }
+    ],
+    "ws05_strict_pdb_waterfall": [
+      {
+        "stage": "P0_uniprot_cluster_expanded_pdbs",
+        "k": 1393,
+        "n": 1393,
+        "rate": 1.0,
+        "ci95_two_low": 0.9973553485993533,
+        "ci95_two_high": 1.0,
+        "ci95_one_high": 1.0
+      },
+      {
+        "stage": "P1_nonbuffer_150_600Da_holo_pdbs",
+        "k": 688,
+        "n": 1393,
+        "rate": 0.4938980617372577,
+        "ci95_two_low": 0.46732067098952035,
+        "ci95_two_high": 0.5205012389660284,
+        "ci95_one_high": 0.5162851446983725
+      },
+      {
+        "stage": "P2_noncofactor_druglike_holo_pdbs",
+        "k": 438,
+        "n": 1393,
+        "rate": 0.31442928930366115,
+        "ci95_two_low": 0.2901016069513315,
+        "ci95_two_high": 0.3395422395239336,
+        "ci95_one_high": 0.3355276277637705
+      },
+      {
+        "stage": "P3_us_fda_phase4_drug_bound_pdbs",
+        "k": 7,
+        "n": 1393,
+        "rate": 0.005025125628140704,
+        "ci95_two_low": 0.0020226760811433973,
+        "ci95_two_high": 0.010326111717028177,
+        "ci95_one_high": 0.009417881436019564
+      },
+      {
+        "stage": "P4_aligned_catalytic_pocket_le12A_pdbs",
+        "k": 0,
+        "n": 1393,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.002644651400646776,
+        "ci95_one_high": 0.0021482507739577494
+      },
+      {
+        "stage": "P5_all3_gates_surviving_pdbs",
+        "k": 0,
+        "n": 1393,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.002644651400646776,
+        "ci95_one_high": 0.0021482507739577494
+      }
+    ],
+    "ws05_strict_ligand_waterfall": [
+      {
+        "stage": "L0_unique_nonbuffer_150_600Da_ligands",
+        "k": 309,
+        "n": 309,
+        "rate": 1.0,
+        "ci95_two_low": 0.9881328554349342,
+        "ci95_two_high": 1.0,
+        "ci95_one_high": 1.0
+      },
+      {
+        "stage": "L1_drugbank_nonmetabolite_druglike_ligands",
+        "k": 241,
+        "n": 309,
+        "rate": 0.7799352750809061,
+        "ci95_two_low": 0.7295476125150108,
+        "ci95_two_high": 0.8248659800774342,
+        "ci95_one_high": 0.8181924893280793
+      },
+      {
+        "stage": "L2_us_fda_phase4_generic_drugs",
+        "k": 3,
+        "n": 309,
+        "rate": 0.009708737864077669,
+        "ci95_two_low": 0.0020066678181456096,
+        "ci95_two_high": 0.028109345339149584,
+        "ci95_one_high": 0.02490031122643804
+      },
+      {
+        "stage": "L3_aligned_catalytic_pocket_drugs",
+        "k": 0,
+        "n": 309,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.011867144565065716,
+        "ci95_one_high": 0.009648082158397853
+      },
+      {
+        "stage": "L4_all3_gates_surviving_drugs",
+        "k": 0,
+        "n": 309,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.011867144565065716,
+        "ci95_one_high": 0.009648082158397853
+      }
+    ],
+    "ws05_expanded_9bridge_waterfall": [
+      {
+        "stage": "B0_candidate_bridges_all9",
+        "k": 9,
+        "n": 9,
+        "rate": 1.0,
+        "ci95_two_low": 0.6637328831200572,
+        "ci95_two_high": 1.0,
+        "ci95_one_high": 1.0
+      },
+      {
+        "stage": "B1_in_aligned_catalytic_pocket",
+        "k": 3,
+        "n": 9,
+        "rate": 0.3333333333333333,
+        "ci95_two_low": 0.07485463141969183,
+        "ci95_two_high": 0.7007049437914596,
+        "ci95_one_high": 0.6550586340562967
+      },
+      {
+        "stage": "B2_gate1_steric_plif_method_b",
+        "k": 2,
+        "n": 9,
+        "rate": 0.2222222222222222,
+        "ci95_two_low": 0.028144973477898197,
+        "ci95_two_high": 0.600093573716312,
+        "ci95_one_high": 0.5496416495066101
+      },
+      {
+        "stage": "B3_joint_gate1_and_gate2_pk",
+        "k": 0,
+        "n": 9,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.3362671168799428,
+        "ci95_one_high": 0.2831288355631135
+      },
+      {
+        "stage": "B4_joint_all3_gates",
+        "k": 0,
+        "n": 9,
+        "rate": 0.0,
+        "ci95_two_low": 0.0,
+        "ci95_two_high": 0.3362671168799428,
+        "ci95_one_high": 0.2831288355631135
+      }
+    ],
+    "unified_twilight_lt25_alignments": {
+      "k": 0,
+      "n": 7712,
+      "rate": 0.0,
+      "ci95_two_low": 0.0,
+      "ci95_two_high": 0.0004782154232717232,
+      "ci95_one_high": 0.0003883753243834054
+    },
+    "unified_twilight_lt30_evaluated_alignments": {
+      "k": 0,
+      "n": 7849,
+      "rate": 0.0,
+      "ci95_two_low": 0.0,
+      "ci95_two_high": 0.0004698703960509956,
+      "ci95_one_high": 0.0003815977391850023
+    },
+    "unified_deduplicated_twilight_lt25_unique_pdbs": {
+      "k": 0,
+      "n": 1135,
+      "rate": 0.0,
+      "ci95_two_low": 0.0,
+      "ci95_two_high": 0.003244838153108274,
+      "ci95_one_high": 0.0026359315102671976
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "stage": "01_derive",
+  "stream_id": "ws_01_tur_solid_electrolytes",
+  "elapsed_seconds": 2.531,
+  "python_version": "3.12.13",
+  "sympy_version": "1.14.0",
+  "theorem_1_string_boundary_parity": {
+    "pointwise_ring_check": {
+      "L_values": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "total_ring_configurations_checked": 504,
+      "total_config_m_pairs_checked": 3072,
+      "mismatches": 0,
+      "exact_identity_verified": true
+    },
+    "symbolic_multilane_nullspace_checks": [
+      {
+        "geometry": "1x6_N3",
+        "M": 1,
+        "L": 6,
+        "N": 3,
+        "n_states": 20,
+        "active_m": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n_independent_affinities": 5,
+        "symbolic_W_times_1_nonzero_entries": 0,
+        "symbolic_J1_eq_times_1_nonzero_entries": 0,
+        "dense_matrix_checked": true,
+        "dense_row_sum_nonzero": 0,
+        "dense_col_sum_nonzero": 0,
+        "irreducible_unique_ness": true
+      },
+      {
+        "geometry": "2x4_N4",
+        "M": 2,
+        "L": 4,
+        "N": 4,
+        "n_states": 70,
+        "active_m": [
+          1,
+          2,
+          3
+        ],
+        "n_independent_affinities": 6,
+        "symbolic_W_times_1_nonzero_entries": 0,
+        "symbolic_J1_eq_times_1_nonzero_entries": 0,
+        "dense_matrix_checked": true,
+        "dense_row_sum_nonzero": 0,
+        "dense_col_sum_nonzero": 0,
+        "irreducible_unique_ness": true
+      },
+      {
+        "geometry": "2x5_N5",
+        "M": 2,
+        "L": 5,
+        "N": 5,
+        "n_states": 252,
+        "active_m": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "n_independent_affinities": 8,
+        "symbolic_W_times_1_nonzero_entries": 0,
+        "symbolic_J1_eq_times_1_nonzero_entries": 0,
+        "dense_matrix_checked": false,
+        "dense_row_sum_nonzero": 0,
+        "dense_col_sum_nonzero": 0,
+        "irreducible_unique_ness": true
+      },
+      {
+        "geometry": "3x4_N5",
+        "M": 3,
+        "L": 4,
+        "N": 5,
+        "n_states": 792,
+        "active_m": [
+          1,
+          2,
+          3
+        ],
+        "n_independent_affinities": 9,
+        "symbolic_W_times_1_nonzero_entries": 0,
+        "symbolic_J1_eq_times_1_nonzero_entries": 0,
+        "dense_matrix_checked": false,
+        "dense_row_sum_nonzero": 0,
+        "dense_col_sum_nonzero": 0,
+        "irreducible_unique_ness": true
+      }
+    ],
+    "max_symbolic_W_times_1_residual": 0,
+    "max_symbolic_J1_eq_times_1_residual": 0,
+    "all_geometries_irreducible": true
+  },
+  "proposition_2_exact_combinatorics": {
+    "n_tuples_checked": 33,
+    "max_rational_discrepancy_numerator": 0,
+    "all_zero_discrepancy": true,
+    "thermodynamic_density_limits_per_site": {
+      "m=1": "-c*(c - 1)",
+      "m=2": "-c**2*(c - 1)",
+      "m=3": "-c**3*(c - 1)",
+      "m=4": "-c**4*(c - 1)"
+    },
+    "sample_2x5_N5_fractions": [
+      {
+        "M": 2,
+        "L": 5,
+        "N": 5,
+        "m": 1,
+        "exact_fraction": "25/9",
+        "exact_float": 2.7777777777777777,
+        "discrepancy_numerator": 0
+      },
+      {
+        "M": 2,
+        "L": 5,
+        "N": 5,
+        "m": 2,
+        "exact_fraction": "25/18",
+        "exact_float": 1.3888888888888888,
+        "discrepancy_numerator": 0
+      },
+      {
+        "M": 2,
+        "L": 5,
+        "N": 5,
+        "m": 3,
+        "exact_fraction": "25/42",
+        "exact_float": 0.5952380952380952,
+        "discrepancy_numerator": 0
+      },
+      {
+        "M": 2,
+        "L": 5,
+        "N": 5,
+        "m": 4,
+        "exact_fraction": "25/126",
+        "exact_float": 0.1984126984126984,
+        "discrepancy_numerator": 0
+      }
+    ]
+  },
+  "theorem_3_fano_and_tur_limits": {
+    "asymptotic_F_HF_limits_verified": {
+      "m_max=1": 1,
+      "m_max=2": 2,
+      "m_max=3": 3,
+      "m_max=4": 4
+    },
+    "equilibrium_Q_TUR_limit": 1,
+    "Q_TUR_small_A_quadratic_coeff_verified": true,
+    "exact_2x5_N5_m3_matched_parameters": {
+      "D_sigma_exact_rational": "5/9",
+      "gamma3_exact_rational": "140/277",
+      "gamma1_exact_rational": "7/277",
+      "A_crossing_F_HF_equals_3": 1.9865834509724667,
+      "A_subasymptotic_dip_minimum": 2.561773271334612,
+      "F_HF_subasymptotic_dip_minimum": 2.9926432578287447,
+      "F_HF_at_A2": 2.9995217241688032,
+      "F_HF_at_A3": 2.9937890579807025,
+      "F_HF_at_A6": 2.999616492988593,
+      "F_HF_at_A12": 2.999999044245837
+    }
+  },
+  "theorem_4_kohlrausch_elliptic_supertemperature": {
+    "laplacian_u_residual": 0,
+    "dirichlet_bc_0_residual": 0,
+    "dirichlet_bc_V_residual": 0,
+    "neumann_wall_identity_residual": 0,
+    "peak_potential": "V/2",
+    "exact_supertemperature_formula": "V**2*sigma/(8*kappa_th)"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_01_tur_solid_electrolytes",
+  "title": "Exact Non-Equilibrium String-Parity Theorem, Carrier-Multiplicity Shot Noise, Floquet Grain-Boundary Unjamming, and Nanopore Observability in Concerted Solid Electrolytes",
+  "status": "verified",
+  "updated_at": "2026-11-28",
+  "conventions": {
+    "units": "Dimensionless lattice-gas units (lattice spacing a = 1, elementary cation charge q = 1, thermal energy k_B T = 1, per-bond affinity A_elem = q E a / (k_B T)) for master-equation theorems and cumulants; SI units (T = 300 K, a = 0.5 nm, V_T = k_B T / q = 25.852 mV, E* = V_T / a = 51.704 MV/m, one-sided PSD S_I(f) = 4 k_B T Re[Y(f)] in A^2/Hz) for nanopore Kohlrausch electro-thermal, interfacial impedance 2 Z_int(omega), and TIA/cryo-HEMT SNR budgets.",
+    "markov_generator_and_fcs": "Column-stochastic master equation dp/dt = W p (sum_i W_{ij} = 0); tilted generator W(s)_{ij} = sum_{e: j->i} r_e exp(s dQ_e) for i != j; SCGF lambda(s) = sum_{n>=1} C_n s^n / n!; bond Fano factor F_DC = C_2 / C_1 = 2 D_J / <J_Q>; MacDonald spectrum S_bond(omega) = S_HF - 2 Re[1^T J_1 (W + i omega I)^-1 (J_1 pi - <J_Q> pi)] with high-frequency plateau F_HF = S_HF / <J_Q>; TUR quality ratio Q_TUR = D_J * sigma / (k_B <J_Q>^2) >= 1.",
+    "electrostatic_interfacial_and_thermal_conventions": "Ring Gauss--Poisson closure A_x - A_{x-1} = kappa * (rho_x - N/L) with sum_x A_x = A_cell(t); open-nanopore conductance G_pore = sigma d_pore (1 + 4 d_mem / (pi d_pore))^-1 with exact 3D elliptic geometry-independent Kohlrausch--Holm peak supertemperature Delta T_MH = sigma V^2 / (8 kappa_th); symmetric lumped isothermal-contact midplane temperature Delta T_junc = sigma V^2 / (8 kappa_th) + G_junc V^2 / (4 kappa_elec d_pore); series electrode interfacial impedance 2 Z_int(omega) = 2 / (G_ct + i omega C_dl) parameterized by contact-to-pore area expansion A_exp = A_contact / A_pore; Dicke 10 dB threshold SNR_Dicke = (Delta S_I / S_{I,tot}) * sqrt(B * tau_int) >= 10."
+  },
+  "parameters": {
+    "primary_ladder_M": 2,
+    "primary_ladder_L": 5,
+    "primary_ladder_N": 5,
+    "matched_equilibrium_D_sigma": 0.5555555555555556,
+    "matched_transverse_gamma_perp": 2.0,
+    "background_single_to_concerted_rate_ratio": 0.05,
+    "mpmath_precision_dps": 55,
+    "gillespie_kmc_trajectories_per_model": 131072,
+    "series_gb_resistance_fraction": 0.85,
+    "gauss_poisson_screening_kappa": 2.0,
+    "nanopore_safe_bias_V": 0.35,
+    "ambient_temperature_K": 300.0,
+    "double_layer_capacitance_uF_cm2": 20.0,
+    "charge_transfer_asr_Ohm_cm2": 5.0,
+    "flared_contact_area_expansion_ratio": 500.0,
+    "hop_distance_nm": 0.5,
+    "characteristic_field_MV_per_m": 51.70399957287106
+  },
+  "quantities": {
+    "th1_combinatorial_N1110_eq_2x5_N5": {
+      "value": 0.5952380952380952,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational expectation 25/42 (33/33 (M,L,N,m) tuples verified to 0/1 rational discrepancy)",
+      "precision_digits": 16
+    },
+    "haven_ratio_m1_c0p5": {
+      "value": 0.6847693913157283,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless Haven ratio H_R = D* / D_sigma (uncorrelated single-ion control, gamma_perp=2.0)",
+      "precision_digits": 15
+    },
+    "haven_ratio_m3_c0p5": {
+      "value": 0.3334565375157195,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless Haven ratio H_R = D* / D_sigma at matched D_sigma and gamma_perp=2.0 (m=2 gives 0.4482, m=4 gives 0.2752)",
+      "precision_digits": 15
+    },
+    "haven_ratio_m4_c0p5": {
+      "value": 0.2752041781337116,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless Haven ratio H_R = D* / D_sigma (4-ion concerted channel on 2x5, N=5, gamma_perp=2.0)",
+      "precision_digits": 15
+    },
+    "bulk_F_HF_m3_A2p0": {
+      "value": 2.9995217241688032,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless high-frequency bond Fano factor (vs 1.3130 for m=1, 2.0625 for m=2, 3.9826 for m=4 at A_elem=2.0)",
+      "precision_digits": 14
+    },
+    "bulk_F_HF_m4_A4p0": {
+      "value": 3.9987398168175514,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless high-frequency bond Fano factor approaching topological string multiplicity m=4 (vs 1.0373 for m=1, 1.9950 for m=2, 2.9973 for m=3)",
+      "precision_digits": 14
+    },
+    "bulk_Q_TUR_m3_A2p0": {
+      "value": 24.995370237351274,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless TUR quality ratio at A_elem=2.0 (17.34x contrast above m=1 control Q_TUR=1.4417; C3/C2=-114.63)",
+      "precision_digits": 14
+    },
+    "bulk_C4_over_C2_m3_A1p5_mpmath55": {
+      "value": 5192.602467099051,
+      "uncertainty_or_tol": 1e-40,
+      "units": "dimensionless 4th-to-2nd cumulant kurtosis ratio at A_elem=1.5 from 55-digit mpmath LU perturbation",
+      "precision_digits": 15
+    },
+    "gillespie_kmc_131072_max_rel_discrepancy_m1_to_m4": {
+      "value": 0.006806524391193466,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless max relative statistical discrepancy across J, D_J, F_DC between 131,072-trajectory continuous-time Gillespie KMC and 55-digit mpmath across m=1..4 (interacting KT1 65,536-traj KMC max rel err = 0.0033 < 0.01)",
+      "precision_digits": 3
+    },
+    "kt1_interacting_F_HF_m3_c0p5_bV1p0_A2": {
+      "value": 2.985669925665563,
+      "uncertainty_or_tol": 1e-13,
+      "units": "dimensionless HF Fano factor under soft-Coulomb repulsion beta*V_nn=1.0, c=0.5 (2.23x contrast vs m=1 F_HF=1.337; 2.948 at beta*V_nn=2.0)",
+      "precision_digits": 13
+    },
+    "kt1_dilute_strong_repulsion_F_HF_m3_c0p3_bV3p0_A2": {
+      "value": 1.640368479639097,
+      "uncertainty_or_tol": 1e-13,
+      "units": "dimensionless HF Fano factor at c=0.3, beta*V_nn=3.0, A_elem=2.0 (honest string-starvation boundary where exp(-2*beta*V_nn) suppresses 111 trimers)",
+      "precision_digits": 13
+    },
+    "kt2_floquet_square_dS_HF_over_Nyq_m3_omega80": {
+      "value": 8.19263189879868,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless cycle-averaged excess HF noise over 300 K Nyquist across 85% GB under omega_drive=80 bipolar square wave (rescued from -0.4474 DC jammed quenching)",
+      "precision_digits": 6
+    },
+    "kt2_floquet_square_F_HF_bulk_m3_omega80": {
+      "value": 2.9845934897907047,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless rectified bulk HF Fano factor under omega_drive=80 bipolar square wave across 85% GB (vs 1.313 for m=1)",
+      "precision_digits": 6
+    },
+    "kt2_micron_grain_1000hops_floquet_dS_over_Nyq_0p35V": {
+      "value": 0.00020158047396434277,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless excess HF noise over 300 K Nyquist in L=1000-hop (0.5 um) grain at V_pk=0.35 V even with 100% Floquet GB shorting (honest macroscopic dilution wall; vs 0.549 in L=20-hop 10 nm film)",
+      "precision_digits": 6
+    },
+    "kt3_lgps_open_pore_kohlrausch_dT_MH_0p35V_K": {
+      "value": 0.03674999999999999,
+      "uncertainty_or_tol": 1e-12,
+      "units": "K (exact 3D elliptic Kohlrausch--Holm open-nanopore supertemperature sigma*V^2/(8*kappa_th) at V=0.35 V for LGPS; 8x30 nm Au symmetric lumped isothermal-contact midplane dT_junc = 0.03709 K; Li6PS5Cl dT_MH = 0.00919 K; LLZO dT_MH = 0.000510 K; all << 1.0 K)",
+      "precision_digits": 6
+    },
+    "kt3_lgps_8x30nm_flared_Aexp500_tau10dB_roomCMOS_0p2pF_s": {
+      "value": 0.0001451628647674869,
+      "uncertainty_or_tol": 1e-06,
+      "units": "s (Dicke 10 dB m=3 vs m=1 integration time in 8x30 nm LGPS flared-via junction [A_exp=500, f_int=0.477 MHz << f_hop=49.31 MHz, C_pad=1.22e-05 pF] at 0.35 V, C_par=0.2 pF, room-temp CMOS TIA; cryo-HEMT = 1.58e-05 s; co-extensive A_exp=1 has f_int=238.7 MHz and fails)",
+      "precision_digits": 4
+    },
+    "kt3_li6ps5cl_8x15nm_open_pore_tau10dB_cryoHEMT_0p2pF_s": {
+      "value": 0.01341431640910691,
+      "uncertainty_or_tol": 1e-05,
+      "units": "s (Dicke 10 dB m=3 vs m=1 integration time in 8x15 nm Li6PS5Cl open-reservoir nanopore [eta_ch=0.404, A_exp=10^6] at 0.35 V, C_par=0.2 pF, cryo-HEMT = 0.0134 s; LGPS = 0.0185 s; LLZO = 0.0330 s)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_symbolic_W_times_1_residual": 0.0,
+      "th1_symbolic_J1_eq_times_1_residual": 0.0,
+      "th4_symbolic_kohlrausch_laplacian_u_residual": 0.0,
+      "prop2_exact_rational_combinatorial_discrepancy": 0.0,
+      "bulk_uniform_ness_residual_float64": 1.7763568394002505e-15,
+      "bulk_mpmath55_nullspace_residual": 1.6440708522886907e-55,
+      "bulk_mpmath55_schnakenberg_entropy_residual": 3.5889174573991885e-54,
+      "bulk_mpmath55_lebowitz_spohn_residual": 6.706279709103171e-54,
+      "equilibrium_nyquist_flatness_residual": 1.0302869668521453e-13,
+      "kt1_equilibrium_detailed_balance_residual": 3.469446951953614e-18,
+      "kt1_interacting_mpmath55_schnakenberg_c05_bV2": 1.631326116999631e-54,
+      "kt1_interacting_mpmath55_lebowitz_spohn_c05_bV2": 4.078315292499078e-56,
+      "kt1_interacting_mpmath55_lebowitz_spohn_c03_bV2": 2.039157646249539e-56,
+      "kt2_floquet_unclamped_prob_norm_residual": 2.8343993818680246e-13,
+      "kt2_floquet_gauss_poisson_residual": 2.830860545977032e-12,
+      "kt2_floquet_limit_cycle_periodicity_residual": 9.810822380190709e-11
+    },
+    "solver_cross_checks": {
+      "compaan_haven_2d_richardson_rel_err": 2.1798045774883056e-07,
+      "single_file_1d_haven_abs_err": 4.996003610813204e-16,
+      "float64_vs_mpmath55_C1_to_C4_max_rel_err": 4.923210543436212e-13,
+      "mpmath55_lu_perturbation_vs_central_diff_rel_err": 1.1576491145200669e-10,
+      "kt1_interacting_fdt_linear_response_rel_err": 9.178893568609897e-10,
+      "kt1_interacting_float64_vs_mpmath55_rel_err": 2.703907914979171e-16,
+      "kt2_dop853_vs_radau_floquet_square_max_diff": 7.662273593389557e-15,
+      "kt2_dop853_vs_radau_floquet_sine_max_diff": 5.5658602726715856e-15,
+      "kt3_kohlrausch_variable_area_bvp_rel_err": 1.3213164500555863e-12
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_matched_equilibrium_conductivity_and_overtaking_single_vs_concerted_bulk",
+        "matched_components": "Identical 2x5 periodic channel (N=5, c=0.5), identical equilibrium DC conductivity D_sigma = 5/9 = 0.555556, identical transverse lane-exchange rate gamma_perp = 2.0, identical flat equilibrium Nyquist noise S_bond(omega, 0) = 50/9 across all omega, and identical equilibrium TUR limit Q_TUR(0) = 1 across m in {1, 2, 3, 4}.",
+        "treatment_result": "Concerted channels converge at high frequency to string multiplicity F_HF(A=2.0) = 2.0625 (m=2), 2.9995 (m=3), 3.9826 (m=4; 3.9987 at A=4.0), while persistent string bursts amplify Q_TUR(A=2.0) to 25.00 (m=3) and 115.57 (m=4).",
+        "control_result": "Uncorrelated single-ion control (m=1, H_R = 0.6848) gives F_HF(A=2.0) = 1.3130 (approaching 1.000 as A -> oo) and Q_TUR(A=2.0) = 1.4417.",
+        "conclusion": "Non-equilibrium HF shot noise and DC TUR quality ratios cleanly break the exact linear-response impedance degeneracy between single-ion and concerted string hopping at matched D_sigma and gamma_perp."
+      },
+      {
+        "control_id": "MC2_interacting_soft_coulomb_matched_D_sigma",
+        "matched_components": "Identical nearest-neighbor screened Coulomb Hamiltonian H_int = V_nn sum_{<i,j>} n_i n_j with rates rescaled at each (c, beta*V_nn) to match exact equilibrium Green--Kubo D_sigma between m=3 and m=1.",
+        "treatment_result": "In the superionic sublattice-melted regime (c=0.5, beta*V_nn=1.0 and 2.0), concerted m=3 retains F_HF(A=2.0) = 2.986 and 2.948 (Glauber rule: 2.964).",
+        "control_result": "Matched interacting single-ion control (m=1) yields F_HF(A=2.0) = 1.337 (beta*V_nn=1.0) and 1.497 (beta*V_nn=2.0; Glauber rule: 1.423).",
+        "conclusion": "Carrier-multiplicity shot-noise separation survives breaking Theorem 1's uniform measure throughout the superionic regime (beta*V_nn <= 2.0, c >= 0.5), degrading only under simultaneous dilute filling and strong nearest-neighbor repulsion (c=0.3, beta*V_nn=3.0)."
+      },
+      {
+        "control_id": "MC3_series_gb_dc_jammed_vs_floquet_bipolar_unjammed",
+        "matched_components": "Identical 2x5 channel with 85%-resistance series grain boundary (matched V=0 linear Z(omega) endpoints S_ext(0) and S_ext(oo)) and self-consistent Gauss--Poisson screening kappa = 2.0 at peak cell affinity |A_cell| = 10.0.",
+        "treatment_result": "Zero-mean Floquet bipolar square-wave drive at omega_drive = 80 >> omega_GB collapses max_{t,x} |rho_x(t) - 1| to 0.0486 (cycle-mean 2.60e-03, GB site 2.10e-03), rescuing excess HF noise to +819.3% above Nyquist (m=3) vs +54.3% (m=1), with rectified bulk F_HF = 2.985 vs 1.313.",
+        "control_result": "Static DC drive A_cell = +10.0 produces max_x |rho_x - 1| = 0.5747 (upstream GB site rho_4 - 1 = +0.4287), quenching HF noise by -44.7% below Nyquist (m=1: -16.7%).",
+        "conclusion": "High-frequency zero-mean Floquet drive completely cures nanoscale GB space-charge starvation, isolating per-hop voltage dilution (E* = 51.7 MV/m) as the sole physical barrier against micron-grain pellets."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Soft-Coulomb Nearest-Neighbor Interaction & Filling Sensitivity): Break Theorem 1's uniform stationary measure via nearest-neighbor repulsion beta*V_nn in {0, 0.5, 1, 2, 3} and fillings c in {0.3, 0.5, 0.7}; test via 55-digit mpmath + 65,536-trajectory KMC whether F_HF -> m survives screened lattice-gas repulsion or collapses.",
+        "passed": true,
+        "metric": 2.232580086939014,
+        "notes": "SURVIVES IN SUPERIONIC REGIME WITH EXACT DILUTE-REPULSION BOUNDARY: Turning on V_nn > 0 explicitly breaks uniform NESS (||W*1||_oo up to 9.35), while preserving exact equilibrium detailed balance (3.47e-18), 55-digit Schnakenberg (1.63e-54), and 55-digit Lebowitz--Spohn symmetry (4.08e-56 at c=0.5; 2.04e-56 at c=0.3), plus 65,536-traj KMC agreement (0.33%). At c=0.5 and 0.7 for beta*V_nn <= 2.0, F_HF(A=2.0) remains 2.948--3.010 for m=3 vs 1.313--1.497 for m=1 (1.97x--2.27x contrast; Glauber rule check gives 2.964 vs 1.423 = 2.08x). Honest boundary: at low filling + strong repulsion (c=0.3, beta*V_nn=3.0), exp(-2*beta*V_nn) trimer penalty suppresses 1110 clusters so F_HF(A=2.0) drops to 1.640 (recovering toward 1.795 at A=3.0)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Floquet Zero-Mean Bipolar/AC Drive vs. Series Grain-Boundary Space-Charge Jamming): Integrate exact time-periodic Gauss--Poisson Markov master equation (DOP853 vs. Radau < 1e-9) under zero-mean square/sine drive (omega_drive >> omega_GB) across an 85% series GB to test nanograin unjamming vs. micron-grain per-hop voltage dilution.",
+        "passed": true,
+        "metric": 7.662273593389557e-15,
+        "notes": "EXACT TWO-REGIME RESOLUTION (DOP853 vs Radau diff = 7.66e-15 square, 5.57e-15 sine; Gauss residual 2.83e-12): (a) On the L=5 Gauss--Poisson GB channel (|A_cell|=10, kappa=2), high-frequency bipolar square-wave drive (omega_drive=80 >> omega_GB) collapses max_{t,x} |rho_x(t)-1| from 0.5747 (DC, where GB site rho_4-1 = +0.4287) to 0.0486 (cycle-mean 2.60e-03), flipping excess HF noise from -44.7% (DC jammed) to +819.3% (square) and +360.1% (sine) above Nyquist and restoring rectified bulk F_HF = 2.985 (m=3) vs 1.313 (m=1); in L=20-hop (10 nm) nanocrystalline films at V_pk=0.35 V, Floquet GB shorting yields +54.9% excess HF noise. (b) Conversely, in micron-scale polycrystalline grains (L=1000 hops = 0.5 um), E* = 51.70 MV/m dilutes per-hop affinity to A_hop = 0.0135 at 0.35 V even with 100% GB capacitive bypass, keeping excess HF noise at 2.02e-04 (0.020% of Nyquist)."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Single-Crystal Nanopore / Flared-Via Nanojunction Electro-Thermal, Interfacial Impedance 2 Z_int(omega) & TIA/Cryo-HEMT SNR Budget): Evaluate exact Kohlrausch--Holm Joule heating, ASR_ct || c_dl contact impedance across A_exp = A_contact / A_pore, and e_n^2 omega^2 C_par^2 amplifier noise across LLZO, Li6PS5Cl, and LGPS at V <= 0.35 V.",
+        "passed": true,
+        "metric": 0.03674999999999999,
+        "notes": "SURVIVES WITH EXACT KOHLRAUSCH THERMAL BOUND & TWO INTERFACIAL ARCHITECTURES: By Kohlrausch's exact 3D elliptic identity (verified symbolically in Theorem 4 and numerically on a variable-area constriction BVP to 1.32e-12), insulating-wall open nanopores have geometry-independent peak supertemperature Delta T_MH = sigma*V^2/(8*kappa_th) = 0.03675 K (LGPS), 0.00919 K (Li6PS5Cl), and 0.000510 K (LLZO) at V=0.35 V, while 8x30 nm Au-contacted junctions have symmetric lumped isothermal-contact midplane Delta T_junc = 0.03709 K (LGPS), 0.00927 K (Li6PS5Cl), and 0.000525 K (LLZO) (all << 1.0 K). Including 2 Z_int(omega) (c_dl=20 uF/cm^2, ASR_ct=5 Ohm cm^2) proves co-extensive 30 nm contacts (A_exp=1) fail at 100 kHz IF (eta_int = 4.19e-04 < 1e-3) and suffer f_int = 238.7 MHz > f_hop = 49.31 MHz, whereas (i) open-reservoir nanopores (8x15 nm, A_exp=10^6, eta_ch=0.404) achieve 10 dB cryo-HEMT discrimination in 0.0185 s (LGPS), 0.0134 s (Li6PS5Cl), and 0.0330 s (LLZO), and (ii) recessed flared-via contacts (8x30 nm via with A_exp=500, d_contact=0.67 um over 1 um SiO2, C_pad=1.22e-05 pF, f_int=0.477 MHz) achieve 10 dB HF discrimination at C_par=0.2 pF in 1.45e-04 s (CMOS TIA) / 1.58e-05 s (cryo-HEMT) for LGPS, 1.23e-04 s / 4.92e-05 s for Li6PS5Cl, and 3.41e-04 s / 2.75e-04 s for LLZO."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Continuous-time Markov lattice-gas stochastic thermodynamics of hard-core and soft-Coulomb interacting superionic channels with concerted m-ion string shifts, coupled to mean-field Gauss--Poisson grain-boundary electrostatics, exact Kohlrausch--Holm electro-thermal PDEs, series electrode interfacial impedance 2 Z_int(omega), and TIA/cryo-HEMT radiometric budgets.",
+      "caveats": [
+        "Exact Uniform NESS Preconditions (Theorem 1): Exact bias-independent uniform stationarity W({A_{l,m}}) * 1 = 0 requires translational invariance along periodic rings (1 <= m <= L - 1), hard-core exclusion without configuration-dependent interaction energies (V_nn = 0), and symmetric transverse lane exchanges. Open electrodes, grain boundaries, or V_nn > 0 break W * 1 = 0 (quantified explicitly in KT1 and KT2), though Lebowitz--Spohn symmetry continues to hold exactly for any conservative interaction H_int.",
+        "Dilute Strong-Repulsion String Starvation (KT1): While F_HF -> m survives throughout the sublattice-melted superionic regime (beta*V_nn <= 2.0, c in [0.5, 0.7]), simultaneous low mobile-ion filling (c <= 0.3) and strong unscreened nearest-neighbor repulsion (beta*V_nn >= 3.0) impose an exp(-(m-1)*beta*V_nn) Boltzmann penalty on contiguous m-clusters, shifting the single-to-concerted crossover to higher per-hop bias A_elem >= 3.",
+        "Nanoscale Thickness Ceiling, Timescale Hierarchy & Access/Interfacial Division (KT2 & KT3): Because non-equilibrium shot noise scales with per-hop affinity A_elem = E / E* (E* = 51.70 MV/m at 300 K, a = 0.5 nm), macroscopic pellets (d >= 0.5 um, L >= 1000 hops) remain buried in thermal Nyquist noise even under high-frequency Floquet GB shorting. In physical nanocrystalline films (d = 10--15 nm, sigma_GB / sigma_bulk ~ 10^-3--10^-2), f_GB (~10--200 kHz) is well separated below f_hop (~2--50 MHz), permitting f_GB << f_drive << f_meas ~ f_hop (whereas on the small L=5 benchmark lattice omega_GB and gamma_hop sit within ~2x so instantaneous J_2(t) activity probes omega_meas >> omega_drive). Co-extensive nanoscale contacts (A_exp = 1) are blocked by interfacial impedance 2 Z_int(omega) (f_int > f_hop and eta_int(100 kHz) < 1e-3), requiring either open-reservoir nanopores (d_pore <= 2 d_mem, A_exp >= 10^6) or recessed flared-via contacts (A_exp >= 200--500 over low-k oxide passivation).",
+        "Markovian Jump & High-Frequency Capacitive Floor Limits (KT3): Discrete Markov jump dynamics assumes barrier crossing times tau_barrier (~0.1--1 ps, THz phonon attempt band) are much shorter than residence times 1/Gamma_hop (~3--80 ns, 2--50 MHz), so S_II(omega) is valid for omega << omega_phonon. In the MHz HF plateau, parasitic chip capacitance C_par <= 0.2--0.5 pF (on-chip CMOS / cryo-HEMT or dual-channel cross-correlation) is required to keep e_n^2 omega^2 C_par^2 from dominating low-G pores."
+      ]
+    }
+  }
+}

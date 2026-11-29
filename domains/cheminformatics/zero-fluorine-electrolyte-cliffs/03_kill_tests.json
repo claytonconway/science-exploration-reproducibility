@@ -1,0 +1,835 @@
+{
+  "stage": "03_kill_tests",
+  "elapsed_seconds": 72.277,
+  "kt1_multi_cohort_and_fdr": {
+    "passed": true,
+    "mechanistic_hypotheses_bh_fdr": [
+      {
+        "id": "H1_6ring_vs_4ring_acetal_molecules",
+        "test_type": "Disjoint molecule-level Mann--Whitney U + 10k-perm",
+        "description": "All P3 6-ring 1,3-diethers (n=5) > All P1 4-ring acetals/ketals (n=11); 0%F subset p=0.01905",
+        "n_group_a": 5,
+        "n_group_b": 11,
+        "group_a_mean": 0.6748134,
+        "group_b_mean": 0.12350809090909091,
+        "raw_p": 0.0021636361829521934,
+        "mc_perm_10k_p": 0.0008999100089991,
+        "bh_fdr_q": 0.00324545427442829
+      },
+      {
+        "id": "H2_symmetric_0pctF_6ring_vs_5ring_molecules",
+        "test_type": "Disjoint molecule-level Mann--Whitney U + 10k-perm (symmetric 0% F non-reactive filter)",
+        "description": "Strict 0% F non-reactive P3 6-ring (n=4) > Strict 0% F non-reactive P2 5-ring (n=17, incl. DEE & Et-diglyme)",
+        "n_group_a": 4,
+        "n_group_b": 17,
+        "group_a_mean": 0.63851675,
+        "group_b_mean": 0.36791444117647054,
+        "raw_p": 0.03241436925647452,
+        "mc_perm_10k_p": 0.0206979302069793,
+        "bh_fdr_q": 0.03241436925647452,
+        "homologous_subchecks": {
+          "methyl_capped_0pctF_P3_n4_vs_P2_mwu_p": 0.024251805985552117,
+          "methyl_capped_P2_n": 15,
+          "methyl_capped_P2_mean": 0.3553436333333334,
+          "unbranched_linear_0pctF_P3_vs_P2_mwu_p": 0.024175824175824177,
+          "unbranched_linear_P3_n": 3,
+          "unbranched_linear_P2_n": 12,
+          "all_P3_n5_vs_all_P2_n25_mwu_p": 0.011234614682890545
+        }
+      },
+      {
+        "id": "H3_beta_polyfluorinated_vs_0pctF_P2_molecules",
+        "test_type": "Disjoint molecule-level Mann--Whitney U + 10k-perm + node-disjoint MMP audit",
+        "description": "Non-acetal beta-polyfluorinated diethers (n=8) > Strict 0% F non-reactive P2 glymes (n=17)",
+        "n_group_a": 8,
+        "n_group_b": 17,
+        "group_a_mean": 0.6666533375,
+        "group_b_mean": 0.36791444117647054,
+        "raw_p": 0.0015366479439705987,
+        "mc_perm_10k_p": 0.0015998400159984002,
+        "bh_fdr_q": 0.0030732958879411978,
+        "node_disjoint_pure_H_to_F_matching": {
+          "n_disjoint_pairs": 3,
+          "n_positive": 3,
+          "discrete_wilcoxon_p_floor": 0.125,
+          "pairs": [
+            {
+              "mol_before": "COCCCOC",
+              "mol_after": "COCCCOCC(F)(F)C(F)F",
+              "delta_cr20": 0.0731
+            },
+            {
+              "mol_before": "COCCOC",
+              "mol_after": "COCCOCC(F)F",
+              "delta_cr20": 0.4469
+            },
+            {
+              "mol_before": "COCCOCCOC",
+              "mol_after": "COCCOCCOCC(F)(F)C(F)F",
+              "delta_cr20": 0.4376
+            }
+          ],
+          "hub_collapsed_parents": [
+            {
+              "parent": "COCCCOC",
+              "cr20_parent": 0.7469,
+              "mean_cr20_f_children": 0.82,
+              "delta": 0.0731
+            },
+            {
+              "parent": "COCCOC",
+              "cr20_parent": 0.3237,
+              "mean_cr20_f_children": 0.7457,
+              "delta": 0.4219
+            },
+            {
+              "parent": "COCCOCCOC",
+              "cr20_parent": 0.112,
+              "mean_cr20_f_children": 0.5496,
+              "delta": 0.4376
+            }
+          ]
+        }
+      },
+      {
+        "id": "H4_all_fluorination_clean_6ring_vs_5ring_molecules_and_single_cut_mmps",
+        "test_type": "Disjoint molecule-level Mann--Whitney U + 10k-perm + algorithmic single-cut MMP bipartite matchings",
+        "description": "All-fluorination clean non-reactive P3 6-ring (n=5) > clean non-reactive P2 5-ring (n=24)",
+        "n_group_a": 5,
+        "n_group_b": 24,
+        "group_a_mean": 0.6748134,
+        "group_b_mean": 0.4025377791666667,
+        "raw_p": 0.013481537619468655,
+        "mc_perm_10k_p": 0.0136986301369863,
+        "bh_fdr_q": 0.016177845143362384,
+        "algorithmic_single_cut_mmp_k2_to_k3_matching": {
+          "n_all_single_cut_edges": 8,
+          "n_disjoint_pairs": 3,
+          "n_positive": 3,
+          "discrete_wilcoxon_p_floor": 0.125,
+          "pairs": [
+            {
+              "mol_before": "CCCCOCCOCCCC",
+              "mol_after": "CCCCOCCCOC",
+              "delta_cr20": 0.6224
+            },
+            {
+              "mol_before": "COCCOC",
+              "mol_after": "COCCCOC",
+              "delta_cr20": 0.4232
+            },
+            {
+              "mol_before": "COCCOCCOCC(F)(F)C(F)F",
+              "mol_after": "COCCCOCC(F)(F)C(F)F",
+              "delta_cr20": 0.2704
+            }
+          ]
+        },
+        "algorithmic_single_cut_mmp_k2_to_k34_matching": {
+          "n_all_single_cut_edges": 11,
+          "n_disjoint_pairs": 4,
+          "n_positive": 4,
+          "discrete_wilcoxon_p_floor": 0.0625,
+          "pairs": [
+            {
+              "mol_before": "CCCCOCCOCCCC",
+              "mol_after": "CCCCOCCCOC",
+              "delta_cr20": 0.6224
+            },
+            {
+              "mol_before": "CCOCCOCCOC",
+              "mol_after": "CCOCCCCOC",
+              "delta_cr20": 0.1054
+            },
+            {
+              "mol_before": "COCCOC",
+              "mol_after": "COCCCOC",
+              "delta_cr20": 0.4232
+            },
+            {
+              "mol_before": "COCCOCCOCC(F)(F)C(F)F",
+              "mol_after": "COCCCOCC(F)(F)C(F)F",
+              "delta_cr20": 0.2704
+            }
+          ]
+        },
+        "two_cut_symmetric_triether_homolog": {
+          "mol_before": "COCCOCCOC",
+          "mol_after": "COCCCOCCCOC",
+          "transformation_type": "2-cut symmetric triether homolog: MeO-(CH2CH2O)_2-Me -> MeO-(CH2CH2CH2O)_2-Me",
+          "cr20_before": 0.112,
+          "cr20_after": 0.5885,
+          "delta_cr20": 0.4765
+        }
+      },
+      {
+        "id": "H5_acetal_ketal_instability_molecules_and_disjoint_mmps",
+        "test_type": "Disjoint molecule-level Mann--Whitney U + 10k-perm + node-disjoint bipartite MMP matching",
+        "description": "Clean k_top=1 geminal acetals/ketals (n=9) < clean k_top>=2 di/polyethers (n=34)",
+        "n_group_a": 9,
+        "n_group_b": 34,
+        "group_a_mean": 0.15095433333333333,
+        "group_b_mean": 0.4708458588235294,
+        "raw_p": 0.0011620666823100921,
+        "mc_perm_10k_p": 0.0013998600139986002,
+        "bh_fdr_q": 0.0030732958879411978,
+        "substituted_acetal_vs_primary_formal_subaudit": {
+          "substituted_acetals_n": 7,
+          "substituted_acetals_mean": 0.08644471428571429,
+          "unsubstituted_primary_formals_n": 2,
+          "unsubstituted_primary_formals_mean": 0.376738,
+          "unsubstituted_primary_formals": [
+            {
+              "smiles": "COCCOCOCC(F)(F)F",
+              "cr20_1M": 0.0396,
+              "chel_eff_kp": 2
+            },
+            {
+              "smiles": "COCCOCOCCOC",
+              "cr20_1M": 0.7139,
+              "chel_eff_kp": 2
+            }
+          ]
+        },
+        "node_disjoint_bipartite_mmp_matching": {
+          "n_all_overlapping_edges": 38,
+          "n_disjoint_pairs": 4,
+          "n_negative": 2,
+          "mean_delta_cr20_disjoint": -0.1926995,
+          "disjoint_wilcoxon_less_p": 0.3125,
+          "pairs": [
+            {
+              "ether_kge2": "COCC(C)OC",
+              "acetal_k1": "COC(C)CC(OC)OC",
+              "delta_cr20": 0.0006
+            },
+            {
+              "ether_kge2": "COCCOCC(=O)OC",
+              "acetal_k1": "COCCOCOCCOC",
+              "delta_cr20": 0.7138
+            },
+            {
+              "ether_kge2": "COCCOCC(F)(F)C(F)F",
+              "acetal_k1": "COCCOCOCC(F)(F)F",
+              "delta_cr20": -0.7146
+            },
+            {
+              "ether_kge2": "COCCOCC(F)F",
+              "acetal_k1": "COCCOCC(OC)OC",
+              "delta_cr20": -0.7706
+            }
+          ]
+        }
+      },
+      {
+        "id": "H6_clean_ethereal_solvation_window_molecules",
+        "test_type": "Disjoint 92-molecule partition Mann--Whitney U + 10k-perm",
+        "description": "Non-acetal non-reactive ethers in 0.16 <= O_eth/C <= 0.50 (n=40) vs. outside/reactive (n=52)",
+        "n_group_a": 40,
+        "n_group_b": 52,
+        "group_a_mean": 0.448065155,
+        "group_b_mean": 0.06521536538461539,
+        "raw_p": 7.500623675266867e-11,
+        "mc_perm_10k_p": 9.999000099990002e-05,
+        "bh_fdr_q": 4.5003742051601203e-10
+      }
+    ],
+    "max_bh_fdr_q": 0.03241436925647452,
+    "ktop_ge4_7ring_turnover_audit": {
+      "ma2025_0pctF_clean_P1_4ring_n": 6,
+      "ma2025_0pctF_clean_P1_4ring_mean": 0.1573,
+      "ma2025_0pctF_P2_5ring_mean": 0.3679,
+      "ma2025_0pctF_P3_6ring_mean": 0.6385,
+      "ma2025_0pctF_all_P4plus_7ring_plus_n": 4,
+      "ma2025_0pctF_all_P4plus_7ring_plus_mean": 0.4037,
+      "ma2025_0pctF_P4plus_7ring_plus_n": 3,
+      "ma2025_0pctF_P4plus_7ring_plus_mean": 0.538,
+      "ma2025_all_P4plus_n": 6,
+      "ma2025_all_P4plus_mean": 0.4958,
+      "kim2023_1M_LiFSI_COCCOC_to_COCCCCOC_delta_lce": -0.1576
+    },
+    "terminal_me_to_et_node_disjoint_pairs": [
+      {
+        "mol_before": "COCCOCCOC",
+        "mol_after": "CCOCCOCCOC",
+        "delta_cr20": 0.5546
+      },
+      {
+        "mol_before": "COCCOC",
+        "mol_after": "CCOCCOC",
+        "delta_cr20": 0.3509
+      }
+    ],
+    "terminal_me_to_et_glyme_series": [
+      {
+        "mol_before": "COCCOC",
+        "mol_after": "CCOCCOC",
+        "delta_cr20": 0.3509
+      },
+      {
+        "mol_before": "CCOCCOC",
+        "mol_after": "CCOCCOCC",
+        "delta_cr20": 0.0955
+      },
+      {
+        "mol_before": "COCCOCCOC",
+        "mol_after": "CCOCCOCCOC",
+        "delta_cr20": 0.5546
+      }
+    ],
+    "paired_ring_expansion_trajectories": [
+      {
+        "mol_before": "COCCOC",
+        "mol_after": "COCCCOC",
+        "label": "Single-cut MMP: MeO-(CH2)_k-OMe (k=2 -> 3)",
+        "cr20_before": 0.3237,
+        "cr20_after": 0.7469,
+        "delta_cr20": 0.4232
+      },
+      {
+        "mol_before": "CCCCOCCOC",
+        "mol_after": "CCCCOCCCOC",
+        "label": "Single-cut MMP: BuO-(CH2)_k-OMe (k=2 -> 3)",
+        "cr20_before": 0.285,
+        "cr20_after": 0.7767,
+        "delta_cr20": 0.4916
+      },
+      {
+        "mol_before": "COCCOCC(F)(F)C(F)F",
+        "mol_after": "COCCCOCC(F)(F)C(F)F",
+        "label": "Single-cut MMP: F4EtO-(CH2)_k-OMe (k=2 -> 3)",
+        "cr20_before": 0.7542,
+        "cr20_after": 0.82,
+        "delta_cr20": 0.0658
+      },
+      {
+        "mol_before": "CCOCCOCCOC",
+        "mol_after": "CCOCCCCOC",
+        "label": "Single-cut MMP: Et-Diglyme -> EtMe-1,4-B (k=2 -> 4)",
+        "cr20_before": 0.6666,
+        "cr20_after": 0.772,
+        "delta_cr20": 0.1054
+      },
+      {
+        "mol_before": "COCCOCCOC",
+        "mol_after": "COCCCOCCCOC",
+        "label": "2-cut symmetric triether homolog (k=2 -> 3)",
+        "cr20_before": 0.112,
+        "cr20_after": 0.5885,
+        "delta_cr20": 0.4765
+      }
+    ],
+    "cross_molarity_1M_vs_2M_LiFSI": {
+      "matched_solvents": [
+        {
+          "smiles": "CCOCCS(=O)(=O)F",
+          "cr20_1M": 0.0237,
+          "cr20_2M": 0.0775,
+          "delta_2M_minus_1M": 0.0539
+        },
+        {
+          "smiles": "CCS(=O)(=O)F",
+          "cr20_1M": 0.4949,
+          "cr20_2M": 0.7632,
+          "delta_2M_minus_1M": 0.2684
+        },
+        {
+          "smiles": "COCCOC",
+          "cr20_1M": 0.3237,
+          "cr20_2M": 0.6751,
+          "delta_2M_minus_1M": 0.3514
+        },
+        {
+          "smiles": "COCCOC(C)C",
+          "cr20_1M": 0.6615,
+          "cr20_2M": 0.738,
+          "delta_2M_minus_1M": 0.0765
+        }
+      ],
+      "dme_1M_to_2M_jump": 0.3514,
+      "ipr_shielding_gain_1M": 0.3377,
+      "ipr_shielding_gain_2M": 0.0628,
+      "sulfonyl_fluoride_cliff_1M": -0.4712,
+      "sulfonyl_fluoride_cliff_2M": -0.6857,
+      "all_2M_solvents": {
+        "CCS(=O)(=O)F": 0.7632,
+        "COCCOC(C)C": 0.738,
+        "COCCOC": 0.6751,
+        "CCCCOCCOC(C)C": 0.566,
+        "CCOCCOC(C)C": 0.5107,
+        "FC(F)(F)COCCOCCOCCOCC(F)(F)F": 0.4778,
+        "CCOCCS(=O)(=O)F": 0.0775
+      }
+    },
+    "rt_conductivity_20_to_30C_audit": {
+      "single_salt_1M_LiFSI_20_30C": {
+        "n_matched_soluble_diethers": 5,
+        "spearman_rho": -0.3,
+        "two_sided_p": 0.623837664781073,
+        "dme_1M_LiFSI_sigma_mS_cm": 21.9,
+        "matched_table": [
+          {
+            "smiles": "COCC(F)(F)C(F)(F)COC",
+            "partition_class": "P4plus_wide_diether",
+            "mean_sigma_1M_LiFSI_20_30C_mS_cm": 3.5,
+            "cr20_1M_LiFSI": 0.6337
+          },
+          {
+            "smiles": "COCCOC",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_LiFSI_20_30C_mS_cm": 21.9,
+            "cr20_1M_LiFSI": 0.3237
+          },
+          {
+            "smiles": "COCCOCC(F)(F)C(F)(F)F",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_LiFSI_20_30C_mS_cm": 1.12,
+            "cr20_1M_LiFSI": 0.7121
+          },
+          {
+            "smiles": "COCCOCCOCCOCCOC",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_LiFSI_20_30C_mS_cm": 2.524,
+            "cr20_1M_LiFSI": 0.5063
+          },
+          {
+            "smiles": "FC(F)(F)COCCOCCOCC(F)(F)F",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_LiFSI_20_30C_mS_cm": 1.05,
+            "cr20_1M_LiFSI": 0.3669
+          }
+        ]
+      },
+      "pooled_1M_LiFSI_LiTFSI_20_30C": {
+        "n_matched_soluble_diethers_polyethers": 6,
+        "spearman_rho": -0.5428571428571429,
+        "two_sided_p": 0.26570262390670546,
+        "matched_table": [
+          {
+            "smiles": "COCC(F)(F)C(F)(F)COC",
+            "partition_class": "P4plus_wide_diether",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 3.25,
+            "cr20_1M_LiFSI": 0.6337
+          },
+          {
+            "smiles": "COCCOC",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 15.475,
+            "cr20_1M_LiFSI": 0.3237
+          },
+          {
+            "smiles": "COCCOCC(F)(F)C(F)(F)F",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 1.12,
+            "cr20_1M_LiFSI": 0.7121
+          },
+          {
+            "smiles": "COCCOCCOC",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 8.192,
+            "cr20_1M_LiFSI": 0.112
+          },
+          {
+            "smiles": "COCCOCCOCCOCCOC",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 2.586,
+            "cr20_1M_LiFSI": 0.5063
+          },
+          {
+            "smiles": "FC(F)(F)COCCOCCOCC(F)(F)F",
+            "partition_class": "P2_glyme_5ring",
+            "mean_sigma_1M_imide_20_30C_mS_cm": 1.05,
+            "cr20_1M_LiFSI": 0.3669
+          }
+        ]
+      }
+    }
+  },
+  "kt2_solubility_wall_and_cliff_rescue": {
+    "passed": true,
+    "replicate_censoring_sensitivity_check": {
+      "multi_replicate_1M_solvents": 5,
+      "discordant_zero_replicate_solvents": 0,
+      "max_abs_diff_uncensored_vs_filtered_mean": 0.0,
+      "uncensored_soluble_cliffs_ge_0p50": 48,
+      "filtered_soluble_cliffs_ge_0p50": 48
+    },
+    "mmp_regime_decomposition_333": {
+      "insoluble_to_insoluble_mmps": 27,
+      "phase_separation_boundary_mmps": 110,
+      "soluble_cycling_competent_mmps_gt_0p02": 196,
+      "ultra_strict_soluble_mmps_gt_0p05_oc_ge_0p18": 163
+    },
+    "soluble_0p02_cliffs_ge_0p50_lce20": 48,
+    "soluble_0p02_zero_fluorine_cliffs_ge_0p50_lce20": 22,
+    "ultra_strict_soluble_cliffs_ge_0p50_lce20": 34,
+    "ultra_strict_zero_fluorine_cliffs_ge_0p50_lce20": 21,
+    "ultra_strict_single_cut_k2_to_k3_disjoint_mmps_survived": "3/3",
+    "ultra_strict_single_cut_k2_to_k34_disjoint_mmps_survived": "4/4",
+    "upper_carbon_chain_solubility_cliff": {
+      "n_O_eq_0_hydrocarbon_halocarbon_max_cr20": 0.01,
+      "monoether_C5_CCCCOC_cr20": 0.6343,
+      "monoether_C6_cyclic_COC1CCCC1_cr20": 0.8276,
+      "monoether_C10_CCCCCOCCCCC_cr20": 0.055,
+      "diether_C6_CCOCCOCC_cr20": 0.7701,
+      "diether_C8_CCCCOCCCOC_cr20": 0.7767,
+      "diether_C10_CCCCOCCOCCCC_cr20": 0.1543
+    },
+    "ablation_2d_topology_vs_3d_physics_summary": {
+      "scaffold_M2_ecfp4_r2": 0.14230787264032596,
+      "scaffold_M2b_blockscaled_ecfp4_r2": -0.09971867364195064,
+      "scaffold_M2c_hybrid_std2d_r2": 0.09541414937487713,
+      "scaffold_M4_pure_chelate_topo_r2": -0.15412971906002815,
+      "scaffold_M4a_2d_topo_r2": 0.17697850100624313,
+      "scaffold_M4_3d_full_r2": 0.18252573574746456,
+      "butina_M2_ecfp4_r2": 0.15164839740576808,
+      "butina_M2b_blockscaled_ecfp4_r2": -0.19322316320940214,
+      "butina_M2c_hybrid_std2d_r2": -0.09076254308154064,
+      "butina_M4_pure_chelate_topo_r2": 0.1115506958227922,
+      "butina_M4a_2d_topo_r2": 0.29339492197101935,
+      "butina_M4_3d_full_r2": 0.25307143358416273,
+      "butina_M5_mmp_kernel_r2": 0.244228576049772
+    }
+  },
+  "kt3_pfas_free_engineering_dossier": {
+    "passed": true,
+    "nist_15_ether_tb_loo_mae_C": 9.548866178675842,
+    "nist_15_ether_tb_loo_r2": 0.9205290928820818,
+    "catoire_naudet_flash_point_mae_C": 7.049750250839435,
+    "n_experimental_bp_in_top8": 0,
+    "max_abs_boot_mean_minus_full_ens_top8": 0.0584,
+    "six_gate_funnel_counts": {
+      "initial_pubchem_resolved_pool": 18,
+      "pass_unseen_in_ma2025_and_kim2023": 18,
+      "pass_gate1_zero_fluorine": 18,
+      "pass_gate2_zero_acetal_and_reactive_alerts": 18,
+      "pass_gate3_solubility_mw_rotb_window": 18,
+      "pass_gate4_sa_score_le_2p4": 18,
+      "pass_gate5_stereospecific_pubchem_and_calibrated_bp_ge_110C": 17,
+      "pass_gate6_predicted_cr20_ge_0p50_exceeding_P2_plus_2sigma": 14
+    },
+    "stereoisomer_disaggregated_count": 2,
+    "top_8_summary": [
+      {
+        "rank": 1,
+        "canonical_smiles": "CCOCCCOC",
+        "pubchem_cid": 6427574,
+        "cas_number": "36865-42-6",
+        "iupac_name": "1-ethoxy-3-methoxypropane",
+        "molecular_formula": "C6H14O2",
+        "mmp_design_rationale": "5->6 ring expansion of CCOCCOC (1-ethoxy-3-methoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 118.18,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.3333,
+        "rotb": 5,
+        "sa_score": 1.819,
+        "alpha_methine_peroxide_risk": false,
+        "raw_joback_bp_C": 108.6,
+        "calibrated_bp_C": 117.6,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 13.1,
+        "registry_xref_count": 30,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 98.07,
+        "chel_lig_strain_kcal": 5.7,
+        "chel_reorg_score_kcal": 7.0,
+        "vbur_li_3p5A_pct": 46.86,
+        "pred_cr20_m4_3d_full": 0.6635,
+        "pred_cr20_m5_kernel_full": 0.6875,
+        "pred_cr20_full_ens": 0.6731,
+        "pred_cr20_boot_mean": 0.6195,
+        "boot_minus_full_diff": -0.0536,
+        "pred_cr20_mean_ci95_low": 0.4307,
+        "pred_cr20_mean_ci95_high": 0.7441,
+        "pred_lce20": 1.7078,
+        "implied_cycle_ce_pct": 98.04,
+        "nearest_1M_anchor_smiles": "CCOCCCCOC",
+        "nearest_1M_anchor_tanimoto": 0.882,
+        "nearest_1M_anchor_exp_cr20": 0.772
+      },
+      {
+        "rank": 2,
+        "canonical_smiles": "CCCOCCCOC",
+        "pubchem_cid": 19812566,
+        "cas_number": "89851-49-0",
+        "iupac_name": "1-methoxy-3-propoxypropane",
+        "molecular_formula": "C7H16O2",
+        "mmp_design_rationale": "5->6 ring expansion of CCCOC/CCCCOCCOC isomer (1-methoxy-3-propoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 132.2,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.2857,
+        "rotb": 6,
+        "sa_score": 1.882,
+        "alpha_methine_peroxide_risk": false,
+        "raw_joback_bp_C": 131.4,
+        "calibrated_bp_C": 143.9,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 30.0,
+        "registry_xref_count": 20,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 98.06,
+        "chel_lig_strain_kcal": 5.69,
+        "chel_reorg_score_kcal": 6.99,
+        "vbur_li_3p5A_pct": 51.71,
+        "pred_cr20_m4_3d_full": 0.6667,
+        "pred_cr20_m5_kernel_full": 0.6769,
+        "pred_cr20_full_ens": 0.6707,
+        "pred_cr20_boot_mean": 0.6124,
+        "boot_minus_full_diff": -0.0584,
+        "pred_cr20_mean_ci95_low": 0.4125,
+        "pred_cr20_mean_ci95_high": 0.7387,
+        "pred_lce20": 1.704,
+        "implied_cycle_ce_pct": 98.023,
+        "nearest_1M_anchor_smiles": "CCCCOCCCOC",
+        "nearest_1M_anchor_tanimoto": 0.789,
+        "nearest_1M_anchor_exp_cr20": 0.7767
+      },
+      {
+        "rank": 3,
+        "canonical_smiles": "COCCCOC(C)C",
+        "pubchem_cid": 53672943,
+        "cas_number": "N/A",
+        "iupac_name": "1-methoxy-3-propan-2-yloxypropane",
+        "molecular_formula": "C7H16O2",
+        "mmp_design_rationale": "5->6 ring expansion of COCCOC(C)C (1-isopropoxy-3-methoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 132.2,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.2857,
+        "rotb": 5,
+        "sa_score": 1.955,
+        "alpha_methine_peroxide_risk": true,
+        "raw_joback_bp_C": 131.0,
+        "calibrated_bp_C": 143.4,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 29.2,
+        "registry_xref_count": 10,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 97.77,
+        "chel_lig_strain_kcal": 5.66,
+        "chel_reorg_score_kcal": 6.96,
+        "vbur_li_3p5A_pct": 47.85,
+        "pred_cr20_m4_3d_full": 0.6549,
+        "pred_cr20_m5_kernel_full": 0.6828,
+        "pred_cr20_full_ens": 0.6661,
+        "pred_cr20_boot_mean": 0.6107,
+        "boot_minus_full_diff": -0.0553,
+        "pred_cr20_mean_ci95_low": 0.4101,
+        "pred_cr20_mean_ci95_high": 0.752,
+        "pred_lce20": 1.6965,
+        "implied_cycle_ce_pct": 97.989,
+        "nearest_1M_anchor_smiles": "COCCOC(C)C",
+        "nearest_1M_anchor_tanimoto": 0.684,
+        "nearest_1M_anchor_exp_cr20": 0.6615
+      },
+      {
+        "rank": 4,
+        "canonical_smiles": "COCCCOCC(C)C",
+        "pubchem_cid": 13445096,
+        "cas_number": "N/A",
+        "iupac_name": "1-(3-methoxypropoxy)-2-methylpropane",
+        "molecular_formula": "C8H18O2",
+        "mmp_design_rationale": "5->6 ring expansion of COCCOCC(C)C (1-isobutoxy-3-methoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 146.23,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.25,
+        "rotb": 6,
+        "sa_score": 1.977,
+        "alpha_methine_peroxide_risk": false,
+        "raw_joback_bp_C": 153.9,
+        "calibrated_bp_C": 169.7,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 46.1,
+        "registry_xref_count": 4,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 97.46,
+        "chel_lig_strain_kcal": 5.62,
+        "chel_reorg_score_kcal": 6.92,
+        "vbur_li_3p5A_pct": 51.39,
+        "pred_cr20_m4_3d_full": 0.6419,
+        "pred_cr20_m5_kernel_full": 0.6079,
+        "pred_cr20_full_ens": 0.6283,
+        "pred_cr20_boot_mean": 0.5841,
+        "boot_minus_full_diff": -0.0442,
+        "pred_cr20_mean_ci95_low": 0.3896,
+        "pred_cr20_mean_ci95_high": 0.7314,
+        "pred_lce20": 1.6389,
+        "implied_cycle_ce_pct": 97.703,
+        "nearest_1M_anchor_smiles": "COCCOCC(C)C",
+        "nearest_1M_anchor_tanimoto": 0.714,
+        "nearest_1M_anchor_exp_cr20": 0.1977
+      },
+      {
+        "rank": 5,
+        "canonical_smiles": "CCOCCCOCC",
+        "pubchem_cid": 137943,
+        "cas_number": "3459-83-4",
+        "iupac_name": "1,3-diethoxypropane",
+        "molecular_formula": "C7H16O2",
+        "mmp_design_rationale": "5->6 ring expansion of CCOCCOCC (1,3-diethoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 132.2,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.2857,
+        "rotb": 6,
+        "sa_score": 1.903,
+        "alpha_methine_peroxide_risk": false,
+        "raw_joback_bp_C": 131.4,
+        "calibrated_bp_C": 143.9,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 30.0,
+        "registry_xref_count": 62,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 97.6,
+        "chel_lig_strain_kcal": 5.64,
+        "chel_reorg_score_kcal": 6.94,
+        "vbur_li_3p5A_pct": 50.59,
+        "pred_cr20_m4_3d_full": 0.5997,
+        "pred_cr20_m5_kernel_full": 0.6556,
+        "pred_cr20_full_ens": 0.6221,
+        "pred_cr20_boot_mean": 0.6025,
+        "boot_minus_full_diff": -0.0196,
+        "pred_cr20_mean_ci95_low": 0.4034,
+        "pred_cr20_mean_ci95_high": 0.7376,
+        "pred_lce20": 1.6298,
+        "implied_cycle_ce_pct": 97.654,
+        "nearest_1M_anchor_smiles": "CCOCCOCC",
+        "nearest_1M_anchor_tanimoto": 0.692,
+        "nearest_1M_anchor_exp_cr20": 0.7701
+      },
+      {
+        "rank": 6,
+        "canonical_smiles": "CCCOCCCOCC",
+        "pubchem_cid": 20026803,
+        "cas_number": "N/A",
+        "iupac_name": "1-ethoxy-3-propoxypropane",
+        "molecular_formula": "C8H18O2",
+        "mmp_design_rationale": "5->6 ring expansion + Et/Pr shielding (1-ethoxy-3-propoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 146.23,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.25,
+        "rotb": 7,
+        "sa_score": 1.955,
+        "alpha_methine_peroxide_risk": false,
+        "raw_joback_bp_C": 154.3,
+        "calibrated_bp_C": 170.2,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 46.9,
+        "registry_xref_count": 16,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 97.51,
+        "chel_lig_strain_kcal": 5.63,
+        "chel_reorg_score_kcal": 6.93,
+        "vbur_li_3p5A_pct": 51.08,
+        "pred_cr20_m4_3d_full": 0.5948,
+        "pred_cr20_m5_kernel_full": 0.6331,
+        "pred_cr20_full_ens": 0.6101,
+        "pred_cr20_boot_mean": 0.5884,
+        "boot_minus_full_diff": -0.0217,
+        "pred_cr20_mean_ci95_low": 0.3935,
+        "pred_cr20_mean_ci95_high": 0.7363,
+        "pred_lce20": 1.6126,
+        "implied_cycle_ce_pct": 97.56,
+        "nearest_1M_anchor_smiles": "CCOCCOCC",
+        "nearest_1M_anchor_tanimoto": 0.529,
+        "nearest_1M_anchor_exp_cr20": 0.7701
+      },
+      {
+        "rank": 7,
+        "canonical_smiles": "CCOCCCOC(C)C",
+        "pubchem_cid": 20768952,
+        "cas_number": "N/A",
+        "iupac_name": "1-ethoxy-3-propan-2-yloxypropane",
+        "molecular_formula": "C8H18O2",
+        "mmp_design_rationale": "5->6 ring expansion + Et/iPr steric shielding (1-ethoxy-3-isopropoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 146.23,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.25,
+        "rotb": 6,
+        "sa_score": 2.022,
+        "alpha_methine_peroxide_risk": true,
+        "raw_joback_bp_C": 153.9,
+        "calibrated_bp_C": 169.7,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 46.1,
+        "registry_xref_count": 6,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 97.51,
+        "chel_lig_strain_kcal": 5.52,
+        "chel_reorg_score_kcal": 6.82,
+        "vbur_li_3p5A_pct": 53.2,
+        "pred_cr20_m4_3d_full": 0.5934,
+        "pred_cr20_m5_kernel_full": 0.6243,
+        "pred_cr20_full_ens": 0.6058,
+        "pred_cr20_boot_mean": 0.5885,
+        "boot_minus_full_diff": -0.0172,
+        "pred_cr20_mean_ci95_low": 0.4076,
+        "pred_cr20_mean_ci95_high": 0.7438,
+        "pred_lce20": 1.6064,
+        "implied_cycle_ce_pct": 97.525,
+        "nearest_1M_anchor_smiles": "CCOCCCCOC",
+        "nearest_1M_anchor_tanimoto": 0.458,
+        "nearest_1M_anchor_exp_cr20": 0.772
+      },
+      {
+        "rank": 8,
+        "canonical_smiles": "CC(C)OCCCOC(C)C",
+        "pubchem_cid": 13156494,
+        "cas_number": "N/A",
+        "iupac_name": "1,3-di(propan-2-yloxy)propane",
+        "molecular_formula": "C9H20O2",
+        "mmp_design_rationale": "Symmetric iPr + 6-ring expansion (1,3-diisopropoxypropane)",
+        "partition_class": "P3_13diether_6ring",
+        "k_top": 3,
+        "r_chel_ring_size": 6,
+        "mw_Da": 160.26,
+        "wt_pct_F": 0.0,
+        "o_to_c_ratio": 0.2222,
+        "rotb": 6,
+        "sa_score": 2.129,
+        "alpha_methine_peroxide_risk": true,
+        "raw_joback_bp_C": 176.3,
+        "calibrated_bp_C": 195.5,
+        "bp_source": "LOO_calibrated_Joback",
+        "est_closed_cup_flash_point_C": 62.1,
+        "registry_xref_count": 13,
+        "is_bidentate_feasible": 1,
+        "chel_bite_deg": 96.7,
+        "chel_lig_strain_kcal": 5.46,
+        "chel_reorg_score_kcal": 6.76,
+        "vbur_li_3p5A_pct": 58.58,
+        "pred_cr20_m4_3d_full": 0.5829,
+        "pred_cr20_m5_kernel_full": 0.6276,
+        "pred_cr20_full_ens": 0.6008,
+        "pred_cr20_boot_mean": 0.5717,
+        "boot_minus_full_diff": -0.0291,
+        "pred_cr20_mean_ci95_low": 0.4053,
+        "pred_cr20_mean_ci95_high": 0.7444,
+        "pred_lce20": 1.5994,
+        "implied_cycle_ce_pct": 97.485,
+        "nearest_1M_anchor_smiles": "COCCOC(C)C",
+        "nearest_1M_anchor_tanimoto": 0.556,
+        "nearest_1M_anchor_exp_cr20": 0.6615
+      }
+    ]
+  }
+}

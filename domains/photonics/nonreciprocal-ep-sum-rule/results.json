@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_02_ep_sum_rule_nogo_and_rectifier",
+  "title": "Exact Non-Hermitian Exceptional-Point Bandwidth Sum-Rule No-Go Theorem for Broadband Radiative Cooling and Narrowband Zero-Ripple Infrared Thermal Rectification",
+  "status": "verified",
+  "updated_at": "2026-11-28",
+  "conventions": {
+    "units": "Exact CODATA 2018 SI units (c_0 = 299792458 m/s, h = 6.62607015e-34 J s, k_B = 1.380649e-23 J/K, q_e = 1.602176634e-19 C); harmonic time dependence exp(-i omega t) so causal poles lie strictly in Im(omega) < 0 and passive media satisfy D_diss(omega) = (eps(omega) - eps^H(omega)) / (2i) > 0; single-polarization hemispherical Planck spectral irradiance M_{bb,1pol}(omega, T) integrating to (1/2) sigma_SB T^4 = 229.650 W/m^2 at 300 K (and two-polarization unpolarized sum P_TM + P_TE normalized to sigma_SB T^4 = 459.300 W/m^2).",
+    "voigt_polarity_and_3d_berreman": "Planar stratification in z with magnetization / Weyl separation vector along +y. In Stage 2 and KT2 (forward narrowband emitter polarity wc = -0.24*w0, +B), outgoing emission at +theta_0 has e_p(+theta_0) = alpha_p(-theta_0) = A_+ (~1 at EP) and e_p(-theta_0) = alpha_p(+theta_0) = A_-. In KT1 (vertical radiative-cooler polarity wc_cooler = +0.24*w0, -B, Park, Omair & Fan 2022), sky absorptivity equals ground emissivity alpha_sky(+theta) = e_gnd(-theta) = A_+ while ground absorptivity equals sky emissivity alpha_gnd(-theta) = e_sky(+theta) = A_-, dumping 300 K emitter heat downward while blocking 325 K ground radiation. Both 2D sagittal (k_y = 0) and full 3D 4x4 Berreman 2*pi-steradian (theta, phi) hemispherical integrals are evaluated explicitly.",
+    "tcmt_and_fano_bode_conventions": "N-resonator tridiagonal TCMT ladder coupled to 1 radiative port (rate gamma_r at site 1) and gyrotropic intrinsic absorber (rate gamma_N > 0 at site N): r_N(Delta) = -P_-(Delta) / P_+(Delta) with Detuning Delta = omega - omega_0, absorptivity alpha_N(Delta) = 1 - |r_N(Delta)|^2, integrated spectral area I_N = int_{-oo}^{+oo} alpha_N(Delta) dDelta, and Fano--Bode reflection integral J_FB = int_{-oo}^{+oo} ln(1 / |r_N(Delta)|^2) dDelta."
+  },
+  "parameters": {
+    "window_lambda_min_um": 8.0,
+    "window_lambda_max_um": 13.0,
+    "design_omega_0_rad_s": 190176360160990.0,
+    "design_lambda_0_um": 9.904761904761903,
+    "design_angle_theta0_deg": 52.0,
+    "eps_inf_mo": 12.37,
+    "omega_p_over_omega_0": 3.6226141113842094,
+    "emitter_omega_c_over_omega_0": -0.24000000000000002,
+    "cooler_omega_c_over_omega_0": 0.24000000000000002,
+    "gamma_over_omega_0": 0.035,
+    "shared_d_mo_um": 0.55,
+    "shared_d_au_um": 0.25,
+    "shared_d_qw_baf2_um": 2.0360771419351176,
+    "mpmath_precision_dps": 55,
+    "tpv_primary_emitter_temperature_K": 500.0,
+    "tpv_window_fractional_width_pct": 3.0,
+    "tpv_bandgap_wg0p985_eV": 0.12329870887455519,
+    "tpv_bandgap_wg0p970_eV": 0.1214210635617447,
+    "monte_carlo_realizations_per_sigma": 500
+  },
+  "quantities": {
+    "th1_zero_ep2_area_over_gamma2": {
+      "value": 3.141592653589793,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless spectral area ratio I_{Zero-EP2} / gamma_2 = pi (vs 2*pi single cavity and 4*pi Chebyshev ceiling)",
+      "precision_digits": 16
+    },
+    "th2_zero_ep3_area_over_gamma3": {
+      "value": 2.0943951023931953,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless spectral area ratio I_{Zero-EP3} / gamma_3 = 2*pi/3 (exact 1/N law verified symbolically for N=1..6)",
+      "precision_digits": 16
+    },
+    "fullwave_poincare_mobius_peak_kirchhoff_contrast": {
+      "value": 0.954359228581474,
+      "uncertainty_or_tol": 1e-13,
+      "units": "dimensionless directional Kirchhoff contrast |e_p(+theta_0) - alpha_p(+theta_0)| invariant across 4L N=1, 9L FWHM-matched N=1, Zero-EP2, and Zero-EP3 (spread 1.84e-14)",
+      "precision_digits": 14
+    },
+    "fullwave_zero_ep2_puiseux_exponent": {
+      "value": 0.49999867193524516,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless Puiseux root-splitting exponent nu_2 = 1/2 (Pole-EP2 = 0.500000; non-EP control = 0.999993)",
+      "precision_digits": 5
+    },
+    "fullwave_zero_ep3_puiseux_exponent": {
+      "value": 0.33339285108772715,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless Puiseux root-splitting exponent nu_3 = 1/3 in 24-layer full-wave Voigt Zero-EP3 stack",
+      "precision_digits": 4
+    },
+    "kt1_zero_ep2_full3d_unpol_cooling_300K_gnd325K_W_m2": {
+      "value": -0.482540405844511,
+      "uncertainty_or_tol": 0.002,
+      "units": "W/m^2 (full 3D 4x4 Berreman 2*pi-sr unpolarized cooling flux at T_emit=300 K, T_gnd=325 K; Zero-EP3 3D = -0.549 W/m^2; sagittal TM = +0.110 W/m^2)",
+      "precision_digits": 3
+    },
+    "kt1_split_doublet_full3d_unpol_cooling_300K_gnd325K_W_m2": {
+      "value": 1.3884556990680073,
+      "uncertainty_or_tol": 0.002,
+      "units": "W/m^2 (full 3D 4x4 Berreman 2*pi-sr unpolarized cooling flux for 3D-opt non-EP Split-Doublet NR 12L; 3D-opt Single-Cav 4L = +0.847 W/m^2; sagittal-TM-opt Split-Doublet = +2.661 W/m^2 TM / +1.628 W/m^2 3D p-inc)",
+      "precision_digits": 4
+    },
+    "kt2_zero_ep2_window_selectivity_500K": {
+      "value": 0.6372708557739728,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless 3% window selectivity I_{in,+}/I_{stopband,+} at 500 K (vs 0.3288 FWHM-matched 9L Single-Cav and 0.5669 in-band Chebyshev)",
+      "precision_digits": 4
+    },
+    "kt2_zero_ep3_window_selectivity_500K": {
+      "value": 0.8999934823196585,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless 3% window selectivity I_{in,+}/I_{stopband,+} for Zero-EP3 at 500 K (semi-infinite above-bandgap TPV ultimate efficiency at wg=0.985*w0: Zero-EP2 = 0.8022, Zero-EP3 = 0.9211)",
+      "precision_digits": 4
+    },
+    "kt2_zero_ep2_stopband_rectification_500K": {
+      "value": 0.879198662962707,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless stopband thermal rectification ratio (I_+ - I_-)/(I_+ + I_-) at 500 K (Zero-EP3 = 0.9310; vs 0.1285 FWHM-matched Single-Cav and 0.8588 in-band Chebyshev)",
+      "precision_digits": 4
+    },
+    "kt3_zero_ep2_mc500_5nm_mean_eta_window": {
+      "value": 0.6296348601679974,
+      "uncertainty_or_tol": 0.011496110175068476,
+      "units": "dimensionless 500-trial Monte Carlo mean window selectivity under sigma_d = 5 nm at 500 K (mean R_tot = 0.8772; Zero-EP3 = 0.8790)",
+      "precision_digits": 4
+    },
+    "kt3_nInAs_doped_0p033me_required_B_Tesla": {
+      "value": 8.563677711477624,
+      "uncertainty_or_tol": 0.0001,
+      "units": "T (magnetic field for |wc| = 0.24*w0 in m*=0.033*m_e n-InAs; 5.97 T at 0.023*m_e; 10.38 T at 0.040*m_e)",
+      "precision_digits": 4
+    },
+    "kt3_zero_field_wsm_node_separation_2b_nm_inv": {
+      "value": 0.9088864543907424,
+      "uncertainty_or_tol": 0.0001,
+      "units": "nm^-1 (B = 0 T Weyl node momentum separation matching |Re eps_g(w0)| = 3.328; equals 0.0909 Angstrom^-1)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_tcmt_unitarity_partition_symbolic_residual": 0.0,
+      "th1_lossless_sum_rule_symbolic_residual": 0.0,
+      "th1_pole_ep2_special_points_symbolic_residual": 0.0,
+      "th2_cyclotomic_zero_epN_symbolic_residual_N1_to_N6": 0.0,
+      "prop2_poincare_mobius_invariance_symbolic_residual": 0.0,
+      "th3_dissipation_positivity_symbolic_residual": 0.0,
+      "kramers_kronig_55d_rel_residual_eps_d": 0.0,
+      "kramers_kronig_55d_rel_residual_eps_g": 4.672830116731263e-55,
+      "unclamped_ohmic_unitarity_TM_max_err": 3.1002977962657496e-14,
+      "unclamped_ohmic_unitarity_TE_max_err": 6.955568933320055e-14,
+      "rytov_kirchhoff_TM_adjoint_angle_max_err": 9.992007221626409e-16,
+      "rytov_kirchhoff_TM_adjoint_mag_max_err": 9.992007221626409e-16,
+      "rytov_kirchhoff_TE_reciprocity_max_err": 4.440892098500626e-16,
+      "kt1_vertical_cooler_kirchhoff_polarity_residual": 3.332148463653554e-27,
+      "berreman_4x4_skew_R_matrix_lorentz_reciprocity_max_err": 8.903189395973842e-16,
+      "berreman_4x4_skew_unpol_mirror_err": 0.0,
+      "second_law_isothermal_300K_TM_flux_W_m2": 1.504003014010265e-16,
+      "second_law_isothermal_300K_TE_flux_W_m2": 1.478649384428918e-17
+    },
+    "solver_cross_checks": {
+      "single_interface_fresnel_voigt_TM_abs_err": 2.7755575615628914e-17,
+      "single_interface_fresnel_voigt_TE_abs_err": 0.0,
+      "mpmath55_tmm_vs_smatrix_TM_max_diff": 6.313104625435682e-54,
+      "mpmath55_tmm_vs_smatrix_TE_max_diff": 5.1934796302917944e-55,
+      "float64_vs_mpmath55_max_diff": 2.3314683517128287e-15,
+      "berreman_4x4_mpmath55_expm_vs_smatrix_12L_diff": 1.943748543835509e-14,
+      "berreman_4x4_mpmath55_expm_vs_smatrix_24L_diff": 2.3584074455849097e-14,
+      "berreman_4x4_mpmath55_expm_vs_smatrix_skew_max_diff": 2.3584074455849097e-14,
+      "berreman_4x4_float64_expm_vs_smatrix_12L_diff": 4.847114060269884e-09,
+      "berreman_4x4_float64_expm_vs_smatrix_24L_diff": 5.755284411848047e-07,
+      "berreman_4x4_sagittal_limit_vs_2x2_diff": 0.0,
+      "kt1_sagittal_gl_quadrature_convergence": {
+        "primary_grid": "Nw=1280_GL, Nu=48_GL_on_(0,1)",
+        "fine_grid": "Nw=2080_GL, Nu=72_GL_on_(0,1)",
+        "per_arch_abs_diff_W_m2": {
+          "zero_ep3_24layer": 0.0006913589839866452,
+          "zero_ep2_12layer": 0.00014762626053677064,
+          "pole_ep2_12layer": 3.686089125842784e-05,
+          "broadband_split_doublet_nr_12layer": 5.511417672465768e-05
+        },
+        "max_abs_W_m2": 0.0006913589839866452,
+        "max_rel": 1.5052438282952382e-06
+      },
+      "kt1_full3d_gl_quadrature_convergence": {
+        "primary_grid": "Nw=960_GL, Ntheta=24_GL, Nphi=12_GL",
+        "fine_grid": "Nw=1440_GL, Ntheta=32_GL, Nphi=16_GL",
+        "per_arch_abs_diff_W_m2": {
+          "zero_ep3_24layer": 0.0006819597963907409,
+          "zero_ep2_12layer": 0.0008383363949052147,
+          "pole_ep2_12layer": 0.0005392831984868396,
+          "full3d_opt_split_doublet_nr_12layer": 0.0010987335452750102
+        },
+        "max_abs_W_m2": 0.0010987335452750102,
+        "max_rel": 2.3921897686630814e-06
+      },
+      "mpmath55_tcmt_lossy_parseval_quad_err": 1.279764236421125e-32,
+      "mpmath55_fano_bode_jensen_quad_max_err": 1.2110535561350664e-31,
+      "fullwave_poincare_mobius_N1_N2_N3_spread": 1.84297022087776e-14
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_broadband_cooling_sagittal_and_full3d_berreman",
+        "matched_components": "Identical Voigt active layer (d_MO = 0.55 um, vertical-cooler polarity wc_cooler = +0.24*w0, gamma = 0.035*w0), 250 nm Drude Au reflector, and identical 12-layer (2,3)-DBR topology for Zero-EP2, Pole-EP2, Split-Doublet NR, and Reciprocal Gires--Tournois (wc = 0), evaluated in both 2D sagittal (k_y = 0) and full 3D 4x4 Berreman (2*pi sr) hemispheres.",
+        "treatment_result": "At T_emit = 300 K, T_gnd = 325 K: Zero-EP2 yields sagittal TM +0.110 W/m^2 and full 3D unpolarized -0.483 W/m^2; Zero-EP3 yields sagittal TM -0.130 W/m^2 and full 3D unpolarized -0.549 W/m^2; Pole-EP2 yields sagittal TM +2.019 W/m^2 and full 3D unpolarized +0.616 W/m^2.",
+        "control_result": "Matched non-EP Split-Doublet NR (12L) yields sagittal TM +2.661 W/m^2 (+1.628 W/m^2 3D p-inc; 3D-opt 12L Split-Doublet unpolarized +1.388 W/m^2); 3D-opt Single-Cavity NR (4L) yields full 3D unpolarized +0.847 W/m^2.",
+        "conclusion": "Confirms the 1/N sum-rule broadband cooling no-go (preserving CLM-WS02-RET-01) in both 2D sagittal and full 3D 2*pi-steradian skew-ray electrodynamics."
+      },
+      {
+        "control_id": "MC2_fwhm_matched_and_inband_chebyshev_narrowband_controls",
+        "matched_components": "Identical (w0, theta0 = 52 deg), d_MO = 0.55 um, d_Au = 0.25 um, T_emit = 500 K (< Co2MnGa T_C = 694 K), identical Poincare-disk peak contrast Delta_e = 0.954359, AND matched FWHM = 3.94% between Zero-EP2 (12L) and FWHM-matched High-Q 1-Cavity NR (9L), plus In-Passband Chebyshev Split-Doublet NR (12L, zeros at w0*(1 +- 0.009) inside the +-1.5% passband).",
+        "treatment_result": "Zero-EP2 achieves eta_win = 0.6373, semi-infinite TPV eta_TPV(0.985*w0) = 0.8022, R_in = 0.9270, and R_tot = 0.8792; Zero-EP3 achieves eta_win = 0.9000, eta_TPV(0.985*w0) = 0.9211, and R_tot = 0.9310.",
+        "control_result": "FWHM-matched High-Q 1-Cavity NR (9L, FWHM = 3.94%) gives only eta_win = 0.3288, eta_TPV(0.985*w0) = 0.5458, and R_tot = 0.1285; In-Passband Chebyshev (s=0.9%) gives eta_win = 0.5669, eta_TPV(0.985*w0) = 0.7621, R_in = 0.9023, and R_tot = 0.8588.",
+        "conclusion": "Even against an exact FWHM-matched N=1 Lorentzian and an in-passband Chebyshev split-doublet, Zero-EP2 and Zero-EP3 win simultaneously on window selectivity, semi-infinite above-bandgap TPV ultimate efficiency, and directional rectification."
+      },
+      {
+        "control_id": "MC3_puiseux_root_splitting_ep_vs_simple_root_control",
+        "matched_components": "Identical log-spaced Cavity-1 thickness perturbations delta_dc1 in [1e-6, 4.64e-5] um applied to Zero-EP2 (12L), Pole-EP2 (12L), Zero-EP3 (24L), and non-EP Chebyshev Split-Doublet NR (12L).",
+        "treatment_result": "Fractional Puiseux branch-point exponents: Zero-EP2 nu = 0.499999 (target 1/2), Pole-EP2 nu = 0.500000 (target 1/2), and Zero-EP3 nu = 0.333393 (target 1/3).",
+        "control_result": "Non-EP Chebyshev simple scattering zero shifts analytically with linear exponent nu = 0.999993 (target 1.000000).",
+        "conclusion": "Confirms genuine Jordan/Butterworth complex branch-point coalescence of order 2 and 3 in full-wave Maxwell electrodynamics, while KT3 proves observable intensity degrades smoothly as O(sigma_d^2)."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Vertical-Wall Broadband 8--13 um Radiative Cooling No-Go in 2D Sagittal & Full 3D 4x4 Berreman 2*pi-Steradian Space): Under vertical-cooler polarity wc_cooler = +0.24*w0, test whether Zero-EP2, Pole-EP2, or Zero-EP3 can beat non-EP Split-Doublet NR or Single-Cavity NR across 2D sagittal TM/TE, full 3D skew-ray (theta, phi) hemispheres, damping, or gyrotropy.",
+        "passed": true,
+        "metric": 0.7588347887414564,
+        "notes": "NO-GO THEOREM CONFIRMED IN BOTH 2D SAGITTAL AND FULL 3D 2*PI-SR HEMISPHERES (preserving CLM-WS02-RET-01; Kirchhoff polarity identity verified un-clamped to 3.33e-27): At T_emit = 300 K, T_gnd = 325 K, non-EP Split-Doublet NR (sagittal TM +2.661 W/m^2; 3D p-inc +1.628 W/m^2; 3D-opt 12L Split-Doublet 2*pi-sr unpolarized +1.388 W/m^2) and Single-Cavity NR (sagittal TM +2.776 W/m^2; 3D-opt 4L unpolarized +0.847 W/m^2) strictly dominate Pole-EP2 (sagittal TM +2.019; 3D p-inc +1.301; full 3D unpolarized +0.616 W/m^2), Zero-EP2 (sagittal TM +0.110; full 3D unpolarized -0.483 W/m^2 net heating), and Zero-EP3 (sagittal TM -0.130; full 3D unpolarized -0.549 W/m^2 net heating), holding across all 5 carrier dampings and 5 gyrotropies."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Narrowband Mid-IR Angular Rectifier & Semi-Infinite Above-Bandgap TPV Benchmark at 500 K): Test Zero-EP2 and Zero-EP3 against BOTH an exact FWHM-matched High-Q 1-Cavity NR (9L) AND an In-Passband Chebyshev Split-Doublet NR (s = 0.9%) on separated window selectivity eta_win, semi-infinite above-bandgap eta_TPV,ult(wg), TM vs. unpolarized metrics, and unfiltered 4--30 um.",
+        "passed": true,
+        "metric": 13.257327337782272,
+        "notes": "NARROWBAND OPTIMALITY VERIFIED AGAINST BANDWIDTH-MATCHED & IN-BAND CHEBYSHEV CONTROLS AT 500 K: Inside the Ge/BaF2 stopband [0.82*w0, 1.18*w0] at T_emit = 500 K (< Co2MnGa T_C = 694 K), Zero-EP2 (eta_win = 0.6373, semi-inf eta_TPV(0.985*w0) = 0.8022, eta_TPV(0.970*w0) = 0.9251, R_in = 0.9270, R_tot = 0.8792) and Zero-EP3 (eta_win = 0.9000, semi-inf eta_TPV(0.985*w0) = 0.9211, R_tot = 0.9310) defeat BOTH the FWHM-matched High-Q 1-Cavity NR (FWHM = 3.94%, eta_win = 0.3288, eta_TPV(0.985*w0) = 0.5458, R_tot = 0.1285) and In-Passband Chebyshev s=0.9% (eta_win = 0.5669, eta_TPV(0.985*w0) = 0.7621, R_in = 0.9023, R_tot = 0.8588, which trades +3.8% raw in-window radiance 10.518 vs 10.131 W m^-2 sr^-1 for central dip e_+(w0) = 0.9685). Unfiltered 4--30 um eta_win drops to 0.3483 (Zero-EP2) and 0.4347 (Zero-EP3), requiring a cold-side filter."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (500-Realization Layer-Thickness Monte Carlo, Angular Cone, Elevated-T Phonon Damping & Material B-Field / Weyl Curie Audit): Test fabrication sensitivity under sigma_d = 1--20 nm, angular cones up to 15 deg, elevated-T damping gamma/w0 = 0.06--0.08, and B-field / T_C limits.",
+        "passed": true,
+        "metric": 0.6296348601679974,
+        "notes": "SURVIVES FABRICATION & ELEVATED-DAMPING CHECKS WITH EXPLICIT CONE & MATERIAL BOUNDS: (1) Across 500 trials per sigma_d at 500 K, observable loss 1 - <e_+(w0)> scales smoothly as sigma_d^1.958 (~ O(sigma_d^2) Vieta regularity), preserving Zero-EP2 mean eta_win = 0.6296 (5th pct = 0.6069, mean R_tot = 0.8772) and Zero-EP3 mean eta_win = 0.8790 at sigma_d = 5 nm. (2) At half-cone Delta_theta = 5 deg, Zero-EP2 retains <eta_win> = 0.5883 and <R_tot> = 0.8668. (3) Under elevated-T carrier damping gamma/w0 = 0.060 and 0.080, re-matched Zero-EP2 maintains e_+(w0) = 1.0000 with eta_TPV(0.985*w0) = 0.6580 and 0.6018 (R_tot = 0.7281 and 0.5488). (4) |wc| = 0.24*w0 requires superconducting B = 5.97--10.38 T in n-InAs (compact B = 1.5 T and 3.0 T give exact Zero-EP2 with Delta_e = 0.3299 and 0.6783), whereas B = 0 T operation is matched by magnetic Weyl semimetals at 2b = 0.909 nm^-1."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Macroscopic causal linear fluctuational electrodynamics (Rytov--Kirchhoff local thermal equilibrium within each isothermal emitter slab, specular planar multilayers, far-field radiative heat transfer gap d >> lambda_thermal ~ 10 um) and single-resonance N-cavity passive Temporal Coupled-Mode Theory / Fano--Bode impedance-matching networks.",
+      "caveats": [
+        "Single-Resonance TCMT vs. Multi-Harmonic Full-Wave DBR Spectra (Theorems 1--2 & KT1): Theorems 1--2 bound the integrated area of an isolated N-mode coupled resonance across (-oo, +oo), whereas physical dielectric Bragg stacks exhibit periodic higher-order Fabry--Perot transmission bands outside the first-order stopband [0.82*w0, 1.18*w0] and frequency-dependent Magneto-Drude dispersion. KT1 verifies full-wave Maxwell electrodynamics directly across 4--30 um in both 2D sagittal and 3D 4x4 Berreman 2*pi-steradian space. Non-LTI Floquet modulation, luminescent photon chemical potential mu != 0, or near-field evanescent transfer (d < lambda_0) lie outside passive LTI Fano--Bode bounds.",
+        "Cold-Side Out-of-Stopband Filtering, Polarization & Cryogenic Receiver Cooling in TPV (KT2): Within [0.82*w0, 1.18*w0] at 500 K, Zero-EP2 and Zero-EP3 achieve TM window selectivity eta_win = 63.73% and 90.00% (semi-infinite above-bandgap TPV ultimate efficiency 80.22% and 92.11% at wg = 0.985*w0). Across unfiltered 4--30 um, higher-order DBR bands reduce eta_win to 34.83%--43.47%, requiring a cold-side dielectric short/long-pass blocker (and a wire-grid TM polarizer if recycling reciprocal TE emission). Mid-IR photovoltaic cells at hbar*wg = 0.123 eV require cryogenic (~77 K) cooling to suppress Auger recombination, whereas passive thermal rectification requires no PV junction.",
+        "Collimated Angular Cone vs. Hemispherical Dispersion (KT3): Planar DBR cavity resonances shift with in-plane wavevector q_x = sin theta, requiring collimated angular exchange (half-cone Delta_theta <= 5--8 deg around theta_0 = 52 deg) for narrowband rectification.",
+        "Magneto-Optic Field Strength, Semiconductor Intrinsic Limits & Weyl Curie Ceilings (KT3): Reaching |wc| = 0.24*w0 at lambda_0 = 9.905 um in n-InAs requires superconducting B = 5.97--10.38 T (compact B = 1.5--3.0 T yields exact Zero-EP2 with Delta_e = 0.330--0.678; narrow-gap n-InSb with E_g ~ 0.17 eV is restricted strictly to <= 300 K ambient/cryogenic operation due to thermal intrinsic carrier flooding above room temperature). Bias-free B = 0 T operation at |Re eps_g| = 3.33 is matched by magnetic Weyl semimetals at 2b = 0.909 nm^-1, bounded by ferromagnetic Curie temperatures: Co3Sn2S2 (T_C ~ 175 K, cryogenic), Co2MnGa (T_C ~ 694 K, supporting the primary 500 K emitter benchmark), and higher-T_C Heuslers such as Co2MnSi (T_C ~ 985 K) required if operating at T_emit >= 700 K. Note also that bulk ferromagnetic Heusler WSMs (Co2MnGa, Co2MnSi) differ from doped III-V plasmonics in their diagonal metallic permittivity Re eps_d(w0) and interband optical conductivity (hbar*w > 2*|E_F|), requiring DBR impedance re-matching to the full (eps_d, eps_g) tensor of the chosen Weyl film."
+      ]
+    }
+  }
+}

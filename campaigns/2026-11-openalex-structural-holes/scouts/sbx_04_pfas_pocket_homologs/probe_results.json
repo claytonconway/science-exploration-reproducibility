@@ -1,0 +1,3072 @@
+{
+  "lane_id": "WS-04",
+  "session_status": "KILLED",
+  "elapsed_seconds": 38.387,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "biopython_version": "1.88",
+    "rdkit_version": "2026.09.2",
+    "scipy_version": "1.18.1",
+    "numpy_version": "2.5.5"
+  },
+  "baseline_recovery": {
+    "reference": "Chan et al., J. Am. Chem. Soc. 133, 7461--7468 (2011) [PDB: 3R3U WT apo 1.60 A & PDB: 3R3Z glycolate 1.50 A]; Mehrabi et al., Science 365, 1167--1170 (2019); Verschueren et al. [PDB: 1B6G DhlA 1.15 A] & PDB: 4E46 (DhaA 1.26 A)",
+    "target_metric": 2.78,
+    "computed_metric": 2.7761,
+    "abs_or_rel_error": 0.0039,
+    "passed": true,
+    "crystallographic_invariants_A": {
+      "3R3U_d_Asp110OD2_His280NE2": 2.7761,
+      "3R3U_d_His280ND1_Asp134OD1": 2.6237,
+      "3R3U_oxyanion_Phe40N_Asp110OD1": 2.8054,
+      "3R3U_oxyanion_Arg111N_Asp110OD1": 2.8228,
+      "3R3Z_cradle_His155NE2_O2": 2.9492,
+      "3R3Z_cradle_Trp156NE1_O2": 2.9102,
+      "3R3Z_cradle_Tyr219OH_O2": 3.0561,
+      "1B6G_DhlA_2donor_Trp125_Trp175_CL": [
+        3.2821,
+        3.2496
+      ],
+      "4E46_DhaA_2donor_Trp107_Asn41_CL": [
+        3.3169,
+        3.3398
+      ],
+      "AF_Q6NAM1_vs_3R3U_global_CA_rmsd": 0.9529,
+      "AF_Q6NAM1_vs_3R3U_triad_6atom_rmsd": 0.1112,
+      "3R3U_wt_pocket_volume_A3": 32.2,
+      "3R3U_C2_positive_control_clashes": 0,
+      "3R3U_C2_positive_control_cradle_donors": 3
+    }
+  },
+  "invariants": {
+    "max_kabsch_rotation_orthogonality_deficit": 1.9895185981002205e-15,
+    "max_kabsch_proper_det_deficit": 1.3322676295501878e-15,
+    "max_biopython_vs_scipy_kabsch_rmsd_diff_A": 3.564160794770767e-15,
+    "invalid_valence_conformers": 0,
+    "formal_charge_mismatch_count": 0,
+    "min_conformer_ensemble_size": 38,
+    "esterase_negative_control_3HI4_halide_donors": 0,
+    "esterase_negative_control_3HI4_coo_clamps": 0
+  },
+  "solver_cross_check": {
+    "method_a": "BioPython SVDSuperimposer Kabsch alignment + Method A discrete 32-conformer ETKDGv3/MMFF94s enantiotopic-F azimuthal cone placement",
+    "method_b": "Independent closed-form SciPy SVD Kabsch solver + Method B continuous 6-DOF and C-C torsional SciPy L-BFGS-B relaxation with exact in-loop MMFF94s strain",
+    "max_discrepancy": 3.564160794770767e-15,
+    "lt30_twilight_survivor_count_method_a": 0,
+    "lt30_twilight_survivor_count_method_b": 0,
+    "af2_vs_crystal_3R3U_6atom_triad_rmsd_A": 0.1112,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "(1) Search recall control: Foldseek 3D alignment vs RCSB/MMseqs2 sequence-similarity search on unique twilight-zone (< 25% seq id, Prob >= 0.99) PDB scaffolds; (2) Enzymatic negative control: canonical Ser-His-Asp esterase PDB: 3HI4 (0 halide donors) and 2-donor haloalkane dehalogenases PDB: 1B6G/4E46 vs 3-donor PDB: 3R3U.",
+    "candidate_signal": 575.0,
+    "control_signal": 31.0,
+    "contrast_ratio": 18.5484,
+    "mmseqs2_top300_twilight_lt30_hits": 0,
+    "wt_3R3U_halide_donors_vs_esterase_3HI4": [
+      3,
+      0
+    ]
+  },
+  "kill_test": {
+    "attack_description": "Adversarial 3D Cap-Occlusion vs Fluoride-Cradle Trade-Off Test across 4,525 Foldseek alignments (pdb100, afdb-swissprot, cath50, afdb50, mgnify_esm30) and 32 atomic 3D structures using reactive SN2 placement (d_attack in [2.8, 3.5] A, angle_SN2 in [150, 180] deg) of pH 7.4 PFHxA (C6F11O2-), 6:2 FTCA (C6F13CH2COO-), and PFOA (C8F15O2-).",
+    "threshold_for_survival": ">= 1 uncharacterized twilight-zone (< 30% seq id, 0 prior PFAS papers) Foldseek hit simultaneously conserving Asp-Acid-His triad + 3-donor halide cradle + cationic -COO- anchor AND accommodating PFHxA and 6:2 FTCA with 0 heavy-atom clashes (d < 2.5 A).",
+    "observed_value": 0,
+    "survived": false,
+    "diagnosis": "KILLED by an evolutionary steric-electrostatic trade-off across all 4,525 Foldseek alignments and 32 3D structures (0/4,525 twilight-zone < 30% seq-id survivors): (1) Closed-cap reference PDB: 3R3U (32.2 A^3 pocket) cleanly binds C2 positive control (0 clashes, 3 halide donors His155/Trp156/Tyr219, 2 Arg clamps), but inflicts 6, 11, and 11 heavy-atom clashes (< 2.5 A; up to 15 clashes and 6 backbone/CB clashes in AF:Q6NAM1) on PFHxA, 6:2 FTCA, and PFOA. (2) Foldseek uncovers only 3 hits at < 30% seq id across all 5 databases that conserve the full Asp-Asp-His + His-Trp-Tyr + Arg-Arg fluoride-cleaving motif (fungal AF:A0A1V8V2V6 at 25.9% seq id, AF:A0A1Y2E827 at 25.7% seq id, and metagenomic MGYP000106023060 at 29.0%); in 3D, both AFDB structures retain closed helical caps (77.9--115.9 A^3) causing 4--15 heavy-atom clashes and 9.78--11.70 kcal/mol strain on PFHxA, 6:2 FTCA, and PFOA. (3) Conversely, all wide-tunnel (< 25% seq id) twilight-zone homologs that relieve C6--C8 steric clashes (123.5--582.4 A^3; 0 clashes on PFHxA in epoxide hydrolases PDB: 5NG7 23.2%, PDB: 4HAI 18.5%, and AF:A0A0D6JWA3 22.4%, haloalkane dehalogenase LinB PDB: 4H77 21.4%, and esterase PDB: 4UHD 20.4%) lose the 3rd halide-cradle donor (dropping to <= 2 Tyr-Tyr epoxide phenols or 0--1 donors at the fluoride locus) AND lose the cationic Arg111-Arg114 carboxylate clamp (coo+ = 0, replaced by hydrophobic Trp at pos 111), consistent with PFOA binding human sEH (PDB: 4HAI) as a non-hydrolyzed inhibitor rather than a substrate. Even just above 30% seq id, Streptomyces Alp1U (PDB: 6KXR, 31.1%, 433.2 A^3, 3-donor Trp186-Trp187-Tyr247, 0 PFHxA/6:2 FTCA/PFOA clashes) lacks the cationic carboxylate clamp (Ile138/Met141, coo+ = 0), Pseudomonas PA0817 (PDB: 4B9A, 44.1%) lacks the catalytic triad acid (Thr131), and Nostoc ALR0039 (PDB: 3QYJ, 46.7%) is a high-identity BLAST/MMseqs2 ortholog rather than a twilight-zone hit."
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "Tournament OpenAlex baseline (2020--2026): C3_Foldseek_x_PFAS = 0, C3b_AlphaFold_x_Defluorinase = 0, C3c_Defluorinase_x_PFAS = 9",
+      "EuropePMC OA: Foldseek AND (PFAS OR defluorin* OR perfluoro*) -> 1 hit (Khan & Khan 2025 general AI review; 0 Foldseek PFAS pocket screens)",
+      "EuropePMC OA: AlphaFold AND (defluorinase OR defluorination) AND (PFAS OR perfluoro*) -> 8 hits (sequence-only screening on C2 or reductive dehalogenases)",
+      "EuropePMC OA: (A0A1V8V2V6 OR A0A1Y2E827 OR A0A168AZU0 OR A0A4R5GZ07 OR A0A7Y1CKH8 OR A0A918AE06) -> 0 hits (uncharacterized)",
+      "arXiv API: all:Foldseek AND (all:PFAS OR all:perfluoro OR all:defluorination OR all:dehalogenase) -> 0 hits"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Chan, Yakunin, Edwards & Pai (2011), J. Am. Chem. Soc. 133, 7461--7468",
+        "url": "https://doi.org/10.1021/ja200277d",
+        "scope": "Crystallographic structure and His155-Trp156-Tyr219 halide cradle mechanism of RPA1163 (PDB: 3R3U, 3R3Z); small C2 haloacetates only."
+      },
+      {
+        "citation": "Mehrabi et al. (2019), Science 365, 1167--1170",
+        "url": "https://doi.org/10.1126/science.aaw9904",
+        "scope": "Time-resolved serial synchrotron crystallography of RPA1163 turnover and cap allostery; C2 substrate only."
+      },
+      {
+        "citation": "Madushanka, Jayathilake, Premathilaka, Fernando & Kraka (2026), J. Phys. Chem. B 130, 7349--7363",
+        "url": "https://doi.org/10.1021/acs.jpcb.6c02887",
+        "scope": "Sequence-based mining of 184 bacterial RPA1163 homologs -> 12 AF2 + MD/QM-MM models evaluated strictly on C2 substrate; no Foldseek <30% twilight search and no C6--C8 PFAS steric cap test."
+      },
+      {
+        "citation": "Wang et al. (2026), Nat. Commun. 17, s41467-026-72741-w",
+        "url": "https://doi.org/10.1038/s41467-026-72741-w",
+        "scope": "Gate-based synergetic chain design on halocarboxylate dehalogenases; confirms cap-gate steric bottleneck on short substrates without Foldseek proteome-wide pocket benchmarking."
+      }
+    ],
+    "exact_unreported_delta": "First proteome-wide Foldseek 3D structural benchmark (4,525 alignments across PDB100, AFDB-SwissProt, CATH50, AFDB50, and MGnify-ESM30) coupled to reactive-SN2 conformer-ensemble steric/strain testing on C6--C8 fluorosurfactants (PFHxA, 6:2 FTCA, PFOA): establishes an exact structural-evolutionary no-go trade-off in the <30% sequence twilight zone where conserving the buried 5-residue Asp-Asp-His + His-Trp-Tyr + Arg-Arg fluoride-extracting cage (preserved down to 25.7--25.9% seq id in uncharacterized eukaryotic fungi A0A1Y2E827 and A0A1V8V2V6) strictly co-evolves with a closed cap (<116 A^3) that sterically excludes C6--C8 perfluoroalkyl chains, whereas wide-tunnel twilight-zone scaffolds (epoxide and haloalkane hydrolases) universally sacrifice the 3rd halide donor and cationic carboxylate clamp."
+  },
+  "foldseek_universe_summary": {
+    "total_foldseek_alignments_scanned": 4525,
+    "per_database": {
+      "afdb-swissprot": {
+        "raw_alignments": 972,
+        "high_conf_qcov75_prob99": 917,
+        "twilight_lt25_count": 913,
+        "twilight_lt30_count": 914,
+        "twilight_lt25_asp_his_conserved": 87,
+        "lt30_full_hwy_cradle_plus_rr_clamp": 0,
+        "ge30_full_hwy_cradle_plus_rr_clamp": 3
+      },
+      "cath50": {
+        "raw_alignments": 653,
+        "high_conf_qcov75_prob99": 507,
+        "twilight_lt25_count": 502,
+        "twilight_lt30_count": 503,
+        "twilight_lt25_asp_his_conserved": 44,
+        "lt30_full_hwy_cradle_plus_rr_clamp": 0,
+        "ge30_full_hwy_cradle_plus_rr_clamp": 2
+      },
+      "pdb100": {
+        "raw_alignments": 900,
+        "high_conf_qcov75_prob99": 774,
+        "twilight_lt25_count": 719,
+        "twilight_lt30_count": 730,
+        "twilight_lt25_asp_his_conserved": 132,
+        "lt30_full_hwy_cradle_plus_rr_clamp": 0,
+        "ge30_full_hwy_cradle_plus_rr_clamp": 15
+      },
+      "afdb50": {
+        "raw_alignments": 1000,
+        "high_conf_qcov75_prob99": 930,
+        "twilight_lt25_count": 856,
+        "twilight_lt30_count": 901,
+        "twilight_lt25_asp_his_conserved": 219,
+        "lt30_full_hwy_cradle_plus_rr_clamp": 2,
+        "ge30_full_hwy_cradle_plus_rr_clamp": 13
+      },
+      "mgnify_esm30": {
+        "raw_alignments": 1000,
+        "high_conf_qcov75_prob99": 926,
+        "twilight_lt25_count": 880,
+        "twilight_lt30_count": 907,
+        "twilight_lt25_asp_his_conserved": 126,
+        "lt30_full_hwy_cradle_plus_rr_clamp": 1,
+        "ge30_full_hwy_cradle_plus_rr_clamp": 11
+      }
+    },
+    "twilight_lt25_total_high_conf": 3870,
+    "twilight_lt25_asp_his_conserved": 608,
+    "lt30_full_3donor_cradle_plus_arg_clamp_count": 3,
+    "lt30_full_motif_hits": [
+      {
+        "db": "afdb50",
+        "target": "AF-A0A1Y2E827-F1-model_v6 Alpha/Beta hydrolase protein",
+        "seq_identity_pct": 25.7,
+        "triad_110_134_280": "DDH",
+        "clamp_111_114": "RR",
+        "cradle_155_156_185_219": "HW-Y"
+      },
+      {
+        "db": "afdb50",
+        "target": "AF-A0A1V8V2V6-F1-model_v6 AB hydrolase-1 domain-containing protei",
+        "seq_identity_pct": 25.9,
+        "triad_110_134_280": "DDH",
+        "clamp_111_114": "RR",
+        "cradle_155_156_185_219": "HWGY"
+      },
+      {
+        "db": "mgnify_esm30",
+        "target": "MGYP000106023060.pdb.gz",
+        "seq_identity_pct": 29.0,
+        "triad_110_134_280": "DDH",
+        "clamp_111_114": "RR",
+        "cradle_155_156_185_219": "HWRY"
+      }
+    ],
+    "mmseqs2_uniref_control": {
+      "total_a3m_hits_parsed": 3826,
+      "top_ranked_hits_evaluated": 300,
+      "min_seq_identity_pct_in_top300": 35.7,
+      "max_seq_identity_pct_in_top300": 72.8,
+      "twilight_lt25_hits_in_top300": 0,
+      "twilight_lt30_hits_in_top300": 0
+    },
+    "rcsb_pdb_sequence_control": {
+      "evalue_cutoff": 10.0,
+      "total_polymer_entities_returned": 530,
+      "top200_unique_pdbs": 197,
+      "foldseek_pdb100_unique_twilight_lt25_pdbs": 575,
+      "twilight_lt25_pdbs_detected_by_sequence_search": 31,
+      "foldseek_vs_sequence_twilight_pdb_recall_ratio": 18.5484
+    }
+  },
+  "benchmark_3d_table": [
+    {
+      "id": "PDB:3R3U",
+      "category": "ref_closed_3donor",
+      "seq_identity_pct": 100.0,
+      "tm_score": 1.0,
+      "global_ca_rmsd_A": 0.0,
+      "local_6atom_rmsd_A": 0.0,
+      "triad": "ASP110-ASP134-HIS280",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS155",
+        "TRP156",
+        "TYR219"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG111",
+        "ARG114"
+      ],
+      "pocket_volume_A3": 32.2,
+      "channel_reach_A": 3.3,
+      "pocket_plddt_or_bfactor": 15.9,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.808,
+        "sn2_angle_deg": 150.1,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.226,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.801,
+        "sn2_angle_deg": 161.1,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.15,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 8.39
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.574,
+        "sn2_angle_deg": 164.0,
+        "clash_heavy_2p5": 7,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.41,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.81,
+        "sn2_angle_deg": 147.4,
+        "clash_heavy_2p5": 11,
+        "clash_heavy_2p4": 7,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.226,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 9.83
+      },
+      "PFOA": {
+        "d_attack_A": 2.779,
+        "sn2_angle_deg": 148.7,
+        "clash_heavy_2p5": 11,
+        "clash_heavy_2p4": 8,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 2.46,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 10.43
+      }
+    },
+    {
+      "id": "AF:Q6NAM1",
+      "category": "ref_closed_3donor",
+      "seq_identity_pct": 100.0,
+      "tm_score": 0.985,
+      "global_ca_rmsd_A": 0.953,
+      "local_6atom_rmsd_A": 0.111,
+      "triad": "ASP110-ASP134-HIS280",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS155",
+        "TRP156",
+        "TYR219"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG111",
+        "ARG114"
+      ],
+      "pocket_volume_A3": 16.5,
+      "channel_reach_A": 3.0,
+      "pocket_plddt_or_bfactor": 98.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.73,
+        "sn2_angle_deg": 147.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.296,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.707,
+        "sn2_angle_deg": 156.6,
+        "clash_heavy_2p5": 8,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.101,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.07
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.217,
+        "sn2_angle_deg": 174.9,
+        "clash_heavy_2p5": 7,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.527,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS155",
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.773,
+        "sn2_angle_deg": 160.9,
+        "clash_heavy_2p5": 11,
+        "clash_heavy_2p4": 8,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.269,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.58
+      },
+      "PFOA": {
+        "d_attack_A": 2.754,
+        "sn2_angle_deg": 176.3,
+        "clash_heavy_2p5": 15,
+        "clash_heavy_2p4": 14,
+        "clash_bb_cb_2p5": 6,
+        "min_bb_dist_A": 1.84,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP156",
+          "TYR219"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.47
+      }
+    },
+    {
+      "id": "PDB:3QYJ",
+      "category": "ortholog_ge30",
+      "seq_identity_pct": 46.7,
+      "tm_score": 0.915,
+      "global_ca_rmsd_A": 1.296,
+      "local_6atom_rmsd_A": 0.116,
+      "triad": "ASP104-ASP128-HIS270",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS149",
+        "TRP150",
+        "TYR211"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG105",
+        "ARG108"
+      ],
+      "pocket_volume_A3": 135.1,
+      "channel_reach_A": 10.44,
+      "pocket_plddt_or_bfactor": 17.0,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.8,
+        "sn2_angle_deg": 162.1,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.969,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TRP150",
+          "TYR211"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.799,
+        "sn2_angle_deg": 173.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.389,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TRP150",
+          "TYR211"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 6.37
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.498,
+        "sn2_angle_deg": 170.6,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.413,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TRP150",
+          "TYR211"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.983,
+        "sn2_angle_deg": 151.0,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.387,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TYR211"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 9.98
+      },
+      "PFOA": {
+        "d_attack_A": 2.862,
+        "sn2_angle_deg": 170.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.639,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TRP150",
+          "TYR211"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 9.3
+      }
+    },
+    {
+      "id": "PDB:4B9A",
+      "category": "ortholog_ge30_pseudo",
+      "seq_identity_pct": 44.1,
+      "tm_score": 0.888,
+      "global_ca_rmsd_A": 2.697,
+      "local_6atom_rmsd_A": 0.37,
+      "triad": "ASP107-THR131-HIS274",
+      "asp_his_triad_intact": false,
+      "static_cradle_donors": [
+        "ARG108",
+        "HIS152",
+        "TRP153",
+        "TYR214"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG108",
+        "ARG111"
+      ],
+      "pocket_volume_A3": 488.8,
+      "channel_reach_A": 11.93,
+      "pocket_plddt_or_bfactor": 9.8,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.835,
+        "sn2_angle_deg": 151.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.74,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS152",
+          "TRP153",
+          "TYR214"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.977,
+        "sn2_angle_deg": 172.5,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.856,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "ARG108",
+          "TRP153",
+          "TYR214"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 3.91
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.849,
+        "sn2_angle_deg": 161.9,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 4,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.513,
+        "halide_cradle_donors": 4,
+        "halide_cradle_residues": [
+          "ARG108",
+          "HIS152",
+          "TRP153",
+          "TYR214"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 6.33
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 3.406,
+        "sn2_angle_deg": 152.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.927,
+        "halide_cradle_donors": 4,
+        "halide_cradle_residues": [
+          "ARG108",
+          "HIS152",
+          "TRP153",
+          "TYR214"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 0.0
+      },
+      "PFOA": {
+        "d_attack_A": 3.216,
+        "sn2_angle_deg": 165.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.109,
+        "halide_cradle_donors": 4,
+        "halide_cradle_residues": [
+          "ARG108",
+          "HIS152",
+          "TRP153",
+          "TYR214"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 4.77
+      }
+    },
+    {
+      "id": "PDB:1Y37",
+      "category": "ortholog_ge30_apo_open",
+      "seq_identity_pct": 42.8,
+      "tm_score": 0.922,
+      "global_ca_rmsd_A": 1.496,
+      "local_6atom_rmsd_A": 0.102,
+      "triad": "ASP104-ASP128-HIS271",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS149",
+        "TRP150",
+        "TYR212"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG105",
+        "ARG108"
+      ],
+      "pocket_volume_A3": 271.3,
+      "channel_reach_A": 11.7,
+      "pocket_plddt_or_bfactor": 9.3,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.756,
+        "sn2_angle_deg": 147.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.087,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.752,
+        "sn2_angle_deg": 166.8,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.268,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "ARG105",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 7.25
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.702,
+        "sn2_angle_deg": 163.0,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.615,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.796,
+        "sn2_angle_deg": 158.3,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.865,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 4.17
+      },
+      "PFOA": {
+        "d_attack_A": 2.749,
+        "sn2_angle_deg": 171.8,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.647,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "ARG105",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 7.36
+      }
+    },
+    {
+      "id": "AF:Q1JU72",
+      "category": "ortholog_ge30_closed",
+      "seq_identity_pct": 41.7,
+      "tm_score": 0.917,
+      "global_ca_rmsd_A": 1.342,
+      "local_6atom_rmsd_A": 0.16,
+      "triad": "ASP104-ASP128-HIS271",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "ARG105",
+        "HIS149",
+        "TRP150",
+        "TYR212"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG105",
+        "ARG108"
+      ],
+      "pocket_volume_A3": 8.9,
+      "channel_reach_A": 4.81,
+      "pocket_plddt_or_bfactor": 98.5,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.736,
+        "sn2_angle_deg": 146.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.934,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.738,
+        "sn2_angle_deg": 173.6,
+        "clash_heavy_2p5": 10,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 5,
+        "min_bb_dist_A": 1.862,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 8.37
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.272,
+        "sn2_angle_deg": 172.2,
+        "clash_heavy_2p5": 11,
+        "clash_heavy_2p4": 11,
+        "clash_bb_cb_2p5": 3,
+        "min_bb_dist_A": 1.888,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS149",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.638,
+        "sn2_angle_deg": 160.8,
+        "clash_heavy_2p5": 14,
+        "clash_heavy_2p4": 9,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 1.974,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 5.47
+      },
+      "PFOA": {
+        "d_attack_A": 2.447,
+        "sn2_angle_deg": 170.2,
+        "clash_heavy_2p5": 16,
+        "clash_heavy_2p4": 12,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 2.088,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "ARG105",
+          "HIS149",
+          "TYR212"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.48
+      }
+    },
+    {
+      "id": "PDB:8SDC",
+      "category": "ortholog_ge30_closed",
+      "seq_identity_pct": 42.4,
+      "tm_score": 0.911,
+      "global_ca_rmsd_A": 1.312,
+      "local_6atom_rmsd_A": 0.084,
+      "triad": "ASP107-ASP131-HIS274",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS152",
+        "TRP153",
+        "TYR215"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG108",
+        "ARG111"
+      ],
+      "pocket_volume_A3": 80.9,
+      "channel_reach_A": 11.57,
+      "pocket_plddt_or_bfactor": 10.8,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.864,
+        "sn2_angle_deg": 163.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.801,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS152",
+          "TRP153",
+          "TYR215"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.316,
+        "sn2_angle_deg": 154.7,
+        "clash_heavy_2p5": 7,
+        "clash_heavy_2p4": 4,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 2.356,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS152",
+          "TYR215"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 9.99
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.584,
+        "sn2_angle_deg": 168.6,
+        "clash_heavy_2p5": 8,
+        "clash_heavy_2p4": 7,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.06,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS152",
+          "TRP153",
+          "TYR215"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 2.01
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 3.174,
+        "sn2_angle_deg": 144.6,
+        "clash_heavy_2p5": 9,
+        "clash_heavy_2p4": 8,
+        "clash_bb_cb_2p5": 4,
+        "min_bb_dist_A": 2.008,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "ARG108",
+          "HIS152",
+          "TYR215"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 5.54
+      },
+      "PFOA": {
+        "d_attack_A": 2.74,
+        "sn2_angle_deg": 163.7,
+        "clash_heavy_2p5": 9,
+        "clash_heavy_2p4": 9,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 1.422,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS152",
+          "TRP153",
+          "TYR215"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 8.83
+      }
+    },
+    {
+      "id": "AF:Q01398",
+      "category": "ortholog_ge30_closed",
+      "seq_identity_pct": 39.8,
+      "tm_score": 0.918,
+      "global_ca_rmsd_A": 1.254,
+      "local_6atom_rmsd_A": 0.178,
+      "triad": "ASP105-ASP129-HIS272",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "ARG106",
+        "HIS150",
+        "TRP151",
+        "TYR213"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG106",
+        "ARG109"
+      ],
+      "pocket_volume_A3": 0.3,
+      "channel_reach_A": 1.45,
+      "pocket_plddt_or_bfactor": 96.6,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.764,
+        "sn2_angle_deg": 149.3,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 5.045,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.799,
+        "sn2_angle_deg": 168.9,
+        "clash_heavy_2p5": 7,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 1.873,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "ARG106",
+          "HIS150"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 7.4
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.299,
+        "sn2_angle_deg": 168.8,
+        "clash_heavy_2p5": 10,
+        "clash_heavy_2p4": 10,
+        "clash_bb_cb_2p5": 5,
+        "min_bb_dist_A": 1.605,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS150",
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.63,
+        "sn2_angle_deg": 161.6,
+        "clash_heavy_2p5": 15,
+        "clash_heavy_2p4": 9,
+        "clash_bb_cb_2p5": 3,
+        "min_bb_dist_A": 2.085,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS150"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 7.7
+      },
+      "PFOA": {
+        "d_attack_A": 2.641,
+        "sn2_angle_deg": 171.7,
+        "clash_heavy_2p5": 19,
+        "clash_heavy_2p4": 16,
+        "clash_bb_cb_2p5": 3,
+        "min_bb_dist_A": 1.828,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "ARG106",
+          "HIS150"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.29
+      }
+    },
+    {
+      "id": "PDB:4NVR",
+      "category": "ortholog_ge30",
+      "seq_identity_pct": 36.1,
+      "tm_score": 0.689,
+      "global_ca_rmsd_A": 3.993,
+      "local_6atom_rmsd_A": 0.086,
+      "triad": "ASP116-ASP140-HIS282",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TRP162",
+        "TYR223"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG117",
+        "ARG120"
+      ],
+      "pocket_volume_A3": 369.1,
+      "channel_reach_A": 11.57,
+      "pocket_plddt_or_bfactor": 28.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 3.014,
+        "sn2_angle_deg": 150.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.354,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP162",
+          "TYR223"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.8,
+        "sn2_angle_deg": 164.9,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.485,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP162",
+          "TYR223"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.625,
+        "sn2_angle_deg": 162.9,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.37,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR223"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.925,
+        "sn2_angle_deg": 174.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.18,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP162",
+          "TYR223"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFOA": {
+        "d_attack_A": 2.846,
+        "sn2_angle_deg": 150.1,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.199,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP162"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 5.26
+      }
+    },
+    {
+      "id": "AF:A0A168AZU0",
+      "category": "ortholog_ge30",
+      "seq_identity_pct": 32.3,
+      "tm_score": 0.771,
+      "global_ca_rmsd_A": 8.499,
+      "local_6atom_rmsd_A": 0.183,
+      "triad": "ASP138-ASP162-HIS307",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS183",
+        "TRP184",
+        "TYR241"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG142"
+      ],
+      "pocket_volume_A3": 245.9,
+      "channel_reach_A": 12.79,
+      "pocket_plddt_or_bfactor": 96.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.756,
+        "sn2_angle_deg": 147.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 5.129,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.753,
+        "sn2_angle_deg": 154.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.085,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR241"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.97
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.278,
+        "sn2_angle_deg": 176.2,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.99,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS183",
+          "TYR241"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 9.4
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.785,
+        "sn2_angle_deg": 146.3,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.961,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR241"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 10.05
+      },
+      "PFOA": {
+        "d_attack_A": 2.784,
+        "sn2_angle_deg": 147.2,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.688,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 7.91
+      }
+    },
+    {
+      "id": "PDB:6KXR",
+      "category": "ortholog_ge30_polyketide",
+      "seq_identity_pct": 31.1,
+      "tm_score": 0.796,
+      "global_ca_rmsd_A": 2.812,
+      "local_6atom_rmsd_A": 0.282,
+      "triad": "ASP137-ASP161-HIS300",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TRP186",
+        "TRP187",
+        "TYR247"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 433.2,
+      "channel_reach_A": 13.15,
+      "pocket_plddt_or_bfactor": 36.9,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.844,
+        "sn2_angle_deg": 153.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.846,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "TRP186",
+          "TRP187",
+          "TYR247"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.053,
+        "sn2_angle_deg": 152.5,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.448,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "TRP186",
+          "TRP187",
+          "TYR247"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 4.01
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.558,
+        "sn2_angle_deg": 165.8,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.977,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "TRP186",
+          "TRP187",
+          "TYR247"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.797,
+        "sn2_angle_deg": 157.3,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.104,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "TRP186",
+          "TRP187",
+          "TYR247"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.33
+      },
+      "PFOA": {
+        "d_attack_A": 2.822,
+        "sn2_angle_deg": 149.5,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.244,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "TRP186",
+          "TRP187",
+          "TYR247"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.78
+      }
+    },
+    {
+      "id": "PDB:7JQX",
+      "category": "ortholog_ge30",
+      "seq_identity_pct": 30.7,
+      "tm_score": 0.838,
+      "global_ca_rmsd_A": 2.936,
+      "local_6atom_rmsd_A": 0.67,
+      "triad": "ASP123-ASP147-HIS284",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 298.4,
+      "channel_reach_A": 13.52,
+      "pocket_plddt_or_bfactor": 38.2,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.806,
+        "sn2_angle_deg": 151.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.764,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS169"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.827,
+        "sn2_angle_deg": 176.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.651,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.539,
+        "sn2_angle_deg": 178.4,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.549,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.05
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.812,
+        "sn2_angle_deg": 149.8,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.812,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.26
+      },
+      "PFOA": {
+        "d_attack_A": 2.797,
+        "sn2_angle_deg": 163.0,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.616,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS169"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.12
+      }
+    },
+    {
+      "id": "AF:A0A918AE06",
+      "category": "twilight_bridge_25_30",
+      "seq_identity_pct": 29.5,
+      "tm_score": 0.826,
+      "global_ca_rmsd_A": 2.801,
+      "local_6atom_rmsd_A": 0.231,
+      "triad": "ASP140-ASP164-HIS304",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TRP190",
+        "TYR251"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 405.1,
+      "channel_reach_A": 13.52,
+      "pocket_plddt_or_bfactor": 96.0,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.788,
+        "sn2_angle_deg": 149.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.261,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP190",
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.798,
+        "sn2_angle_deg": 170.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.517,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP190"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.96
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.245,
+        "sn2_angle_deg": 178.0,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.045,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP190",
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.11
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.844,
+        "sn2_angle_deg": 158.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.074,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TRP190",
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFOA": {
+        "d_attack_A": 2.795,
+        "sn2_angle_deg": 171.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.548,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP190"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.35
+      }
+    },
+    {
+      "id": "AF:O52866",
+      "category": "twilight_bridge_25_30",
+      "seq_identity_pct": 27.0,
+      "tm_score": 0.816,
+      "global_ca_rmsd_A": 1.953,
+      "local_6atom_rmsd_A": 0.316,
+      "triad": "ASP99-ASP123-HIS264",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS145",
+        "TRP100"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 223.3,
+      "channel_reach_A": 13.1,
+      "pocket_plddt_or_bfactor": 96.4,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.778,
+        "sn2_angle_deg": 148.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.328,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS145"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.794,
+        "sn2_angle_deg": 167.3,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.199,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS145"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.47
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.281,
+        "sn2_angle_deg": 178.4,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.561,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP100"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.11
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.77,
+        "sn2_angle_deg": 153.0,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.541,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 4.47
+      },
+      "PFOA": {
+        "d_attack_A": 2.774,
+        "sn2_angle_deg": 165.7,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.216,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS145"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.39
+      }
+    },
+    {
+      "id": "AF:B6XKL8",
+      "category": "twilight_bridge_25_30",
+      "seq_identity_pct": 27.0,
+      "tm_score": 0.797,
+      "global_ca_rmsd_A": 5.51,
+      "local_6atom_rmsd_A": 0.593,
+      "triad": "ASP188-GLU212-HIS350",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "HIS236",
+        "TYR294"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 295.0,
+      "channel_reach_A": 12.18,
+      "pocket_plddt_or_bfactor": 96.7,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.736,
+        "sn2_angle_deg": 146.0,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.725,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR294"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.756,
+        "sn2_angle_deg": 167.9,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.842,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.02
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.423,
+        "sn2_angle_deg": 178.7,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.874,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR294"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.33
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.767,
+        "sn2_angle_deg": 148.5,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.631,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 3.86
+      },
+      "PFOA": {
+        "d_attack_A": 2.764,
+        "sn2_angle_deg": 165.0,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.646,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR294"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.39
+      }
+    },
+    {
+      "id": "AF:A0A1V8V2V6",
+      "category": "twilight_bridge_25_30_3donor",
+      "seq_identity_pct": 25.9,
+      "tm_score": 0.816,
+      "global_ca_rmsd_A": 3.026,
+      "local_6atom_rmsd_A": 0.226,
+      "triad": "ASP111-ASP138-HIS289",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "ARG112",
+        "HIS160",
+        "TRP161",
+        "TYR226"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG112",
+        "ARG115"
+      ],
+      "pocket_volume_A3": 115.9,
+      "channel_reach_A": 11.14,
+      "pocket_plddt_or_bfactor": 97.9,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.736,
+        "sn2_angle_deg": 148.3,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.93,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "ARG112"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.461,
+        "sn2_angle_deg": 171.2,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.202,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR226"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 11.7
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.344,
+        "sn2_angle_deg": 170.9,
+        "clash_heavy_2p5": 5,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.048,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "ARG112",
+          "TYR226"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 11.36
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.736,
+        "sn2_angle_deg": 157.8,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.617,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS160"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 9.78
+      },
+      "PFOA": {
+        "d_attack_A": 2.628,
+        "sn2_angle_deg": 175.3,
+        "clash_heavy_2p5": 10,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.416,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS160"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.72
+      }
+    },
+    {
+      "id": "AF:A0A1Y2E827",
+      "category": "twilight_bridge_25_30_3donor",
+      "seq_identity_pct": 25.7,
+      "tm_score": 0.809,
+      "global_ca_rmsd_A": 3.866,
+      "local_6atom_rmsd_A": 0.179,
+      "triad": "ASP121-ASP147-HIS301",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "ARG122",
+        "HIS170",
+        "TRP171",
+        "TYR237"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG122",
+        "ARG125"
+      ],
+      "pocket_volume_A3": 77.9,
+      "channel_reach_A": 10.49,
+      "pocket_plddt_or_bfactor": 96.2,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.728,
+        "sn2_angle_deg": 153.0,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.755,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS170",
+          "TYR237"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.755,
+        "sn2_angle_deg": 151.5,
+        "clash_heavy_2p5": 5,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.68,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS170",
+          "TYR237"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.35
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.295,
+        "sn2_angle_deg": 169.3,
+        "clash_heavy_2p5": 7,
+        "clash_heavy_2p4": 7,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.098,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "ARG122",
+          "TRP171",
+          "TYR237"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 9.4
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.555,
+        "sn2_angle_deg": 162.3,
+        "clash_heavy_2p5": 12,
+        "clash_heavy_2p4": 12,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.349,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS170",
+          "TYR237"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 10.77
+      },
+      "PFOA": {
+        "d_attack_A": 2.64,
+        "sn2_angle_deg": 154.0,
+        "clash_heavy_2p5": 15,
+        "clash_heavy_2p4": 10,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.491,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS170",
+          "TRP171",
+          "TYR237"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.49
+      }
+    },
+    {
+      "id": "AF:A0ABD6C1Y3",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 24.2,
+      "tm_score": 0.823,
+      "global_ca_rmsd_A": 3.24,
+      "local_6atom_rmsd_A": 0.152,
+      "triad": "ASP137-ASP271-HIS299",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR184",
+        "TYR244"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 461.7,
+      "channel_reach_A": 12.73,
+      "pocket_plddt_or_bfactor": 84.7,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.748,
+        "sn2_angle_deg": 146.7,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.97,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR244"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.783,
+        "sn2_angle_deg": 171.0,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.651,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR244"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.63
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.184,
+        "sn2_angle_deg": 177.9,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.469,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR184",
+          "TYR244"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 11.36
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.792,
+        "sn2_angle_deg": 154.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.806,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR244"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 3.56
+      },
+      "PFOA": {
+        "d_attack_A": 2.769,
+        "sn2_angle_deg": 153.4,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.001,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR244"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.03
+      }
+    },
+    {
+      "id": "PDB:8HGU",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 23.3,
+      "tm_score": 0.788,
+      "global_ca_rmsd_A": 3.232,
+      "local_6atom_rmsd_A": 1.138,
+      "triad": "ASP109-ASP249-HIS277",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR154",
+        "TYR216"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 107.7,
+      "channel_reach_A": 13.52,
+      "pocket_plddt_or_bfactor": 17.8,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.713,
+        "sn2_angle_deg": 160.4,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.299,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.692,
+        "sn2_angle_deg": 162.6,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 4,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.752,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.66
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.442,
+        "sn2_angle_deg": 176.6,
+        "clash_heavy_2p5": 10,
+        "clash_heavy_2p4": 9,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.483,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR216"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 1.11
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.837,
+        "sn2_angle_deg": 137.5,
+        "clash_heavy_2p5": 14,
+        "clash_heavy_2p4": 13,
+        "clash_bb_cb_2p5": 9,
+        "min_bb_dist_A": 1.863,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.61
+      },
+      "PFOA": {
+        "d_attack_A": 2.692,
+        "sn2_angle_deg": 151.9,
+        "clash_heavy_2p5": 9,
+        "clash_heavy_2p4": 7,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.849,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.35
+      }
+    },
+    {
+      "id": "PDB:4E46",
+      "category": "twilight_lt25_hld",
+      "seq_identity_pct": 23.3,
+      "tm_score": 0.743,
+      "global_ca_rmsd_A": 3.672,
+      "local_6atom_rmsd_A": 0.238,
+      "triad": "ASP106-GLU130-HIS272",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 174.6,
+      "channel_reach_A": 12.44,
+      "pocket_plddt_or_bfactor": 6.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.701,
+        "sn2_angle_deg": 144.1,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.822,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.761,
+        "sn2_angle_deg": 147.9,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.085,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.5
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.486,
+        "sn2_angle_deg": 176.9,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.257,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.53
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.757,
+        "sn2_angle_deg": 149.3,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.599,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP107"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.03
+      },
+      "PFOA": {
+        "d_attack_A": 2.738,
+        "sn2_angle_deg": 150.8,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.724,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.14
+      }
+    },
+    {
+      "id": "PDB:5NG7",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 23.2,
+      "tm_score": 0.81,
+      "global_ca_rmsd_A": 2.972,
+      "local_6atom_rmsd_A": 0.176,
+      "triad": "ASP101-ASP241-HIS270",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR148",
+        "TYR209"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 123.5,
+      "channel_reach_A": 11.16,
+      "pocket_plddt_or_bfactor": 15.3,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.824,
+        "sn2_angle_deg": 161.4,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.961,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR148",
+          "TYR209"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.899,
+        "sn2_angle_deg": 150.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.68,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR148",
+          "TYR209"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.44
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.636,
+        "sn2_angle_deg": 164.7,
+        "clash_heavy_2p5": 5,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.429,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR209"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.53
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.742,
+        "sn2_angle_deg": 152.3,
+        "clash_heavy_2p5": 5,
+        "clash_heavy_2p4": 4,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 2.389,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR209"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.18
+      },
+      "PFOA": {
+        "d_attack_A": 2.745,
+        "sn2_angle_deg": 153.0,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.505,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR209"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.21
+      }
+    },
+    {
+      "id": "AF:A0A7Y1CKH8",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 22.7,
+      "tm_score": 0.757,
+      "global_ca_rmsd_A": 3.634,
+      "local_6atom_rmsd_A": 0.505,
+      "triad": "ASP106-ASP251-HIS280",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR154",
+        "TYR213"
+      ],
+      "static_arg_lys_clamp": [
+        "ARG110"
+      ],
+      "pocket_volume_A3": 384.5,
+      "channel_reach_A": 12.76,
+      "pocket_plddt_or_bfactor": 97.8,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.635,
+        "sn2_angle_deg": 141.6,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.735,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "GLN155",
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.658,
+        "sn2_angle_deg": 158.0,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.874,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 9.98
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 1.954,
+        "sn2_angle_deg": 165.5,
+        "clash_heavy_2p5": 10,
+        "clash_heavy_2p4": 7,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 1.935,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR154",
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 0.0
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.77,
+        "sn2_angle_deg": 144.2,
+        "clash_heavy_2p5": 9,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.79,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 5.44
+      },
+      "PFOA": {
+        "d_attack_A": 2.671,
+        "sn2_angle_deg": 171.6,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.836,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "GLN155",
+          "TYR213"
+        ],
+        "cationic_coo_clamps": 2,
+        "strain_kcal_mol": 10.04
+      }
+    },
+    {
+      "id": "AF:A0A0D6JWA3",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 22.4,
+      "tm_score": 0.778,
+      "global_ca_rmsd_A": 3.348,
+      "local_6atom_rmsd_A": 0.163,
+      "triad": "ASP117-ASP251-HIS279",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR164",
+        "TYR224"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 240.8,
+      "channel_reach_A": 12.44,
+      "pocket_plddt_or_bfactor": 94.8,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.707,
+        "sn2_angle_deg": 147.8,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.417,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.761,
+        "sn2_angle_deg": 157.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.612,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR164",
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.02
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.18,
+        "sn2_angle_deg": 176.2,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.431,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.4
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.773,
+        "sn2_angle_deg": 148.9,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.058,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR164",
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 5.04
+      },
+      "PFOA": {
+        "d_attack_A": 2.79,
+        "sn2_angle_deg": 149.0,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.509,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.12
+      }
+    },
+    {
+      "id": "AF:O31581",
+      "category": "twilight_lt25_unchar",
+      "seq_identity_pct": 22.2,
+      "tm_score": 0.799,
+      "global_ca_rmsd_A": 2.828,
+      "local_6atom_rmsd_A": 0.158,
+      "triad": "ASP103-ASP237-HIS265",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR150",
+        "TYR210"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 193.1,
+      "channel_reach_A": 12.79,
+      "pocket_plddt_or_bfactor": 94.7,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.696,
+        "sn2_angle_deg": 144.8,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.654,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.692,
+        "sn2_angle_deg": 150.5,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.842,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.69
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.229,
+        "sn2_angle_deg": 176.2,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.734,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR210"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 11.36
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.742,
+        "sn2_angle_deg": 146.7,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.885,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.21
+      },
+      "PFOA": {
+        "d_attack_A": 2.688,
+        "sn2_angle_deg": 156.4,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.602,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.23
+      }
+    },
+    {
+      "id": "PDB:5BOV",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 21.9,
+      "tm_score": 0.73,
+      "global_ca_rmsd_A": 3.73,
+      "local_6atom_rmsd_A": 1.418,
+      "triad": "ASP144-SER168-HIS318",
+      "asp_his_triad_intact": false,
+      "static_cradle_donors": [
+        "TYR192",
+        "TYR251"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 368.7,
+      "channel_reach_A": 13.86,
+      "pocket_plddt_or_bfactor": 14.0,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.684,
+        "sn2_angle_deg": 145.7,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.884,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.668,
+        "sn2_angle_deg": 158.0,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.39,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.1
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.027,
+        "sn2_angle_deg": 174.9,
+        "clash_heavy_2p5": 5,
+        "clash_heavy_2p4": 4,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.011,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR192",
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.4
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.684,
+        "sn2_angle_deg": 166.3,
+        "clash_heavy_2p5": 9,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 3,
+        "min_bb_dist_A": 2.265,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR251"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.51
+      },
+      "PFOA": {
+        "d_attack_A": 2.704,
+        "sn2_angle_deg": 160.5,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.559,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR192"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.04
+      }
+    },
+    {
+      "id": "PDB:4H77",
+      "category": "twilight_lt25_hld",
+      "seq_identity_pct": 21.4,
+      "tm_score": 0.697,
+      "global_ca_rmsd_A": 4.754,
+      "local_6atom_rmsd_A": 0.261,
+      "triad": "ASP108-GLU132-HIS272",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 115.9,
+      "channel_reach_A": 6.09,
+      "pocket_plddt_or_bfactor": 5.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.917,
+        "sn2_angle_deg": 152.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.506,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.504,
+        "sn2_angle_deg": 154.1,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.623,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.44
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 3.213,
+        "sn2_angle_deg": 159.6,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.655,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.05
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 3.566,
+        "sn2_angle_deg": 140.9,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.653,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.16
+      },
+      "PFOA": {
+        "d_attack_A": 3.519,
+        "sn2_angle_deg": 152.3,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.795,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP109"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.58
+      }
+    },
+    {
+      "id": "PDB:4K2A",
+      "category": "twilight_lt25_hld",
+      "seq_identity_pct": 19.6,
+      "tm_score": 0.691,
+      "global_ca_rmsd_A": 4.28,
+      "local_6atom_rmsd_A": 0.405,
+      "triad": "ASP103-GLU127-HIS271",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TRP104"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 152.3,
+      "channel_reach_A": 13.17,
+      "pocket_plddt_or_bfactor": 19.5,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.853,
+        "sn2_angle_deg": 149.2,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.08,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.019,
+        "sn2_angle_deg": 165.8,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.518,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.1
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.591,
+        "sn2_angle_deg": 173.2,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.265,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP104"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.53
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.887,
+        "sn2_angle_deg": 162.6,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.806,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP104"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.03
+      },
+      "PFOA": {
+        "d_attack_A": 2.769,
+        "sn2_angle_deg": 164.5,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.301,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.19
+      }
+    },
+    {
+      "id": "AF:A0A4R5GZ07",
+      "category": "twilight_lt25_unchar",
+      "seq_identity_pct": 18.7,
+      "tm_score": 0.742,
+      "global_ca_rmsd_A": 7.015,
+      "local_6atom_rmsd_A": 0.209,
+      "triad": "ASP118-ASP260-HIS289",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "ARG262",
+        "HIS165",
+        "TRP166",
+        "TYR224"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 133.8,
+      "channel_reach_A": 11.33,
+      "pocket_plddt_or_bfactor": 97.0,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.713,
+        "sn2_angle_deg": 144.6,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.275,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "ARG262"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.945,
+        "sn2_angle_deg": 147.5,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.394,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS165"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 8.21
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.037,
+        "sn2_angle_deg": 174.8,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.85,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "HIS165",
+          "TRP166"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 1.11
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.747,
+        "sn2_angle_deg": 155.9,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.078,
+        "halide_cradle_donors": 3,
+        "halide_cradle_residues": [
+          "HIS165",
+          "TRP166",
+          "TYR224"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.11
+      },
+      "PFOA": {
+        "d_attack_A": 2.733,
+        "sn2_angle_deg": 153.2,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 6,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.365,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "HIS165"
+        ],
+        "cationic_coo_clamps": 1,
+        "strain_kcal_mol": 10.13
+      }
+    },
+    {
+      "id": "PDB:4HAI",
+      "category": "twilight_lt25_eh",
+      "seq_identity_pct": 18.5,
+      "tm_score": 0.723,
+      "global_ca_rmsd_A": 6.138,
+      "local_6atom_rmsd_A": 0.12,
+      "triad": "ASP335-ASP496-HIS524",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TYR383",
+        "TYR466"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 528.6,
+      "channel_reach_A": 12.79,
+      "pocket_plddt_or_bfactor": 57.3,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.805,
+        "sn2_angle_deg": 152.5,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 4.425,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR383",
+          "TYR466"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.824,
+        "sn2_angle_deg": 155.4,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.138,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR383",
+          "TYR466"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.62
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.479,
+        "sn2_angle_deg": 176.2,
+        "clash_heavy_2p5": 2,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.967,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR466"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 9.4
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.862,
+        "sn2_angle_deg": 161.9,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.965,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TYR466"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 3.45
+      },
+      "PFOA": {
+        "d_attack_A": 2.814,
+        "sn2_angle_deg": 155.9,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.2,
+        "halide_cradle_donors": 2,
+        "halide_cradle_residues": [
+          "TYR383",
+          "TYR466"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.34
+      }
+    },
+    {
+      "id": "PDB:4UHD",
+      "category": "control_esterase",
+      "seq_identity_pct": 20.4,
+      "tm_score": 0.642,
+      "global_ca_rmsd_A": 5.041,
+      "local_6atom_rmsd_A": 0.571,
+      "triad": "SER101-ASP222-HIS250",
+      "asp_his_triad_intact": false,
+      "static_cradle_donors": [],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 582.4,
+      "channel_reach_A": 11.73,
+      "pocket_plddt_or_bfactor": 8.9,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.838,
+        "sn2_angle_deg": 175.5,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.424,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.485,
+        "sn2_angle_deg": 168.7,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.642,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 5.62
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 3.108,
+        "sn2_angle_deg": 168.4,
+        "clash_heavy_2p5": 3,
+        "clash_heavy_2p4": 2,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.52,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.05
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 3.365,
+        "sn2_angle_deg": 150.0,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.164,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 7.42
+      },
+      "PFOA": {
+        "d_attack_A": 3.137,
+        "sn2_angle_deg": 164.4,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.692,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.63
+      }
+    },
+    {
+      "id": "PDB:1B6G",
+      "category": "control_2trp_hld",
+      "seq_identity_pct": 14.8,
+      "tm_score": 0.62,
+      "global_ca_rmsd_A": 2.85,
+      "local_6atom_rmsd_A": 0.741,
+      "triad": "ASP124-ASP260-HIS289",
+      "asp_his_triad_intact": true,
+      "static_cradle_donors": [
+        "TRP175"
+      ],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 24.0,
+      "channel_reach_A": 4.6,
+      "pocket_plddt_or_bfactor": 10.4,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 2.706,
+        "sn2_angle_deg": 150.1,
+        "clash_heavy_2p5": 1,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.807,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 2.587,
+        "sn2_angle_deg": 161.4,
+        "clash_heavy_2p5": 14,
+        "clash_heavy_2p4": 11,
+        "clash_bb_cb_2p5": 10,
+        "min_bb_dist_A": 1.634,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 8.54
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 2.127,
+        "sn2_angle_deg": 169.4,
+        "clash_heavy_2p5": 12,
+        "clash_heavy_2p4": 11,
+        "clash_bb_cb_2p5": 9,
+        "min_bb_dist_A": 1.351,
+        "halide_cradle_donors": 1,
+        "halide_cradle_residues": [
+          "TRP175"
+        ],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 4.57
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 2.686,
+        "sn2_angle_deg": 136.5,
+        "clash_heavy_2p5": 16,
+        "clash_heavy_2p4": 13,
+        "clash_bb_cb_2p5": 3,
+        "min_bb_dist_A": 1.993,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.27
+      },
+      "PFOA": {
+        "d_attack_A": 2.625,
+        "sn2_angle_deg": 156.6,
+        "clash_heavy_2p5": 19,
+        "clash_heavy_2p4": 19,
+        "clash_bb_cb_2p5": 15,
+        "min_bb_dist_A": 1.579,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.29
+      }
+    },
+    {
+      "id": "PDB:3HI4",
+      "category": "control_esterase",
+      "seq_identity_pct": 14.1,
+      "tm_score": 0.585,
+      "global_ca_rmsd_A": 3.1,
+      "local_6atom_rmsd_A": 0.409,
+      "triad": "SER94-ASP222-HIS251",
+      "asp_his_triad_intact": false,
+      "static_cradle_donors": [],
+      "static_arg_lys_clamp": [],
+      "pocket_volume_A3": 299.8,
+      "channel_reach_A": 12.74,
+      "pocket_plddt_or_bfactor": 26.1,
+      "C2_Cl_ctrl": {
+        "d_attack_A": 3.486,
+        "sn2_angle_deg": 153.1,
+        "clash_heavy_2p5": 0,
+        "clash_heavy_2p4": 0,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 3.131,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 0.0
+      },
+      "PFHxA": {
+        "d_attack_A": 3.505,
+        "sn2_angle_deg": 171.3,
+        "clash_heavy_2p5": 4,
+        "clash_heavy_2p4": 1,
+        "clash_bb_cb_2p5": 1,
+        "min_bb_dist_A": 2.434,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.07
+      },
+      "PFHxA_method_A_rigid": {
+        "d_attack_A": 3.592,
+        "sn2_angle_deg": 174.4,
+        "clash_heavy_2p5": 8,
+        "clash_heavy_2p4": 5,
+        "clash_bb_cb_2p5": 2,
+        "min_bb_dist_A": 2.327,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 6.05
+      },
+      "FTCA_6_2": {
+        "d_attack_A": 3.595,
+        "sn2_angle_deg": 136.7,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.916,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.5
+      },
+      "PFOA": {
+        "d_attack_A": 3.443,
+        "sn2_angle_deg": 166.3,
+        "clash_heavy_2p5": 6,
+        "clash_heavy_2p4": 3,
+        "clash_bb_cb_2p5": 0,
+        "min_bb_dist_A": 2.632,
+        "halide_cradle_donors": 0,
+        "halide_cradle_residues": [],
+        "cationic_coo_clamps": 0,
+        "strain_kcal_mol": 10.46
+      }
+    }
+  ]
+}

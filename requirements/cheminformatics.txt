@@ -1,0 +1,3 @@
+-r core.txt
+rdkit>=2024.3
+scikit-learn>=1.4

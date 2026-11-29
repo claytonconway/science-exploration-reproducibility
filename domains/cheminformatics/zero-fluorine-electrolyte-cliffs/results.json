@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_03_electrolyte_chelate_cliffs",
+  "title": "Protocol-Locked Matched Molecular Pair Analysis, 3D Li+-Chelate Ring-Expansion Cliffs, Cliff-Aware Kernel Learning, and PFAS-Free Candidate Screening in Anode-Free Battery Electrolytes",
+  "status": "verified",
+  "updated_at": "2026-11-28",
+  "conventions": {
+    "electrochemical_targets": "20-cycle normalized discharge capacity retention C_{norm,20} = Q_{20} / Q_1 in [0, 1] for Cu||LiFePO4 (150 mAh/g, 50 uL, 20 C) anode-free coin cells (Ma et al., Nat. Commun. 2025; exact uncensored replicate mean == working-cell mean with 0/5 discordant replicate solvents); cycle-averaged logarithmic Coulombic efficiency LCE_{20} = -log10(1 - C_{norm,20}^{1/20}) for soluble cycling-competent formulations (C_{norm,20} > 0.02); Li||Cu LCE = -log10(1 - CE) (Kim et al., PNAS 2023); strict 20--30 C ionic conductivity sigma in mS/cm (Kumar et al., Chem. Mater. 2025).",
+    "mmpa_and_chelate_graph_conventions": "RDKit MolStandardize cleanup + uncharging + canonical tautomerization; single-cut Hussain--Rea fragmentation (core_HA >= 3, core_HA >= R_HA, R_HA <= 10, explicit [H][*:1] C-H cuts); Guha--Van Drie SALI = |Delta y| / (1 - Tanimoto_{ECFP4,2048} + 0.01); ethereal oxygen set O_eth = {[OX2]([CX4])[CX4]}; minimal inter-oxygen carbon spacer k_top = min_{O_a != O_b} (d_G(O_a, O_b) - 1) closing a minimal Li+ metallacycle of exact ring size R_chel = k_top + 3.",
+    "3d_coordination_and_ml_conventions": "ETKDGv3 + MMFF94s (UFF fallback on Si/B) 300 K Boltzmann ensemble (RT = 0.59616 kcal/mol) with folded-conformer Stage-A pre-screening and minimum-S_{reorg} chelating-arm selection across multi-oxygen scaffolds; spherical closed-shell Li+ (1s^2, r_0 = 1.98 A, angle C-O-Li >= 102 deg), restrained MMFF94s pinch strain Delta E_{strain}^{chel} capped at monodentate dissociation ceiling E_{dissoc} = 12.0 kcal/mol, heuristic reorganization score S_{reorg}^{chel} = min(E_{dissoc}, Delta E_{strain}^{chel} + E_{Li-steric} + 4.0 I(k_{eff} = 1) + 0.65 max(0, k_{eff} - 1) I(k_{eff} >= 2)), and 1.17x-Bondi SambVca %V_{bur}(Li+, R = 3.5 A); zero-leakage nested 5-fold GroupKFold with molecule-level Wilcoxon, 1,000-trial whole-cluster block bootstrap, and exact inner-CV 100-permutation Y-scrambled null."
+  },
+  "parameters": {
+    "primary_lifsi_molarity_M": 1.0,
+    "cross_check_lifsi_molarity_M": 2.0,
+    "cathode_areal_capacity_mAh_g": 150.0,
+    "electrolyte_volume_uL": 50.0,
+    "temperature_K": 300.0,
+    "conformer_ensemble_size": 55,
+    "li_oxygen_equilibrium_bond_A": 1.98,
+    "monodentate_dissociation_strain_cap_kcal": 12.0,
+    "sambvca_sphere_radius_A": 3.5,
+    "sali_epsilon": 0.01,
+    "butina_tanimoto_distance_cutoff": 0.4,
+    "outer_group_kfold_splits": 5,
+    "y_scramble_exact_pipeline_permutations": 100,
+    "cluster_block_bootstrap_resamples": 1000,
+    "candidate_cluster_bootstrap_resamples": 500,
+    "candidate_boiling_point_floor_C": 110.0,
+    "candidate_sa_score_ceiling": 2.4
+  },
+  "quantities": {
+    "kim2023_strict_max_abs_delta_lce": {
+      "value": 0.15760785336166805,
+      "uncertainty_or_tol": 1e-10,
+      "units": "LCE units (collapsed from 1.1971 unstratified; 100% of >= 0.25 LCE cliffs vanish under strict protocol locking)",
+      "precision_digits": 6
+    },
+    "ma2025_gp_virtual_proxy_copies_purged": {
+      "value": 76.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "exact bit-for-bit LiPF6/LiDFOB active-learning blocking copies (27 non-zero + 49 zero LiFSI label copies; leaving 132 physical rows, 92 strict 1.0 M LiFSI solvents)",
+      "precision_digits": 16
+    },
+    "ma2025_1M_soluble_cliffs_ge_0p50_lce20": {
+      "value": 48.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "strict soluble MMPs with |Delta LCE20| >= 0.50 across 45 soluble solvents (22 zero-fluorine cliffs; 34 ultra-strict C_norm,20 > 0.05 & O/C >= 0.18 cliffs, 21 at 0% F)",
+      "precision_digits": 16
+    },
+    "chelate_bite_angle_5ring_glyme_mean_deg": {
+      "value": 90.13948163465473,
+      "uncertainty_or_tol": 0.05,
+      "units": "deg (k_top = 2, 5-membered [LiO2C2] ring, n = 25; k_top = 1 class = 79.24 deg)",
+      "precision_digits": 4
+    },
+    "chelate_bite_angle_6ring_13diether_mean_deg": {
+      "value": 96.17236870057306,
+      "uncertainty_or_tol": 0.05,
+      "units": "deg (k_top = 3, 6-membered [LiO2C3] ring, n = 5; +6.03 deg expansion over 5-ring glymes; k_top >= 4 mean = 102.11 deg)",
+      "precision_digits": 4
+    },
+    "chelate_pinch_strain_5ring_vs_6ring_ratio": {
+      "value": 2.924930656102753,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless strain ratio (5.14 vs 1.76 kcal/mol; heuristic S_reorg rises from 2.84 to 6.61 kcal/mol)",
+      "precision_digits": 4
+    },
+    "mean_cr20_6ring_13diether_1M_LiFSI": {
+      "value": 0.6748134,
+      "uncertainty_or_tol": 0.06242215439028726,
+      "units": "dimensionless 20-cycle retention across all n=5 P3 1,3-diethers (strict 0% F n=4 mean = 0.6385; vs 0.3679 strict 0% F P2 n=17, 0.5380 strict 0% F P4+ n=3, and 0.1235 P1 acetals)",
+      "precision_digits": 4
+    },
+    "butina_oof_r2_2d_chelate_topology_ablation": {
+      "value": 0.29339492197101935,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless 5-fold Butina GroupKFold OOF R^2 for M4a 2D-Topo+Reactivity (Scaffold R^2 = +0.177; M4_PureChelateTopo = +0.112 vs M2c_Hybrid_Standard2D = -0.091 and M2_RidgeCV = +0.152)",
+      "precision_digits": 4
+    },
+    "butina_oof_r2_3d_mmp_kernel": {
+      "value": 0.244228576049772,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless 5-fold Butina GroupKFold OOF R^2 for M5 Pairwise MMP-Kernel (M4 3D-Chelate = +0.253, exact 100-perm inner-CV M5 Y-scrambled null = -0.096, empirical p = 0.0099)",
+      "precision_digits": 4
+    },
+    "butina_cliff_rmse_3d_chelate_physics": {
+      "value": 0.29311430345309514,
+      "uncertainty_or_tol": 0.01,
+      "units": "C_{norm,20} cliff RMSE across n=34 unique cliff molecules (M4a 2D-Topo = 0.290, M4_PureTopo = 0.314, M2c_HybridStd2D = 0.322, M2_RidgeCV = 0.340; molecule Wilcoxon p = 0.0471; sign accuracy 75.0%)",
+      "precision_digits": 4
+    },
+    "scaffold_cliff_rmse_3d_chelate_physics": {
+      "value": 0.32366683825834,
+      "uncertainty_or_tol": 0.01,
+      "units": "C_{norm,20} Bemis--Murcko scaffold OOF cliff RMSE (M4a 2D-Topo = 0.328; reduced from 0.353 RidgeCV / 0.376 RF / 0.348 GBDT; OOF R^2 = +0.183)",
+      "precision_digits": 4
+    },
+    "kt1_max_bh_fdr_q_across_6_hypotheses": {
+      "value": 0.03241436925647452,
+      "uncertainty_or_tol": 1e-12,
+      "units": "Benjamini--Hochberg FDR-adjusted q-value across H1--H6 strictly disjoint molecule-level mechanistic tests (all <= 0.05)",
+      "precision_digits": 5
+    },
+    "kt3_nist_ether_tb_loo_mae_C": {
+      "value": 9.548866178675842,
+      "uncertainty_or_tol": 0.1,
+      "units": "deg C leave-one-out boiling-point MAE across 15 NIST saturated aliphatic ethers (R^2_LOO = 0.9205; reduced from 11.26 C uncalibrated Joback)",
+      "precision_digits": 4
+    },
+    "kt3_top1_pfas_free_candidate_pred_cr20": {
+      "value": 0.6731,
+      "uncertainty_or_tol": 0.1567,
+      "units": "full-cohort ensemble predicted 1.0 M LiFSI C_{norm,20} (95% cluster-bootstrap mean-response CI [0.431, 0.744], boot mean 0.620) for #1 stereospecific 0% F candidate CCOCCCOC (CID 6427574, 1-ethoxy-3-methoxypropane; unseen in Ma 2025 & Kim 2023)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_lce_to_cnorm_bijection_residual": 0.0,
+      "sympy_dlce_dcnorm_derivative_residual": 0.0,
+      "numerical_lce20_roundtrip_max_residual": 8.881784197001252e-16,
+      "kim2023_ln_1_minus_ce_max_residual": 4.93041163451835e-10,
+      "mmpa_rwmol_graph_stitch_failures_529_pairs": 0.0,
+      "mmpa_elemental_stoichiometry_failures_529_pairs": 0.0,
+      "chelate_topology_partition_completeness_residual": 0.0,
+      "acyclic_regioisomer_1d_descriptor_spread_residual": 5.684341886080802e-14,
+      "ma2025_gp_proxy_copy_exact_match_residual": 0.0,
+      "ma2025_uncensored_vs_filtered_replicate_mean_residual": 0.0,
+      "smiles_atom_renumbering_topology_discrepancy": 0.0,
+      "cv_scaffold_and_butina_tautomer_leakage_residual": 0.0,
+      "mercer_kernel_zero_self_shift_residual": 0.0,
+      "mercer_kernel_antisymmetry_residual": 0.0
+    },
+    "solver_cross_checks": {
+      "lbfgsb_vs_bfgs_3d_li_placement_max_energy_diff_kcal": 1.4210854715202004e-14,
+      "rdkit_mmpa_vs_rwmol_stitch_max_discrepancy": 0.0,
+      "sympy_vs_central_diff_lce20_jacobian_max_rel_err": 5.677884340291926e-08,
+      "mercer_kernel_cholesky_vs_lu_solve_max_diff": 1.5265566588595902e-15
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_protocol_confounder_ablation_kim2023_vs_ma2025",
+        "matched_components": "Identical Hussain--Rea single-cut MMPA fragmentation, canonical tautomerization, and LCE cliff threshold (|Delta LCE| >= 0.50) applied before vs. after locking (salt, molarity, cell protocol, current density J).",
+        "treatment_result": "Within strictly protocol-locked Ma 2025 coin cells (1.0 M LiFSI, Cu||LFP 150 mAh/g, 50 uL, 20 C; 45 soluble solvents, 196 MMPs), 48 genuine single-substituent cliffs exceed |Delta LCE20| >= 0.50 (up to 1.123 LCE20, >10x replicate SD = 0.107), including 22 zero-fluorine cliffs.",
+        "control_result": "In multi-paper Kim 2023 Li||Cu compilation (30 unique neutral single solvents across 45 rows, 12 unstratified MMPs), unstratified MMPA produces illusory cliffs up to 1.197 LCE (pooling PC's 1 M LiClO4/LiAsF6 high-J rows vs FEC's 1--1.2 M LiPF6 and 7 M LiFSI low-J rows), 100% of which (>= 0.25 LCE) vanish upon protocol stratification (max |Delta LCE| = 0.158, 0 cliffs >= 0.50).",
+        "conclusion": "Electrolyte activity-cliff mining is meaningless on unstratified literature compilations (100% protocol-confounded), whereas genuine non-additive solvation cliffs emerge cleanly inside protocol-locked cohorts."
+      },
+      {
+        "control_id": "MC2_constitutional_regioisomer_and_20_30C_conductivity_control",
+        "matched_components": "Exact constitutional regioisomers of acyclic C_n H_{2n+2} O_2 diethers (matched MW, wt% F = 0%, O/C = 2/n, TPSA = 18.46 A^2, HBA = 2, HBD = 0, Fsp3 = 1.0 to machine precision 5.68e-14) and strict 20--30 C 1.0 M lithium-imide bulk ionic conductivities.",
+        "treatment_result": "Expanding chelate ring size from 5-ring (k_top=2) to 6-ring (k_top=3) raises 0% F class retention from 0.368 to 0.639 (before turning over to 0.538 at k_top >= 4).",
+        "control_result": "In strict 20--30 C 1.0 M LiFSI conductivity data (n=5, Spearman rho = -0.300, two-sided p = 0.624; pooled 1.0 M LiFSI/LiTFSI n=6, rho = -0.543, two-sided p = 0.266), DME exhibits 21.90 mS/cm (diglyme 8.19 mS/cm in 1 M LiTFSI) vs 1.12--3.50 mS/cm for high-CE ethers.",
+        "conclusion": "Although small overlap n=5--6 precludes claiming a statistically significant negative correlation, high bulk conductivity in DME and diglyme empirically rules out sluggish bulk ion transport as the failure mechanism, consistent with 5-ring SSIP chelation."
+      },
+      {
+        "control_id": "MC3_exact_100_permutation_inner_cv_null_and_unconfounded_ablation",
+        "matched_components": "Identical 92-solvent 1.0 M LiFSI cohort, identical 5-fold Butina-0.4 GroupKFold partitions, and genuine inner-GroupKFold M4/M5 estimator pipelines (220 trees) across 100 random target permutations, plus unconfounded M2c (Hybrid Std-2D), M4_PureChelateTopo, and M4a (Topo+Reactivity) ablations.",
+        "treatment_result": "Unconfounded Butina ablation proves Hybrid Std-2D M2c scores R^2 = -0.091 (sign acc 40.6%), pure chelate topology M4_PureChelateTopo jumps to R^2 = +0.112 (sign acc 62.5%), M4a reaches R^2 = +0.293 (cliff RMSE 0.290), and 3D [Li(solvent)]+ M4 (R^2 = +0.253, cliff RMSE 0.293, sign acc 75.0%) + M5 Kernel (R^2 = +0.244) add stereochemical discrimination and anchor-transfer refinement.",
+        "control_result": "Exact 100-permutation inner-CV Y-scrambled null through M4 yields mean OOF R^2 = -0.0704 (95th pct = +0.0148, empirical p = 0.0099, sign acc = 45.3%) and through M5 yields mean OOF R^2 = -0.0957 (empirical p = 0.0099, sign acc = 42.8%).",
+        "conclusion": "Out-of-fold gains come genuinely from chelate-ring topology, functional-group reactivity, and solvation physics rather than hybrid estimator mechanics or chance correlations (empirical p = 0.0099)."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Graph-Hub-Free Molecule-Level Mechanistic FDR Control, Algorithmic Single-Cut MMP Matchings, Cross-Molarity 2.0 M Replication & Strict 20--30 C Conductivity Audit): Test whether 5-to-6 chelate-ring expansion, steric shielding, and inductive beta-fluorination rules survive strictly disjoint molecule-level Benjamini--Hochberg FDR <= 0.05 without hub pseudo-replication or asymmetric %V_bur filtering, replicate in 2.0 M LiFSI Cu||LFP, and rule out bulk-conductivity limitation.",
+        "passed": true,
+        "metric": 0.03241436925647452,
+        "notes": "SURVIVES ALL SUB-TESTS (max BH FDR q = 0.03241 <= 0.05 across 6/6 strictly disjoint molecule-level tests H1--H6): (a) P3 6-ring diethers beat P1 4-ring acetals (n=5 vs 11, q = 0.003245), strict symmetric 0% F non-reactive P3 (n=4, mean 0.639) beats strict 0% F non-reactive P2 (n=17, mean 0.368, incl. DEE & Et-diglyme, raw p = 0.03241, q = 0.03241; MeO-capped homologs p = 0.02425; >= 7-ring P4+ turns over to 0.538), disjoint beta-polyfluorinated diethers (n=8) beat 0% F P2 (q = 0.003073; node-disjoint H->F matching n_disj=3, 3/3 positive), all-fluorination clean P3 (n=5, mean 0.675) beats clean P2 (n=24, mean 0.403, raw p = 0.01348, q = 0.01618; algorithmic single-cut MMP matching k=2->3 n_disj=3, 3/3 positive, floor 0.125; k=2->{3,4} n_disj=4, 4/4 positive; 2-cut triether homolog +0.477), k_top=1 acetals collapse vs k_top>=2 ethers (molecule q = 0.003073; substituted acetals n=7 mean 0.086 vs unsubstituted formals n=2 mean 0.377; 4-pair bipartite MMP p = 0.3125), and clean 0.16 <= O/C <= 0.50 ethers beat out-of-window solvents (q = 4.5e-10). (b) In 2.0 M LiFSI, DME jumps +0.351 (0.324->0.675), COCCOC(C)C stays above DME (+0.063), and sulfonyl fluoride cliff deepens to -0.686. (c) Strict 20--30 C 1.0 M LiFSI DME conductivity is 21.9 mS/cm vs 1.12 mS/cm for F5-DEE (n=5, rho=-0.30, p=0.62)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Solubility Phase-Separation Wall, Uncensored Replicate Sensitivity & Unconfounded 2D-vs-3D Cliff-Rescue Audit): Test whether strict-stratum cliffs collapse under ultra-strict solubility (C_{norm,20} > 0.05 and O/C >= 0.18) or uncensored replicate averaging, map the C10 upper carbon-chain solubility cliff, and verify molecule-level / cluster-bootstrap QSAR cliff rescue.",
+        "passed": true,
+        "metric": 0.29311430345309514,
+        "notes": "SURVIVES STRICT SOLUBILITY, UNCENSORED SENSITIVITY & CLUSTER-BOOTSTRAP GATES: 0/5 multi-replicate 1.0 M solvents have discordant v<=0.02 cells (uncensored vs filtered max diff = 0.0, 48 soluble cliffs >= 0.50 LCE20). Separating all 333 MMPs into insoluble-insoluble (27), phase-separation boundary (110), soluble C_{norm,20} > 0.02 (196 pairs, 48 cliffs), and ultra-strict soluble C_{norm,20} > 0.05 & O/C >= 0.18 (163 pairs) proves 34 cliffs (21 at 0% F) plus 3/3 single-cut k=2->3 and 4/4 single-cut k=2->{3,4} node-disjoint MMP edges survive as verified edges inside ultra_soluble_mmps, while C10 ethers (CCCCOCCOCCCC = 0.154, CCCCCOCCCCC = 0.055) mark the upper solubility wall. On Butina CV, M4a (cliff RMSE 0.290, R^2 +0.293) and 3D-chelate M4 (cliff RMSE 0.293, R^2 +0.253, sign acc 75.0%) cut cliff RMSE vs ECFP4 RidgeCV (0.340, molecule Wilcoxon p = 0.0471; cluster-bootstrap pair MAE 95% CI [-0.397, -0.025])."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Stereospecific PFAS-Free 0% F Candidate Screening Unseen in Ma 2025 & Kim 2023, LOO Boiling-Point Calibration & Deduplicated 500-Cluster-Bootstrap M4+M5 Audit): Screen single-cut 0% F candidates unseen in Ma 2025 and Kim 2023 with explicit stereoisomer enumeration, 15-ether NIST LOO boiling-point calibration (experimental Tb precedence, Floor >= 110 C), Catoire--Naudet flash point & alpha-methine peroxide audit, unbiased full-cohort 0.60*M4 + 0.40*M5 Gate 6 (>= 0.50) ranking, and deduplicated sample-weighted 500-draw cluster-bootstrap 95% mean-response CIs.",
+        "passed": true,
+        "metric": 0.6731,
+        "notes": "SURVIVES ALL 6 ENGINEERING GATES (14 stereospecific single-isomer survivors unseen in Ma 2025 & Kim 2023, Top 8 in pfas_free_candidate_dossier.csv; 8/8 use LOO-calibrated Joback Tb with LOO MAE = 9.55 C because PubChem experimental Tb records were null; max |boot_mean - pred_ens_full| = 0.058; external corroboration of CCOCCCOCC by Wu et al., ChemSusChem 2023): 5/8 Top-8 candidates are primary-alkyl alpha-methine-free diethers (SA = 1.82--2.13, calibrated Tb = 117.6--195.5 C, est. closed-cup flash point = 13.1--62.1 C), led by CCOCCCOC (CID 6427574, 1-ethoxy-3-methoxypropane, full ens = 0.673, 95% mean-response CI [0.431, 0.744]), CCCOCCCOC (CID 19812566, full ens = 0.671), and COCCCOC(C)C (CID 53672943, full ens = 0.666)."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Protocol-locked single-solvent lithium-metal and anode-free Cu||LiFePO4 liquid battery electrolytes (1.0 M and 2.0 M LiFSI, <= 3.9 V vs. Li/Li+ cathode cutoff, 20 C ambient cycling), modeled via exact graph-theoretic Hussain--Rea MMPA, 300 K ETKDGv3/MMFF94s/UFF 3D [Li(solvent)]+ chelation mechanics (capped at E_dissoc = 12 kcal/mol), and nested group-split kernel QSAR.",
+      "caveats": [
+        "Cathode Anodic-Oxidation Ceiling & 1.0 M LiFSI Al Current-Collector Pitting Corrosion: Non-fluorinated (0% F) 1,3- and 1,4-diethers target LiFePO4 (3.45 V plateau, <= 3.9 V cutoff) rather than > 4.3 V NMC cathodes. Even below 3.9 V vs. Li/Li+, dilute 1.0 M LiFSI in non-fluorinated ethers can initiate anodic pitting corrosion of bare Al cathode current collectors near 3.65--3.9 V over extended cycling (> 20 cycles), requiring carbon-coated Al foil, elevated LiFSI concentration (>= 2 M), or trace passivating salt additives (e.g., LiDFOB/LiPF6) for long-life pouch cells.",
+        "Autoxidative Alpha-Methine Hydroperoxide Risk & C6--C8 Ether Flash Points: Ethers bearing secondary/cyclic ethereal alpha-methine C-H bonds (-O-CH(R1)(R2)) undergo radical autoxidation to explosive hydroperoxides upon O2/air exposure unless stabilized or handled strictly under dry Ar; our dossier flags alpha_methine_peroxide_risk explicitly (5/8 Top-8 candidates are primary-alkyl alpha-methine-free). Furthermore, Top-8 dialkyl diethers exhibit closed-cup flash points of 13.1--62.1 C by Catoire--Naudet correlation, requiring standard flammable-electrolyte safety engineering.",
+        "2D Chelate-Topology Dominance, >= 7-Ring Turnover & Classical Force-Field Scope: Unconfounded ablation (M2c -> M4_PureChelateTopo -> M4a -> M4) demonstrates that discrete 2D chelate-ring topology (k_top) and chemical-reactivity filtering capture the primary out-of-fold predictive variance on N = 92 solvents (with 6-membered 1,3-diethers sitting at the non-monotonic sweet spot before >= 7-ring P4+ retention turns over), while MMFF94s/UFF 3D pinch-strain and SambVca %V_{bur} provide stereoisomer discrimination and directional cliff attribution without explicit quantum polarization or AIMD cluster dynamics.",
+        "Scoped Unseen-Benchmark Status, Literature Precedent & Tb Provenance (KT3): Candidates are unseen in the Ma 2025 and Kim 2023 benchmark compilations; notably, Wu et al. (ChemSusChem 16, e202300590, 2023) independently synthesized and cycled 1,3-diethoxypropane (CCOCCCOCC) in LiFSI lithium-metal cells, providing external experimental corroboration. All 8/8 Top-8 candidates use LOO-calibrated Joback Tb (117.6--195.5 C, LOO MAE = 9.55 C) because PubChem experimental Tb records were null; physical Cu||LFP coin-cell verification is required prior to deployment."
+      ]
+    }
+  }
+}

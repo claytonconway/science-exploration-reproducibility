@@ -1,0 +1,174 @@
+{
+  "stream_id": "ws_02_ep_sum_rule_nogo_and_rectifier",
+  "stage": "01_derive",
+  "elapsed_seconds": 5.138,
+  "python_env": {
+    "python_version": "3.12.13",
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "theorem_1_two_cavity_sum_rule": {
+    "tcmt_det_identity_symbolic_residual": 0,
+    "unitarity_channel_partition_symbolic_residual": 0,
+    "hurwitz_partial_fraction_symbolic_residual": 0,
+    "lossless_sum_rule_symbolic_residual": 0,
+    "strict_coupling_monotonicity_dI_dK_symbolic_residual": 0,
+    "butterworth_n2_lineshape_symbolic_residual": 0,
+    "pole_ep2_formula_symbolic_residual": 0,
+    "pole_ep2_alpha0_formula_symbolic_residual": 0,
+    "pole_ep2_alpha0_expr": "16*x*(x - 1)**2/(x + 1)**4",
+    "pole_ep2_undercoupled_max_symbolic_residual": 0,
+    "pole_ep2_unit_peak_over_symbolic_residual": 0,
+    "pole_ep2_unit_peak_under_symbolic_residual": 0,
+    "I_general_lossy_expr": "4*pi*gamma_r*(gamma_1**2*gamma_2 + gamma_1*gamma_2**2 + gamma_1*gamma_2*gamma_r + gamma_1*kappa**2 + gamma_2*kappa**2)/((gamma_1 + gamma_2 + gamma_r)*(gamma_1*gamma_2 + gamma_2*gamma_r + kappa**2))",
+    "I_lossless_expr": "4*pi*gamma_2*gamma_r*kappa**2/((gamma_2 + gamma_r)*(gamma_2*gamma_r + kappa**2))",
+    "dI_dkappa2_expr": "4*pi*gamma_2**2*gamma_r**2/((gamma_1 + gamma_2 + gamma_r)*(gamma_1*gamma_2 + gamma_2*gamma_r + kappa**2)**2)",
+    "zero_ep2_lossy_conditions": {
+      "gamma_r": "gamma_1 + gamma_2",
+      "kappa": "gamma_2"
+    },
+    "zero_ep2_lossy_I_tot_expr": "pi*(2*gamma_1 + gamma_2)",
+    "zero_ep2_lossy_I_front_reciprocal_expr": "pi*gamma_1*(2*gamma_1 + 3*gamma_2)/(gamma_1 + gamma_2)",
+    "zero_ep2_lossy_I_back_gyrotropic_expr": "pi*gamma_2**2/(gamma_1 + gamma_2)",
+    "zero_ep2_lossy_dI2_dgamma1_expr": "-pi*gamma_2**2/(gamma_1 + gamma_2)**2",
+    "zero_ep2_lossless_area_over_gamma2": 3.141592653589793,
+    "single_cavity_crit_area_over_gamma2": 6.283185307179586,
+    "chebyshev_supremum_area_over_gamma2": 12.566370614359172,
+    "pole_ep2_undercoupled_max_expr": "8*pi*gamma_2/27",
+    "pole_ep2_undercoupled_max_area_over_gamma2": 0.9308422677303091,
+    "pole_ep2_unit_peak_over_expr": "pi*gamma_2*(sqrt(2) + 2)/2",
+    "pole_ep2_unit_peak_under_expr": "pi*gamma_2*(2 - sqrt(2))/2",
+    "pole_ep2_unit_peak_alpha0_check": 1.0,
+    "pole_ep2_unit_peak_under_alpha0_check": 1.0,
+    "pole_ep2_unit_peak_area_over_gamma2": 5.363034122668976,
+    "pole_ep2_unit_peak_under_area_over_gamma2": 0.9201511845106101,
+    "mpmath55_lossy_quadrature_abs_err": 1.279764236421125e-32,
+    "mpmath55_lossless_quadrature_abs_err": 3.6660651112439823e-31
+  },
+  "theorem_2_fano_bode_and_1_over_N_law": {
+    "ladder_N1_to_N6": {
+      "N_1": {
+        "N": 1,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 2.0,
+        "takahashi_butterworth_couplings_over_gamma_N": [],
+        "exact_area_over_gamma_N": 6.283185307179586,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 4.865721174987321e-31
+      },
+      "N_2": {
+        "N": 2,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 1.414213562373095,
+        "takahashi_butterworth_couplings_over_gamma_N": [
+          1.0
+        ],
+        "exact_area_over_gamma_N": 3.141592653589793,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 2.3347441996329536e-47
+      },
+      "N_3": {
+        "N": 3,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 0.9999999999999999,
+        "takahashi_butterworth_couplings_over_gamma_N": [
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "exact_area_over_gamma_N": 2.0943951023931953,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 5.3181231414187975e-53
+      },
+      "N_4": {
+        "N": 4,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 0.7653668647301796,
+        "takahashi_butterworth_couplings_over_gamma_N": [
+          0.6435942529055826,
+          0.41421356237309503,
+          0.6435942529055826
+        ],
+        "exact_area_over_gamma_N": 1.5707963267948966,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 3.2626522339992623e-55
+      },
+      "N_5": {
+        "N": 5,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 0.6180339887498948,
+        "takahashi_butterworth_couplings_over_gamma_N": [
+          0.6180339887498949,
+          0.34356074972251244,
+          0.34356074972251244,
+          0.6180339887498949
+        ],
+        "exact_area_over_gamma_N": 1.2566370614359172,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 1.6313261169996311e-55
+      },
+      "N_6": {
+        "N": 6,
+        "vieta_pole_trace_residual": 0,
+        "vieta_zero_trace_residual": 0,
+        "constant_numerator_residual": 0,
+        "zero_epN_Pm_cyclotomic_residual": 0,
+        "zero_epN_butterworth_cyclotomic_residual": 0,
+        "c_N_over_gamma_N": 0.5176380902050415,
+        "takahashi_butterworth_couplings_over_gamma_N": [
+          0.6050003337060557,
+          0.31317121731301545,
+          0.2679491924311227,
+          0.31317121731301545,
+          0.6050003337060557
+        ],
+        "exact_area_over_gamma_N": 1.0471975511965976,
+        "mpmath55_area_abs_err": 0.0,
+        "mpmath55_fano_bode_abs_err": 1.6313261169996311e-55
+      }
+    },
+    "max_cyclotomic_symbolic_residual_N1_to_N6": 0,
+    "max_mpmath55_fano_bode_jensen_abs_err": 1.2110535561350664e-31,
+    "poincare_mobius_fwd_zero_symbolic_residual": 0,
+    "poincare_mobius_contrast_invariance_symbolic_residual": 0
+  },
+  "theorem_3_passivity_kk_and_kirchhoff": {
+    "dissipation_eig_plus_expr": "gamma*omega_p**2/(omega*(gamma**2 + (omega + omega_c)**2))",
+    "dissipation_eig_minus_expr": "gamma*omega_p**2/(omega*(gamma**2 + (omega - omega_c)**2))",
+    "dissipation_eig_parallel_expr": "gamma*omega_p**2/(omega*(gamma**2 + omega**2))",
+    "dissipation_eig_plus_symbolic_residual": 0,
+    "dissipation_eig_minus_symbolic_residual": 0,
+    "dissipation_eig_parallel_symbolic_residual": 0,
+    "circular_eigenvectors_u_plus_minus": [
+      "(1, 0, -i)/sqrt(2)",
+      "(1, 0, +i)/sqrt(2)"
+    ],
+    "circular_eigenvector_symbolic_residual": 0,
+    "chi_reg_asymptotic_order": "O(omega^-1)",
+    "cauchy_integrand_asymptotic_order": "O(omega'^-2)",
+    "chi_reg_asymptotic_symbolic_residual": 0,
+    "voigt_angle_mag_duality_symbolic_residual": 0,
+    "mpmath55_kramers_kronig_rel_err_eps_d": 0.0,
+    "mpmath55_kramers_kronig_rel_err_eps_g": 4.672830116731263e-55
+  }
+}

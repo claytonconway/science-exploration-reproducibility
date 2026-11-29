@@ -1,0 +1,5249 @@
+{
+  "stream_id": "ws_04_05_foldseek_twilight_attrition_benchmark",
+  "stage": "03_kill_tests",
+  "elapsed_seconds": 155.08,
+  "python_env": {
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "rdkit_version": "2026.09.2"
+  },
+  "kt1_rotamer_and_threshold_sensitivity": {
+    "ws04_chi1_chi2_repacking_table": {
+      "PDB:3R3U": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.226,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.226,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.317,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.15,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 8.386
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.053,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 5.227
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.053,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 5.227
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 7,
+              "2.1": 2,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.226,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.834
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.332,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.032
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.332,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.032
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 6,
+              "2.1": 2,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.46,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.433
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.601,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.298
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.601,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.298
+          }
+        }
+      },
+      "PDB:8SDC": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.801,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.801,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.73,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.341,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 7.236
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.341,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 7.236
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 8,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.256,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 8.409
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 5,
+              "2.1": 3,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.421,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 6.948
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 5,
+              "2.1": 2,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.166,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.044
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 5,
+              "2.1": 2,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.166,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.044
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 12,
+              "2.3": 6,
+              "2.1": 3,
+              "2.0": 3
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 1,
+            "min_bb_cb_dist_A": 1.704,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.883
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 7,
+              "2.1": 4,
+              "2.0": 3
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.201,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 11.525
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 7,
+              "2.1": 4,
+              "2.0": 3
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.201,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 11.525
+          }
+        }
+      },
+      "PDB:3QYJ": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.936,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.936,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.95,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.393,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 6.421
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.702,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 4.663
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.702,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 4.663
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.723,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 9.702
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.659,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 7.613
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.659,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 7.613
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.641,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 9.357
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.766,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 8.479
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.766,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 8.479
+          }
+        }
+      },
+      "AF:A0A918AE06": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.261,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.261,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.261,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.585,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.883
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.585,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.883
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.585,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.883
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.074,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.074,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.074,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.467,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 2.029
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.461,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.681
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.461,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.681
+          }
+        }
+      },
+      "AF:O52866": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.328,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.328,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.274,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.199,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.422
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.825,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.921
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.825,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.921
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.541,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 4.473
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.546,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.56
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.546,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.56
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.216,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.386
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.216,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.386
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.213,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 1.636
+          }
+        }
+      },
+      "AF:B6XKL8": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.725,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.725,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.615,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.844,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.015
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.844,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.015
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.894,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.524
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.629,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.915
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.635,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.512
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.635,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.512
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.634,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.06
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.621,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.969
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.621,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.969
+          }
+        }
+      },
+      "AF:A0A1V8V2V6": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.897,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.897,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.929,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 4,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.211,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 11.6
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 3,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.333,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 11.601
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 3,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.333,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 11.601
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.742,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.865
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.598,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.11
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.598,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.11
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 4,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.416,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.718
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.513,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.094
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.513,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.094
+          }
+        }
+      },
+      "AF:A0A1Y2E827": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.757,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.757,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.757,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 4,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.68,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.351
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 4,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.68,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.351
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 4,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.68,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.351
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 12,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 12,
+              "2.3": 9,
+              "2.1": 5,
+              "2.0": 4
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.35,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.771
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 12,
+              "2.3": 9,
+              "2.1": 5,
+              "2.0": 4
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.35,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.771
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 13,
+              "2.3": 8,
+              "2.1": 4,
+              "2.0": 3
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.237,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 12.744
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 11,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 15,
+              "2.3": 8,
+              "2.1": 3,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.491,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.495
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 6,
+              "2.1": 1,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.123,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.198
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 6,
+              "2.1": 1,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.123,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.198
+          }
+        }
+      },
+      "AF:A0ABD6C1Y3": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 2,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.97,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.756,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.756,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.65,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.625
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.249,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.619
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.249,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.619
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.83,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.658
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.83,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.658
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.817,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.295
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.0,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.046
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.879,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.928
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.879,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.928
+          }
+        }
+      },
+      "PDB:8HGU": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 2,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.299,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.299,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.321,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 11,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.753,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.649
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.753,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.649
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.804,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.382
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 11,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 14,
+              "2.3": 9,
+              "2.1": 5,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 7,
+            "clash_bb_cb_2p0": 1,
+            "min_bb_cb_dist_A": 1.766,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.345
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 12,
+              "2.3": 10,
+              "2.1": 5,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 7,
+            "clash_bb_cb_2p0": 1,
+            "min_bb_cb_dist_A": 1.81,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.383
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 12,
+              "2.3": 10,
+              "2.1": 5,
+              "2.0": 2
+            },
+            "clash_bb_cb_2p5": 7,
+            "clash_bb_cb_2p0": 1,
+            "min_bb_cb_dist_A": 1.81,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.383
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 11,
+              "2.3": 6,
+              "2.1": 2,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.914,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.216
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.719,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 4.041
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.719,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 4.041
+          }
+        }
+      },
+      "PDB:4E46": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.822,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.954,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.954,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.04,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.311
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.239,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.92
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.239,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.92
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.595,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.028
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.618,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.573
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.618,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.573
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.726,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.135
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.683,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.223
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.683,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.223
+          }
+        }
+      },
+      "PDB:5NG7": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.961,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.961,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.946,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.667,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.224
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.667,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.224
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.667,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.224
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.309,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.215
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.494,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.117
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.494,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.117
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.479,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.185
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.479,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.117
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.479,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.117
+          }
+        }
+      },
+      "AF:A0A7Y1CKH8": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.735,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.736,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.736,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.896,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.954
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.896,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.954
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.896,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.954
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 11,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.788,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 5.409
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 8,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.767,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 5.696
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 8,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.767,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 5.696
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.845,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 2,
+            "strain_kcal_mol": 10.044
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.843,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 6.184
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.843,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 6.184
+          }
+        }
+      },
+      "AF:A0A0D6JWA3": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.417,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.786,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.786,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.611,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.012
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.611,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.012
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.611,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.012
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.083,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.183
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.148,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.122
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.148,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.122
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.496,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.098
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.633,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.552
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.633,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.552
+          }
+        }
+      },
+      "AF:O31581": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 3,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.654,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.675,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.675,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.842,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.689
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.616,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.633
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.616,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.633
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.882,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.255
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.947,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.888
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.947,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.888
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.605,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.254
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.705,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.209
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.705,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.209
+          }
+        }
+      },
+      "PDB:5BOV": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 3,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.884,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.879,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.879,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.389,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.098
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.389,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.098
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.292,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.217
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.265,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.511
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.265,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.511
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.358,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.248
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 2,
+              "2.1": 1,
+              "2.0": 1
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.342,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.251
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 8,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.259,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.946
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 8,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 2,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.259,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.946
+          }
+        }
+      },
+      "PDB:4H77": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.506,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.506,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.506,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.613,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.341
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.613,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.341
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.613,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.341
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 1,
+              "2.1": 1,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.625,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 4.571
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.721,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 5.567
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.721,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 5.567
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 10,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.826,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.164
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.888,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.966
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.888,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.966
+          }
+        }
+      },
+      "PDB:4K2A": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.08,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.08,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.077,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.204,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.009
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.308,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.026
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.308,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.026
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 11,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.172,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.688
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.095,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.743
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.095,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.743
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.29,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.145
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.25,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.621
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.25,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.621
+          }
+        }
+      },
+      "AF:A0A4R5GZ07": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.275,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.439,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.439,
+            "pocket_cradle_donors_3p85A": 3,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.393,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 8.163
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.393,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 8.163
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 4,
+              "2.3": 4,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.781,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 2.885
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.138,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.164
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.506,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.131
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 2,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.506,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.131
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 6,
+              "2.3": 3,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.215,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 10.03
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.624,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.902
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.624,
+            "pocket_cradle_donors_3p85A": 4,
+            "halide_cradle_donors": 3,
+            "cationic_coo_clamps": 1,
+            "strain_kcal_mol": 9.902
+          }
+        }
+      },
+      "PDB:4HAI": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.425,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.425,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 4.326,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.6,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.854
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.6,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.854
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.6,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.854
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.947,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.46
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.947,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.46
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.947,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 1,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 3.46
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.159,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.309
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.159,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.309
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.159,
+            "pocket_cradle_donors_3p85A": 2,
+            "halide_cradle_donors": 2,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.309
+          }
+        }
+      },
+      "PDB:4UHD": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 1,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.424,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.424,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.584,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 7,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.635,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 5.693
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.635,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 5.693
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.635,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 5.693
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.174,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.411
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.174,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.411
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.183,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 7.417
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 5,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.693,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.633
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.761,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.533
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.761,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.533
+          }
+        }
+      },
+      "PDB:1B6G": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 6,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.807,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.807,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.807,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 15,
+              "2.3": 8,
+              "2.1": 5,
+              "2.0": 5
+            },
+            "clash_bb_cb_2p5": 11,
+            "clash_bb_cb_2p0": 4,
+            "min_bb_cb_dist_A": 1.679,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.346
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 14,
+              "2.3": 9,
+              "2.1": 5,
+              "2.0": 4
+            },
+            "clash_bb_cb_2p5": 13,
+            "clash_bb_cb_2p0": 3,
+            "min_bb_cb_dist_A": 1.617,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.708
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 14,
+              "2.3": 9,
+              "2.1": 5,
+              "2.0": 4
+            },
+            "clash_bb_cb_2p5": 13,
+            "clash_bb_cb_2p0": 3,
+            "min_bb_cb_dist_A": 1.617,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 6.708
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 16,
+              "2.3": 12,
+              "2.1": 4,
+              "2.0": 3
+            },
+            "clash_bb_cb_2p5": 3,
+            "clash_bb_cb_2p0": 1,
+            "min_bb_cb_dist_A": 1.993,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.268
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 7,
+              "2.1": 2,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.454,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.359
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 9,
+              "2.3": 7,
+              "2.1": 2,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.454,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 8.359
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 20,
+              "2.3": 11,
+              "2.1": 8,
+              "2.0": 7
+            },
+            "clash_bb_cb_2p5": 13,
+            "clash_bb_cb_2p0": 4,
+            "min_bb_cb_dist_A": 1.437,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.699
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 16,
+              "2.3": 14,
+              "2.1": 7,
+              "2.0": 5
+            },
+            "clash_bb_cb_2p5": 11,
+            "clash_bb_cb_2p0": 4,
+            "min_bb_cb_dist_A": 1.658,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.25
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": true,
+            "clashes_by_cutoff": {
+              "2.5": 16,
+              "2.3": 14,
+              "2.1": 7,
+              "2.0": 5
+            },
+            "clash_bb_cb_2p5": 11,
+            "clash_bb_cb_2p0": 4,
+            "min_bb_cb_dist_A": 1.658,
+            "pocket_cradle_donors_3p85A": 1,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.25
+          }
+        }
+      },
+      "PDB:3HI4": {
+        "C2_Cl_ctrl": {
+          "n_flexible_sidechains_repacked": 4,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.902,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.902,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 0,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.868,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 0.0
+          }
+        },
+        "PFHxA": {
+          "n_flexible_sidechains_repacked": 9,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 1,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.442,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.113
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.452,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.503
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 1,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 1,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.452,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 9.503
+          }
+        },
+        "FTCA_6_2": {
+          "n_flexible_sidechains_repacked": 8,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 5,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.941,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.517
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.347,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.165
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 0,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 3.347,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.165
+          }
+        },
+        "PFOA": {
+          "n_flexible_sidechains_repacked": 10,
+          "rigid_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 7,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.767,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.517
+          },
+          "chi1_chi2_repacked_receptor": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.652,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.429
+          },
+          "chi1_chi2_repacked_raw": {
+            "asp_his_triad_intact": false,
+            "clashes_by_cutoff": {
+              "2.5": 3,
+              "2.3": 2,
+              "2.1": 0,
+              "2.0": 0
+            },
+            "clash_bb_cb_2p5": 0,
+            "clash_bb_cb_2p0": 0,
+            "min_bb_cb_dist_A": 2.652,
+            "pocket_cradle_donors_3p85A": 0,
+            "halide_cradle_donors": 0,
+            "cationic_coo_clamps": 0,
+            "strain_kcal_mol": 10.429
+          }
+        }
+      }
+    },
+    "ws04_4x4_sensitivity_grid_rigid_lt30": {
+      "clash_2.5A_strain_10.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.5A_strain_12.5kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.5A_strain_15.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.5A_strain_20.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.3A_strain_10.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.3A_strain_12.5kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.3A_strain_15.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.3A_strain_20.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.1A_strain_10.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.1A_strain_12.5kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.1A_strain_15.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.1A_strain_20.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.0A_strain_10.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.0A_strain_12.5kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.0A_strain_15.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      },
+      "clash_2.0A_strain_20.0kcal": {
+        "n_lt30_structures_evaluated": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0
+      }
+    },
+    "ws04_4x4_sensitivity_grid_chi1_chi2_repacked_lt30": {
+      "clash_2.5A_strain_10.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.5A_strain_12.5kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.5A_strain_15.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.5A_strain_20.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.3A_strain_10.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.3A_strain_12.5kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.3A_strain_15.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.3A_strain_20.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.1A_strain_10.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.1A_strain_12.5kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.1A_strain_15.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.1A_strain_20.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.0A_strain_10.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.0A_strain_12.5kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.0A_strain_15.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      },
+      "clash_2.0A_strain_20.0kcal": {
+        "n_lt30_structures_repacked": 20,
+        "joint_pfhxa_ftca_pfoa_survivors": 0,
+        "joint_pfhxa_ftca_survivors": 0,
+        "joint_pfhxa_ftca_pfoa_strict_3simultaneous_donors": 0
+      }
+    },
+    "ws05_furosemide_8STE_to_1QJC_rotamer_plif_ceiling": {
+      "total_homolog_pharmacophore_loci": 4,
+      "rigid_matched_loci": 0,
+      "unconstrained_chi1_chi2_max_reachable_loci": 1,
+      "unconstrained_chi1_chi2_max_plif_frac": 0.25,
+      "entry_gram_neg_pass": false,
+      "survives_3gate_funnel": false
+    },
+    "ws05_4x4_sensitivity_grid": {
+      "clash_2.5A_strain_10.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.5A_strain_12.5kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.5A_strain_15.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.5A_strain_20.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.3A_strain_10.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.3A_strain_12.5kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.3A_strain_15.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.3A_strain_20.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.1A_strain_10.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.1A_strain_12.5kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.1A_strain_15.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.1A_strain_20.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.0A_strain_10.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.0A_strain_12.5kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.0A_strain_15.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      },
+      "clash_2.0A_strain_20.0kcal": {
+        "us_phase4_gate1_survivors": 0,
+        "us_phase4_all3_gates_survivors": 0,
+        "all9_bridges_all3_gates_survivors": 0
+      }
+    }
+  },
+  "kt2_positive_control_and_roc_pr": {
+    "ws04_catalytic_benchmark": {
+      "n_positive": 6,
+      "n_negative": 72,
+      "local_composite_score": {
+        "roc_auc": 0.996528,
+        "pr_auc": 0.944444,
+        "mann_whitney_u": 430.5,
+        "mann_whitney_one_sided_p": 2.860292277231708e-05,
+        "mann_whitney_two_sided_p": 5.720584554463416e-05,
+        "perm_10k_null_mean_roc_auc": 0.49928,
+        "perm_10k_null_95pct_roc_auc": 0.7037,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.927083,
+        "pr_auc": 0.42803,
+        "mann_whitney_u": 400.5,
+        "mann_whitney_one_sided_p": 0.00027688033128578333,
+        "mann_whitney_two_sided_p": 0.0005537606625715667,
+        "perm_10k_null_mean_roc_auc": 0.49991,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "delta_roc_auc_local_minus_global": 0.069444,
+      "delta_pr_auc_local_minus_global": 0.516414,
+      "positive_control_composition": {
+        "n_experimentally_active_c2_haloacetate_crystals": 3,
+        "c2_positive_pairs": [
+          "PDB:3R3U+C2_Cl_ctrl",
+          "PDB:8SDC+C2_Cl_ctrl",
+          "PDB:3QYJ+C2_Cl_ctrl"
+        ],
+        "n_insilico_open_cap_ortholog_c6_c8_poses": 3,
+        "c6_c8_positive_pairs": [
+          "PDB:3QYJ+PFHxA",
+          "PDB:3QYJ+FTCA_6_2",
+          "PDB:3QYJ+PFOA"
+        ]
+      },
+      "positive_control_gate_sensitivity": 1.0,
+      "negative_control_gate_specificity": 1.0
+    },
+    "ws04_dereplicated_1_per_protein_benchmark": {
+      "n_positive": 3,
+      "n_negative": 23,
+      "local_composite_score": {
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "mann_whitney_u": 69.0,
+        "mann_whitney_one_sided_p": 0.003058637533373642,
+        "mann_whitney_two_sided_p": 0.006117275066747284,
+        "perm_10k_null_mean_roc_auc": 0.50019,
+        "perm_10k_null_95pct_roc_auc": 0.80435,
+        "perm_10k_empirical_p": 0.0008999100089991
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.971014,
+        "pr_auc": 0.805556,
+        "mann_whitney_u": 67.0,
+        "mann_whitney_one_sided_p": 0.00510447151022219,
+        "mann_whitney_two_sided_p": 0.01020894302044438,
+        "perm_10k_null_mean_roc_auc": 0.49724,
+        "perm_10k_empirical_p": 0.0025997400259974
+      },
+      "delta_roc_auc_local_minus_global": 0.028986,
+      "delta_pr_auc_local_minus_global": 0.194444
+    },
+    "ws05_active_site_benchmark_all": {
+      "n_positive": 9,
+      "n_negative": 22,
+      "local_composite_score": {
+        "roc_auc": 0.984848,
+        "pr_auc": 0.972222,
+        "mann_whitney_u": 195.0,
+        "mann_whitney_one_sided_p": 1.5862271510600588e-05,
+        "mann_whitney_two_sided_p": 3.1724543021201176e-05,
+        "perm_10k_null_mean_roc_auc": 0.49898,
+        "perm_10k_null_95pct_roc_auc": 0.68939,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.772727,
+        "pr_auc": 0.473684,
+        "mann_whitney_u": 153.0,
+        "mann_whitney_one_sided_p": 0.003758013220310614,
+        "mann_whitney_two_sided_p": 0.007516026440621228,
+        "perm_10k_null_mean_roc_auc": 0.49974,
+        "perm_10k_empirical_p": 0.004999500049995001
+      },
+      "delta_roc_auc_local_minus_global": 0.212121,
+      "delta_pr_auc_local_minus_global": 0.498538,
+      "positive_control_composition": {
+        "n_native_bacterial_holo_crystals": 6,
+        "n_redocked_positive_controls": 1,
+        "n_superfamily_prob100_pose_transfers": 2
+      },
+      "positive_control_gate1_sensitivity": 1.0,
+      "negative_control_gate1_specificity": 0.8636363636363636
+    },
+    "ws05_active_site_benchmark_docked_transferred_only": {
+      "n_positive": 3,
+      "n_negative": 22,
+      "local_composite_score": {
+        "roc_auc": 0.954545,
+        "pr_auc": 0.833333,
+        "mann_whitney_u": 63.0,
+        "mann_whitney_one_sided_p": 0.006733123892313473,
+        "mann_whitney_two_sided_p": 0.013466247784626946,
+        "perm_10k_null_mean_roc_auc": 0.49739,
+        "perm_10k_null_95pct_roc_auc": 0.79545,
+        "perm_10k_empirical_p": 0.0031996800319968005
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.772727,
+        "pr_auc": 0.230769,
+        "mann_whitney_u": 51.0,
+        "mann_whitney_one_sided_p": 0.05495955078078445,
+        "mann_whitney_two_sided_p": 0.1099191015615689,
+        "perm_10k_null_mean_roc_auc": 0.49935,
+        "perm_10k_empirical_p": 0.1197880211978802
+      },
+      "delta_roc_auc_local_minus_global": 0.181818,
+      "delta_pr_auc_local_minus_global": 0.602564
+    },
+    "unified_standardized_benchmark": {
+      "n_positive": 15,
+      "n_negative": 94,
+      "local_composite_score": {
+        "roc_auc": 0.955674,
+        "pr_auc": 0.837292,
+        "mann_whitney_u": 1347.5,
+        "mann_whitney_one_sided_p": 7.885940760640342e-09,
+        "mann_whitney_two_sided_p": 1.5771881521280685e-08,
+        "perm_10k_null_mean_roc_auc": 0.49938,
+        "perm_10k_null_95pct_roc_auc": 0.63191,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.85,
+        "pr_auc": 0.396212,
+        "mann_whitney_u": 1198.5,
+        "mann_whitney_one_sided_p": 6.809743703762376e-06,
+        "mann_whitney_two_sided_p": 1.3619487407524753e-05,
+        "perm_10k_null_mean_roc_auc": 0.50093,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "delta_roc_auc_local_minus_global": 0.105674,
+      "delta_pr_auc_local_minus_global": 0.44108,
+      "macro_equal_arm_local_roc_auc": 0.990688,
+      "macro_equal_arm_global_roc_auc": 0.849905
+    },
+    "unified_dereplicated_docked_only_benchmark": {
+      "n_positive": 6,
+      "n_negative": 45,
+      "local_composite_score": {
+        "roc_auc": 0.977778,
+        "pr_auc": 0.916667,
+        "mann_whitney_u": 264.0,
+        "mann_whitney_one_sided_p": 8.502619639414744e-05,
+        "mann_whitney_two_sided_p": 0.00017005239278829488,
+        "perm_10k_null_mean_roc_auc": 0.49937,
+        "perm_10k_null_95pct_roc_auc": 0.70926,
+        "perm_10k_empirical_p": 9.999000099990002e-05
+      },
+      "global_fold_score_only": {
+        "roc_auc": 0.892593,
+        "pr_auc": 0.552778,
+        "mann_whitney_u": 241.0,
+        "mann_whitney_one_sided_p": 0.000922231969752299,
+        "mann_whitney_two_sided_p": 0.001844463939504598,
+        "perm_10k_null_mean_roc_auc": 0.49982,
+        "perm_10k_empirical_p": 0.00029997000299970003
+      },
+      "delta_roc_auc_local_minus_global": 0.085185,
+      "delta_pr_auc_local_minus_global": 0.363889,
+      "macro_equal_arm_local_roc_auc": 0.977272,
+      "macro_equal_arm_global_roc_auc": 0.87187
+    }
+  },
+  "kt3_global_local_decoupling_and_4gate_protocol": {
+    "ws04_twilight_decoupling": {
+      "n_high_conf_lt30_alignments": 3955,
+      "mi_bits_score_vs_full_motif": 0.001955,
+      "mi_seq_id_vs_full_motif": 0.001961,
+      "mi_bits_score_vs_joint_survival": 0.0,
+      "n_3d_lt30_homologs": 20,
+      "spearman_rho_tm_vs_pocket_vol_lt30": -0.003386,
+      "spearman_two_sided_p_tm_vs_pocket_vol_lt30": 0.9886962695495426,
+      "mi_tm_vs_open_pfhxa_bits": 0.034852
+    },
+    "ws05_twilight_decoupling": {
+      "n_qualifying_twilight_alignments": 834,
+      "spearman_rho_tm_vs_druglike_holo": -0.158932,
+      "spearman_two_sided_p_tm_vs_druglike_holo": 3.983038533591781e-06,
+      "mi_tm_vs_druglike_holo_bits": 0.022841,
+      "mi_prob_vs_druglike_holo_bits": 0.028685,
+      "mi_seq_id_vs_druglike_holo_bits": 0.015779,
+      "mi_tm_vs_joint_survival_bits": 0.0,
+      "spearman_rho_prob_vs_gate2_pk_across_9bridges": -0.314485,
+      "spearman_two_sided_p_prob_vs_gate2_pk": 0.40981548054748956,
+      "covariance_gate1_vs_gate2_across_9bridges": -0.049383
+    },
+    "actionable_4gate_prefilter_benchmark": {
+      "n_input_alignments": 8222,
+      "n_twilight_lt30_evaluated_alignments": 7849,
+      "after_gate1_motif_and_locus_filter": 6,
+      "after_gate1_atomic_modeled_structures": 5,
+      "after_gate2_pocket_vol_and_plif_filter": 2,
+      "after_gate3_lbfgsb_mmff94s_strain_filter_twilight_us_p4": 0,
+      "after_gate4_human_pk_and_entry_filter": 0,
+      "twilight_false_positive_rejection_rate": 1.0,
+      "positive_control_retention_rate": 1.0,
+      "n_lbfgsb_calibration_poses": 12,
+      "measured_per_pose_lbfgsb_mean_ms": 268.821,
+      "measured_per_pose_lbfgsb_sd_ms": 181.066,
+      "gate1_scan_wall_ms": 46.207,
+      "gate2_kabsch_vol_plif_wall_ms": 100.934,
+      "gate3_lbfgsb_survivors_wall_ms": 678.387,
+      "gate4_pk_entry_wall_ms": 60.574,
+      "estimated_bruteforce_8222_lbfgsb_ms": 2210242.6,
+      "estimated_bruteforce_7849_twilight_lbfgsb_ms": 2109972.5,
+      "gated_4stage_pipeline_ms": 886.1,
+      "computational_speedup_factor": 2494.3,
+      "computational_speedup_factor_twilight_7849": 2381.2
+    }
+  }
+}

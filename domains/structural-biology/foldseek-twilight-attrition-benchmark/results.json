@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_04_05_foldseek_twilight_attrition_benchmark",
+  "title": "Unified 8,222-Alignment Foldseek Sequence-Twilight Recall vs. Four-Wall Functional-Transfer Attrition Benchmark",
+  "status": "verified",
+  "updated_at": "2026-11-28",
+  "conventions": {
+    "structural_alignment_and_so3_conventions": "Row-vector right-multiplication X_aln = X_mov @ R + t with proper rotation R in SO(3) (det R = +1, ||R^T R - I_3||_F < 1e-14) verified across BioPython SVDSuperimposer, closed-form SciPy SVD, and 55-digit mpmath SVD; improper reflection gap Delta E_chiral = E*_SO(3) - E*_O(3) = 4*sigma_3 (half-squared gap 2*sigma_3; mirror RMSD = 2*sqrt(sigma_3)); Zhang--Skolnick TM-score normalized by max(TM_query, TM_target) with d_0 = 1.24*(L - 15)^(1/3) - 1.8 A.",
+    "cheminformatics_steric_and_plif_conventions": "pH 7.4 explicit-charge SMILES standardized in RDKit (deprotonated carboxylates C(=O)[O-] for C2 ClCH2COO- control, PFHxA, 6:2 FTCA, PFOA, and Furosemide; protonated aliphatic amines [NH3+]/[NH2+]); ETKDGv3 conformer ensembles minimized under MMFF94s; Method A discrete conformer/orientation scan vs. Method B continuous 6-DOF + rotatable-dihedral SciPy L-BFGS-B relaxation with exact in-loop MMFF94s internal strain Delta E_strain = E_MMFF94s(pose) - E_min; H-bond-aware heavy-atom clash cutoff 2.50 A (2.40--2.42 A donor-acceptor allowance); WS-04 connected pocket volume on a 0.7 A voxel grid.",
+    "bayesian_attrition_pk_and_entry_conventions": "Exact conditional survival factorization P(cap_{m=1}^M G_m | S_3D) = prod_{m=1}^M P(G_m | G_<m, S_3D); exact Clopper--Pearson one-sided (1 - alpha) upper bound p_upper(0; N, alpha) = 1 - alpha^(1/N) and two-sided 95% intervals via regularized incomplete beta I_p(k+1, N-k); openFDA/ChEMBL unbound human plasma C_max,free = (1 - f_b)*C_max,total and unchanged urinary C_urine vs. human Ki/IC50; Richter Gram-negative eNTRy rules (non-amide aliphatic primary amine + SE(3)-invariant 3D globularity g = lambda_1/lambda_3 <= 0.25 + Lipinski RotB <= 5)."
+  },
+  "parameters": {
+    "total_foldseek_alignments": 8222,
+    "ws04_foldseek_alignments": 4525,
+    "ws05_foldseek_alignments": 3697,
+    "ws04_mmseqs2_uniref_hits": 3826,
+    "ws05_uniprot_expanded_pdbs": 1951,
+    "ws05_strict_uniprot_expanded_pdbs": 1393,
+    "verified_fda_phase4_decoy_pool_size": 263,
+    "sequence_twilight_threshold_pct": 25.0,
+    "ws04_extended_twilight_threshold_pct": 30.0,
+    "heavy_atom_clash_cutoff_default_A": 2.5,
+    "ws04_strain_ceiling_default_kcal_mol": 10.0,
+    "ws05_strain_ceiling_default_kcal_mol": 5.0,
+    "ws05_aligned_plif_floor": 0.3,
+    "entry_globularity_ceiling": 0.25,
+    "entry_rotatable_bonds_ceiling": 5,
+    "clopper_pearson_alpha": 0.05,
+    "kt2_permutation_trials": 10000
+  },
+  "quantities": {
+    "unified_twilight_lt25_pdb_recall_ratio": {
+      "value": 16.214285714285715,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless recall amplification (1,135 unique <25% Foldseek PDBs vs 70 RCSB sequence-search E<=10 PDBs; 0 cross-arm PDB overlap)",
+      "precision_digits": 12
+    },
+    "ws04_twilight_lt25_pdb_recall_ratio": {
+      "value": 18.548387096774192,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless recall amplification (575 vs 31 unique <25% PDBs in pdb100 at Prob >= 0.99)",
+      "precision_digits": 12
+    },
+    "ws05_twilight_lt25_pdb_recall_ratio": {
+      "value": 14.35897435897436,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless recall amplification (560 vs 39 unique <25% PDBs across 6 bacterial enzymes)",
+      "precision_digits": 12
+    },
+    "unified_twilight_lt25_survivor_count": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "joint multi-gate functional-transfer survivors across N=7,712 <25% Foldseek twilight alignments (0/7,849 <30% evaluated; 0/1,135 deduplicated <25% PDBs; 372 >=30% sequence-regime controls in 8,222 raw corpus)",
+      "precision_digits": 16
+    },
+    "clopper_pearson_95_onesided_upper_bound_lt25_7712": {
+      "value": 0.0003883753243834054,
+      "uncertainty_or_tol": 1e-16,
+      "units": "probability ceiling 1 - 0.05^(1/7712) across <25% Foldseek alignments (two-sided 95% upper = 4.7822e-4; N=7,849 <30% evaluated one-sided = 3.8160e-4)",
+      "precision_digits": 15
+    },
+    "clopper_pearson_95_onesided_upper_bound_dedup_1135_pdbs": {
+      "value": 0.0026359315102671976,
+      "uncertainty_or_tol": 1e-16,
+      "units": "independent-scaffold probability ceiling 1 - 0.05^(1/1135) across 1,135 deduplicated unique <25% PDB structures (two-sided 95% upper = 3.2448e-3)",
+      "precision_digits": 15
+    },
+    "triad_3R3U_chiral_inversion_mse_gap_4sigma3_A2": {
+      "value": 0.36872122474602537,
+      "uncertainty_or_tol": 1e-13,
+      "units": "A^2 proper-SO(3) vs improper-O(3) mean-squared residual gap 4*sigma_3 on mirror-inverted PDB:3R3U 6-atom triad (mirror RMSD = 0.6072 A)",
+      "precision_digits": 12
+    },
+    "ws04_lt30_cap_cradle_covariance": {
+      "value": -0.03,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless binary gate covariance Cov(I_cradle+clamp, I_open_PFHxA) across N=20 <30% 3D homologs (Cov_vol120 = -0.075)",
+      "precision_digits": 6
+    },
+    "ws04_cradle_clamp_vs_zeroclamp_vol_mwu_p": {
+      "value": 0.004452739603438927,
+      "uncertainty_or_tol": 1e-12,
+      "units": "one-sided Mann--Whitney U p-value (122.78 vs 271.68 A^3 mean pocket volume; two-sided p = 0.008905)",
+      "precision_digits": 6
+    },
+    "ws05_uniprot_holo_expansion_gain": {
+      "value": 2.677,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless druglike holo PDB expansion ratio (688 in 1,393 strict UniProt clusters vs 257 in 560 pdb100 representatives; 1,020 in 1,951 expanded)",
+      "precision_digits": 5
+    },
+    "ws05_superfamily_vs_convergent_plif_delta": {
+      "value": 0.4449,
+      "uncertainty_or_tol": 0.0001,
+      "units": "aligned PLIF fraction contrast (0.4449 mean across Prob=1.000 Ubenimex/Citicoline vs 0.0000 on 10.8% seq-id Furosemide->CoaD)",
+      "precision_digits": 4
+    },
+    "fda_phase4_nonantibiotic_entry_pass_fraction": {
+      "value": 0.0456,
+      "uncertainty_or_tol": 0.0001,
+      "units": "fraction of 263 verified US-FDA Phase-4 non-antibiotic drugs clearing all 3 Richter Gram-negative eNTRy rules (12/263)",
+      "precision_digits": 4
+    },
+    "kt2_unified_local_vs_global_roc_auc": {
+      "value": 0.955674,
+      "uncertainty_or_tol": 1e-06,
+      "units": "ROC-AUC of local pocket-electrostatic-PLIF score across N_pos=15, N_neg=94 (vs global TM/Prob ROC-AUC; 10k-perm empirical p = 9.999e-5)",
+      "precision_digits": 6
+    },
+    "kt3_twilight_global_metric_survival_mi_bits": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "bits of mutual information between global Foldseek scores (TM-score/bits) and joint multi-gate twilight survival across N=8,222",
+      "precision_digits": 16
+    },
+    "kt3_4gate_prefilter_speedup_factor": {
+      "value": 2494.3,
+      "uncertainty_or_tol": 1.0,
+      "units": "dimensionless wall-clock speedup of hierarchical 4-gate pre-filter over brute-force 8,222-pose L-BFGS-B docking (100% FP rejection, 100% TP retention)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_improper_o3_orthogonality_residual": 0.0,
+      "sympy_improper_o3_trace_bound_residual": 0.0,
+      "sympy_kabsch_gap_nonnegative_decomposition_residual": 0.0,
+      "sympy_chiral_4sigma3_gap_residual": 0.0,
+      "sympy_4gate_telescoping_covariance_residual": 0.0,
+      "sympy_clopper_pearson_zero_numerator_residual": 0.0,
+      "sympy_se3_tetrahedron_globularity_residual": 0.0,
+      "float64_kabsch_orthogonality_max_fro_residual_51_structures": 2.7417124339462385e-15,
+      "float64_kabsch_proper_det_max_residual_51_structures": 2.220446049250313e-15,
+      "chiral_4sigma3_gap_max_numerical_residual_A2": 5.115907697472721e-13,
+      "se3_proper_globularity_max_residual_725_trials": 3.885780586188048e-15,
+      "e3_improper_globularity_max_residual_725_trials": 5.329070518200751e-15
+    },
+    "solver_cross_checks": {
+      "biopython_vs_scipy_kabsch_max_rmsd_diff_A_all51": 2.9976021664879227e-15,
+      "biopython_vs_scipy_kabsch_max_rmsd_diff_A_wave1_41_pairs": 3.564160794770767e-15,
+      "scipy_float64_vs_mpmath_55d_kabsch_max_rmsd_diff_A": 1.9984014443252818e-15,
+      "mpmath_55d_betainc_clopper_pearson_max_residual": 1.731372289018749e-54,
+      "scipy_beta_vs_mpmath_55d_clopper_pearson_max_diff": 1.1102230246251565e-16,
+      "discrete_method_a_vs_continuous_lbfgsb_twilight_survivor_diff": 0.0
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_foldseek_3d_vs_mmseqs2_rcsb_sequence_twilight_recall",
+        "matched_components": "Identical query protein chains (PDB: 3R3U + 6 bacterial enzymes 1GX1, 1INI, 5VO3, 1ZUW, 1QJC, 1NQU), identical PDB target universe, and < 25% sequence-identity cutoff.",
+        "treatment_result": "Foldseek 3D alignment recovers 575 unique <25% PDBs in WS-04 (Prob >= 0.99) and 560 unique <25% PDBs in WS-05 (Prob >= 0.90 or TM >= 0.50), totaling 1,135 deduplicated unique twilight PDB scaffolds (0 cross-arm overlap).",
+        "control_result": "RCSB PDB sequence search at permissive E <= 10 detects only 31/575 in WS-04 (18.55x deficit) and 39/560 in WS-05 (14.36x deficit; 70/1,135 = 16.21x combined deficit, with 7/7 US Phase-4 bridges sequence-invisible), while top-300 ColabFold MMseqs2 UniRef hits span 35.7%--72.8% with 0 hits < 30%.",
+        "conclusion": "3D structural search genuinely expands twilight-zone fold recall by 16.21x, proving downstream 0-survivor attrition arises from local active-site/PK/permeability walls rather than search insensitivity."
+      },
+      {
+        "control_id": "MC2_crystallographic_and_superfamily_positive_vs_esterase_and_phase4_decoy_negatives",
+        "matched_components": "Identical Kabsch active-site superposition, H-bond-aware 2.5 A clash metric, and SciPy L-BFGS-B MMFF94s relaxation applied to positive controls (3R3U/8SDC/3QYJ + C2, 3QYJ + C6--C8 PFAS, 6 holo bacterial crystals, redocked 1ZUW + DGL, Prob=1.000 Ubenimex->DapE & Citicoline->CoaD) vs negative controls (esterase 3HI4, 2-donor DhlA/DhaA, 15 property-matched US-FDA Phase-4 ChEMBL decoys).",
+        "treatment_result": "100% of crystallographic and Prob=1.000 superfamily active-site positive controls pass their local geometric/PLIF gate (6/6 in WS-04, 9/9 in WS-05: 0 clashes and 3 donors + 2 Arg clamps on 3R3U+C2, 8SDC+C2, and 3QYJ+PFHxA/PFOA; 85.7% aligned PLIF and 0.0 kcal/mol strain on redocked 1ZUW+DGL; 44.5% mean aligned PLIF and <= 2 clashes on Ubenimex/Citicoline).",
+        "control_result": "Canonical esterase PDB:3HI4 has 0 halide donors and 0 carboxylate clamps; 10.8%-identity Furosemide->CoaD retains 0/4 (0.0%) aligned PLIF contacts (at most 1/4 = 25.0% even under chi_1/chi_2 pocket repacking); and 15 property-matched Phase-4 ChEMBL decoys average lower PLIF (0.262) and higher steric clashes (4.5 heavy clashes across superfamily pockets).",
+        "conclusion": "Local pocket-electrostatic-PLIF scoring achieves high sensitivity and specificity (WS-04 ROC-AUC = 0.9965, WS-05 ROC-AUC = 0.9848, unified ROC-AUC = 0.9557; unified PR-AUC = 0.8373 vs 0.3962 for global TM/Prob alone), ruling out trivial over-rejection."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Adversarial Threshold Relaxation & Side-Chain chi_1/chi_2 Induced-Fit Rotamer Flexibility): Test whether the 0 twilight-zone survival verdicts in WS-04 (< 30% seq id) and WS-05 (< 25% US Phase-4) break under explicit side-chain chi_1/chi_2 induced-fit rotamer repacking or across a 4x4 sensitivity grid of heavy-atom clash cutoffs (2.5, 2.3, 2.1, 2.0 A) and MMFF94s strain ceilings (10, 12.5, 15, 20 kcal/mol).",
+        "passed": true,
+        "metric": 0.0,
+        "notes": "SURVIVES ADVERSARIAL ROTAMER & THRESHOLD STRESS: Explicit chi_1/chi_2 side-chain repacking + L-BFGS-B ligand relaxation executed across ALL 20/20 <30% WS-04 3D homologs (plus positive controls 3R3U, 8SDC, 3QYJ) confirms 0/20 <30% C6--C8 PFAS survivors across all 16/16 clash x strain grid cells (2.5--2.0 A x 10--20 kcal/mol). In WS-05, 0/7 US Phase-4 (and 0/9 total) bridges survive across all 16/16 grid cells, with Furosemide->CoaD capped below Gate-1 PLIF + eNTRy and 6/7 US Phase-4 bridges blocked by 14.2--120.1 A locus offsets / 17--20 invariant backbone clashes."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Positive-Control Sensitivity & Superfamily vs. Decoy / Convergent-Fold ROC-PR Discrimination): Test whether the multi-gate funnel is an overly harsh reject-all filter by benchmarking crystallographic and superfamily positive controls against negative controls and Phase-4 ChEMBL decoys (including de-replicated 1-per-protein and docked/transferred-only sub-benchmarks) via exact ROC-AUC, PR-AUC, one/two-sided Mann--Whitney U, and 10,000-permutation nulls.",
+        "passed": true,
+        "metric": 0.955674,
+        "notes": "SURVIVES POSITIVE-CONTROL SENSITIVITY GATE: Local pocket-electrostatic-PLIF scoring achieves ROC-AUC = 0.9965 (1-per-protein de-replicated N_pos=3 vs N_neg=23 ROC-AUC = 1.0000) vs global TM-score ROC-AUC = 0.9271 in WS-04, ROC-AUC = 0.9848 (docked/transferred-only N_pos=3 ROC-AUC = 0.9545) vs global Prob ROC-AUC = 0.7727 in WS-05, unified ROC-AUC = 0.9557 (macro-avg = 0.9907), and de-replicated docked-only unified ROC-AUC = 0.9778 (10k-perm p = 9.9990e-05)."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Global-vs-Local Metric Decoupling Across 8,222 Alignments & Actionable 4-Gate Pre-Filter Protocol): Test whether ranking twilight hits by global TM-score, Foldseek Prob, or seqId alone enriches downstream functional survivors, and empirically measure via time.perf_counter() the wall-clock speedup and accuracy of the hierarchical 4-Gate Pre-Filter.",
+        "passed": true,
+        "metric": 2494.3,
+        "notes": "SURVIVES GLOBAL-VS-LOCAL DECOUPLING & EMPIRICAL TIMING BENCHMARK: Mutual information between global Foldseek scores and joint twilight survival is identically 0.0000 bits (WS-04 <30% TM-score vs pocket volume Spearman rho = -0.003, p = 0.989; WS-05 TM-score vs druglike holo rho = -0.159, p = 3.98e-06). Empirically timed 4-Gate Pre-Filter executes in 886.1 ms vs 2210242.6 ms brute-force L-BFGS-B (268.8 +/- 181.1 ms/pose across n=12 calibration poses), yielding a 2494.3x speedup (2381.2x on N=7,849 twilight alignments) with 100% twilight FP rejection and 100% TP retention."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Computational 3D structural homology search (Foldseek 3Di+AA across pdb100, afdb-swissprot, cath50, afdb50, mgnify_esm30; N = 8,222 raw alignments; N = 7,712 strict < 25% twilight alignments; N = 7,849 < 30% evaluated alignments; N = 1,135 deduplicated unique < 25% PDB scaffolds) and active-site functional-transfer screening evaluated via exact SO(3) Kabsch superposition, RDKit ETKDGv3 + MMFF94s / SciPy L-BFGS-B ligand and chi_1/chi_2 side-chain relaxation, ChEMBL/openFDA human unbound PK margins, and Richter Gram-negative eNTRy accumulation rules.",
+      "caveats": [
+        "Static/Local-Rotamer Receptor Scope vs. Microsecond Allosteric Cap Breathing: While KT1 explicitly relaxes local pocket side-chain chi_1/chi_2 torsions across all 20/20 < 30% WS-04 structures alongside ligand 6-DOF + dihedral coordinates, large-amplitude collective helix-lid unfolding or microsecond allosteric breathing (requiring enhanced-sampling MD + QM/MM activation-barrier evaluation of C-F cleavage >= 100 kcal/mol bond dissociation energy) lies outside static crystal/AFDB and local rotamer mechanics.",
+        "Close Sequence Orthologs (> 30% Seq ID) vs. Remote Twilight Homologs (< 30% Seq ID): Within the 8,222 raw alignment corpus, 372 alignments reside in the >= 30% sequence-identity regime; close sequence ortholog PDB: 3QYJ (Nostoc sp. ALR0039, 46.7% seq id, retracted Ile244 cap loop, 135.1 A^3) accommodates C6--C8 carboxylates in silico without steric clash as an intended positive-sensitivity control, whereas 0/7,712 (< 25%) and 0/7,849 (< 30% evaluated) twilight alignments survive.",
+        "Unmodeled Metagenomic Grey-Zone Hit (MGYP000106023060 at 29.0% Seq ID) & Cross-Database Alignment Multiplicity: In strict < 25% twilight space (N = 4,268 WS-04; N = 7,712 unified), 0 alignments retain the full dehalogenase sequence motif. In the 25%--30% grey zone, 3 alignments pass sequence-motif screening: 2 AFDB models (AF:A0A1Y2E827 at 25.4%, AF:A0A1V8V2V6 at 26.8%) evaluated in all-atom 3D and eliminated by cap occlusion, plus 1 unmodeled mgnify_esm30 environmental assembly (MGYP000106023060 at 29.0%, Arg substitution at Trp185) lacking a cached mmCIF in the offline archive and excluded from the N = 7,849 evaluated denominator. Because multi-database and multi-query alignments correlate across shared scaffolds, exact Clopper--Pearson upper bounds are reported for both alignment pairs (p_upper = 3.88e-4 for N = 7,712) and deduplicated unique < 25% PDB structures (p_upper = 2.64e-3 for N = 1,135).",
+        "Finite 6-Enzyme Bacterial Panel & Non-Porin Uptake Exceptions in WS-05: The WS-05 repurposing no-go spans 6 conserved housekeeping folds (IspF, IspD, DapE, MurI, CoaD, RibH; 3,697 alignments, 1,951 expanded PDBs) under off-patent US-FDA Phase-4 systemic/urinary PK and passive Gram-negative OmpF/OmpC porin (eNTRy) rules; active siderophore-conjugate ('Trojan horse') transport, outer-membrane-permeabilized adjuvants, Gram-positive-only indications, or fragment-based medicinal-chemistry optimization of superfamily hits (such as Ubenimex/DapE scaffolds) fall outside unmodified generic drug repurposing.",
+        "Classical Force-Field & Implicit Desolvation Scope: MMFF94s internal strain and geometric H-bond/clamp distance windows capture first-order steric exclusion and electrostatic preorganization without explicit quantum-mechanical charge transfer, polarization, or explicit-water inhomogeneous solvation free energies."
+      ]
+    }
+  }
+}

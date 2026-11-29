@@ -1,0 +1,334 @@
+{
+  "stage": "01_derive",
+  "elapsed_seconds": 2.287,
+  "environment": {
+    "python_version": "3.12.13",
+    "rdkit_version": "2026.09.2",
+    "sympy_version": "1.14.0",
+    "numpy_version": "2.5.5"
+  },
+  "data_sha256": {
+    "raw_kim2023_edb2_ce.csv": "a6ae14b563e3425faa8c1e264bd648e71d99f770bcaf17cc52e20bb68da6674d",
+    "raw_ma2025_al_anode_free.csv": "9aabe70c17401a2e0f1202d97059e6103be4ab7002cb5a65a221f76cf8bf9357",
+    "raw_ma2025_inhouse_replicates.csv": "97cfa251757f6fb6e14311207d24d3f51a13ed840a07b9162af48a93961c5db3",
+    "raw_kumar2025_rt_single_solvent_conductivity.csv": "a91ebd7f9ac7b3640dde0a5d4c5150f8dc7e24fd7edcac1f05d945f0629a0127"
+  },
+  "symbolic_identities": {
+    "lce_to_cnorm_roundtrip_symbolic_residual": 0,
+    "cnorm_to_lce_roundtrip_symbolic_residual": 0,
+    "dlce_dcnorm_symbolic_derivative_residual": 0,
+    "numerical_lce20_roundtrip_max_residual": 8.881784197001252e-16,
+    "kim2023_ln_1_minus_ce_max_residual": 4.93041163451835e-10
+  },
+  "hygiene_and_forensic_invariants": {
+    "invalid_valence_molecules_retained": 0,
+    "charged_solvents_retained_in_neutral_corpus": 0,
+    "ionic_liquid_or_multifrag_rows_quarantined": 3,
+    "non_canonical_lifsi_smiles_variants_merged": 2,
+    "ma2025_gp_virtual_proxy_rows_purged": 76,
+    "ma2025_gp_proxy_nonzero_lifsi_label_copies": 27,
+    "ma2025_gp_proxy_zero_lifsi_label_copies": 49,
+    "ma2025_gp_proxy_label_copy_max_abs_diff": 0.0,
+    "ma2025_verified_physical_rows": 132,
+    "ma2025_1M_LiFSI_strict_solvents": 92,
+    "ma2025_1M_LiFSI_multi_replicate_solvents": 5,
+    "ma2025_1M_LiFSI_discordant_zero_replicate_solvents": 0,
+    "ma2025_1M_LiFSI_censored_vs_uncensored_mean_max_diff": 0.0,
+    "ma2025_1M_LiFSI_soluble_solvents": 45,
+    "ma2025_2M_LiFSI_strict_solvents": 7,
+    "ma2025_2M_LiFSI_multi_replicate_solvents": 3,
+    "ma2025_2M_LiFSI_discordant_zero_replicate_solvents": 0,
+    "kumar2025_1M_LiFSI_RT_conductivity_solvents": 27,
+    "unified_unique_neutral_solvents": 262,
+    "dme_2M_replicate_rel_sd_pct_computed": 5.546383919255657,
+    "dme_2M_replicate_rel_sd_pct_reported": 5.6,
+    "f5dee_1M_replicate_rel_sd_pct_computed": 8.165989251084115,
+    "f5dee_1M_replicate_rel_sd_pct_reported": 8.2,
+    "working_cell_rms_sd_cr20": 0.06242215439028726,
+    "working_cell_rms_sd_lce20": 0.10736013992632705
+  },
+  "theorem1_mmpa_cut_paste_involution": {
+    "total_strict_mmps_audited": 529,
+    "kim2023_strict_mmps": 7,
+    "ma2025_1M_strict_mmps": 333,
+    "ma2025_2M_strict_mmps": 6,
+    "kumar2025_25C_1M_conductivity_strict_mmps": 183,
+    "rwmol_graph_stitch_failures": 0,
+    "heavy_atom_conservation_failures": 0,
+    "elemental_stoichiometry_failures": 0
+  },
+  "theorem2_chelate_topology_partition": {
+    "partition_disjoint_completeness_err_92_1M": 0,
+    "partition_disjoint_completeness_err_all_neutral": 0,
+    "ma2025_1M_partition_summary": {
+      "P0_non_ethereal": {
+        "n_solvents": 24,
+        "n_soluble": 2,
+        "mean_cr20_all": 0.023535140291666663,
+        "median_cr20_all": 0.0,
+        "mean_cr20_soluble": 0.2728233335,
+        "max_cr20": 0.494866667
+      },
+      "P_mono_monoether": {
+        "n_solvents": 21,
+        "n_soluble": 8,
+        "mean_cr20_all": 0.16099036652380955,
+        "median_cr20_all": 6.67e-06,
+        "mean_cr20_soluble": 0.422589540875,
+        "max_cr20": 0.827566667
+      },
+      "P1_acetal_4ring": {
+        "n_solvents": 11,
+        "n_soluble": 4,
+        "mean_cr20_all": 0.12350812081818181,
+        "median_cr20_all": 6.67e-05,
+        "mean_cr20_soluble": 0.33947898975,
+        "max_cr20": 0.713863333
+      },
+      "P2_glyme_5ring": {
+        "n_solvents": 25,
+        "n_soluble": 21,
+        "mean_cr20_all": 0.38643889174799995,
+        "median_cr20_all": 0.3669,
+        "mean_cr20_soluble": 0.459587694795238,
+        "max_cr20": 0.770666667
+      },
+      "P3_13diether_6ring": {
+        "n_solvents": 5,
+        "n_soluble": 5,
+        "mean_cr20_all": 0.6748133334,
+        "median_cr20_all": 0.7469,
+        "mean_cr20_soluble": 0.6748133334,
+        "max_cr20": 0.82
+      },
+      "P4plus_wide_diether": {
+        "n_solvents": 6,
+        "n_soluble": 5,
+        "mean_cr20_all": 0.4957552779166667,
+        "median_cr20_all": 0.54805916675,
+        "mean_cr20_soluble": 0.5947570001,
+        "max_cr20": 0.772
+      },
+      "P3_13diether_6ring_strict_0pct_F_subset": {
+        "n_solvents": 4,
+        "n_soluble": 4,
+        "smiles_list": [
+          "CCCCOCCCOC",
+          "COCCCOC",
+          "COCCCOCC(C)(C)C",
+          "COCCCOCCCOC"
+        ],
+        "mean_cr20_all": 0.63851666675,
+        "median_cr20_all": 0.6677,
+        "max_cr20": 0.776666667
+      }
+    },
+    "combinatorial_acyclic_diether_regioisomer_audit": {
+      "C4H10O2": {
+        "n_constitutional_diether_isomers": 3,
+        "r_chel_ring_sizes_spanned": [
+          4,
+          5
+        ],
+        "k_top_counts": {
+          "1": 2,
+          "2": 1
+        },
+        "invariant_tpsa_A2": 18.46,
+        "invariant_mw_Da": 90.122,
+        "max_1d_descriptor_spread": 0.0,
+        "experimental_1M_LiFSI_tested": [
+          {
+            "smiles": "COCCOC",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.3237
+          }
+        ],
+        "experimental_cr20_range": 0.0
+      },
+      "C5H12O2": {
+        "n_constitutional_diether_isomers": 9,
+        "r_chel_ring_sizes_spanned": [
+          4,
+          5,
+          6
+        ],
+        "k_top_counts": {
+          "1": 6,
+          "2": 2,
+          "3": 1
+        },
+        "invariant_tpsa_A2": 18.46,
+        "invariant_mw_Da": 104.149,
+        "max_1d_descriptor_spread": 1.4210854715202004e-14,
+        "experimental_1M_LiFSI_tested": [
+          {
+            "smiles": "COCCCOC",
+            "k_top": 3,
+            "r_chel": 6,
+            "cr20": 0.7469
+          },
+          {
+            "smiles": "CCOCCOC",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.6746
+          },
+          {
+            "smiles": "COCC(C)OC",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.0
+          }
+        ],
+        "experimental_cr20_range": 0.7469
+      },
+      "C6H14O2": {
+        "n_constitutional_diether_isomers": 26,
+        "r_chel_ring_sizes_spanned": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "k_top_counts": {
+          "1": 14,
+          "2": 8,
+          "3": 3,
+          "4": 1
+        },
+        "invariant_tpsa_A2": 18.46,
+        "invariant_mw_Da": 118.176,
+        "max_1d_descriptor_spread": 2.842170943040401e-14,
+        "experimental_1M_LiFSI_tested": [
+          {
+            "smiles": "CCOCCOCC",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.7701
+          },
+          {
+            "smiles": "COCCOC(C)C",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.6615
+          }
+        ],
+        "experimental_cr20_range": 0.10860000000000003
+      },
+      "C7H16O2": {
+        "n_constitutional_diether_isomers": 74,
+        "r_chel_ring_sizes_spanned": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "k_top_counts": {
+          "1": 37,
+          "2": 21,
+          "3": 12,
+          "4": 3,
+          "5": 1
+        },
+        "invariant_tpsa_A2": 18.46,
+        "invariant_mw_Da": 132.203,
+        "max_1d_descriptor_spread": 2.842170943040401e-14,
+        "experimental_1M_LiFSI_tested": [
+          {
+            "smiles": "CCOCCCCOC",
+            "k_top": 4,
+            "r_chel": 7,
+            "cr20": 0.772
+          },
+          {
+            "smiles": "COCCCCCOC",
+            "k_top": 5,
+            "r_chel": 8,
+            "cr20": 0.3797
+          },
+          {
+            "smiles": "CCCCOCCOC",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.285
+          },
+          {
+            "smiles": "COCCOC(C)(C)C",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.2761
+          },
+          {
+            "smiles": "COCCOCC(C)C",
+            "k_top": 2,
+            "r_chel": 5,
+            "cr20": 0.1977
+          }
+        ],
+        "experimental_cr20_range": 0.5743
+      },
+      "C8H18O2": {
+        "n_constitutional_diether_isomers": 209,
+        "r_chel_ring_sizes_spanned": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "k_top_counts": {
+          "1": 90,
+          "2": 63,
+          "3": 36,
+          "4": 15,
+          "5": 4,
+          "6": 1
+        },
+        "invariant_tpsa_A2": 18.46,
+        "invariant_mw_Da": 146.23,
+        "max_1d_descriptor_spread": 5.684341886080802e-14,
+        "experimental_1M_LiFSI_tested": [
+          {
+            "smiles": "CCCCOCCCOC",
+            "k_top": 3,
+            "r_chel": 6,
+            "cr20": 0.7767
+          },
+          {
+            "smiles": "COCCCCCCOC",
+            "k_top": 6,
+            "r_chel": 9,
+            "cr20": 0.4624
+          }
+        ],
+        "experimental_cr20_range": 0.31429999999999997
+      }
+    },
+    "max_1d_global_descriptor_spread_within_isomer_family": 5.684341886080802e-14
+  },
+  "proposition3_protocol_confounder_vs_strict_cliffs": {
+    "kim2023_unstratified_mmp_count": 12,
+    "kim2023_unstratified_cliffs_ge_0p25_lce": 5,
+    "kim2023_unstratified_max_abs_delta_lce": 1.1970560439441182,
+    "kim2023_strict_mmp_count": 7,
+    "kim2023_strict_cliffs_ge_0p25_lce": 0,
+    "kim2023_strict_cliffs_ge_0p50_lce": 0,
+    "kim2023_strict_max_abs_delta_lce": 0.15760785336166805,
+    "kim2023_confounder_collapse_fraction": 1.0,
+    "ma2025_1M_soluble_mmp_count": 196,
+    "ma2025_1M_soluble_cliffs_ge_0p50_lce20": 48,
+    "ma2025_1M_soluble_cliffs_ge_0p70_lce20": 19,
+    "ma2025_1M_soluble_zero_fluorine_cliffs_ge_0p50_lce20": 22,
+    "ma2025_1M_soluble_max_abs_delta_lce20": 1.123178274895188,
+    "ma2025_1M_soluble_univariate_ols_r2": {
+      "delta_wt_f": 0.041,
+      "delta_tpsa": 0.0406,
+      "delta_mw": 0.0002,
+      "delta_clogp": 0.0001
+    }
+  }
+}

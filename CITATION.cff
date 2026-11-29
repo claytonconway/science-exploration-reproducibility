@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this verification suite, datasets, Claim Ledger, or technical reports in your work, please cite it as below."
+title: "Cross-Disciplinary Science Exploration: Falsification-First Open Reproducibility Archive, Verification Suite, Claim Ledger, and Technical Reports"
+type: software
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/claytonconway/science-exploration-reproducibility"
+authors:
+  - family-names: "Conway"
+    given-names: "Clayton"
+    email: "clayton@verorv.com"
+    orcid: "https://orcid.org/0009-0002-1026-3106"
+    affiliation: "Independent Researcher"
+keywords:
+  - "open science"
+  - "reproducibility"
+  - "solid electrolytes"
+  - "thermodynamic uncertainty relation"
+  - "matched molecular pair analysis"
+  - "PFAS-free battery solvents"
+  - "nonreciprocal thermal radiation"
+  - "exceptional points"
+  - "Foldseek"
+  - "structural bioinformatics"

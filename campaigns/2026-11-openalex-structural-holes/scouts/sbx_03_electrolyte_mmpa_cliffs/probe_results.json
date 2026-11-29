@@ -1,0 +1,690 @@
+{
+  "lane_id": "WS-03",
+  "session_status": "NARROWED",
+  "elapsed_seconds": 11.596,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "rdkit_version": "2026.09.2",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "sklearn_version": "1.9.1"
+  },
+  "dataset_provenance": {
+    "cohort_1_kim2023": {
+      "citation": "Kim et al., PNAS 120, e2214357120 (2023); SMILES curated in Kumar et al., Chem. Mater. 37, 2720--2734 (2025)",
+      "doi": "https://doi.org/10.1073/pnas.2214357120",
+      "curated_source_doi": "https://doi.org/10.1021/acs.chemmater.4c03196",
+      "local_file": "raw_kim2023_edb2_ce.csv",
+      "total_rows": 142,
+      "unique_solvents_all": 53,
+      "single_solvent_rows": 46,
+      "unique_single_solvents": 31
+    },
+    "cohort_2_ma2025": {
+      "citation": "Ma, Kumar, Wang & Amanchukwu, Nat. Commun. 16, 8396 (2025)",
+      "doi": "https://doi.org/10.1038/s41467-025-63303-7",
+      "license": "MIT",
+      "local_files": [
+        "raw_ma2025_al_anode_free.csv",
+        "raw_ma2025_inhouse_replicates.csv"
+      ],
+      "raw_rows": 208,
+      "gp_proxy_rows_purged": 76,
+      "verified_physical_rows": 132,
+      "unique_single_solvents": 97,
+      "strict_1M_LiFSI_Cu_LFP_solvents": 92,
+      "soluble_cycling_competent_1M_LiFSI_solvents": 45
+    },
+    "combined_unique_canonical_solvents": 141,
+    "combined_unique_single_solvents": 123
+  },
+  "baseline_recovery": {
+    "reference": "Ma et al., Nat. Commun. 16, 8396 (2025), p. 4 replicate relative SDs (5.6% for 2 M LiFSA/DME, 8.2% for 1 M LiFSA/F5-DEE in Cu||LFP) & Kim et al. (2023) ln(1-CE) identity",
+    "target_metric": 8.2,
+    "computed_metric": 8.166,
+    "abs_or_rel_error": 0.034,
+    "passed": true,
+    "additional_baselines": {
+      "dme_2M_reported_rel_sd_pct": 5.6,
+      "dme_2M_computed_rel_sd_pct": 5.5464,
+      "kim2023_ln_1_minus_ce_max_abs_err": 4.93041163451835e-10,
+      "ma2025_1M_LiFSI_working_rms_sd_cr20": 0.0624,
+      "ma2025_1M_LiFSI_working_rms_sd_lce20": 0.1074
+    }
+  },
+  "invariants": {
+    "invalid_valence_molecules_retained": 0,
+    "charged_solvent_molecules_retained": 0,
+    "duplicate_canonical_tautomer_leakage_across_cv_folds": 0,
+    "protocol_confounded_mmp_count_in_strict_strata": 0,
+    "non_canonical_lifsi_smiles_variants_merged": 2,
+    "gp_search_space_proxy_rows_purged": 76,
+    "mmp_graph_stitch_reconstruction_failures": 0,
+    "mmp_heavy_atom_conservation_failures": 0
+  },
+  "solver_cross_check": {
+    "method_a": "RDKit rdMMPA.FragmentMol Hussain--Rea 1-cut + explicit [H][*:1] tautomer-canonical indexer (340 strict MMPs)",
+    "method_b": "Independent RDKit RWMol dummy-atom graph stitching reconstruction + 5-fold Bemis--Murcko Scaffold vs Butina-0.4 Cluster QSAR blind-spot audit",
+    "max_discrepancy": 0.0,
+    "qsar_scaffold_vs_butina_cliff_ratio_spread": 0.2515,
+    "passed": true,
+    "qsar_cliff_blind_spot_audit": {
+      "bemis_murcko_scaffold": {
+        "RidgeCV": {
+          "r2_oof": 0.13269267725945721,
+          "rmse_all": 0.2686260811569399,
+          "rmse_cliff": 0.3617670155217791,
+          "rmse_noncliff": 0.19426939508585586,
+          "cliff_to_noncliff_rmse_ratio": 1.862192525806234,
+          "cliff_pair_delta_mae": 0.690172024543882
+        },
+        "RandomForest": {
+          "r2_oof": 0.11575505844627842,
+          "rmse_all": 0.27123639395637417,
+          "rmse_cliff": 0.3730942085574779,
+          "rmse_noncliff": 0.18734022534082828,
+          "cliff_to_noncliff_rmse_ratio": 1.9915328268592993,
+          "cliff_pair_delta_mae": 0.6963818998927185
+        },
+        "HistGradientBoosting": {
+          "r2_oof": 0.2591092138657438,
+          "rmse_all": 0.24827830212822913,
+          "rmse_cliff": 0.31066592798543075,
+          "rmse_noncliff": 0.20297875584144404,
+          "cliff_to_noncliff_rmse_ratio": 1.5305342014614873,
+          "cliff_pair_delta_mae": 0.605519171732219
+        }
+      },
+      "butina_cluster_0p4": {
+        "RidgeCV": {
+          "r2_oof": 0.1512469473745064,
+          "rmse_all": 0.26573719377713767,
+          "rmse_cliff": 0.3395284025950869,
+          "rmse_noncliff": 0.21079452884446948,
+          "cliff_to_noncliff_rmse_ratio": 1.6107078511776798,
+          "cliff_pair_delta_mae": 0.6644503511851781
+        },
+        "RandomForest": {
+          "r2_oof": -0.035372261607770294,
+          "rmse_all": 0.2935012347891977,
+          "rmse_cliff": 0.3700236733832296,
+          "rmse_noncliff": 0.2374417548295632,
+          "cliff_to_noncliff_rmse_ratio": 1.558376594920444,
+          "cliff_pair_delta_mae": 0.6712101078812499
+        },
+        "HistGradientBoosting": {
+          "r2_oof": 0.08463971610883325,
+          "rmse_all": 0.27596734946145784,
+          "rmse_cliff": 0.3251333068861921,
+          "rmse_noncliff": 0.24255597600448967,
+          "cliff_to_noncliff_rmse_ratio": 1.3404464909171065,
+          "cliff_pair_delta_mae": 0.6270010928386098
+        }
+      }
+    }
+  },
+  "matched_control": {
+    "control_description": "MMP cliff error amplification (Butina-0.4 RidgeCV OOF RMSE on cliff molecules vs non-cliff molecules) & 200-trial Y-scrambled permutation null on chelate ring-expansion rule (-OCH2CH2O- -> -O(CH2)3O-)",
+    "candidate_signal": 0.3395,
+    "control_signal": 0.2108,
+    "contrast_ratio": 1.6107,
+    "chelate_ring_expansion_mean_abs_delta_cr20": 0.2491,
+    "y_scrambled_null_chelate_mean_abs_delta_cr20": 0.1396,
+    "chelate_vs_y_scrambled_contrast_ratio": 1.7852,
+    "ridge_butina_oof_r2_real": 0.1512,
+    "ridge_butina_oof_r2_y_scrambled_mean": -0.0415
+  },
+  "kill_test": {
+    "attack_description": "(1) Formulation-Confounder Attack on multi-paper Li||Cu compilation (Kim 2023) vs single-lab 1.0 M LiFSI Cu||LFP (Ma 2025, purging 76 GP-blocking rows and isolating soluble cycling-competent solvents); (2) Single-Descriptor / wt% F Triviality Attack (kill if R^2 >= 0.85).",
+    "threshold_for_survival": "Unqualified survival requires >= 0.50 LCE strict single-solvent cliffs surviving in BOTH multi-paper literature tables and single-lab cohorts with max single-descriptor R^2 < 0.85.",
+    "observed_value": 0.041,
+    "survived": false,
+    "narrowed_protocol_locked_survived": true,
+    "diagnosis": "NARROWED: (1) Multi-paper literature compilations (Kim 2023 EDB-2, 142 rows, 31 single solvents) are KILLED by salt/molarity/protocol confounding: 100% of naive |Delta LCE| >= 0.25 single-solvent cliffs (up to 1.197 LCE, PC -> FEC) vanish under strict stratification, collapsing max |Delta LCE| to 0.158 (within replicate noise). Furthermore, raw Ma 2025 tables contain 2 non-canonical LiFSI SMILES strings and 76 virtual-search-space LiPF6/LiDFOB proxy rows that corrupt naive MMPA. (2) However, within strictly protocol-locked physical coin cells (1.0 M LiFSI, Cu||LFP 150 mAh/g, 50 uL, 20 C; N=92 all, N=45 soluble cycling-competent), 48 soluble MMPs exceed |Delta LCE20| >= 0.50 (up to 1.123 LCE20 / 0.748 Cnorm20, >7x--12x replicate SD), INCLUDING 22 zero-fluorine (wt% F == 0) cliffs driven by 5- vs 6-membered Li+ chelate ring size (-OCH2CH2O- vs -O(CH2)3O-, 3D d_min(O..O) = 2.94--2.98 A vs 3.71--4.33 A) and tridentate crown SSIP disruption (diglyme -> ethyl diglyme, +0.555 Cnorm20 / +0.713 LCE20), plus iso-fluorinated (F=3) CH2->O acetal cliffs (-0.972 LCE20). Single classical descriptors explain <= 4.1% of variance (max R^2 = 0.0410 << 0.85), while standard ECFP4+2D QSAR suffers 1.34x--1.99x cliff RMSE inflation.",
+    "sub_tests": {
+      "kim2023_unstratified_max_abs_delta_lce": 1.1971,
+      "kim2023_strict_max_abs_delta_lce": 0.1576,
+      "kim2023_strict_cliffs_ge_0p50_lce": 0,
+      "ma2025_soluble_strict_mmp_count": 196,
+      "ma2025_soluble_strict_cliffs_ge_0p50_lce20": 48,
+      "ma2025_soluble_strict_cliffs_ge_0p70_lce20": 19,
+      "ma2025_soluble_zero_fluorine_cliffs_ge_0p50_lce20": 22,
+      "ma2025_soluble_max_abs_delta_lce20": 1.1232,
+      "ma2025_soluble_max_abs_delta_cr20": 0.7483,
+      "triviality_r2_all_333_mmps": {
+        "r2_delta_wt_f": 0.01927344245295648,
+        "r2_delta_clogp": 0.00333991586624105,
+        "r2_delta_mw": 0.00989827140447519,
+        "r2_delta_tpsa": 0.0023520222929666046,
+        "r2_4_classical_combined": 0.03365394130936861,
+        "r2_with_chelate_and_3d_oxygen": 0.33859085029253655
+      },
+      "triviality_r2_soluble_196_mmps": {
+        "r2_delta_wt_f": 0.0409844368822061,
+        "r2_delta_clogp": 9.275037441569545e-05,
+        "r2_delta_mw": 0.0001787880286301391,
+        "r2_delta_tpsa": 0.04055687027995414,
+        "r2_4_classical_combined": 0.2155379165578264,
+        "r2_with_chelate_and_3d_oxygen": 0.29412639498332416
+      }
+    }
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex tournament baseline (2020--2026): C2_ActivityCliff_x_Electrolyte = 0, C2b_MMPA_x_Electrolyte = 0; T10281+T10211 = 7 works (#2 hole, score 6.593)",
+      "EuropePMC OA: (\"matched molecular pair\" AND (electrolyte OR \"Coulombic efficiency\" OR battery)) -> 3 hits (0 battery electrolyte; all clinical/medchem)",
+      "EuropePMC OA: (\"activity cliff\" AND (electrolyte OR \"Coulombic efficiency\" OR battery)) -> 11 hits (0 battery electrolyte; skin sensitization/ADMET/opioid)",
+      "EuropePMC OA: (\"activity cliffs\" AND (electrolyte OR \"Coulombic efficiency\" OR battery)) -> 14 hits (0 battery electrolyte; general ML/SDL reviews)",
+      "arXiv API: all:\"matched molecular pair\" AND (all:electrolyte OR all:battery OR all:\"Coulombic efficiency\") -> 0 hits",
+      "arXiv API: all:\"activity cliff\" AND (all:electrolyte OR all:battery OR all:\"Coulombic efficiency\") -> 0 hits"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Kim, Oyakhire, Cui, Bao, Bent et al. (2023), PNAS 120, e2214357120",
+        "url": "https://doi.org/10.1073/pnas.2214357120",
+        "scope": "Elemental/atomic-ratio Random Forest & linear regression on 150 multi-paper Li||Cu LCE formulations; no SMILES graph MMPA, SALI cliff indexing, or protocol-confounder ablation."
+      },
+      {
+        "citation": "Ma, Kumar, Wang & Amanchukwu (2025), Nat. Commun. 16, 8396",
+        "url": "https://doi.org/10.1038/s41467-025-63303-7",
+        "scope": "6-batch Bayesian GP active learning on 10-PC Morgan fingerprints for Cu||LFP anode-free LMBs; does not perform Hussain--Rea MMPA, regioisomer/chelate cliff mining, or scaffold/cluster cliff-error decomposition."
+      },
+      {
+        "citation": "Kumar, Vu, Ma & Amanchukwu (2025), Chem. Mater. 37, 2720--2734",
+        "url": "https://doi.org/10.1021/acs.chemmater.4c03196",
+        "scope": "Chemprop/LightGBM/PLSR multi-property screening across EDB-1/EDB-2 without matched molecular pair transformation rules or SALI cliff analysis."
+      },
+      {
+        "citation": "Kumar, Wang & Amanchukwu (2026), Mol. Syst. Des. Eng. 11, 422",
+        "url": "https://pubs.rsc.org/me/article/11/5/422/1233880/Using-electrolyte-solvent-embeddings-to-guide",
+        "scope": "Notes qualitatively that continuous t-SNE/UMAP solvent embeddings struggle near sharp property changes, without formal MMPA, protocol-confounder filtering, or zero-fluorine chelate-ring cliff attribution."
+      }
+    ],
+    "exact_unreported_delta": "First protocol-stratified Hussain--Rea MMPA and SALI cliff decomposition of experimental battery electrolytes: (i) proves 100% of apparent single-solvent cliffs in multi-paper Li||Cu compilations (Kim 2023) are salt/molarity/protocol confounders (collapsing from 1.197 to 0.158 LCE) and uncovers 76 virtual-space proxy-row duplicates in raw active-learning archives; (ii) isolates 48 genuine soluble single-substituent cliffs (|Delta LCE20| >= 0.50, up to 1.123; 22 zero-fluorine) in strictly standardized 1.0 M LiFSI Cu||LFP cells that defeat classical global descriptors (max single-descriptor R^2 = 0.0410) and inflate QSAR OOF RMSE by 1.34x--1.99x, tracing zero-fluorine cliffs to 5- vs 6-membered Li+ chelate bite geometry and tridentate SSIP crown disruption."
+  },
+  "top_soluble_1M_LiFSI_cliffs": [
+    {
+      "mol_1": "CCOCCCCOC",
+      "mol_2": "CCOCCS(=O)(=O)F",
+      "transformation": "COCC[*:1]>>O=S(=O)(F)[*:1]",
+      "core": "CCOCC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 12.16,
+      "cr20_1": 0.772,
+      "cr20_2": 0.0237,
+      "delta_cr20": -0.7483,
+      "lce20_1": 1.8909,
+      "lce20_2": 0.7677,
+      "delta_lce20": -1.1232,
+      "tanimoto_ecfp4": 0.3462,
+      "sali_lce20": 1.6919,
+      "min_oo_dist_1_A": 4.332,
+      "min_oo_dist_2_A": 2.524
+    },
+    {
+      "mol_1": "CCOCCOCC",
+      "mol_2": "CCOCCS(=O)(=O)F",
+      "transformation": "CCO[*:1]>>O=S(=O)(F)[*:1]",
+      "core": "CCOCC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 12.16,
+      "cr20_1": 0.7701,
+      "cr20_2": 0.0237,
+      "delta_cr20": -0.7465,
+      "lce20_1": 1.8869,
+      "lce20_2": 0.7677,
+      "delta_lce20": -1.1192,
+      "tanimoto_ecfp4": 0.45,
+      "sali_lce20": 1.9985,
+      "min_oo_dist_1_A": 2.955,
+      "min_oo_dist_2_A": 2.524
+    },
+    {
+      "mol_1": "COCCOCC(F)F",
+      "mol_2": "COCCOCOCC(F)(F)F",
+      "transformation": "FC(F)[*:1]>>FC(F)(F)CO[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 27.12,
+      "wt_f_2": 30.29,
+      "cr20_1": 0.7707,
+      "cr20_2": 0.0396,
+      "delta_cr20": -0.7311,
+      "lce20_1": 1.888,
+      "lce20_2": 0.8266,
+      "delta_lce20": -1.0614,
+      "tanimoto_ecfp4": 0.3929,
+      "sali_lce20": 1.7199,
+      "min_oo_dist_1_A": 2.966,
+      "min_oo_dist_2_A": 2.31
+    },
+    {
+      "mol_1": "COCCOCC(F)(F)C(F)F",
+      "mol_2": "COCCOCOCC(F)(F)F",
+      "transformation": "FC(F)C(F)(F)[*:1]>>FC(F)(F)CO[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 39.97,
+      "wt_f_2": 30.29,
+      "cr20_1": 0.7542,
+      "cr20_2": 0.0396,
+      "delta_cr20": -0.7146,
+      "lce20_1": 1.8537,
+      "lce20_2": 0.8266,
+      "delta_lce20": -1.0271,
+      "tanimoto_ecfp4": 0.4828,
+      "sali_lce20": 1.948,
+      "min_oo_dist_1_A": 2.906,
+      "min_oo_dist_2_A": 2.31
+    },
+    {
+      "mol_1": "COCCCCOCC(F)(F)F",
+      "mol_2": "COCCOCOCC(F)(F)F",
+      "transformation": "COCCC[*:1]>>COCCO[*:1]",
+      "core": "FC(F)(F)COC[*:1]",
+      "wt_f_1": 30.61,
+      "wt_f_2": 30.29,
+      "cr20_1": 0.726,
+      "cr20_2": 0.0396,
+      "delta_cr20": -0.6864,
+      "lce20_1": 1.7991,
+      "lce20_2": 0.8266,
+      "delta_lce20": -0.9725,
+      "tanimoto_ecfp4": 0.5769,
+      "sali_lce20": 2.2455,
+      "min_oo_dist_1_A": 4.287,
+      "min_oo_dist_2_A": 2.31
+    },
+    {
+      "mol_1": "COCCOCOCC(F)(F)F",
+      "mol_2": "COCCOCOCCOC",
+      "transformation": "FC(F)(F)[*:1]>>COC[*:1]",
+      "core": "COCCOCOC[*:1]",
+      "wt_f_1": 30.29,
+      "wt_f_2": 0.0,
+      "cr20_1": 0.0396,
+      "cr20_2": 0.7139,
+      "delta_cr20": 0.6743,
+      "lce20_1": 0.8266,
+      "lce20_2": 1.777,
+      "delta_lce20": 0.9504,
+      "tanimoto_ecfp4": 0.619,
+      "sali_lce20": 2.4309,
+      "min_oo_dist_1_A": 2.31,
+      "min_oo_dist_2_A": 2.313
+    },
+    {
+      "mol_1": "CCOCCOC",
+      "mol_2": "CCOCCS(=O)(=O)F",
+      "transformation": "CO[*:1]>>O=S(=O)(F)[*:1]",
+      "core": "CCOCC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 12.16,
+      "cr20_1": 0.6746,
+      "cr20_2": 0.0237,
+      "delta_cr20": -0.6509,
+      "lce20_1": 1.7102,
+      "lce20_2": 0.7677,
+      "delta_lce20": -0.9425,
+      "tanimoto_ecfp4": 0.375,
+      "sali_lce20": 1.4842,
+      "min_oo_dist_1_A": 2.979,
+      "min_oo_dist_2_A": 2.524
+    },
+    {
+      "mol_1": "CCOCCOCCOC",
+      "mol_2": "CCOCCS(=O)(=O)F",
+      "transformation": "COCCO[*:1]>>O=S(=O)(F)[*:1]",
+      "core": "CCOCC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 12.16,
+      "cr20_1": 0.6666,
+      "cr20_2": 0.0237,
+      "delta_cr20": -0.643,
+      "lce20_1": 1.6974,
+      "lce20_2": 0.7677,
+      "delta_lce20": -0.9297,
+      "tanimoto_ecfp4": 0.36,
+      "sali_lce20": 1.4302,
+      "min_oo_dist_1_A": 2.957,
+      "min_oo_dist_2_A": 2.524
+    },
+    {
+      "mol_1": "COCCOCC(F)F",
+      "mol_2": "COCCOCCOC",
+      "transformation": "FC(F)[*:1]>>COC[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 27.12,
+      "wt_f_2": 0.0,
+      "cr20_1": 0.7707,
+      "cr20_2": 0.112,
+      "delta_cr20": -0.6587,
+      "lce20_1": 1.888,
+      "lce20_2": 0.9843,
+      "delta_lce20": -0.9037,
+      "tanimoto_ecfp4": 0.5263,
+      "sali_lce20": 1.8685,
+      "min_oo_dist_1_A": 2.966,
+      "min_oo_dist_2_A": 2.928
+    },
+    {
+      "mol_1": "CCOCCOC",
+      "mol_2": "COCCOCOCC(F)(F)F",
+      "transformation": "C[*:1]>>FC(F)(F)CO[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 30.29,
+      "cr20_1": 0.6746,
+      "cr20_2": 0.0396,
+      "delta_cr20": -0.635,
+      "lce20_1": 1.7102,
+      "lce20_2": 0.8266,
+      "delta_lce20": -0.8836,
+      "tanimoto_ecfp4": 0.4,
+      "sali_lce20": 1.4485,
+      "min_oo_dist_1_A": 2.979,
+      "min_oo_dist_2_A": 2.31
+    },
+    {
+      "mol_1": "CCOCCOCCOC",
+      "mol_2": "COCCOCOCC(F)(F)F",
+      "transformation": "CCOC[*:1]>>FC(F)(F)CO[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 30.29,
+      "cr20_1": 0.6666,
+      "cr20_2": 0.0396,
+      "delta_cr20": -0.627,
+      "lce20_1": 1.6974,
+      "lce20_2": 0.8266,
+      "delta_lce20": -0.8708,
+      "tanimoto_ecfp4": 0.3846,
+      "sali_lce20": 1.3924,
+      "min_oo_dist_1_A": 2.957,
+      "min_oo_dist_2_A": 2.31
+    },
+    {
+      "mol_1": "COCCOCC(F)(F)C(F)F",
+      "mol_2": "COCCOCCOC",
+      "transformation": "FC(F)C(F)(F)[*:1]>>COC[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 39.97,
+      "wt_f_2": 0.0,
+      "cr20_1": 0.7542,
+      "cr20_2": 0.112,
+      "delta_cr20": -0.6422,
+      "lce20_1": 1.8537,
+      "lce20_2": 0.9843,
+      "delta_lce20": -0.8694,
+      "tanimoto_ecfp4": 0.4348,
+      "sali_lce20": 1.5114,
+      "min_oo_dist_1_A": 2.906,
+      "min_oo_dist_2_A": 2.928
+    },
+    {
+      "mol_1": "CCCCOCCCOC",
+      "mol_2": "CCCCOCCOCCCC",
+      "transformation": "COC[*:1]>>CCCCO[*:1]",
+      "core": "CCCCOCC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 0.0,
+      "cr20_1": 0.7767,
+      "cr20_2": 0.1543,
+      "delta_cr20": -0.6224,
+      "lce20_1": 1.9011,
+      "lce20_2": 1.0495,
+      "delta_lce20": -0.8516,
+      "tanimoto_ecfp4": 0.6667,
+      "sali_lce20": 2.4803,
+      "min_oo_dist_1_A": 3.706,
+      "min_oo_dist_2_A": 2.931
+    },
+    {
+      "mol_1": "COCCOCCOC",
+      "mol_2": "COCCOCOCCOC",
+      "transformation": "COC[*:1]>>COCCO[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 0.0,
+      "cr20_1": 0.112,
+      "cr20_2": 0.7139,
+      "delta_cr20": 0.6018,
+      "lce20_1": 0.9843,
+      "lce20_2": 1.777,
+      "delta_lce20": 0.7927,
+      "tanimoto_ecfp4": 0.7143,
+      "sali_lce20": 2.6805,
+      "min_oo_dist_1_A": 2.928,
+      "min_oo_dist_2_A": 2.313
+    },
+    {
+      "mol_1": "COCCOCC(C)C",
+      "mol_2": "COCCOCC(F)F",
+      "transformation": "CC(C)[*:1]>>FC(F)[*:1]",
+      "core": "COCCOC[*:1]",
+      "wt_f_1": 0.0,
+      "wt_f_2": 27.12,
+      "cr20_1": 0.1977,
+      "cr20_2": 0.7707,
+      "delta_cr20": 0.573,
+      "lce20_1": 1.1087,
+      "lce20_2": 1.888,
+      "delta_lce20": 0.7794,
+      "tanimoto_ecfp4": 0.5909,
+      "sali_lce20": 1.8596,
+      "min_oo_dist_1_A": 2.936,
+      "min_oo_dist_2_A": 2.966
+    }
+  ],
+  "top_soluble_constitutional_isomer_cliffs": [
+    {
+      "formula": "C7H16O2",
+      "mol_1": "CCOCCCCOC",
+      "mol_2": "COCCOCC(C)C",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.772,
+      "cr20_2": 0.1977,
+      "abs_delta_cr20": 0.5743,
+      "lce20_1": 1.8909,
+      "lce20_2": 1.1087,
+      "abs_delta_lce20": 0.7822,
+      "min_oo_dist_1_A": 4.332,
+      "min_oo_dist_2_A": 2.936
+    },
+    {
+      "formula": "C7H16O2",
+      "mol_1": "CCOCCCCOC",
+      "mol_2": "COCCOC(C)(C)C",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.772,
+      "cr20_2": 0.2761,
+      "abs_delta_cr20": 0.4959,
+      "lce20_1": 1.8909,
+      "lce20_2": 1.2054,
+      "abs_delta_lce20": 0.6855,
+      "min_oo_dist_1_A": 4.332,
+      "min_oo_dist_2_A": 2.998
+    },
+    {
+      "formula": "C7H16O2",
+      "mol_1": "CCCCOCCOC",
+      "mol_2": "CCOCCCCOC",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.285,
+      "cr20_2": 0.772,
+      "abs_delta_cr20": 0.487,
+      "lce20_1": 1.2159,
+      "lce20_2": 1.8909,
+      "abs_delta_lce20": 0.675,
+      "min_oo_dist_1_A": 2.937,
+      "min_oo_dist_2_A": 4.332
+    },
+    {
+      "formula": "C7H16O2",
+      "mol_1": "CCOCCCCOC",
+      "mol_2": "COCCCCCOC",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.772,
+      "cr20_2": 0.3797,
+      "abs_delta_cr20": 0.3923,
+      "lce20_1": 1.8909,
+      "lce20_2": 1.3254,
+      "abs_delta_lce20": 0.5655,
+      "min_oo_dist_1_A": 4.332,
+      "min_oo_dist_2_A": 5.296
+    },
+    {
+      "formula": "C8H18O2",
+      "mol_1": "CCCCOCCCOC",
+      "mol_2": "COCCCCCCOC",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.7767,
+      "cr20_2": 0.4624,
+      "abs_delta_cr20": 0.3143,
+      "lce20_1": 1.9011,
+      "lce20_2": 1.4221,
+      "abs_delta_lce20": 0.479,
+      "min_oo_dist_1_A": 3.706,
+      "min_oo_dist_2_A": 5.735
+    },
+    {
+      "formula": "C7H16O2",
+      "mol_1": "COCCCCCOC",
+      "mol_2": "COCCOCC(C)C",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.3797,
+      "cr20_2": 0.1977,
+      "abs_delta_cr20": 0.182,
+      "lce20_1": 1.3254,
+      "lce20_2": 1.1087,
+      "abs_delta_lce20": 0.2167,
+      "min_oo_dist_1_A": 5.296,
+      "min_oo_dist_2_A": 2.936
+    },
+    {
+      "formula": "C6H10F4O2",
+      "mol_1": "COCC(F)(F)C(F)(F)COC",
+      "mol_2": "COCCOCC(F)(F)C(F)F",
+      "wt_f_pct": 39.97,
+      "cr20_1": 0.6337,
+      "cr20_2": 0.7542,
+      "abs_delta_cr20": 0.1205,
+      "lce20_1": 1.6469,
+      "lce20_2": 1.8537,
+      "abs_delta_lce20": 0.2068,
+      "min_oo_dist_1_A": 4.293,
+      "min_oo_dist_2_A": 2.906
+    },
+    {
+      "formula": "C6H14O2",
+      "mol_1": "CCOCCOCC",
+      "mol_2": "COCCOC(C)C",
+      "wt_f_pct": 0.0,
+      "cr20_1": 0.7701,
+      "cr20_2": 0.6615,
+      "abs_delta_cr20": 0.1087,
+      "lce20_1": 1.8869,
+      "lce20_2": 1.6892,
+      "abs_delta_lce20": 0.1977,
+      "min_oo_dist_1_A": 2.955,
+      "min_oo_dist_2_A": 2.965
+    }
+  ],
+  "recurring_mmp_rules_1M_LiFSI": [
+    {
+      "transformation": "COCCO[*:1]>>Cl[*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.3698911223333334,
+      "max_abs_delta_cr20": 0.66662,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "ClC[*:1]>>[H][*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": 0.36207111099999995,
+      "max_abs_delta_cr20": 0.6343,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "FC(F)C(F)(F)[*:1]>>[H][*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.3137200001666666,
+      "max_abs_delta_cr20": 0.437583334,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "COCCOCC[*:1]>>C[*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.302694567,
+      "max_abs_delta_cr20": 0.549596667,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "COC[*:1]>>CO[*:1]",
+      "n_pairs": 5,
+      "n_distinct_cores": 5,
+      "mean_delta_cr20": -0.24914866670000002,
+      "max_abs_delta_cr20": 0.491646667,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "CC[*:1]>>C[*:1]",
+      "n_pairs": 6,
+      "n_distinct_cores": 6,
+      "mean_delta_cr20": -0.23953450124999998,
+      "max_abs_delta_cr20": 0.5546066669999999,
+      "sign_consistency_active": 0.8333333333333334
+    },
+    {
+      "transformation": "CC[*:1]>>COCC[*:1]",
+      "n_pairs": 5,
+      "n_distinct_cores": 5,
+      "mean_delta_cr20": -0.23375115480000003,
+      "max_abs_delta_cr20": 0.5625866669999999,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "COCCOC[*:1]>>COC[*:1]",
+      "n_pairs": 7,
+      "n_distinct_cores": 7,
+      "mean_delta_cr20": -0.2314611001714286,
+      "max_abs_delta_cr20": 0.7542,
+      "sign_consistency_active": 0.6666666666666666
+    },
+    {
+      "transformation": "CCOC[*:1]>>[H][*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.2288833335,
+      "max_abs_delta_cr20": 0.3428966665,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "CCO[*:1]>>CC[*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.21911999999999998,
+      "max_abs_delta_cr20": 0.3816,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "COCC[*:1]>>COC[*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.2133933333333333,
+      "max_abs_delta_cr20": 0.491646667,
+      "sign_consistency_active": 1.0
+    },
+    {
+      "transformation": "COCCC[*:1]>>COCC[*:1]",
+      "n_pairs": 3,
+      "n_distinct_cores": 3,
+      "mean_delta_cr20": -0.2133933333333333,
+      "max_abs_delta_cr20": 0.491646667,
+      "sign_consistency_active": 1.0
+    }
+  ]
+}

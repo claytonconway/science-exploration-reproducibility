@@ -1,0 +1,259 @@
+{
+  "lane_id": "WS-02",
+  "session_status": "KILLED",
+  "elapsed_seconds": 20.465,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "baseline_recovery": {
+    "reference": "Zhu & Fan (2014) Phys. Rev. B 90, 220301; Pajovic et al. (2020) Phys. Rev. B 102, 165417 Eq. (8); Sweeney et al. (2019) Phys. Rev. Lett. 122, 093901",
+    "target_metric": 0.08116793834310898,
+    "computed_metric": 0.08116793834310901,
+    "abs_or_rel_error": 2.7755575615628914e-17,
+    "passed": true,
+    "additional_exact_baselines": {
+      "tcmt_butterworth_zero_ep2_area_over_gamma2_target": 3.141592653589793,
+      "tcmt_butterworth_zero_ep2_area_over_gamma2_computed": 3.141592653589731,
+      "tcmt_butterworth_area_abs_error": 6.217248937900877e-14,
+      "tcmt_single_cavity_area_over_gamma2_target": 6.283185307179586,
+      "tcmt_single_cavity_area_over_gamma2_computed": 6.283185307179712,
+      "stefan_boltzmann_300K_1pol_target_W_m2": 229.6501639769694,
+      "stefan_boltzmann_300K_1pol_computed_W_m2": 229.57276116680936,
+      "stefan_boltzmann_rel_error": 0.0003370466139436343
+    }
+  },
+  "invariants": {
+    "min_dissipation_matrix_eigenvalue": 0.017219567825119516,
+    "min_dissipation_det_xz": 0.000416583846003859,
+    "kramers_kronig_rel_residual_eps_d": 3.064450849937766e-16,
+    "kramers_kronig_rel_residual_eps_g": 6.876028939851932e-16,
+    "unclamped_unitarity_max_deficit_float64": 1.029037965949442e-14,
+    "rytov_kirchhoff_adjoint_angle_max_residual": 1.6653345369377348e-15,
+    "rytov_kirchhoff_adjoint_mag_max_residual": 1.6653345369377348e-15,
+    "peak_directional_kirchhoff_violation_at_zero_ep2": 0.954359228581456,
+    "isothermal_300K_enclosure_net_flux_W_m2": 1.801306613835818e-17,
+    "zero_ep2_abs_r_at_branch_point": 4.804143616278363e-13,
+    "zero_ep2_abs_w0_dr_dw_at_branch_point": 7.512160597505839e-11,
+    "zero_ep2_puiseux_exponent": 0.4999919021470173,
+    "pole_ep2_abs_inv_r_at_branch_point": 4.0908860129657433e-14,
+    "pole_ep2_puiseux_exponent": 0.49999887988480973,
+    "global_min_unclamped_alpha": 1.7539134309404574e-05,
+    "global_max_unclamped_alpha": 0.999547259000505
+  },
+  "solver_cross_check": {
+    "method_a": "Exact 2x2 TM Voigt Transfer-Matrix Method (55-digit mpmath & float64)",
+    "method_b": "Redheffer S-matrix Star-Product Solver (55-digit mpmath & float64)",
+    "max_discrepancy": 4.301985396822074e-54,
+    "float64_smatrix_vs_mpmath55_discrepancy": 0.0,
+    "float64_tmm_vs_mpmath55_discrepancy": 0.0,
+    "passed": true,
+    "details": {
+      "zero_ep2_alpha_pos_mpmath55": 0.9999999999979605,
+      "zero_ep2_alpha_neg_mpmath55": 0.045640771416502045,
+      "zero_ep2_r_diff_mpmath55": 6.2464546328466675e-55
+    }
+  },
+  "matched_control": {
+    "control_description": "Identical 12-layer (2,3)-DBR Voigt heterostructure (d_mo = 0.55 um, T = 300 K causal Magneto-Drude gamma = 0.035 w0) comparing Zero-EP2 and Pole-EP2 against (1) matched reciprocal Gires--Tournois dual-cavity (g = 0), (2) matched non-EP over-coupled Split-Doublet NR in the same 12-layer stack, and (3) matched 4-layer Single-Cavity NR cooler.",
+    "candidate_signal": 0.10488570794558288,
+    "pole_ep2_signal": 2.020790071244402,
+    "control_signal": 2.7074098950197514,
+    "single_cavity_nr_signal": 2.782432731042652,
+    "reciprocal_g0_signal": 0.4714175108256756,
+    "contrast_ratio": 0.03874023956938286,
+    "pole_ep2_to_split_doublet_ratio": 0.7463923637723351
+  },
+  "kill_test": {
+    "attack_description": "Full-hemisphere 4--30 um (8--13 um atmospheric window) vertical-wall radiative cooling kill-test facing 3 K sky (+theta) and 300 K / 325 K terrestrial ground (-theta) under realistic 300 K Drude damping (gamma = 0.035 w0), testing both Zero-EP2 (real-axis scattering-zero coalescence) and Pole-EP2 (Hamiltonian eigenvalue branch point) against matched non-EP Split-Doublet NR and Single-Cavity NR.",
+    "threshold_for_survival": "Survival requires either Zero-EP2 or Pole-EP2 to exceed matched non-EP Split-Doublet NR and Single-Cavity NR net cooling flux by >= 5% (ratio >= 1.05).",
+    "observed_value": 0.7463923637723351,
+    "survived": false,
+    "diagnosis": "KILLED for broadband 8--13 um radiative cooling by an exact coupling-locking bandwidth sum rule and the damping-gyrotropy tri-wall: (1) Exact TCMT Parseval integration proves that for any passive lossless-front + gyrotropic-back coupled cavity (gamma_1 = 0, gamma_2 > 0), integrated spectral absorptivity I(kappa, gamma_r) = 4*pi*gamma_r*gamma_2*kappa^2 / ((gamma_r+gamma_2)*(gamma_r*gamma_2+kappa^2)) satisfies dI/d(kappa^2) > 0 strictly. Locking to Zero-EP2 (Sweeney--Stone absorptive EP, gamma_r = kappa = gamma_2) yields an exact 100.00% quartic Butterworth flat-top with 95.44% directional Kirchhoff violation at (w0, theta0), but cuts integrated spectral area exactly in half relative to a single cavity (pi*gamma_2 vs 2*pi*gamma_2) and up to 4x below the over-coupled Chebyshev split-doublet limit (4*pi*gamma_2), collapsing full-hemisphere P_net(300 K, T_gnd=325 K) to +0.10 W/m^2 (vs +2.71 W/m^2 for non-EP Split-Doublet NR in the identical 12-layer stack and +2.78 W/m^2 for 4-layer Single-Cavity NR) and causing net heating (-0.28 W/m^2) at T_emit = 280 K. (2) Tuning to Pole-EP2 forces mismatch/loss of the quartic flat-top or dark decoupling (kappa -> 0 at gamma_r = gamma_2), reaching +2.02 W/m^2 (25.4% below non-EP Split-Doublet NR and 27.4% below Single-Cavity NR). (3) Sweeping gamma/w0 across [0.025, 0.160] confirms that increasing damping to fill the 47.6% 8--13 um window degrades |wc|/gamma and washes out non-reciprocity (0.954 -> 0.669), so Single-Cavity NR and Split-Doublet NR strictly dominate EP2 across all mobilities. Zero-EP2 is optimal strictly for zero-ripple monochromatic/narrowband (< 2% fractional bandwidth) infrared angular rectifiers, not broadband sky radiative cooling.",
+    "architecture_comparison": {
+      "zero_ep2_12layer": {
+        "P_net_300K_gnd300K_W_m2": 0.8205825315117902,
+        "P_net_300K_gnd300K_8to13um_W_m2": 0.8125055618205165,
+        "P_net_280K_gnd300K_W_m2": -0.2838405417477661,
+        "P_net_300K_gnd325K_W_m2": 0.10488570794558288,
+        "dT_stagnation_gnd300K_K": 14.310361994936727,
+        "dT_stagnation_gnd325K_K": 1.6825783136406471,
+        "window_mean_alpha_sky_theta0": 0.09449710529400518,
+        "window_mean_alpha_gnd_theta0": 0.011800255389403947,
+        "window_peak_alpha_sky_theta0": 0.999979999486607,
+        "window_peak_nr_contrast_theta0": 0.9539792780321485,
+        "min_alpha_grid": 4.639138041630883e-05,
+        "max_alpha_grid": 0.9977523478657334
+      },
+      "pole_ep2_12layer": {
+        "P_net_300K_gnd300K_W_m2": 4.305844967355595,
+        "P_net_300K_gnd300K_8to13um_W_m2": 4.266241382810985,
+        "P_net_280K_gnd300K_W_m2": 0.522227195452237,
+        "P_net_300K_gnd325K_W_m2": 2.020790071244402,
+        "dT_stagnation_gnd300K_K": 23.19043888946908,
+        "dT_stagnation_gnd325K_K": 10.086423236882695,
+        "window_mean_alpha_sky_theta0": 0.2979330951650482,
+        "window_mean_alpha_gnd_theta0": 0.166027772655791,
+        "window_peak_alpha_sky_theta0": 0.9924841023522417,
+        "window_peak_nr_contrast_theta0": 0.9289281410127949,
+        "min_alpha_grid": 1.7539134309404574e-05,
+        "max_alpha_grid": 0.9990158613126207
+      },
+      "split_doublet_nr_12layer": {
+        "P_net_300K_gnd300K_W_m2": 5.692832095450845,
+        "P_net_300K_gnd300K_8to13um_W_m2": 5.628798837556806,
+        "P_net_280K_gnd300K_W_m2": 0.4484503542053486,
+        "P_net_300K_gnd325K_W_m2": 2.7074098950197514,
+        "dT_stagnation_gnd300K_K": 21.9495442399097,
+        "dT_stagnation_gnd325K_K": 9.75471563206446,
+        "window_mean_alpha_sky_theta0": 0.35187967307258017,
+        "window_mean_alpha_gnd_theta0": 0.16558492749515422,
+        "window_peak_alpha_sky_theta0": 0.7356132160325675,
+        "window_peak_nr_contrast_theta0": 0.557131807449341,
+        "min_alpha_grid": 7.962685408285061e-05,
+        "max_alpha_grid": 0.999547259000505
+      },
+      "single_cavity_nr_4layer": {
+        "P_net_300K_gnd300K_W_m2": 5.719310069619194,
+        "P_net_300K_gnd300K_8to13um_W_m2": 5.681371412807167,
+        "P_net_280K_gnd300K_W_m2": 0.6222839048470246,
+        "P_net_300K_gnd325K_W_m2": 2.782432731042652,
+        "dT_stagnation_gnd300K_K": 22.828842067207404,
+        "dT_stagnation_gnd325K_K": 10.30485373501216,
+        "window_mean_alpha_sky_theta0": 0.34647196993018875,
+        "window_mean_alpha_gnd_theta0": 0.17031317813642838,
+        "window_peak_alpha_sky_theta0": 0.6797574387911173,
+        "window_peak_nr_contrast_theta0": 0.5769430004962914,
+        "min_alpha_grid": 0.0019523492058187678,
+        "max_alpha_grid": 0.9958471725964946
+      },
+      "reciprocal_g0_12layer": {
+        "P_net_300K_gnd300K_W_m2": 3.657612035151878,
+        "P_net_300K_gnd300K_8to13um_W_m2": 3.6257020686792996,
+        "P_net_280K_gnd300K_W_m2": -0.37309166893493445,
+        "P_net_300K_gnd325K_W_m2": 0.4714175108256756,
+        "dT_stagnation_gnd300K_K": 17.94329489242631,
+        "dT_stagnation_gnd325K_K": 2.12313224966789,
+        "window_mean_alpha_sky_theta0": 0.2706830145532652,
+        "window_mean_alpha_gnd_theta0": 0.2706830145532652,
+        "window_peak_alpha_sky_theta0": 0.9858236926148943,
+        "window_peak_nr_contrast_theta0": 0.0,
+        "min_alpha_grid": 6.811201098610499e-06,
+        "max_alpha_grid": 0.9999928642479925
+      }
+    },
+    "damping_tri_wall_sweep": [
+      {
+        "gamma_over_w0": 0.025,
+        "wc_over_gamma": 9.6,
+        "zero_ep2_cost": 0.03947893118009438,
+        "zero_ep2_peak_nr_contrast": 0.9295455523965139,
+        "zero_ep2_P_300K_gnd300K_W_m2": 0.6328566916817755,
+        "zero_ep2_P_300K_gnd325K_W_m2": -0.047201418512033744,
+        "single_nr_P_300K_gnd300K_W_m2": 4.51661347858378,
+        "single_nr_P_300K_gnd325K_W_m2": 2.086580072722354
+      },
+      {
+        "gamma_over_w0": 0.035,
+        "wc_over_gamma": 6.857142857142857,
+        "zero_ep2_cost": 7.169468584769049e-24,
+        "zero_ep2_peak_nr_contrast": 0.9539792780321485,
+        "zero_ep2_P_300K_gnd300K_W_m2": 0.8205825315117902,
+        "zero_ep2_P_300K_gnd325K_W_m2": 0.10488570794558288,
+        "single_nr_P_300K_gnd300K_W_m2": 5.719310069619194,
+        "single_nr_P_300K_gnd325K_W_m2": 2.782432731042652
+      },
+      {
+        "gamma_over_w0": 0.08,
+        "wc_over_gamma": 3.0,
+        "zero_ep2_cost": 2.5828840275659375e-22,
+        "zero_ep2_peak_nr_contrast": 0.852919483089067,
+        "zero_ep2_P_300K_gnd300K_W_m2": 2.9351584646303803,
+        "zero_ep2_P_300K_gnd325K_W_m2": 1.278464683083587,
+        "single_nr_P_300K_gnd300K_W_m2": 8.84581499632811,
+        "single_nr_P_300K_gnd325K_W_m2": 4.333350483311283
+      },
+      {
+        "gamma_over_w0": 0.16,
+        "wc_over_gamma": 1.5,
+        "zero_ep2_cost": 6.699074040762173e-20,
+        "zero_ep2_peak_nr_contrast": 0.6690888214642609,
+        "zero_ep2_P_300K_gnd300K_W_m2": 7.296304479111072,
+        "zero_ep2_P_300K_gnd325K_W_m2": 3.1889767238873317,
+        "single_nr_P_300K_gnd300K_W_m2": 10.583350069803803,
+        "single_nr_P_300K_gnd325K_W_m2": 4.186478930286459
+      }
+    ]
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex tiab: \"exceptional point\" AND (\"radiative cooling\" OR \"nonreciprocal thermal\" OR \"non-reciprocal thermal\" OR \"Kirchhoff\") -> 3 hits (0 on radiative cooling or thermal emitters)",
+      "OpenAlex tiab: (\"flat-top\" OR \"quartic\") AND (\"nonreciprocal thermal\" OR \"non-reciprocal thermal\" OR \"nonreciprocal radiative\" OR \"Kirchhoff\") -> 39 hits (all Kirchhoff mechanical plates/shells or optical AWGs; 0 thermal emitters)",
+      "OpenAlex tiab: (\"exceptional point\" OR \"exceptional points\") AND (\"thermal emission\" OR \"thermal emitter\" OR \"thermal radiation\") -> 12 hits (reciprocal spontaneous/thermal emission lineshapes, Fizeau drag, or reciprocal 2-port absorption; 0 non-reciprocal radiative cooling)",
+      "OpenAlex tiab: (\"nonreciprocal\" OR \"non-reciprocal\") AND \"radiative cooling\" -> 38 hits (Weyl/InAs single-mode or broadband metamaterial coolers and Joule 2025/2026 thermodynamic critiques; 0 exceptional-point designs)",
+      "arXiv API: all:\"exceptional point\" AND (all:\"radiative cooling\" OR all:\"nonreciprocal thermal\" OR all:\"Kirchhoff\") -> 0 hits",
+      "arXiv API: (all:\"exceptional point\" OR all:\"exceptional points\") AND (all:\"thermal emission\" OR all:\"thermal emitter\" OR all:\"radiative cooling\") -> 2 hits (arXiv:1604.06478v3; arXiv:1911.06071v3; 0 radiative cooling)",
+      "Local book-shelf FTS5: \"exceptional point Jordan block nonreciprocal Kirchhoff radiative cooling\" -> 5 Jordan-form math hits (Gallier & Quaintance), 0 radiative-cooling or non-reciprocal photonics textbooks indexed"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Zhu & Fan (2014), Phys. Rev. B 90, 220301",
+        "url": "https://doi.org/10.1103/physrevb.90.220301",
+        "scope": "Near-complete violation of directional Kirchhoff's law in a single-mode InAs magneto-photonic crystal without coupled-cavity EP2 coalescence or radiative cooling power bounds."
+      },
+      {
+        "citation": "Buddhiraju, Santhanam & Fan (2018), PNAS 115, E3609; Pajovic et al. (2020), Phys. Rev. B 102, 165417",
+        "url": "https://doi.org/10.1073/pnas.1717595115",
+        "scope": "Thermodynamic limits of outgoing non-reciprocal thermal radiation and planar type-I magnetic Weyl semimetal Voigt emitters (https://doi.org/10.1103/physrevb.102.165417), without non-Hermitian EP2 coupled-mode synthesis."
+      },
+      {
+        "citation": "Sweeney, Hsu, Rotter & Stone (2019), Phys. Rev. Lett. 122, 093901; Pick et al. (2017), Opt. Express 25, 12325",
+        "url": "https://doi.org/10.1103/physrevlett.122.093901",
+        "scope": "Theory of perfectly absorbing scattering-zero EPs (quartic absorption) and reciprocal spontaneous/thermal emission near EPs (https://doi.org/10.1364/oe.25.012325), without Lorentz non-reciprocity or 8--13 um radiative cooling."
+      },
+      {
+        "citation": "Liu et al. (2025), Joule 9, 101887; Liu et al. (2026), Joule 10, 102348; Shi et al. (2024), Nanophotonics 13, 737",
+        "url": "https://doi.org/10.1016/j.joule.2025.101887",
+        "scope": "Thermodynamic evaluations of non-reciprocal horizontal and vertical radiative cooling (https://doi.org/10.1016/j.joule.2026.102348) and multi-layer Weyl emitters (https://doi.org/10.1515/nanoph-2023-0520), none addressing Pole-EP2 vs Zero-EP2 coalescence."
+      }
+    ],
+    "exact_unreported_delta": "Exact analytical and full-wave electrodynamic resolution of the non-Hermitian EP x non-reciprocal radiative cooling gap: (1) proves both Pole-EP2 and Sweeney--Stone Zero-EP2 exist rigorously at 300 K in causal Voigt magneto-plasmonic/Weyl multilayers (with Zero-EP2 reaching 100.00% peak emissivity, quartic Butterworth flat-top, and 95.44% directional Kirchhoff violation while obeying Rytov fluctuational Kirchhoff balance and zero isothermal enclosure heat transfer to < 10^-14); and (2) establishes a strict coupling-locking sum-rule no-go theorem (dI/d(kappa^2) > 0, cutting Zero-EP2 integrated bandwidth to pi*gamma_2 vs 2*pi*gamma_2 single-cavity and 4*pi*gamma_2 Chebyshev split-doublet while preserving identical Delta^-4 stopband rejection off-EP) that quantitatively explains why non-EP split-doublets and single-cavity Berreman emitters strictly dominate EP2 across the 8--13 um cooling window."
+  },
+  "design_parameters_um": {
+    "zero_ep2_12layer_dgf_dc1_dgk_dc2": [
+      0.5053953184492453,
+      0.5165831220367397,
+      0.4535878259860059,
+      2.6152081535051694
+    ],
+    "pole_ep2_12layer_dgf_dc1_dgk_dc2": [
+      0.12,
+      2.7272162394638215,
+      0.2181390062160333,
+      4.065560966745358
+    ],
+    "split_doublet_nr_12layer_dgf_dc1_dgk_dc2": [
+      0.1270504372972954,
+      1.7750057418947573,
+      0.1874170808096946,
+      0.5599593956367525
+    ],
+    "single_cavity_nr_4layer_dge_dcav": [
+      0.23270126840307126,
+      3.750292644516145
+    ],
+    "reciprocal_g0_12layer_dgf_dc1_dgk_dc2": [
+      0.14193887062884142,
+      2.040670391808942,
+      0.20404490958066415,
+      3.9476882333502648
+    ],
+    "shared_d_qw_baf2_um": 2.0360771419351176,
+    "shared_d_mo_um": 0.55,
+    "shared_d_au_um": 0.25
+  }
+}
