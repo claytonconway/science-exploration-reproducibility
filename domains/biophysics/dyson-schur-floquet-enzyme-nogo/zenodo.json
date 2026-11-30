@@ -1,0 +1,49 @@
+{
+  "study_slug": "dyson-schur-floquet-enzyme-nogo",
+  "domain": "biophysics",
+  "pdf_filename": "dyson-schur-floquet-enzyme-nogo.pdf",
+  "metadata": {
+    "title": "Exact Rank-1 Dyson Factorization, Two-Sided Schur-Complement Adiabatic Collapse, Lock-In Shot-Noise No-Go Bounds, and Dual-Channel Cleland Product-Admittance Escape in Periodically Driven Conserved-Site Enzymes",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "2.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Many enzymes (such as E. coli dihydrofolate reductase, DHFR) catalyze bond-breaking chemistry rapidly on the active site yet stall waiting for a conformational gate to release the finished product, leaving steady-state Michaelis-Menten curves (k_cat, K_M) indistinguishable from slow-chemistry enzymes. We prove two exact theorems showing why gentle single-channel substrate oscillation ([S](t), eps_S &lt;= 0.20, 10^5 turnovers) fails to separate these mechanisms (recorded as CLM-WS07-RET-01): substrate enters any unicyclic N-state enzyme via a rank-1 dyad that factorizes every Floquet harmonic and enforces quasistatic degeneracy, while block Schur-complement elimination collapses fast-chemistry 3-state generators onto 2-state Michaelis-Menten poles from both reversible and downhill sides, capping SNR_2w &lt;= 0.55 and unpinned SNR_1w &lt;= 2.06 &lt; 5.0 even under 6-harmonic square-wave switching. Adding gentle periodic product modulation [P](t) at sub-K_P background [P]_0 &gt; 0 expands the input subspace to rank 2 and exploits Cleland's exact product-rebinding bottleneck law to reach SNR &gt;= 5.0 at [P]_0 / K_P &gt;= 0.0872 (FRET) / 0.1057 (net), achieving SNR = 19.86 in E. coli DHFR at [THF]_0 = 1.0 uM and 1.0000 (FRET) / 0.9937 (net) ROC-AUC across 1,024 blind Extrande KMC experiments (with N_enz = 10-25 co-trapped enzymes overcoming 20% static conformer disorder).</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves N-state Haldane (k_cat, K_M, [S]_eq) injectivity, rank-1 Sherman-Morrison-Woodbury Dyson harmonic factorization, two-sided O(Lambda^-1) Schur-complement collapse across all harmonics and MacDonald-Chay-Hill counting spectra S_JJ(Omega), rank-2 Cleland product-rebinding scaling k_{P,on} = ((k_cat^f + k_cat^r)/K_P)*(Lambda/(Lambda - 1)), Bernoulli-thinned compound-Poisson fluorogenic counting spectra, and Koyuk-Seifert periodic GTUR bounds; cross-checks 55-digit 12th-order Gauss-Legendre Floquet solvers against 3 x 262,144 Extrande KMC trajectories (&lt;= 0.72% max diff). Attached files include the 26-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "enzyme kinetics",
+      "Michaelis-Menten",
+      "dihydrofolate reductase",
+      "Floquet theory",
+      "stochastic thermodynamics",
+      "thermodynamic uncertainty relation",
+      "shot noise",
+      "single-molecule biophysics",
+      "Cleland product inhibition",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/biophysics/dyson-schur-floquet-enzyme-nogo",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24683682,
+  "doi": "10.5281/zenodo.24683682",
+  "conceptdoi": "10.5281/zenodo.24683681",
+  "zenodo_url": "https://zenodo.org/record/24683682"
+}

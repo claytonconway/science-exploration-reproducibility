@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "program_name": "White-Space Structural-Hole Research Program (science-exploration)",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-30",
   "claims": [
     {
       "id": "CLM-WS02-RET-01",
@@ -280,6 +280,243 @@
       "audited_by": "referee-critic (2 cold rounds) + blinded-critic (cold audit: 0 P0, 0 P1)",
       "updated_at": "2026-11-28",
       "created_at": "2026-11-28"
+    },
+    {
+      "id": "CLM-WS06-RET-01",
+      "stream": "sbx_06_rozanov_zak_dimer_emitters",
+      "status": "RETRACTED",
+      "statement": "Single-scale or biscale conjugate Zak-phase (0|pi) sub-wavelength SSH polaritonic/plasmonic dimer stacks backed by a PEC mirror outperform thickness-matched non-topological Chebyshev / staggered Fabry--Perot stacks in broadband 300 K mid-IR (8--13 um) absorptivity/emissivity and causal Rozanov utilization.",
+      "evidence_paths": [
+        "sandbox/sbx_06_rozanov_zak_dimer_emitters/probe_results.json",
+        "sandbox/sbx_06_rozanov_zak_dimer_emitters/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 2 Wave 1 Scout WS-06 (PEC-Backed Causal Rozanov vs SSH Zak-Phase Dimer Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Lossless open-waveguide 2-port conjugate SSH dimers DO achieve exact Jackiw--Rebbi reactance cancellation (|Im Z_L + Im Z_R| = 5.10e-57, T_{0|pi} = 1.0000 vs T_{0|0} = 0.003225, +24.91 dB) and narrowband minigap (11.04--12.50 um) absorption enhancement (1.36x--2.47x over 0|0 twins), while biscale 0|pi beats coalesced Zero-EP2 by 3.32x; only broadband 300 K PEC-backed Rozanov / thermal-emitter superiority over non-topological Chebyshev stacks is killed."
+      ],
+      "retraction_reason": "Falsified on PEC-backed 300 K mid-IR (8--13 um) causal Rozanov absorbers across 3 polaritonic/plasmonic platforms: at strictly identical total thickness D_tot = 6.4000 um and identical InAs thickness (2.6971 um), 17-layer composition-matched non-topological Chebyshev stacks (<A> = 0.7522, <e>_300K = 0.7517, eta_Roz = 0.03055) and 9-layer thickness-matched Chebyshev stacks (<A> = 0.7011) strictly outperform optimized biscale conjugate 0|pi SSH dimers (<A> = 0.6858, <e>_300K = 0.6818, eta_Roz = 0.02869; candidate/control ratio 0.9118 < 1.03), and 8-layer Chebyshev stacks similarly dominate at D_tot = 5.00 um across 4H-SiC (0.1935 vs 0.1538, ratio 0.7950), a-SiO2 (0.8269 vs 0.7506, ratio 0.9077), and n-InAs (0.4465 vs 0.4371, ratio 0.9789). Spending D_tot/2 on an inversion-symmetric U_pi back-cladding in front of a zero-thickness PEC mirror doubles the Rozanov denominator 2*pi^2*D_tot while opening a dimer stopband that depletes passband-edge states, and 300 K Herglotz resistive floors Re(Z_L + Z_R) > 0 wash out 0|pi vs 0|0 broadband contrast to < 0.3%.",
+      "audited_by": "Control Tower Campaign 2 Wave 1 Gate (55-digit mpmath 2x2 TMM vs Redheffer S-matrix 1.47e-55 + unclamped Ohmic passivity 3.11e-15)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS07-RET-01",
+      "stream": "sbx_07_floquet_tur_enzyme_harmonics",
+      "status": "RETRACTED",
+      "statement": "Gentle zero-mean periodic substrate/affinity modulation (eps <= 0.20) over realistic single-molecule or microfluidic turnover windows (N_turnovers <= 10^4--10^5) resolves fast-chemistry product-release-choked enzymes (k_2/k_cat >= 10) from steady-state (k_cat, K_M)-matched catalysis-limited or 2-state Michaelis--Menten controls at SNR >= 5 via 1*omega quadrature admittance, 2*omega harmonic rectification, or cycle-averaged Floquet Fano / TUR ratios.",
+      "evidence_paths": [
+        "sandbox/sbx_07_floquet_tur_enzyme_harmonics/probe_results.json",
+        "sandbox/sbx_07_floquet_tur_enzyme_harmonics/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 2 Wave 1 Scout WS-07 (Rank-1 Dyson Factorization & Two-Sided Schur-Complement Adiabatic Collapse Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Large-amplitude substrate driving (eps >= 0.60) or ultralong macroscopic ensemble averaging (>= 2.0e7 turnovers with externally pinned bare association rate k_10 and background-free ideal photon counting) can detect nonzero finite-frequency harmonic phase shifts, as can 2-parameter non-commuting Berry-loop modulation; only gentle single-molecule / microfluidic (eps <= 0.20, N_turnovers <= 10^4--10^5) steady-state (k_cat, K_M) degeneracy breaking at SNR >= 5 is killed."
+      ],
+      "retraction_reason": "Falsified at eps <= 0.20 across single-molecule / microfluidic observation windows (N_turnovers <= 10^4--10^5, eta_det = 0.60, B_bg = 0.10*v_0): (1) Symbolic rank-1 Dyson factorization proves chi_2(2*omega) = -(1/2)*P_E^(0)*H_E(i*omega)*G_P(2*i*omega) is identically degenerate at omega -> 0 ((1/4)*S_0^2*v_ss''(S_0)) and attenuated by eps^2 <= 0.04 at finite omega, capping two-sample lock-in SNR_2w <= 0.770 (ideal) and <= 0.546 (realistic fluorogenic) at 10^5 turnovers across all 18 grid models (requiring 1.98e7 turnovers on the primary benchmark for SNR_2w = 5), while periodic Floquet Fano shifts |F_Floquet(omega) - F_DC| <= 1.12e-3 lie > 20x below finite-window variance; (2) Two-sided Schur-complement adiabatic pole collapse reduces both reversible fast chemistry (K_chem ~ 1, lumping ES + EP into one Michaelis pool) and downhill fast chemistry (K_chem >> 1, forcing rapid pre-equilibrium unbinding k_-1 >> k_2 so (E, EP) acts as an effective 2-state MM enzyme with k_10,eff = lambda_slow/(K_M + S_0)) onto effective 2-state Michaelis--Menten generators, capping SNR_1w <= 1.461 < 5.0 across unpinned k_10 (and <= 4.759 < 5.0 even with externally pinned k_10 in [2, 15] for k_2/k_cat >= 10).",
+      "audited_by": "Control Tower Campaign 2 Wave 1 Gate (55-digit mpmath 12th-order Gauss--Legendre Floquet vs 131,072-trajectory Extrande Gillespie KMC + 512 microfluidic simulations)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS08-RET-01",
+      "stream": "sbx_08_hodge_cycle_activity_cliffs",
+      "status": "RETRACTED",
+      "statement": "Bipartite Graph Hodge decomposition across observational multi-assay ChEMBL and battery-electrolyte tables expands valid cross-scaffold Matched Molecular Pair (MMP) coverage by >= 2.0x over single-assay locking or strips >= 90% of inter-assay false cliffs via unfiltered cut-space projection P_cut alone.",
+      "evidence_paths": [
+        "sandbox/sbx_08_hodge_cycle_activity_cliffs/probe_results.json",
+        "sandbox/sbx_08_hodge_cycle_activity_cliffs/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 2 Wave 1 Scout WS-08 (Bipartite Star-Forest Sparsity & Blind P_cut Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Within cyclic biconnected blocks (b_1 >= 1), joint P_cycle-gated P_cut (LOW-CURL blocks) DOES survive cleanly: it strips 90.89% (>= 90%: 98.79% hERG_IC50, 91.98% BACE1_IC50, 90.74% EGFR_Ki, 90.40% EGFR_IC50) of real Leave-Pair-Out inter-assay false cliffs and detects unannotated ChEMBL ontology collisions (hERG patch-clamp vs [3H]-astemizole curl = 3.65, z = 15.21), multi-kinase patent-column mis-mappings (EGFR curl = 7.14, z = 11.35), 17 verbatim BindingDB duplicate assay pairs, and non-additive salt-solvation switches (2.55x curl contrast) without protocol metadata."
+      ],
+      "retraction_reason": "Falsified for broad (>= 2.0x) cross-assay MMP corpus expansion and unfiltered P_cut pooling across 8 real ChEMBL_37 (hERG, BACE1, EGFR Ki/IC50; 42,929 deduplicated quantitative rows) and multi-protocol electrolyte cohorts: (1) Across 138,220,400 cross-assay ChEMBL molecular pairs, 95.20%--99.96% lie outside cyclic biconnected blocks (only 2.23% pooled sit on biconnected assays; 78.74%--99.67% are disconnected private-series star components and 0.22%--16.46% are b_1 = 0 tree bridges where P_cycle == 0), while 70.38%--96.84% of Hussain--Rea MMPs are already intra-assay by synthesis locality, limiting curl-verified cross-scaffold MMP expansion to 1.0575x (+5.75% < 10% pooled ChEMBL; max 1.3571x across all 8 cohorts, failing >= 2.0x); (2) Unfiltered P_cut without P_cycle curl gating strips only 76.72% (< 90% ChEMBL; 50.00% Electrolyte_Cond) of inter-assay false cliffs due to rank-inverting secondary counterscreens.",
+      "audited_by": "Control Tower Campaign 2 Wave 1 Gate (Dense thin-SVD vs Sparse Tarjan integer cycle-basis Cholesky 1.82e-13 + 138.2M-pair ChEMBL_37 & electrolyte audit)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS09-RET-01",
+      "stream": "sbx_09_mof_clarke_pivot_sorbents",
+      "status": "RETRACTED",
+      "statement": "Leave-One-Out VCG Clarke-pivot shadow-price scoring under conserved bulk unit-cell free volume V_free outperforms 1-parameter linear steric penalties across both intra-scaffold and cross-scaffold functionalized MOF working-capacity rankings.",
+      "evidence_paths": [
+        "sandbox/sbx_09_mof_clarke_pivot_sorbents/probe_results.json",
+        "sandbox/sbx_09_mof_clarke_pivot_sorbents/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 2 Wave 1 Scout WS-09 (Cavity-vs-Throat Percolation Decoupling & Intra-Scaffold Linear Control Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Replacing bulk cavity volume with parameter-free throat-scaled aperture capacity W_max,throat = V_parent * (PLD_0/LCD_0)^3 * [1 - (d_kin/PLD_0)^2]_+ DOES rescue zero-parameter S_VCG,throat against standalone affinity (4/4 tracks), against unnormalized 1-parameter LOSO linear regression across all 4 pooled cross-scaffold benchmarks (CO2 PSA +0.5819 vs +0.3072, CO2 VSA +0.5411 vs +0.4452, CH4 PSA +0.7516 vs +0.6616, Xe/Kr PSA +0.4886 vs +0.4132), and against all dilute-calibrated linear controls across 3/4 dilute-to-high-loading extrapolation tracks (CO2 PSA +0.5727 vs +0.2599/+0.5057, CO2 VSA +0.5483 vs +0.4176, CH4 PSA +0.7418 vs +0.6117/+0.6938; N_test = 1,040--1,096) when high-loading calibration labels are unavailable."
+      ],
+      "retraction_reason": "Falsified for conserved bulk free-volume VCG convexity and intra-scaffold superiority across 3,291 crystallographic MOFs (72 clean MOFid-v1 isoreticular families, 1,383 functionalized crystals across Zn4O, Zn2, Cu2, VO, and Zr6 SBUs): (1) 90.40%--94.07% of open-parent functionalized crystals remain unchoked (PLD >= d_kin), and crystals crossing PLD < 3.80 A choke at a median bulk pore-volume occupancy of only 16.57% (3.13%--91.00%) due to 1D window-throat (PLD_0/LCD_0)^3 geometric decoupling, causing bulk-volume S_VCG,bulk to lose to 1-parameter unnormalized linear regression on Xe/Kr PSA (+0.3412 vs +0.4132 pooled; -0.1158 vs +0.4471 near-wall); (2) Inside fixed parent scaffolds, 1-parameter throat-normalized linear scoring (Delta ln K_H - lambda_norm * Delta V_vdW / W_max,throat) outperforms piecewise-convex S_VCG,throat across all 4 near-wall intra-family Spearman benchmarks (CO2 PSA +0.4727 vs +0.2615, CO2 VSA +0.4826 vs +0.4071, CH4 PSA +0.5067 vs +0.3910, Xe/Kr PSA +0.5503 vs +0.1626) and lowers Top-1 choked false positives (4--5 vs 6--12) because VCG assigns T_Clarke = 0 across slack pores (94.24%--94.72%), missing continuous gravimetric/packing dilution and small-group (-F, -OH) Langmuir desorption over-binding.",
+      "audited_by": "Control Tower Campaign 2 Wave 1 Gate (Exact 0-1 Integer DP vs Dantzig BnB vs HiGHS MILP 2.66e-15 across 868 instances + 3,291-crystal hMOF/MOFX-DB audit)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS10-RET-01",
+      "stream": "sbx_10_petase_gaussian_curvature",
+      "status": "RETRACTED",
+      "statement": "Active-site cleft Gaussian-curvature sign parity (K = kappa_1 * kappa_2 < 0) or Foppl--von Karman thin-shell isometric locking (alpha_FvK = W^4 |K| / h^2) stably discriminates active polyester/PET depolymerases from inactive < 25% sequence-twilight Ser-His-Asp alpha/beta-hydrolases beyond global TM-score, mean curvature H, and cleft solvent-accessible surface area (SASA).",
+      "evidence_paths": [
+        "sandbox/sbx_10_petase_gaussian_curvature/probe_results.json",
+        "sandbox/sbx_10_petase_gaussian_curvature/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 2 Wave 1 Scout WS-10 (42-Crystal & 2,485-Foldseek Cleft Gaussian-Curvature & Thin-Shell Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Zero-derivative bulky-oligomer cleft solvent accessibility (3.0 A probe radius, univariate ROC-AUC = 0.7815 vs 0.5915 for 1.4 A water probe) combined with global fold similarity (TM-score) and explicit steric / dynamic lid-hinge modeling DOES separate canonical open-cleft polyesterases from occluded small-ester hydrolases; only second-derivative Gaussian-curvature sign parity (K < 0) and thin-shell Foppl--von Karman isometric pre-scoring (alpha_FvK) are falsified."
+      ],
+      "retraction_reason": "Falsified on both adversarial arms across 42 non-redundant crystal Ser-His-Asp hydrolases (23 verified active PET/polyester depolymerases across 7 clades vs 19 < 25% sequence-twilight non-PETases conserving the 6-atom triad within 0.098--0.521 A) and 2,485 Foldseek alignments of PDB: 6EQE: (1) Scale & Jitter Instability: varying patch radius across 8, 10, and 12 A flips sgn(K) in 20/42 (47.62%) of crystal structures, and 0.4 A Gaussian coordinate jitter flips sgn(K) with mean probability 0.220 (17/42 enzymes > 20% flip rate, up to 0.82) due to second-derivative amplification near kappa_2 ~ 0; (2) Confounder & Sequence-Twilight Collapse: holding [TM-score + SASA_1.4A + SASA_3.0A + H] fixed eliminates continuous K (LRT p = 0.8615, LOOCV ROC-AUC 0.8192 -> 0.8009, lift -0.0183), binary sgn(K) < 0 (LRT p = 0.4183), and log(1 + alpha_FvK) (LRT p = 0.5347; fold-blind openness LRT p = 0.9964), while in the sequence-twilight cohort (n = 25) K < 0 occurs in 3/6 (50.0%) active vs 10/19 (52.6%) inactive enzymes (Fisher exact p = 1.0000, AUC(-K) = 0.5526) because globular backing walls violate thin-shell scaling (median h/W = 0.520 = O(1)) and hinged-lid PETases (PDB: 7QJM K = +0.01125 A^-2, PDB: 8B4U) vent 2D isometric tension via 1D polypeptide hinges.",
+      "audited_by": "Control Tower Campaign 2 Wave 1 Gate (55-digit mpmath Weingarten vs 3D Discrete Gauss--Bonnet 42/42 sgn(K) parity + 1,050 SE(3) invariance trials < 7.05e-14 + 42-crystal / 2,485-Foldseek audit)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS08-01",
+      "stream": "ws_08_hodge_curl_chembl_curation",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "On any simple deduplicated bipartite molecule-assay graph G_bip = (V_M |_| V_A, E_obs) with signed incidence B, R^{E_obs} = im(B^T) (+) ker(B) (dim ker(B) = b_1 = |E_obs| - |V_M| - |V_A| + c) annihilates arbitrary protocol offsets beta_alpha in ker(B) and block-diagonalizes across Tarjan vertex-biconnected edge blocks ((P_cycle y)_e == 0 for all y iff h_ee^cycle == 0). On an isolated 2-assay subgraph sharing K >= 1 anchors under homoscedastic replicate variance sigma_rep^2, minimum-norm cut estimation obeys Var(theta_hat_v - theta_hat_u) = (2 + 2/K)*sigma_rep^2 (doubling variance to 4*sigma_rep^2 with P_cycle y == 0 at K = 1 star bridges, vs Q_{alpha,beta} = ||P_cycle y||_2^2 / sigma_rep^2 ~ chi^2_{K-1} for K >= 2), Leave-Subset-Out residuals satisfy y_S - y_hat_S^{(-S)} = (I_{|S|} - H_SS^cut)^-1 (P_cycle y)_S when G \\ S stays connected, precision-weighted P_cycle^(W) = I - B^T(B W B^T)^+ B W == W^-1 C(C^T W^-1 C)^-1 C^T satisfies ||P_cycle^(W) y_{alpha,beta}||_W^2 == Q_{alpha,beta}^(W) ~ chi^2_{K-1}, and multiplicative slope compression gamma != 1 induces exact noiseless 4-cycle curl (1 - gamma)*(theta_j - theta_i).",
+      "evidence_paths": [
+        "streams/ws_08_hodge_curl_chembl_curation/01_derive.py",
+        "streams/ws_08_hodge_curl_chembl_curation/01_derive.json",
+        "streams/ws_08_hodge_curl_chembl_curation/results.json",
+        "streams/ws_08_hodge_curl_chembl_curation/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track V (cs.LG / JCIM) Theorems 2.1, 2.2 & Propositions 2.3, 2.4",
+      "depends_on": [],
+      "caveats": [],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS08-02",
+      "stream": "ws_08_hodge_curl_chembl_curation",
+      "status": "CAVEATED",
+      "statement": "Across 14 real experimental cohorts (12 ChEMBL_37 Ki/IC50 cohorts spanning hERG, BACE1, EGFR, DRD2, Thrombin, and PIK3CA with 67,322 standardized edges plus 2 multi-protocol battery electrolyte cohorts), only 1.9594% of 202,940,695 cross-assay ChEMBL pairs lie on biconnected cyclic assays (27,735 K=1 bridges vs 2,371 K>=2 cyclic pairs), capping transitive curl-verified cross-scaffold Hussain--Rea MMP expansion at 1.0336x (+4,701 / 139,888; max 1.3571x on Electrolyte_Cond). Within cyclic overlaps (60,827 zero-leakage LPO pairs), out-of-sample P_cycle-gated P_cut and P_cut^(W) raise inter-assay false-cliff suppression from 77.04% (unfiltered P_cut) to 89.78% / 89.64% (MAE 0.5902 -> 0.2521 / 0.2523; Electrolyte_Cond 50.00% -> 75.00%), uncover 171 non-duplicate high-curl BAO ontology and patent-table/target/enantiomer collisions across 683 forensically audited assay pairs that leak 100% through strict Landrum--Riniker (BAO + assay_type + variant) metadata locking (cutting global false-cliff exposure from 2.98% under matched LR2024 + P_cut^(W) and 2.56% under unweighted LR2024 + P_cut down to 0.88%, while rescuing 292 clean cross-BAO pairs), cut clean-anchor Laplace outlier shift bias by 77.94%--79.45% via IRLS Huber, and rescue naive multi-assay QSAR across 4 non-overlapping multi-target panels (Scaffold RidgeCV RMSE 1.4291 -> 0.6746, two-sided p = 1.81e-6; Butina RidgeCV 1.4543 -> 0.9941, p = 0.0210; 100-perm Y-scramble p = 0.0099).",
+      "evidence_paths": [
+        "streams/ws_08_hodge_curl_chembl_curation/02_solve.json",
+        "streams/ws_08_hodge_curl_chembl_curation/forensic_collision_catalog.csv",
+        "streams/ws_08_hodge_curl_chembl_curation/03_kill_tests.json",
+        "streams/ws_08_hodge_curl_chembl_curation/results.json",
+        "streams/ws_08_hodge_curl_chembl_curation/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track V (cs.LG / JCIM) Sections 3--5",
+      "depends_on": [
+        "CLM-WS08-01"
+      ],
+      "caveats": [
+        "Restricted to biconnected (b_1 >= 1, K >= 2) quantitative activity/property logs (standard_relation = '=') within moderate dynamic-range slope agreement |1 - gamma| <= 0.15; K = 1 single-anchor bridges are unidentifiable (h_ee^cycle = 0), moderate slope compression (0.50 <= gamma <= 0.75) has partial Cochran-Q power at small K, censored inequalities ('>', '<') require interval-censored convex estimation, and curl-gated multi-assay QSAR rescues naive pooled degradation to statistical parity (rather than >2x superiority) relative to single-largest-assay restriction on strict Butina splits due to ChEMBL star-forest synthesis locality."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS09-01",
+      "stream": "ws_09_throat_vcg_mof_prescreening",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "For discrete substituent orbits with additive valuations v_j and positive footprints w_j under steric budget W_max > 0, Dantzig's fractional LP Leave-One-Out shadow tax T_Clarke^LP(w; W_max) is convex in w and monotonically non-increasing in W_max with 0-1 integrality steps strictly bounded by max_{j != k: v_j > 0} v_j (exact on uniform lattices), satisfies truthful pivot equivalence x_k^* == 1 iff (w_k <= W_max and S_VCG(k) > 0) under subset non-degeneracy with DSIC and IR, and vanishes identically (T_Clarke == 0) on the Slack Dead-Zone 0 < w_k <= W_max - W^+_{-k}. Uniform lining of cylindrical throats of diameter PLD_0 and length kappa_w * PLD_0 inside cages of volume (pi/4) * kappa_w * LCD_0^3 chokes percolation at fractional budget (PLD_0/LCD_0)^3 * [1 - (d_kin/PLD_0)^2]_+, gravimetric/Langmuir capacity enforces d(Delta q_grav)/dw|_{w=0+} < 0 inside the slack dead-zone, and unnormalized cross-scaffold through-the-origin OLS suffers Chebyshev attenuation lambda_hat_raw < lambda_* E[1/W_f] < lambda_*/W_1 with specification MSE lambda_*^2 E[w^2] Var_omega(1/W_f) > 0. Protruding wall spheres of radius r_R and protrusion ratio xi in (-1, 1] probed at radius r_p obey eta_shell(r_R) = 1 + 3*r_p/((2 - xi)*r_R) (d(eta_shell)/d(r_R) < 0), whereas concave corner overlap V_ov plus Widom dispersion excess V_disp yields eta_Widom^net < 1 iff V_ov + V_disp > pi*(1 + xi)^2 * r_R^2 * r_p.",
+      "evidence_paths": [
+        "streams/ws_09_throat_vcg_mof_prescreening/01_derive.py",
+        "streams/ws_09_throat_vcg_mof_prescreening/01_derive.json",
+        "streams/ws_09_throat_vcg_mof_prescreening/results.json",
+        "streams/ws_09_throat_vcg_mof_prescreening/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VI (cond-mat.mtrl-sci / Chem. Mater.) Theorems 2.1, 2.2 & Proposition 2.3",
+      "depends_on": [],
+      "caveats": [],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS09-02",
+      "stream": "ws_09_throat_vcg_mof_prescreening",
+      "status": "CAVEATED",
+      "statement": "Across 72 hMOF isoreticular families (1,383 functionalized crystals, 1,564 3-solver DP/BnB/HiGHS MILP instances within 1.42e-14) and 28 chemically deduplicated experimental CoRE-MOF 2019 + ARC-MOF DB12 DFT-REPEAT crystals (21 families / 20 chemical fam_base scaffolds), pure zero-swing-label S_VCG,throat gains +0.0950 4-track mean extrapolation Spearman over bulk alpha=0 (+0.5870 vs +0.4920), while hybrid S_VCG,phys (+0.6982 mean; +0.7250 under Z^0 site-fraction valuation) beats Aff, LinRaw, LinNorm(vdW), and matched He-Widom LinNorm(w_m) (+0.6044) across 4/4 hMOF extrapolation tracks, 4/4 unseen non-pcu holdout tracks, and 3/3 experimental CoRE-MOF 2019 tracks (21-family re-ranked two-sided cluster-bootstrap p_2 = 0.0390 vs LinRaw, 0.0190 vs LinNorm(vdW), 0.0340 vs LinNorm(w_m)), with T_Clarke,phys improving narrow-throat ranking over zero-tax LangmuirPhys on CO2 PSA (+0.7388 vs +0.6860, p_2 = 0.0010) and CH4 PSA (+0.7533 vs +0.6916, p_2 = 0.0270), and explicit 72^3 periodic IRMOF-1 CIF integration verifying 2.2109x Connolly / 2.0768x Widom exclusion on small rigid -F/-OH/-NH2 vs 1.4504x Connolly (corner-shielding drop +0.3515 vs +0.0330) and 0.8058x < 1.0 Widom exclusion on ortho-tucking n-alkyls.",
+      "evidence_paths": [
+        "streams/ws_09_throat_vcg_mof_prescreening/02_solve.json",
+        "streams/ws_09_throat_vcg_mof_prescreening/03_kill_tests.json",
+        "streams/ws_09_throat_vcg_mof_prescreening/results.json",
+        "streams/ws_09_throat_vcg_mof_prescreening/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VI (cond-mat.mtrl-sci / Chem. Mater.) Sections 3--5",
+      "depends_on": [
+        "CLM-WS09-01"
+      ],
+      "caveats": [
+        "Under 12-feature input parity (KT3), supervised HistGBDT overtakes zero-label S_VCG,throat at N*_cross = 17.62 high-loading CO2 PSA labels, LangmuirPhys at 31.25 labels, and S_VCG,phys at 46.55 labels (while 1-parameter LinNorm(w_m) crosses S_VCG,throat at 8.17 labels and outperforms S_VCG,throat intra-scaffold across 4/4 tracks due to the wide-pore Slack Dead-Zone). Zero-tax LangmuirPhys supplies wide-pore mass/desorption gains (Xe/Kr +0.7711, KT2 -0.0001 4-track mean delta, and unchoked CoRE-MOF +0.4472), whereas T_Clarke,phys specifically adds statistically significant narrow-throat congestion discrimination (hMOF CO2 PSA +0.7388 vs +0.6860, p_2 = 0.0010; non-pcu CO2 VSA +0.6779 vs +0.5391, p_2 = 0.0340). Excludes flexible breathing frameworks, chemisorption, high-pressure competitive co-adsorbate displacement, and perfluorinated (-F4) ring-dipole non-additivity."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-29",
+      "created_at": "2026-11-29"
+    },
+    {
+      "id": "CLM-WS07-01",
+      "stream": "ws_07_dyson_schur_floquet_enzyme_nogo",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "In any reversible unicyclic conserved-site enzymatic network (N >= 2), static turnover curves v([S]) and Schnakenberg steady-state entropy-production curves sigma_dot_ss([S]) across [S] > 0 agree identically iff (k_cat, K_M, [S]_eq) match, and under single-channel substrate modulation [S](t) = [S]_0 * (1 + eps_S * cos(omega*t)), substrate enters through a rank-1 dyad that factorizes every leading Floquet harmonic susceptibility chi_m(m*omega) = ((-1)^{m-1} / 2^{m-1}) * P_0^(0) * [prod_{r=1}^{m-1} H_E(i*r*omega)] * G_P(i*m*omega) and forces identical perturbative and non-perturbative Tikhonov quasistatic harmonic limits across eps_S in [0, 1) (Theorem 2.1). As fast-chemistry ratio Lambda = k_2 / k_cat -> inf in admissible 3-state product-release-choked cycles, block Schur-complement elimination collapses the generator to O(Lambda^-1) onto 2-state Michaelis--Menten dynamics from both thermodynamic sides across all harmonics, F_DC, and MacDonald--Chay--Hill counting spectra S_JJ(Omega): at unrenormalized k_10' = k_10 on reversible Branch i ((k_10*K_M - k_cat)^2 > 4*k_10*k_cat*[S]_eq) and at renormalized k_10^eff = k_10*k_cat / (alpha_1 + k_cat) < k_10 on downhill Branch ii (S_ii(kappa_-2) > 0, D_ii(kappa_-2) >= 0) (Theorem 2.2). Adding product modulation [P](t) at [P]_0 > 0 expands the input subspace to rank 2 for N >= 3 (commutator rank([M_S, M_P]) = 1 vs 0 at N = 2) and on the 2D static Cleland manifold (k_cat^f, K_M, k_cat^r, K_P) pins microscopic product rebinding to k_{P,on} = ((k_cat^f + k_cat^r) / K_P) * (Lambda / (Lambda - 1)) independently of (k_-2, k_10) (Theorem 2.3), while Bernoulli-thinned compound-Poisson fluorogenic detection obeys S_obs(Omega) = eta_det^2 * S_JJ(Omega) + eta_det*(1 - eta_det)*J_shot + B_bg alongside the Koyuk--Seifert--Pietzonka periodic GTUR Q_GTUR(omega) >= 1 (Proposition 2.4).",
+      "evidence_paths": [
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/01_derive.py",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/01_derive.json",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/results.json",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/REPORT.md",
+        "papers/track7_biophys_dyson_schur_floquet_enzyme_nogo/main.tex"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VII (physics.bio-ph / Biophys. J.) Theorems 2.1, 2.2, 2.3 & Proposition 2.4",
+      "depends_on": [],
+      "caveats": [],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS07-02",
+      "stream": "ws_07_dyson_schur_floquet_enzyme_nogo",
+      "status": "CAVEATED",
+      "statement": "Across 55-digit mpmath 12th-order Gauss--Legendre Floquet solvers cross-checked against 3 x 262,144 Extrande Gillespie KMC trajectories (max rel diff = 0.7157%), gentle single-channel [S](t) modulation (eps_S <= 0.20, N_turnovers = 10^5, eta_det = 0.60, B_bg = 0.10*v_0) is bounded strictly below SNR = 5.0 across 18 admissible 3-state models (SNR_2w <= 0.5457 real / 0.7697 ideal, requiring 8.394e6--1.982e7 turnovers; unpinned SNR_1w^quad <= 1.4596, SNR_1w^vec <= 2.0624), N = 4 sequential chains (KT1, SNR_1w <= 1.8987), off-pathway ESS substrate inhibition (KT1, SNR_1w <= 1.2102), and L_inf-optimal 6-harmonic square-wave switching (KT2, SNR_multi6^sq <= 2.7135). Whereas O(eps_S * eps_P) Berry-loop DC pumping remains shot-noise-attenuated (SNR <= 0.04 at 10^5 turnovers), linear O(eps_P^1) 1*omega Cleland product back-admittance under single-run 10^5-turnover parity resolves product-release-choked (Lambda >= 10) from Cleland-identical catalysis-limited (k_3 >= 5 * k_cat^f) enzymes at [P]_0 / K_P >= 0.0872 (FRET release J_{+,20}) and >= 0.1057 (net flux J_20), and in coarse-grained E. coli DHFR (k_cat^f = 11.80 s^-1, K_{M,DHF} = 1.1747 uM, K_{P,THF} = 1.2519 uM) at unlabeled [THF]_0 >= 0.1258 uM (FRET) and >= 0.1529 uM (net), reaching SNR = 19.86 (net) / 19.82 (FRET) at [THF]_0 = 1.0 uM (while direct internal NADPH cofactor oxidation J_12 escapes under [DHF](t) at [THF]_0 = 0 with SNR = 9.08), achieving blind 1,024-well Extrande KMC ROC-AUC = 1.0000 (FRET) and 0.9937 (net) vs 0.6788 (1*omega) / 0.5483 (2*omega) for single-channel [S](t) (KT4).",
+      "evidence_paths": [
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/02_solve.py",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/02_solve.json",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/03_kill_tests.py",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/03_kill_tests.json",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/results.json",
+        "streams/ws_07_dyson_schur_floquet_enzyme_nogo/REPORT.md",
+        "papers/track7_biophys_dyson_schur_floquet_enzyme_nogo/main.tex"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VII (physics.bio-ph / Biophys. J.) Sections 2.5--5",
+      "depends_on": [
+        "CLM-WS07-01"
+      ],
+      "caveats": [
+        "Sub-K_P dual-channel escape requires static Cleland K_P pre-characterization (without K_P, 1D fixed-[P]_0 matching requires cycle affinity A_0 <= 2.35, i.e., [S]_eq / [S]_0 >= 0.096). Unidirectional FRET product-release flux J_{+,20} holds unconditionally across all k_-2 in (k_cat^r, inf) (SNR = 51.88 at k_-2 = 10^4), whereas signed net current J_20 requires drive bandwidth reaching lambda_fast^ctrl approx k_-2 + k_3, and literal 1-intermediate 2-state MM discrimination via external chemostats remains O(Lambda^-1) suppressed unless internal cofactor flux J_12 (e.g., NADPH burst fluorescence) is monitored directly. Under 20% static log-normal conformer disorder (KT3), uncalibrated single molecules (N_enz = 1) hit a heterogeneity ceiling (SNR = 2.78--3.09 < 5.0), requiring N_enz >= 10--25 co-trapped enzymes (with DHFR net-flux microfluidic mixing cutoff tau_mix,max = 11.96 ms while FRET retains SNR = 11.39 at 250 ms)."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
     }
   ]
 }

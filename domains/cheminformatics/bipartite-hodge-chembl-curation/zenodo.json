@@ -1,0 +1,49 @@
+{
+  "study_slug": "bipartite-hodge-chembl-curation",
+  "domain": "cheminformatics",
+  "pdf_filename": "bipartite-hodge-chembl-curation.pdf",
+  "metadata": {
+    "title": "Bipartite Graph Hodge Harmonization, Star-Forest Topological Sparsity, and Metadata-Free Cycle-Curl Collision Forensics Across Multi-Assay ChEMBL and Formulation Benchmarks",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "2.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Public chemical bioactivity databases such as ChEMBL combine potency measurements from thousands of laboratories using different cell lines, buffers, and assay readouts. Pooling raw tables introduces systematic lab offsets that masquerade as dramatic single-atom 'activity cliffs' and corrupt QSAR machine-learning models, whereas strict metadata filtering discards cross-paper overlap and still misses unannotated database curation collisions. Modeling molecule-assay tables as a signed bipartite graph separates additive protocol offsets from closed-cycle inconsistencies ('cycle curl'). Testing 202.9 million cross-assay pairs across 14 cohorts (12 ChEMBL_37 Ki/IC50 cohorts plus 2 battery-electrolyte cohorts) falsified the hope of >= 2x cross-assay Matched Molecular Pair expansion (recorded as CLM-WS08-RET-01) because 98.04% of cross-assay pairs sit on acyclic star trees outside biconnected 2-cores (1.0336x net expansion). Within cyclic overlaps, however, out-of-sample curl-gated projection strips 89.78% of inter-assay false cliffs, catches 171 unannotated ontology, multi-target patent-table, enantiomer, and unit-transcription collisions that leak 100% through strict Landrum-Riniker metadata locks (cutting global false-cliff exposure from 2.56%-2.98% down to 0.88% while rescuing 292 clean cross-BAO pairs), and rescues multi-assay QSAR generalization.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves exact bipartite Hodge Tarjan biconnected-block decoupling, K = 1 single-anchor variance doubling (4*sigma_rep^2 with zero diagnostic curl) vs. K-anchor Cochran-Q chi^2_{K-1} curl statistics, Leave-Subset-Out hat-matrix leverage identities, and slope-compression curl laws; benchmarks 67,322 standardized ChEMBL_37 edges and 683 forensically audited cyclic assay pairs (forensic_collision_catalog.csv); and validates IRLS Huber outlier robustness (77.94%-79.45% bias reduction) and Scaffold/Butina GroupKFold QSAR + 100-permutation Y-scrambling. Attached files include the 24-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "cheminformatics",
+      "ChEMBL",
+      "bioactivity curation",
+      "Hodge decomposition",
+      "bipartite graphs",
+      "activity cliffs",
+      "matched molecular pair analysis",
+      "QSAR",
+      "BioAssay Ontology",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/cheminformatics/bipartite-hodge-chembl-curation",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24683694,
+  "doi": "10.5281/zenodo.24683694",
+  "conceptdoi": "10.5281/zenodo.24683693",
+  "zenodo_url": "https://zenodo.org/record/24683694"
+}

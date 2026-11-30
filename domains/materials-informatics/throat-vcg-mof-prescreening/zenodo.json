@@ -1,0 +1,49 @@
+{
+  "study_slug": "throat-vcg-mof-prescreening",
+  "domain": "materials-informatics",
+  "pdf_filename": "throat-vcg-mof-prescreening.pdf",
+  "metadata": {
+    "title": "Throat-Scaled Clarke-Groves Shadow-Price Pre-Screening, Connolly Dead-Shell versus Ortho-Tucking Volume Laws, and the Scarce-Label Regime Boundary in Functionalized Metal-Organic Frameworks",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "2.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Grafting polar chemical substituents onto Metal-Organic Frameworks (MOFs) boosts dilute gas affinity (K_H) while shrinking pore volume, adding dead framework mass, shifting Langmuir desorption, and pinching narrow window throats (PLD &lt; d_kin). Testing bulk pore-volume Vickrey-Clarke-Groves (VCG) shadow pricing across 3,291 crystallographic hMOF structures falsified bulk-volume VCG and intra-scaffold convexity (recorded as CLM-WS09-RET-01): real pores choke at just 16.57% median bulk volume occupancy and 79.6%-89.5% of wide pores sit inside an exact Slack Dead-Zone (T_Clarke == 0). Rescaling the steric budget by the exact chamber-and-throat percolation law (PLD_0/LCD_0)^3 [1 - (d_kin/PLD_0)^2]_+ rescues zero-label cross-scaffold ranking (+0.0950 Spearman gain over bulk alpha = 0), and combining zero-parameter Langmuir-gravimetric physics with throat Clarke taxes (S_VCG,phys, +0.6982 mean Spearman) beats affinity and 1-parameter linear baselines across 4/4 hMOF, 4/4 non-pcu holdout, and 3/3 experimental CoRE-MOF 2019 / ARC-MOF DB12 DFT-REPEAT tracks (p_2 = 0.0190-0.0390) until 12-feature HistGBDT crosses at N*_cross = 17.62-46.55 high-loading labels.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves Dantzig LP shadow-tax convexity, 3-solver (0-1 DP / BnB / HiGHS MILP) pivot equivalence across 1,564 instances within 1.42e-14, the Slack Dead-Zone, cross-scaffold OLS Chebyshev attenuation, and Connolly excluded-shell amplification eta_shell(r_R) = 1 + 3*r_p/((2 - xi)*r_R) vs. Zn4O corner-wedge ortho-tucking and Widom dispersion (72^3 periodic IRMOF-1 CIF grid: 2.21x Connolly / 2.08x Widom on small rigids vs. 1.45x / 0.81x on n-alkyls). Attached files include the 22-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "metal-organic frameworks",
+      "isoreticular functionalization",
+      "pressure-swing adsorption",
+      "carbon capture",
+      "mechanism design",
+      "Clarke-Groves shadow pricing",
+      "Connolly accessible volume",
+      "Widom insertion",
+      "materials informatics",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/materials-informatics/throat-vcg-mof-prescreening",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24683720,
+  "doi": "10.5281/zenodo.24683720",
+  "conceptdoi": "10.5281/zenodo.24683719",
+  "zenodo_url": "https://zenodo.org/record/24683720"
+}

@@ -1,0 +1,825 @@
+{
+  "lane_id": "WS-07",
+  "spark_id": "SPK-20261129-E3D1",
+  "parent_hole_pair": "T11520+T10404",
+  "parent_hole_score": 5.111,
+  "session_status": "KILLED",
+  "elapsed_seconds": 69.074,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "baseline_recovery": {
+    "reference": "Kou, Cherayil, Min, English & Xie (2005) J. Phys. Chem. B 109, 19068 Eq. (19); Barato & Seifert (2015) J. Phys. Chem. B 119, 6555; Koyuk, Seifert & Pietzonka (2019) J. Phys. A 52, 02LT02",
+    "target_metric": 0.68,
+    "computed_metric": 0.68,
+    "abs_or_rel_error": 6.641043106874594e-20,
+    "passed": true,
+    "additional_exact_baselines": {
+      "erlang_3step_fano_floor_target": 0.3333333333333333,
+      "erlang_3step_fano_floor_computed": 0.3333333333333333,
+      "erlang_3step_abs_error": 2.222222222222222e-19,
+      "equilibrium_tur_limit_target": 1.0,
+      "equilibrium_tur_limit_computed": 1.0000000000000009,
+      "equilibrium_tur_abs_error": 8.267841565528794e-16,
+      "sinitsyn_nemenman_1param_eq_pump_flux": 6.0851628589546614e-58,
+      "sinitsyn_nemenman_2param_berry_pump_flux": -0.0029827112881798757,
+      "min_koyuk_seifert_periodic_gtur_ratio": 2.061131183700096
+    }
+  },
+  "invariants": {
+    "prob_norm_residual_mpmath55": 1.835241881624585e-55,
+    "prob_norm_residual_float64": 6.661338147750939e-16,
+    "generator_nullspace_residual_mpmath55": 5.422758843105006e-56,
+    "generator_nullspace_residual_float64": 1.1102230246251565e-15,
+    "floquet_monodromy_fixed_point_residual_mpmath55": 1.937199763937062e-55,
+    "steady_state_v_degeneracy_residual_mpmath55": 5.097894115623847e-56,
+    "steady_state_entropy_degeneracy_residual_mpmath55": 6.525304467998525e-55,
+    "schnakenberg_entropy_identity_residual_mpmath55": 1.6313261169996311e-55,
+    "min_periodic_gtur_ratio_across_sweep": 2.061131183700096,
+    "symbolic_identities": {
+      "generator_col_sum_residual": 0,
+      "haldane_steady_state_identity_residual": 0,
+      "rank1_dyson_chi1_residual": 0,
+      "rank1_dyson_chi2_residual": 0,
+      "quasistatic_chi1_taylor_residual": 0,
+      "quasistatic_chi2_taylor_residual": 0,
+      "michaelis_occupancy_H_E_0_residual": 0,
+      "reversible_adiabatic_pole_collapse_residual": 0,
+      "H_E_numerator_closed_form": "k2 + k3 + km2 + s",
+      "G_P_numerator_closed_form": "k2*k3 + k2*km3 + km2*km3 + km3*s"
+    }
+  },
+  "solver_cross_check": {
+    "method_a": "55-digit mpmath 6-stage (12th-order) Gauss--Legendre Floquet monodromy & 2nd-order tilted-generator solver",
+    "method_b": "Independent vectorized continuous-time Lewis--Shedler thinning / Extrande Gillespie KMC (131,072 trajectories)",
+    "max_discrepancy": 0.013909361598754501,
+    "passed": true,
+    "gentle_eps0p20_omega2p5": {
+      "mpmath_J_bar": 0.4969448667961511,
+      "kmc_J_bar": 0.4970678769455734,
+      "rel_err_J_bar": 0.0002475327901370629,
+      "mpmath_F_Floquet": 0.6853692295432317,
+      "kmc_F_Floquet": 0.6880114940970274,
+      "rel_err_F_Floquet": 0.0038552424589541976,
+      "mpmath_Im_C1": -0.0261324458155278,
+      "kmc_Im_C1": -0.026495931453835834,
+      "rel_err_Im_C1": 0.013909361598754501
+    },
+    "strong_eps0p60_omega1p2_2w_verification": {
+      "mpmath_abs_C2": 0.018561390007157026,
+      "kmc_abs_C2": 0.01856983092968587,
+      "rel_err_abs_C2": 0.00045475702657983715,
+      "mpmath_F_Floquet": 0.6902743228700899,
+      "kmc_F_Floquet": 0.6874979890549288
+    }
+  },
+  "matched_control": {
+    "control_description": "Exact steady-state-degenerate enzymatic cycles at identical (k_cat = 1.0, K_M = 1.0, A_0 = 6.0 across all static [S] > 0): (a1) Reversible fast chemistry ES <-> EP (k_2 = k_-2 = 10) choked by product release (k_3 = 2.222), and (a2) Downhill fast chemistry ES -> EP (k_2 = 10, k_-2 = 1) choked by product release (k_3 = 1.222), compared against BOTH (b1) 3-state catalysis-limited control at matched bare k_10 = 5.0 (k_2 = 1.05, k_3 = 31.0) and (b2) minimax 2-state single-intermediate Michaelis--Menten control across unpinned k_10' > k_cat/K_M.",
+    "steady_state_v_S0": 0.4987606239116668,
+    "cand_rev_eigs": [
+      8.574923140995772,
+      25.91536023918419
+    ],
+    "cand_down_eigs": [
+      3.4232586035761705,
+      35.70347332057839
+    ],
+    "ctrl_cat_same_k10_eigs": [
+      10.327683931888451,
+      31.517230982927785
+    ],
+    "ctrl_2state_same_k10_eig": 10.0,
+    "cand_rev_F_DC": 0.8501482659953904,
+    "cand_down_F_DC": 0.6856355341590662,
+    "ctrl_cat_same_k10_F_DC": 0.8767326751081934,
+    "ctrl_2state_same_k10_F_DC": 0.9052176985313557,
+    "minimax_2state_vs_cand_rev_N1e5_real": {
+      "best_k10_2state": 3.725475482328025,
+      "ctrl_lambda_rel": 7.450950964656049,
+      "ctrl_F_DC": 0.8710914428821006,
+      "cand_F_DC": 0.8501482659953904,
+      "abs_F_DC_diff": 0.020943176886710213,
+      "max_snr_1w": 1.254701237126074,
+      "omega_peak_1w": 7.127966953069779,
+      "max_snr_2w": 0.06559652611517355,
+      "omega_peak_2w": 6.290182783823696
+    },
+    "minimax_2state_vs_cand_down_N1e5_real": {
+      "best_k10_2state": 1.6552218891155486,
+      "ctrl_lambda_rel": 3.310443778231097,
+      "ctrl_F_DC": 0.7036442867246493,
+      "cand_F_DC": 0.6856355341590662,
+      "abs_F_DC_diff": 0.018008752565583097,
+      "max_snr_1w": 0.5027038630300874,
+      "omega_peak_1w": 3.658919156701833,
+      "max_snr_2w": 0.014593594283330458,
+      "omega_peak_2w": 1.65743894148022
+    },
+    "floquet_frequency_sweep_eps0p20": [
+      {
+        "omega_tau_rel_ref": 0.05,
+        "omega": 0.5,
+        "cand_rev": {
+          "J_bar": 0.4962436387537035,
+          "D_Floquet": 0.2110867478143567,
+          "F_Floquet": 0.8507383524129108,
+          "sigma_bar": 2.9776550506294104,
+          "omega_dJ_domega": 1.6271298301328833e-05,
+          "Q_GTUR": 2.552548067466804,
+          "Q_TUR_naive": 2.5523806795674937,
+          "Im_chi1_eff": -0.019602634302489833,
+          "abs_chi2_eff": 0.06269879155395747,
+          "prob_norm_res": 1.1215367054372464e-55,
+          "floquet_eig_res": 1.1215367054372464e-55
+        },
+        "cand_down": {
+          "J_bar": 0.49627868351751087,
+          "D_Floquet": 0.170409890557758,
+          "F_Floquet": 0.6867507963466466,
+          "sigma_bar": 2.9779283320457695,
+          "omega_dJ_domega": 8.446169906732336e-05,
+          "Q_GTUR": 2.061131183700096,
+          "Q_TUR_naive": 2.0604296753192237,
+          "Im_chi1_eff": -0.03968565419316369,
+          "abs_chi2_eff": 0.06007254297701027,
+          "prob_norm_res": 1.835241881624585e-55,
+          "floquet_eig_res": 1.937199763937062e-55
+        },
+        "ctrl_cat": {
+          "J_bar": 0.496241640726115,
+          "D_Floquet": 0.2176679072864872,
+          "F_Floquet": 0.8772657891747627,
+          "sigma_bar": 2.977635425695367,
+          "omega_dJ_domega": 1.2303942886987072e-05,
+          "Q_GTUR": 2.6320919246154952,
+          "Q_TUR_naive": 2.6319614047051387,
+          "Im_chi1_eff": -0.015526301707037326,
+          "abs_chi2_eff": 0.06287763819589333,
+          "prob_norm_res": 6.117472938748617e-56,
+          "floquet_eig_res": 6.085611100525968e-56
+        }
+      },
+      {
+        "omega_tau_rel_ref": 0.15,
+        "omega": 1.4999999999999998,
+        "cand_rev": {
+          "J_bar": 0.49630684804539293,
+          "D_Floquet": 0.21109371807568098,
+          "F_Floquet": 0.8506580914892959,
+          "sigma_bar": 2.9789401766352475,
+          "omega_dJ_domega": 0.00013815097397538892,
+          "Q_GTUR": 2.5543380229281363,
+          "Q_TUR_naive": 2.5529161800781326,
+          "Im_chi1_eff": -0.057019618922993176,
+          "abs_chi2_eff": 0.058395644003547326,
+          "prob_norm_res": 4.078315292499078e-56,
+          "floquet_eig_res": 4.078315292499078e-56
+        },
+        "cand_down": {
+          "J_bar": 0.49656582419222034,
+          "D_Floquet": 0.17032818115056608,
+          "F_Floquet": 0.6860245826528413,
+          "sigma_bar": 2.980858027009346,
+          "omega_dJ_domega": 0.0005504331231805331,
+          "Q_GTUR": 2.063656907391669,
+          "Q_TUR_naive": 2.059084399588948,
+          "Im_chi1_eff": -0.10145032462654997,
+          "abs_chi2_eff": 0.043546850571380226,
+          "prob_norm_res": 6.117472938748617e-56,
+          "floquet_eig_res": 6.117472938748617e-56
+        },
+        "ctrl_cat": {
+          "J_bar": 0.4962898492374513,
+          "D_Floquet": 0.2176761116510853,
+          "F_Floquet": 0.8772136362875217,
+          "sigma_bar": 2.978778785844807,
+          "omega_dJ_domega": 0.00010626153039254349,
+          "Q_GTUR": 2.633687444176752,
+          "Q_TUR_naive": 2.6325597576113657,
+          "Im_chi1_eff": -0.04560182306522297,
+          "abs_chi2_eff": 0.059802101312684,
+          "prob_norm_res": 4.078315292499078e-56,
+          "floquet_eig_res": 3.2499074987102026e-56
+        }
+      },
+      {
+        "omega_tau_rel_ref": 0.4,
+        "omega": 4.0,
+        "cand_rev": {
+          "J_bar": 0.4966613882940893,
+          "D_Floquet": 0.2111507735512669,
+          "F_Floquet": 0.850280607785994,
+          "sigma_bar": 2.9861844241448567,
+          "omega_dJ_domega": 0.0006950436317367737,
+          "Q_GTUR": 2.563332173000122,
+          "Q_TUR_naive": 2.5561627770623847,
+          "Im_chi1_eff": -0.1255843085768549,
+          "abs_chi2_eff": 0.04003193099948926,
+          "prob_norm_res": 5.097894115623847e-56,
+          "floquet_eig_res": 5.097894115623847e-56
+        },
+        "cand_down": {
+          "J_bar": 0.4974097326488481,
+          "D_Floquet": 0.17037190154310605,
+          "F_Floquet": 0.6850364613327017,
+          "sigma_bar": 2.9896878337843105,
+          "omega_dJ_domega": 0.000991539262833804,
+          "Q_GTUR": 2.0669426910234745,
+          "Q_TUR_naive": 2.0587103947872234,
+          "Im_chi1_eff": -0.13423260515663404,
+          "abs_chi2_eff": 0.01639796862305563,
+          "prob_norm_res": 6.117472938748617e-56,
+          "floquet_eig_res": 5.607683527186232e-56
+        },
+        "ctrl_cat": {
+          "J_bar": 0.49657563418448447,
+          "D_Floquet": 0.21773367251160822,
+          "F_Floquet": 0.876940621016122,
+          "sigma_bar": 2.9855598418233087,
+          "omega_dJ_domega": 0.0005865986966580639,
+          "Q_GTUR": 2.642452726510208,
+          "Q_TUR_naive": 2.6362134200050646,
+          "Im_chi1_eff": -0.10628678349931023,
+          "abs_chi2_eff": 0.04503759532737283,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 1.1788880142380147e-56
+        }
+      },
+      {
+        "omega_tau_rel_ref": 1.0,
+        "omega": 10.0,
+        "cand_rev": {
+          "J_bar": 0.49760507717069136,
+          "D_Floquet": 0.21144609251678562,
+          "F_Floquet": 0.8498550445627956,
+          "sigma_bar": 3.0060214161294034,
+          "omega_dJ_domega": 0.0011738834808399318,
+          "Q_GTUR": 2.57913222811413,
+          "Q_TUR_naive": 2.566977892475412,
+          "Im_chi1_eff": -0.14370572057621853,
+          "abs_chi2_eff": 0.013040977616245912,
+          "prob_norm_res": 7.137051761873386e-56,
+          "floquet_eig_res": 6.882157056092194e-56
+        },
+        "cand_down": {
+          "J_bar": 0.4980771366552766,
+          "D_Floquet": 0.17069599959497705,
+          "F_Floquet": 0.6854199361217305,
+          "sigma_bar": 2.998496029309607,
+          "omega_dJ_domega": 0.00044449319987190116,
+          "Q_GTUR": 2.066850664162946,
+          "Q_TUR_naive": 2.0631633191116485,
+          "Im_chi1_eff": -0.07811521311224748,
+          "abs_chi2_eff": 0.003721112525662519,
+          "prob_norm_res": 4.078315292499078e-56,
+          "floquet_eig_res": 4.078315292499078e-56
+        },
+        "ctrl_cat": {
+          "J_bar": 0.49748038266956063,
+          "D_Floquet": 0.21801369743144483,
+          "F_Floquet": 0.8764715354665762,
+          "sigma_bar": 3.0070484813221334,
+          "omega_dJ_domega": 0.0012698150518192853,
+          "Q_GTUR": 2.6625157925717162,
+          "Q_TUR_naive": 2.6489410351256755,
+          "Im_chi1_eff": -0.14660401167853085,
+          "abs_chi2_eff": 0.017548136915071774,
+          "prob_norm_res": 3.0587364693743084e-56,
+          "floquet_eig_res": 1.5612300729098032e-56
+        }
+      },
+      {
+        "omega_tau_rel_ref": 2.5,
+        "omega": 25.0,
+        "cand_rev": {
+          "J_bar": 0.49841169576674177,
+          "D_Floquet": 0.21183917987342368,
+          "F_Floquet": 0.8500570178135028,
+          "sigma_bar": 3.0256788672911856,
+          "omega_dJ_domega": 0.0005364903760989175,
+          "Q_GTUR": 2.58575945397281,
+          "Q_TUR_naive": 2.5801958266992457,
+          "Im_chi1_eff": -0.053153480923051284,
+          "abs_chi2_eff": 0.0017137905211578473,
+          "prob_norm_res": 1.0195788231247695e-56,
+          "floquet_eig_res": 5.0978941156238473e-57
+        },
+        "cand_down": {
+          "J_bar": 0.4983810512506314,
+          "D_Floquet": 0.1708582866809486,
+          "F_Floquet": 0.685653221574933,
+          "sigma_bar": 3.0105264509864966,
+          "omega_dJ_domega": 0.0002978905484247829,
+          "Q_GTUR": 2.0733602872351367,
+          "Q_TUR_naive": 2.0708824649087476,
+          "Im_chi1_eff": -0.02496621408054523,
+          "abs_chi2_eff": 0.0006299369256533765,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 5.0978941156238473e-57
+        },
+        "ctrl_cat": {
+          "J_bar": 0.4984133131847756,
+          "D_Floquet": 0.21845365976720002,
+          "F_Floquet": 0.8765964069912925,
+          "sigma_bar": 3.0292667364324593,
+          "omega_dJ_domega": 0.0006158325724297112,
+          "Q_GTUR": 2.6704930515955834,
+          "Q_TUR_naive": 2.6638978802623656,
+          "Im_chi1_eff": -0.07520309094597386,
+          "abs_chi2_eff": 0.0026623418847542416,
+          "prob_norm_res": 4.078315292499078e-56,
+          "floquet_eig_res": 2.6126707342572217e-56
+        }
+      },
+      {
+        "omega_tau_rel_ref": 6.0,
+        "omega": 60.0,
+        "cand_rev": {
+          "J_bar": 0.49868219362555977,
+          "D_Floquet": 0.2119747104134296,
+          "F_Floquet": 0.850139480105812,
+          "sigma_bar": 3.0347796212092555,
+          "omega_dJ_domega": 0.0001448443931950975,
+          "Q_GTUR": 2.5883071340122097,
+          "Q_TUR_naive": 2.586803782438396,
+          "Im_chi1_eff": -0.0074678512719766,
+          "abs_chi2_eff": 0.00015231500170913314,
+          "prob_norm_res": 3.0587364693743084e-56,
+          "floquet_eig_res": 3.3136311751555007e-56
+        },
+        "cand_down": {
+          "J_bar": 0.4986205949231594,
+          "D_Floquet": 0.1709399353911858,
+          "F_Floquet": 0.6856513233976175,
+          "sigma_bar": 3.027267661418715,
+          "omega_dJ_domega": 0.0002102135012570405,
+          "Q_GTUR": 2.0831483435264384,
+          "Q_TUR_naive": 2.081392244388164,
+          "Im_chi1_eff": -0.00428956930055473,
+          "abs_chi2_eff": 7.453978497214008e-05,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 1.5293682346871542e-56
+        },
+        "ctrl_cat": {
+          "J_bar": 0.49869577003360493,
+          "D_Floquet": 0.21860731894146157,
+          "F_Floquet": 0.8767161547278838,
+          "sigma_bar": 3.036071128816977,
+          "omega_dJ_domega": 0.00012912435756745985,
+          "Q_GTUR": 2.6701164269833044,
+          "Q_TUR_naive": 2.6687338909626206,
+          "Im_chi1_eff": -0.017672148831535565,
+          "abs_chi2_eff": 0.0002781081941560804,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 1.2744735289059618e-57
+        }
+      },
+      {
+        "omega_tau_rel_ref": 20.0,
+        "omega": 200.0,
+        "cand_rev": {
+          "J_bar": 0.4987530021738383,
+          "D_Floquet": 0.21200688956174132,
+          "F_Floquet": 0.850147823221913,
+          "sigma_bar": 3.0376407711258135,
+          "omega_dJ_domega": 1.5115775271943062e-05,
+          "Q_GTUR": 2.5890573270828177,
+          "Q_TUR_naive": 2.5889003956337526,
+          "Im_chi1_eff": -0.00028193716492338914,
+          "abs_chi2_eff": 4.337507815502291e-06,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 1.2744735289059618e-56
+        },
+        "cand_down": {
+          "J_bar": 0.4987442692326146,
+          "D_Floquet": 0.17097885491369644,
+          "F_Floquet": 0.6856373715402103,
+          "sigma_bar": 3.03657735552118,
+          "omega_dJ_domega": 3.1735710833445864e-05,
+          "Q_GTUR": 2.08749857346266,
+          "Q_TUR_naive": 2.087232921715059,
+          "Im_chi1_eff": -0.00022835794359814355,
+          "abs_chi2_eff": 2.409271322251083e-06,
+          "prob_norm_res": 4.078315292499078e-56,
+          "floquet_eig_res": 3.0587364693743084e-56
+        },
+        "ctrl_cat": {
+          "J_bar": 0.49875479489292307,
+          "D_Floquet": 0.21863709823077096,
+          "F_Floquet": 0.8767318147897099,
+          "sigma_bar": 3.0375203226439753,
+          "omega_dJ_domega": 1.1667597723776341e-05,
+          "Q_GTUR": 2.6698643645722906,
+          "Q_TUR_naive": 2.6697394513310018,
+          "Im_chi1_eff": -0.0027745716184740575,
+          "abs_chi2_eff": 1.6487347964410608e-05,
+          "prob_norm_res": 2.039157646249539e-56,
+          "floquet_eig_res": 4.4606573511708664e-57
+        }
+      }
+    ]
+  },
+  "kill_test": {
+    "attack_description": "Small-modulation (eps = 0.20) lock-in harmonic & Floquet Fano observability kill-test over single-molecule / microfluidic windows N_turnovers in {10^4, 10^5}, incorporating exact finite-frequency MacDonald--Chay--Hill turnover noise S_JJ(n*omega), fluorogenic photon detection efficiency eta_det = 0.60, and Poisson background rate B_bg = 0.10 * v_0 (cross-checked via 512 synthetic KMC microfluidic experiments), tested across both the true steady-state (k_cat, K_M) degeneracy manifold (unknown bare k_10) and externally pinned k_10 in [2, 15] for fast chemistry k_2 / k_cat >= 10.",
+    "threshold_for_survival": "Survival requires SNR >= 5.0 at eps <= 0.20 within N_turnovers <= 10^4--10^5 under realistic fluorogenic detection to distinguish a product-release-choked enzyme (k_2 / k_cat >= 10) from steady-state-matched catalysis-limited / 2-state Michaelis--Menten controls via 2*omega harmonic rectification, Floquet Fano / TUR modulation, or 1*omega quadrature admittance.",
+    "observed_value": 1.4614215045847585,
+    "survived": false,
+    "diagnosis": "KILLED by two exact analytical and statistical walls: (1) Rank-1 Dyson Factorization & eps^2 Shot-Noise Wall on 2*omega Harmonics and Floquet TUR Shifts: because substrate modulation couples strictly via the rank-1 binding transition E -> ES, chi_2(2*omega) = -(1/2) P_E^(0) H_E(i*omega) G_P(2*i*omega) is identically degenerate at omega -> 0 (equal to (1/4) S_0^2 v_ss''(S_0)) and attenuated by eps^2 = 0.04 at finite omega, capping two-sample SNR_2w <= 0.770 (ideal) and <= 0.546 (realistic fluorogenic) even at N_turnovers = 10^5 across the entire parameter scan (requiring 1.98e7 turnovers for SNR_2w = 5 on the primary benchmark), while periodic Floquet Fano modulation |F_Floquet(omega) - F_DC| <= 1.12e-3 is > 20x smaller than finite-sample variance; (2) Two-Sided Schur-Complement Adiabatic Collapse on 1*omega Quadrature Admittance: when ES <-> EP is fast and reversible (K_chem ~ 1), ES (+) EP lumps adiabatically into a single Michaelis complex with slow pole lambda_slow -> k_10*(K_M + S_0) identical to 2-state MM; when ES -> EP is fast and downhill (K_chem >> 1), matching (k_cat, K_M) forces rapid loose pre-equilibrium unbinding (k_-1 >> k_2) so ES becomes a fleeting transition state and (E, EP) collapses onto an effective 2-state irreversible MM enzyme with effective association rate k_10_eff = lambda_slow / (K_M + S_0), collapsing BOTH 1*omega quadrature SNR (max two-sample SNR_1w <= 1.460 across the entire (k_cat, K_M) degeneracy class at N = 10^5, with 1.253 on cand_rev and 0.498 on cand_down) AND static Fano contrast (|Delta F_DC| = 0.0220 at k_10 = 5 and 0.0070 at k_10 = 15). Even if bare k_10 is externally pinned in [2, 15], realistic fluorogenic detection (eta_det = 0.60, B_bg = 0.10*v_0) keeps SNR_1w <= 4.759 < 5.0 for all k_2 / k_cat >= 10.",
+    "primary_benchmark_k10_5_k2_10": {
+      "unknown_k10_degeneracy_class": {
+        "cand_rev_SNR1_N1e4_real": 0.3967713692349412,
+        "cand_rev_SNR1_N1e5_real": 1.254701237126074,
+        "cand_rev_SNR1_N1e5_ideal": 1.7832918974157568,
+        "cand_rev_SNR2_N1e5_real": 0.06559652611517355,
+        "cand_down_SNR1_N1e4_real": 0.15896891957403902,
+        "cand_down_SNR1_N1e5_real": 0.5027038630300874,
+        "cand_down_SNR1_N1e5_ideal": 0.7282097158354475,
+        "cand_down_SNR2_N1e5_real": 0.014593594283330458,
+        "cand_down_vs_minimax_2state_F_DC_diff": 0.018008752565583097
+      },
+      "externally_pinned_k10_5_vs_ctrl_cat": {
+        "cand_rev_SNR1_N1e4_real": 0.307003022774484,
+        "cand_rev_SNR1_N1e5_real": 0.970828800523915,
+        "cand_rev_SNR2_N1e5_real": 0.09636335561943082,
+        "cand_down_SNR1_N1e4_real": 1.0504903676467994,
+        "cand_down_SNR1_N1e5_real": 3.3219422218315415,
+        "cand_down_SNR1_N1e5_ideal": 4.789980260822517,
+        "cand_down_SNR2_N1e4_real": 0.11229196888968619,
+        "cand_down_SNR2_N1e5_real": 0.3550983846361773,
+        "min_turnovers_for_SNR5_on_2w_real": 19826343.00126739
+      },
+      "max_floquet_fano_periodic_shift_eps0p20": 0.0011152621875806235,
+      "empirical_512_kmc_experiments_N1e4_real": {
+        "n_experiments": 512,
+        "n_enzymes_per_well": 100,
+        "actual_mean_turnovers": 9999.613651056887,
+        "empirical_2sample_snr_1w": 0.7744507845926145,
+        "empirical_2sample_snr_2w": 0.022633400152767973,
+        "mean_im_c1_cand": -0.011415576166465049,
+        "mean_im_c1_ctrl": -0.022199140810845817,
+        "std_im_c1_cand": 0.009457903027499076,
+        "mean_re_c2_cand": 0.00025391533914154076,
+        "mean_re_c2_ctrl": -8.739063152418501e-05,
+        "std_re_c2_cand": 0.010161354925583848
+      }
+    },
+    "global_parameter_sweep_summary": {
+      "max_SNR2_anywhere_N1e5_ideal": 0.7697010361618946,
+      "max_SNR1_unknown_k10_N1e5_real": 1.4614215045847585,
+      "max_SNR1_pinned_k10_N1e5_real_for_k2_ge_10kcat": 4.759496539877629,
+      "grid_records": [
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 2.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            4.168875205201452,
+            11.993642778660206
+          ],
+          "F_DC_cand": 0.6825207211691139,
+          "pinned_k10_real_SNR1_N1e4": 0.45605818404428,
+          "pinned_k10_real_SNR1_N1e5": 1.4421826071401858,
+          "pinned_k10_real_SNR2_N1e5": 0.10939592234432892,
+          "pinned_k10_ideal_SNR2_N1e5": 0.15683873485363223,
+          "unknown_k10_real_SNR1_N1e5": 1.3099353239969513,
+          "unknown_k10_real_SNR2_N1e5": 0.0731033097003955,
+          "unknown_k10_matched_F_DC_diff": 0.038697871174747434
+        },
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 2.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            2.8629437220460834,
+            9.605497931459983
+          ],
+          "F_DC_cand": 0.5526958059821323,
+          "pinned_k10_real_SNR1_N1e4": 0.7338874546699816,
+          "pinned_k10_real_SNR1_N1e5": 2.320755902980717,
+          "pinned_k10_real_SNR2_N1e5": 0.22481732314087105,
+          "pinned_k10_ideal_SNR2_N1e5": 0.3294089384336233,
+          "unknown_k10_real_SNR1_N1e5": 1.1918776810642016,
+          "unknown_k10_real_SNR2_N1e5": 0.05093845753169505,
+          "unknown_k10_matched_F_DC_diff": 0.05738253326236964
+        },
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 5.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            7.50465487848253,
+            16.656328908395515
+          ],
+          "F_DC_cand": 0.8121610657478819,
+          "pinned_k10_real_SNR1_N1e4": 0.8275449561889283,
+          "pinned_k10_real_SNR1_N1e5": 2.6169269277412677,
+          "pinned_k10_real_SNR2_N1e5": 0.24514810463829279,
+          "pinned_k10_ideal_SNR2_N1e5": 0.3476515345688951,
+          "unknown_k10_real_SNR1_N1e5": 1.4614215045847585,
+          "unknown_k10_real_SNR2_N1e5": 0.06077947646409808,
+          "unknown_k10_matched_F_DC_diff": 0.022552459049900997
+        },
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 5.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            2.92516369372945,
+            23.50295819251978
+          ],
+          "F_DC_cand": 0.621513632454075,
+          "pinned_k10_real_SNR1_N1e4": 1.224998436040251,
+          "pinned_k10_real_SNR1_N1e5": 3.873785188031289,
+          "pinned_k10_real_SNR2_N1e5": 0.42693447002183504,
+          "pinned_k10_ideal_SNR2_N1e5": 0.6105727382639438,
+          "unknown_k10_real_SNR1_N1e5": 0.6162815537107722,
+          "unknown_k10_real_SNR2_N1e5": 0.02292913994223042,
+          "unknown_k10_matched_F_DC_diff": 0.033284204700295694
+        },
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 15.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            8.958112197788587,
+            41.86149846309952
+          ],
+          "F_DC_cand": 0.8697867794727688,
+          "pinned_k10_real_SNR1_N1e4": 1.3023401536028243,
+          "pinned_k10_real_SNR1_N1e5": 4.118361173678466,
+          "pinned_k10_real_SNR2_N1e5": 0.41845940603765525,
+          "pinned_k10_ideal_SNR2_N1e5": 0.5877598248061766,
+          "unknown_k10_real_SNR1_N1e5": 0.9406341959492458,
+          "unknown_k10_real_SNR2_N1e5": 0.04283196872634398,
+          "unknown_k10_matched_F_DC_diff": 0.016465724600608578
+        },
+        {
+          "k2_over_kcat": 5.0,
+          "k10": 15.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            2.947752995175684,
+            69.96854903974328
+          ],
+          "F_DC_cand": 0.6523125598347291,
+          "pinned_k10_real_SNR1_N1e4": 1.586849610018227,
+          "pinned_k10_real_SNR1_N1e5": 5.018059071807544,
+          "pinned_k10_real_SNR2_N1e5": 0.54572431032046,
+          "pinned_k10_ideal_SNR2_N1e5": 0.7697010361618946,
+          "unknown_k10_real_SNR1_N1e5": 0.21481316917043872,
+          "unknown_k10_real_SNR2_N1e5": 0.061636108368498706,
+          "unknown_k10_matched_F_DC_diff": 0.012850274242954485
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 2.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            4.041479847865274,
+            21.994143787662416
+          ],
+          "F_DC_cand": 0.7127950858250239,
+          "pinned_k10_real_SNR1_N1e4": 0.2848692224657644,
+          "pinned_k10_real_SNR1_N1e5": 0.9008355782730229,
+          "pinned_k10_real_SNR2_N1e5": 0.06565151487323417,
+          "pinned_k10_ideal_SNR2_N1e5": 0.09387313372596448,
+          "unknown_k10_real_SNR1_N1e5": 0.8646098937127612,
+          "unknown_k10_real_SNR2_N1e5": 0.05465183603501517,
+          "unknown_k10_matched_F_DC_diff": 0.032881925414992796
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 2.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            2.922536311304381,
+            16.728240022129572
+          ],
+          "F_DC_cand": 0.6040184543150107,
+          "pinned_k10_real_SNR1_N1e4": 0.5563034253418243,
+          "pinned_k10_real_SNR1_N1e5": 1.7591858942335987,
+          "pinned_k10_real_SNR2_N1e5": 0.18364619374463922,
+          "pinned_k10_ideal_SNR2_N1e5": 0.26847934576375987,
+          "unknown_k10_real_SNR1_N1e5": 0.8318350273798796,
+          "unknown_k10_real_SNR2_N1e5": 0.038841920480018215,
+          "unknown_k10_matched_F_DC_diff": 0.04009822655316353
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 5.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            8.574923140995772,
+            25.91536023918419
+          ],
+          "F_DC_cand": 0.8501482659953904,
+          "pinned_k10_real_SNR1_N1e4": 0.5819032413646836,
+          "pinned_k10_real_SNR1_N1e5": 1.8401396205471074,
+          "pinned_k10_real_SNR2_N1e5": 0.1686361896902284,
+          "pinned_k10_ideal_SNR2_N1e5": 0.23852946392175833,
+          "unknown_k10_real_SNR1_N1e5": 1.254701237126074,
+          "unknown_k10_real_SNR2_N1e5": 0.06559652611517355,
+          "unknown_k10_matched_F_DC_diff": 0.020943176886710213
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 5.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            3.4232586035761705,
+            35.70347332057839
+          ],
+          "F_DC_cand": 0.6856355341590662,
+          "pinned_k10_real_SNR1_N1e4": 1.0715624877646788,
+          "pinned_k10_real_SNR1_N1e5": 3.388578116532696,
+          "pinned_k10_real_SNR2_N1e5": 0.39684714599328547,
+          "pinned_k10_ideal_SNR2_N1e5": 0.5666815831036922,
+          "unknown_k10_real_SNR1_N1e5": 0.5027038630300874,
+          "unknown_k10_real_SNR2_N1e5": 0.014593594283330458,
+          "unknown_k10_matched_F_DC_diff": 0.018008752565583097
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 15.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            13.581476635560968,
+            49.08646420088848
+          ],
+          "F_DC_cand": 0.9112009195011483,
+          "pinned_k10_real_SNR1_N1e4": 1.0719397343725403,
+          "pinned_k10_real_SNR1_N1e5": 3.389771075053111,
+          "pinned_k10_real_SNR2_N1e5": 0.3462945201248741,
+          "pinned_k10_ideal_SNR2_N1e5": 0.48595352310867507,
+          "unknown_k10_real_SNR1_N1e5": 1.116358766123508,
+          "unknown_k10_real_SNR2_N1e5": 0.03262169753940089,
+          "unknown_k10_matched_F_DC_diff": 0.010988988999055427
+        },
+        {
+          "k2_over_kcat": 10.0,
+          "k10": 15.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            3.6542384691685457,
+            100.34010362495441
+          ],
+          "F_DC_cand": 0.7220519163346998,
+          "pinned_k10_real_SNR1_N1e4": 1.5050849581703727,
+          "pinned_k10_real_SNR1_N1e5": 4.759496539877629,
+          "pinned_k10_real_SNR2_N1e5": 0.5441463518687242,
+          "pinned_k10_ideal_SNR2_N1e5": 0.7669178465785748,
+          "unknown_k10_real_SNR1_N1e5": 0.19818733444375486,
+          "unknown_k10_real_SNR2_N1e5": 0.04002669181636427,
+          "unknown_k10_matched_F_DC_diff": 0.007565636383594421
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 2.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            4.006823545192464,
+            51.99463639553072
+          ],
+          "F_DC_cand": 0.7368291215536957,
+          "pinned_k10_real_SNR1_N1e4": 0.13238730673425803,
+          "pinned_k10_real_SNR1_N1e5": 0.41864542257560305,
+          "pinned_k10_real_SNR2_N1e5": 0.029035745368527453,
+          "pinned_k10_ideal_SNR2_N1e5": 0.041449550131001524,
+          "unknown_k10_real_SNR1_N1e5": 0.41396533270302144,
+          "unknown_k10_real_SNR2_N1e5": 0.026649409362480572,
+          "unknown_k10_matched_F_DC_diff": 0.016522887417744325
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 2.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            3.2567932010067397,
+            35.18287046838384
+          ],
+          "F_DC_cand": 0.6703279504171091,
+          "pinned_k10_real_SNR1_N1e4": 0.3324941940757197,
+          "pinned_k10_real_SNR1_N1e5": 1.0514389620613378,
+          "pinned_k10_real_SNR2_N1e5": 0.11567235733055253,
+          "pinned_k10_ideal_SNR2_N1e5": 0.1684104533315592,
+          "unknown_k10_real_SNR1_N1e5": 0.49051981112381293,
+          "unknown_k10_real_SNR2_N1e5": 0.02759786519191863,
+          "unknown_k10_matched_F_DC_diff": 0.02412512377043785
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 5.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            9.407353337560856,
+            55.36449144030719
+          ],
+          "F_DC_cand": 0.8809161437745437,
+          "pinned_k10_real_SNR1_N1e4": 0.30401465070687683,
+          "pinned_k10_real_SNR1_N1e5": 0.9613787382942496,
+          "pinned_k10_real_SNR2_N1e5": 0.0833823223016001,
+          "pinned_k10_ideal_SNR2_N1e5": 0.11769145236002125,
+          "unknown_k10_real_SNR1_N1e5": 0.797480654037745,
+          "unknown_k10_real_SNR2_N1e5": 0.046999987567679834,
+          "unknown_k10_matched_F_DC_diff": 0.012260348468705606
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 5.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            4.7543816821434035,
+            60.25143803856113
+          ],
+          "F_DC_cand": 0.778602918050297,
+          "pinned_k10_real_SNR1_N1e4": 0.7839365952047235,
+          "pinned_k10_real_SNR1_N1e5": 2.479025182004359,
+          "pinned_k10_real_SNR2_N1e5": 0.30536623128132034,
+          "pinned_k10_ideal_SNR2_N1e5": 0.43459353480937596,
+          "unknown_k10_real_SNR1_N1e5": 0.42395732318217716,
+          "unknown_k10_real_SNR2_N1e5": 0.01297989996880702,
+          "unknown_k10_matched_F_DC_diff": 0.016256852159205915
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 15.0,
+          "mode": "reversible_Kchem1",
+          "eigs": [
+            21.573162749564567,
+            72.42795218014741
+          ],
+          "F_DC_cand": 0.9449582332583479,
+          "pinned_k10_real_SNR1_N1e4": 0.694476013863286,
+          "pinned_k10_real_SNR1_N1e5": 2.1961259841626553,
+          "pinned_k10_real_SNR2_N1e5": 0.2182661361015863,
+          "pinned_k10_ideal_SNR2_N1e5": 0.3058851201677599,
+          "unknown_k10_real_SNR1_N1e5": 1.1662718104169378,
+          "unknown_k10_real_SNR2_N1e5": 0.051684125203378256,
+          "unknown_k10_matched_F_DC_diff": 0.007265703964879355
+        },
+        {
+          "k2_over_kcat": 25.0,
+          "k10": 15.0,
+          "mode": "downhill_Kchem10",
+          "eigs": [
+            5.818987968028457,
+            147.68461538702346
+          ],
+          "F_DC_cand": 0.8267902091009073,
+          "pinned_k10_real_SNR1_N1e4": 1.3029843497434515,
+          "pinned_k10_real_SNR1_N1e5": 4.120398300742739,
+          "pinned_k10_real_SNR2_N1e5": 0.49994232051900334,
+          "pinned_k10_ideal_SNR2_N1e5": 0.7032574062448511,
+          "unknown_k10_real_SNR1_N1e5": 0.2230506736492491,
+          "unknown_k10_real_SNR2_N1e5": 0.01479264925688445,
+          "unknown_k10_matched_F_DC_diff": 0.007923315696875655
+        }
+      ]
+    }
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex tiab: \"Michaelis-Menten\" AND (\"second harmonic\" OR \"nonlinear electrochemical\" OR \"Floquet\") AND (\"thermodynamic uncertainty\" OR \"Fano factor\") -> 0 hits (OpenAlex Hole #4 T11520+T10404 score = 5.111)",
+      "OpenAlex tiab: \"thermodynamic uncertainty\" AND (\"Floquet\" OR \"periodic driving\" OR \"periodically driven\") AND (\"enzyme\" OR \"enzymatic\" OR \"Michaelis\") -> 0 hits",
+      "OpenAlex tiab: \"Fano factor\" AND \"enzyme kinetics\" -> 2 hits (Barato & Seifert 2015 JPCB; Baiesi et al. / Cao 2013)",
+      "arXiv API: all:\"Michaelis-Menten\" AND all:\"Floquet\" -> 2 hits (Watanabe, Ishiguro & Oka 2026 arXiv:2607.17072v2; Ohkubo 2008 arXiv:0712.4105v2)",
+      "arXiv API: (au:Barato OR au:Koyuk) AND all:\"periodic\" AND all:\"thermodynamic uncertainty\" -> 3 hits (Koyuk, Seifert & Pietzonka 2019 arXiv:1809.02113v2; Barato et al. 2018/2019 arXiv:1806.07837v2, arXiv:1810.11894v1)",
+      "arXiv API: au:Sinitsyn AND au:Nemenman AND all:\"Michaelis\" -> 2 hits (Sinitsyn & Nemenman 2007 EPL arXiv:q-bio/0612018v2; Sinitsyn & Nemenman 2010 IET Syst. Biol. arXiv:1001.4212v1)",
+      "Local book-shelf FTS5: \"Michaelis Menten Floquet Markov Fano\" & \"continuous time Markov chain generator Floquet\" -> Sztrik, Basic Queueing Theory, Ch. 1, pp. 10--13 (ergodic CTMC sojourn/birth-death relations; 0 enzymatic Floquet/TUR textbooks indexed)"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Watanabe, Ishiguro & Oka (2026), arXiv:2607.17072v2",
+        "url": "https://arxiv.org/abs/2607.17072v2",
+        "scope": "Floquet counting-field theory for discretely switched (stepwise on/off catalytic activity) 2-state cAMP Michaelis--Menten kinetics; does not study reversible 3-state product-release bottlenecks, steady-state (k_cat, K_M) degeneracy breaking, 1w/2w harmonic susceptibilities, or Floquet TUR / shot-noise SNR limits."
+      },
+      {
+        "citation": "Barato & Seifert (2015), J. Phys. Chem. B 119, 6555",
+        "url": "https://doi.org/10.1021/acs.jpcb.5b01918",
+        "scope": "Stationary (DC) enzymatic TUR bound on the Fano factor / randomness parameter without periodic driving, Floquet harmonics, or Schur-complement adiabatic collapse."
+      },
+      {
+        "citation": "Kou, Cherayil, Min, English & Xie (2005), J. Phys. Chem. B 109, 19068",
+        "url": "https://doi.org/10.1021/jp051490q",
+        "scope": "Exact static single-molecule Michaelis--Menten waiting-time distribution and DC randomness parameter r([S]), without periodic substrate/affinity modulation or lock-in shot-noise observability bounds."
+      },
+      {
+        "citation": "Sinitsyn & Nemenman (2007), EPL 77, 58001 (arXiv:q-bio/0612018v2); Sinitsyn & Nemenman (2010), IET Syst. Biol. 4, 409 (arXiv:1001.4212v1); Ohkubo (2008), J. Chem. Phys. 129, 205102 (arXiv:0712.4105v2)",
+        "url": "https://doi.org/10.1209/0295-5075/77/58001",
+        "scope": "Geometric Berry-phase pump current and counting statistics in periodically driven 2-state Michaelis--Menten systems; lacks 3-state ES <-> EP <-> E product-release choke degeneracy and small-modulation SNR limits."
+      },
+      {
+        "citation": "Koyuk, Seifert & Pietzonka (2019), J. Phys. A 52, 02LT02 (arXiv:1809.02113v2); Barato, Chetrite, Faggionato & Gabrielli (2018), New J. Phys. 20, 103023 (arXiv:1806.07837v2)",
+        "url": "https://doi.org/10.1088/1751-8121/aaeec4",
+        "scope": "General periodic thermodynamic uncertainty relations (GTURs) for time-periodic Markov jump processes (illustrated on 2-state heat engines), without multi-intermediate enzymatic degeneracy or harmonic lock-in noise analysis."
+      }
+    ],
+    "exact_unreported_delta": "Exact negative/no-go theorem closing OpenAlex Hole #4 (T11520+T10404): proves via symbolic rank-1 Dyson factorization, 55-digit Floquet tilted-generator integration, and exact Extrande Gillespie KMC that gentle periodic substrate modulation (eps <= 0.20, N_turnovers <= 10^5) CANNOT break steady-state (k_cat, K_M) degeneracy between fast-chemistry product-release-choked enzymes and catalysis-limited / 2-state controls at SNR >= 5, due to (i) eps^2 attenuation burying 2*omega rectification (SNR_2w <= 0.770 ideal, <= 0.546 realistic) and Floquet Fano/TUR shifts (|Delta F| <= 1.12e-3) beneath turnover/photon shot noise, and (ii) two-sided Schur-complement adiabatic pole collapse reducing both reversible (K_chem ~ 1) and downhill (K_chem >> 1) bottlenecks onto effective 2-state Michaelis--Menten generators (SNR_1w <= 1.460 across unpinned k_10, and <= 4.759 under pinned k_10 for k_2 / k_cat >= 10)."
+  }
+}

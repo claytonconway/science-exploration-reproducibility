@@ -29,3 +29,5 @@ jobs:
           python3 -B run_smoke_tests.py --domain cheminformatics
           python3 -B run_smoke_tests.py --domain photonics
           python3 -B run_smoke_tests.py --domain structural-biology
+          python3 -B run_smoke_tests.py --domain materials-informatics
+          python3 -B run_smoke_tests.py --domain biophysics

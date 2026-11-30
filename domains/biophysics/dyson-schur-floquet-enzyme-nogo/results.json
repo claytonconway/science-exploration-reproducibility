@@ -1,0 +1,1173 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_07_dyson_schur_floquet_enzyme_nogo",
+  "title": "Exact Rank-1 Dyson Factorization, Two-Sided Schur-Complement Adiabatic Collapse, Lock-In Shot-Noise No-Go Bounds, and Dual-Channel Product-Admittance Escape in Periodically Driven Conserved-Site Enzymes",
+  "status": "verified",
+  "updated_at": "2026-11-30",
+  "conventions": {
+    "units": "Catalytic turnover k_cat and unimolecular rates in s^-1; concentrations [S], [P] and Michaelis/inhibition constants K_M, K_P, K_I in uM; bimolecular association rates k_10, k_{P,on}, k_{on,I} in uM^-1 s^-1; Schnakenberg cycle affinity A([S], [P]) in dimensionless k_B T units.",
+    "master_equation_and_harmonics": "Column-stochastic generator d p(t)/dt = W(t) p(t) with 1^T p(t) == 1 and 1^T W(t) == 0. Under [S](t) = [S]_0*(1 + eps_S cos(omega*t)) and [P](t) = [P]_0*(1 + eps_P cos(omega*t + phi)), periodic flux J(t) = J_bar(omega) + Re sum_{m>=1} C_m(omega) exp(i*m*omega*t) with C_m = (2/T) int_0^T J(t) exp(-i*m*omega*t) dt.",
+    "counting_noise_and_lockin_snr": "Finite-frequency MacDonald--Chay--Hill counting spectrum S_JJ(Omega) with Bernoulli photon/FRET detection efficiency eta_det in (0, 1] and Poisson background B_bg >= 0: S_obs(Omega) = eta_det^2 S_JJ(Omega) + eta_det*(1 - eta_det)*J_shot + B_bg; two-sample lock-in variance over T_obs = N_turnovers / v_0 equals 2*(S_obs,A + S_obs,B)/(eta_det^2 * T_obs)."
+  },
+  "parameters": {
+    "mpmath_precision_dps": 55,
+    "extrande_kmc_trajectories_per_protocol": 262144,
+    "gentle_modulation_ceiling_eps": 0.2,
+    "microfluidic_benchmark_turnovers": 100000.0,
+    "fluorogenic_detection_efficiency_eta_det": 0.6,
+    "poisson_background_fraction_B_bg_over_v0": 0.1,
+    "dhfr_pH7_k_hyd_s_inv": 220.0,
+    "dhfr_low_pH_k_hyd_s_inv": 950.0,
+    "dhfr_k_off_THF_s_inv": 12.5,
+    "blind_classification_experiments": 1024
+  },
+  "quantities": {
+    "th1_quasistatic_nonpert_m1_to_m4_residual": {
+      "value": 1.3001050839014296e-56,
+      "uncertainty_or_tol": 1e-54,
+      "units": "s^-1",
+      "precision_digits": 55
+    },
+    "th2_branch_i_decade_scaling_ratio_1e3_1e4": {
+      "value": 9.985077701064448,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless O(Lambda^-1) scaling ratio",
+      "precision_digits": 4
+    },
+    "th2_branch_ii_decade_scaling_ratio_1e3_1e4": {
+      "value": 9.973141114247209,
+      "uncertainty_or_tol": 0.03,
+      "units": "dimensionless O(Lambda^-1) scaling ratio",
+      "precision_digits": 4
+    },
+    "th2_branch_ii_k10_eff_A0_6": {
+      "value": 1.6718548843646426,
+      "uncertainty_or_tol": 1e-15,
+      "units": "uM^-1 s^-1 (renormalized MM association rate from bare k10 = 5)",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam10_abs_dchi1": {
+      "value": 0.024111401585054402,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam10_abs_dFDC": {
+      "value": 0.055069432535965385,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam100_abs_dchi1": {
+      "value": 0.002812593739319363,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam100_abs_dFDC": {
+      "value": 0.006378317073658206,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam1000_abs_dchi1": {
+      "value": 0.00028550547859843413,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam1000_abs_dFDC": {
+      "value": 0.0006471867826460652,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam10000_abs_dchi1": {
+      "value": 2.8593215510781467e-05,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_rev_Lam10000_abs_dFDC": {
+      "value": 6.481293441749573e-05,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_down_Lam10_abs_dchi1": {
+      "value": 0.008800466980844496,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_down_Lam10_abs_dFDC": {
+      "value": 0.021006588242225156,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_down_Lam100_abs_dchi1": {
+      "value": 0.0011681908827923249,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_down_Lam100_abs_dFDC": {
+      "value": 0.0029092349373092334,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_down_Lam1000_abs_dchi1": {
+      "value": 0.00012001716025244003,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_down_Lam1000_abs_dFDC": {
+      "value": 0.00029980894552308505,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th2_down_Lam10000_abs_dchi1": {
+      "value": 1.203403811072006e-05,
+      "uncertainty_or_tol": 1e-16,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th2_down_Lam10000_abs_dFDC": {
+      "value": 3.007062864200037e-05,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "th3_n3_joint_input_subspace_rank": {
+      "value": 2.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless rank",
+      "precision_digits": 16
+    },
+    "th3_n2_mm_joint_input_subspace_rank": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless rank",
+      "precision_digits": 16
+    },
+    "th3_berry_pump_choke_B_coeff": {
+      "value": -0.022838862845107853,
+      "uncertainty_or_tol": 1e-15,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th3_berry_pump_catlim_B_coeff": {
+      "value": -0.008526944463400549,
+      "uncertainty_or_tol": 1e-15,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "th3_berry_pump_catlim_over_choke_ratio": {
+      "value": 0.37335240905950107,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "baseline_kou_xie_2005_F_DC": {
+      "value": 0.68,
+      "uncertainty_or_tol": 1e-18,
+      "units": "dimensionless",
+      "precision_digits": 16
+    },
+    "baseline_barato_seifert_eq_TUR": {
+      "value": 1.0000000000000009,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless",
+      "precision_digits": 15
+    },
+    "baseline_min_periodic_GTUR_single": {
+      "value": 2.061131183700096,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless",
+      "precision_digits": 14
+    },
+    "baseline_min_periodic_GTUR_dual": {
+      "value": 1.1082011826591012,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless",
+      "precision_digits": 14
+    },
+    "max_floquet_fano_shift_eps0p20": {
+      "value": 0.0011152621875804014,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless",
+      "precision_digits": 14
+    },
+    "kmc262k_single_gentle_J_bar": {
+      "value": 0.497048550039922,
+      "uncertainty_or_tol": 0.0005,
+      "units": "s^-1",
+      "precision_digits": 4
+    },
+    "mp55_single_gentle_J_bar": {
+      "value": 0.4969448667961511,
+      "uncertainty_or_tol": 1e-15,
+      "units": "s^-1",
+      "precision_digits": 15
+    },
+    "kmc262k_single_gentle_Im_C1": {
+      "value": -0.02615154340729409,
+      "uncertainty_or_tol": 0.0005,
+      "units": "s^-1",
+      "precision_digits": 4
+    },
+    "kmc262k_single_strong_abs_C2": {
+      "value": 0.018521373224630096,
+      "uncertainty_or_tol": 0.0002,
+      "units": "s^-1",
+      "precision_digits": 4
+    },
+    "kmc262k_dual_quad_J_bar": {
+      "value": 0.3580858469733169,
+      "uncertainty_or_tol": 0.0005,
+      "units": "s^-1",
+      "precision_digits": 4
+    },
+    "kmc262k_dual_quad_F_Floquet": {
+      "value": 0.9587098541343414,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless",
+      "precision_digits": 3
+    },
+    "kmc262k_dual_quad_abs_C1": {
+      "value": 0.07616040714101648,
+      "uncertainty_or_tol": 0.0005,
+      "units": "s^-1",
+      "precision_digits": 4
+    },
+    "sc_nogo_max_SNR2_real_N1e5": {
+      "value": 0.5457474338705737,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_max_SNR2_ideal_N1e5": {
+      "value": 0.7697143824717735,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_primary_SNR2_real_N1e5": {
+      "value": 0.3551195964673031,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_max_SNR1_unpinned_quad_N1e5": {
+      "value": 1.459583908341098,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_max_SNR1_unpinned_vec_N1e5": {
+      "value": 2.0624039352691814,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_max_SNR1_pinned_Lam_ge_10_N1e5": {
+      "value": 4.7586356115524735,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_nogo_min_N_turnovers_for_SNR5_2w_primary": {
+      "value": 19823974.55703827,
+      "uncertainty_or_tol": 1000.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "sc_nogo_min_N_turnovers_for_SNR5_2w_grid18": {
+      "value": 8393761.094516834,
+      "uncertainty_or_tol": 1000.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "sc_nogo_min_N_turnovers_for_SNR5_1w_unpinned": {
+      "value": 1173496.7070882118,
+      "uncertainty_or_tol": 1000.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_2_rev_unpinned_SNR1": {
+      "value": 1.3105039319254932,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_2_rev_pinned_SNR2_real": {
+      "value": 0.10938414949191855,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_2_down_unpinned_SNR1": {
+      "value": 1.1904087460797121,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_2_down_pinned_SNR2_real": {
+      "value": 0.2248245338324133,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_5_rev_unpinned_SNR1": {
+      "value": 1.459583908341098,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_5_rev_pinned_SNR2_real": {
+      "value": 0.24516077353816965,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_5_down_unpinned_SNR1": {
+      "value": 0.6183398961577204,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_5_down_pinned_SNR2_real": {
+      "value": 0.4269443288612097,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_15_rev_unpinned_SNR1": {
+      "value": 0.9389417538572894,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_15_rev_pinned_SNR2_real": {
+      "value": 0.4183826200368888,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_15_down_unpinned_SNR1": {
+      "value": 0.2193983434654475,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam5_k10_15_down_pinned_SNR2_real": {
+      "value": 0.5457474338705737,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_2_rev_unpinned_SNR1": {
+      "value": 0.8622200931633207,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_2_rev_pinned_SNR2_real": {
+      "value": 0.06566246791235475,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_2_down_unpinned_SNR1": {
+      "value": 0.8337046737236237,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_2_down_pinned_SNR2_real": {
+      "value": 0.18365685322799397,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_5_rev_unpinned_SNR1": {
+      "value": 1.2534549041591834,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_5_rev_pinned_SNR2_real": {
+      "value": 0.16863793783971043,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_5_down_unpinned_SNR1": {
+      "value": 0.5029346773592096,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_5_down_pinned_SNR2_real": {
+      "value": 0.3968937550601113,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_15_rev_unpinned_SNR1": {
+      "value": 1.1164470486536597,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_15_rev_pinned_SNR2_real": {
+      "value": 0.3463244044528818,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_15_down_unpinned_SNR1": {
+      "value": 0.20916891700491932,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam10_k10_15_down_pinned_SNR2_real": {
+      "value": 0.5441430859304475,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_2_rev_unpinned_SNR1": {
+      "value": 0.4188310120646482,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_2_rev_pinned_SNR2_real": {
+      "value": 0.0290316807469743,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_2_down_unpinned_SNR1": {
+      "value": 0.4907174101946368,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_2_down_pinned_SNR2_real": {
+      "value": 0.11566884911343558,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_5_rev_unpinned_SNR1": {
+      "value": 0.7978976508764838,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_5_rev_pinned_SNR2_real": {
+      "value": 0.08339138486578812,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_5_down_unpinned_SNR1": {
+      "value": 0.4222250951336892,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_5_down_pinned_SNR2_real": {
+      "value": 0.3054246488779333,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_15_rev_unpinned_SNR1": {
+      "value": 1.1666238948175272,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_15_rev_pinned_SNR2_real": {
+      "value": 0.2182546723462134,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_15_down_unpinned_SNR1": {
+      "value": 0.21918498417417187,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "sc_Lam25_k10_15_down_pinned_SNR2_real": {
+      "value": 0.49994684950591717,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_escape_min_P0_over_KP_net20_N1e5": {
+      "value": 0.1056912789398014,
+      "uncertainty_or_tol": 0.0005,
+      "units": "dimensionless [P]_0/K_P",
+      "precision_digits": 4
+    },
+    "dc_escape_min_P0_over_KP_FRET_N1e5": {
+      "value": 0.08721881560658012,
+      "uncertainty_or_tol": 0.0005,
+      "units": "dimensionless [P]_0/K_P",
+      "precision_digits": 4
+    },
+    "dc_escape_min_N_turnovers_P0p25_net20": {
+      "value": 24627.245811732602,
+      "uncertainty_or_tol": 50.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "dc_escape_min_N_turnovers_P0p25_FRET": {
+      "value": 17688.76421457168,
+      "uncertainty_or_tol": 50.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "dc_1d_unpinned_A0_crit_net20": {
+      "value": 2.346437673733128,
+      "uncertainty_or_tol": 0.005,
+      "units": "k_B T",
+      "precision_digits": 4
+    },
+    "dc_1d_unpinned_Seq_over_S0_crit_net20": {
+      "value": 0.09570950413171722,
+      "uncertainty_or_tol": 0.0005,
+      "units": "dimensionless [S]_eq/[S]_0",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p01_SNR_dual_net20": {
+      "value": 0.5650410205496962,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p01_SNR_FRET_fwd20": {
+      "value": 0.642139792230185,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p02_SNR_dual_net20": {
+      "value": 1.1048144194430116,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p02_SNR_FRET_fwd20": {
+      "value": 1.2649423980759746,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p05_SNR_dual_net20": {
+      "value": 2.5694712360011422,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p05_SNR_FRET_fwd20": {
+      "value": 3.0242931983892283,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p1_SNR_dual_net20": {
+      "value": 4.767638095700538,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p1_SNR_FRET_fwd20": {
+      "value": 5.630472529880383,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p15_SNR_dual_net20": {
+      "value": 6.709248722053182,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p15_SNR_FRET_fwd20": {
+      "value": 7.95162096157699,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p25_SNR_dual_net20": {
+      "value": 10.07539500725984,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p25_SNR_FRET_fwd20": {
+      "value": 11.888341113385067,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p5_SNR_dual_net20": {
+      "value": 16.833468930800798,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P0p5_SNR_FRET_fwd20": {
+      "value": 18.649384066152102,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P1p0_SNR_dual_net20": {
+      "value": 27.558444888204395,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P1p0_SNR_FRET_fwd20": {
+      "value": 25.95062588981744,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P2p0_SNR_dual_net20": {
+      "value": 47.27897854430957,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dc_cleland_P2p0_SNR_FRET_fwd20": {
+      "value": 32.8725746598815,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_kcat_f_s_inv": {
+      "value": 11.797511797511797,
+      "uncertainty_or_tol": 1e-12,
+      "units": "s^-1",
+      "precision_digits": 12
+    },
+    "dhfr_pH7_KM_DHF_uM": {
+      "value": 1.1746811746811747,
+      "uncertainty_or_tol": 1e-12,
+      "units": "uM",
+      "precision_digits": 12
+    },
+    "dhfr_pH7_KP_THF_uM": {
+      "value": 1.2518703241895262,
+      "uncertainty_or_tol": 1e-12,
+      "units": "uM",
+      "precision_digits": 12
+    },
+    "dhfr_pH7_Lambda_choke_ratio": {
+      "value": 18.648,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless",
+      "precision_digits": 12
+    },
+    "dhfr_pH7_min_THF_uM_for_SNR5_net20": {
+      "value": 0.1529361214547756,
+      "uncertainty_or_tol": 0.0005,
+      "units": "uM",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_min_THF_uM_for_SNR5_FRET": {
+      "value": 0.12578567529188153,
+      "uncertainty_or_tol": 0.0005,
+      "units": "uM",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p0uM_SNR_FRET": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p0uM_SNR_S_only": {
+      "value": 0.002854167168364329,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p2uM_SNR_FRET": {
+      "value": 7.325860341970074,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p2uM_SNR_S_only": {
+      "value": 0.1778296249048107,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p5uM_SNR_FRET": {
+      "value": 14.068010445589852,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p5uM_SNR_S_only": {
+      "value": 0.4963275792883234,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF1p0uM_SNR_FRET": {
+      "value": 19.81872274183288,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF1p0uM_SNR_S_only": {
+      "value": 0.8815570379966634,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF2p0uM_SNR_FRET": {
+      "value": 24.183288037969405,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF2p0uM_SNR_S_only": {
+      "value": 1.00173859878001,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF5p0uM_SNR_FRET": {
+      "value": 24.345432902818786,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF5p0uM_SNR_S_only": {
+      "value": 1.115742302776085,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF1p0uM_SNR_net20": {
+      "value": 19.860003215926284,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_pH7_THF0p0uM_SNR_S_NADPH": {
+      "value": 9.075910237228342,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_lowpH_Lambda_choke_ratio": {
+      "value": 77.048,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless",
+      "precision_digits": 12
+    },
+    "dhfr_lowpH_THF1uM_SNR_net20": {
+      "value": 20.276405295936414,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_lowpH_THF1uM_SNR_FRET": {
+      "value": 20.12950559137911,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_lowpH_THF1uM_SNR_P_NADPH": {
+      "value": 0.14205260948899,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "dhfr_lowpH_THF1uM_SNR_S_NADPH": {
+      "value": 11.369929410930391,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt1_max_N4_unpinned_SNR1_N1e5": {
+      "value": 1.8986876963963422,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt1_max_N4_unpinned_SNR2_N1e5": {
+      "value": 0.09557879861099378,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt1_max_ESS_unpinned_SNR1_N1e5": {
+      "value": 1.2097589265552142,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt1_max_ESS_unpinned_SNR2_N1e5": {
+      "value": 0.5229678265325581,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt2_fourier_square_wave_gain": {
+      "value": 1.2732395447351628,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless 4/pi",
+      "precision_digits": 15
+    },
+    "kt2_max_sq_unpinned_SNR1_quad_N1e5": {
+      "value": 1.886067307466817,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt2_max_sq_unpinned_SNR_multi6_N1e5": {
+      "value": 2.7135024671804913,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_asym_km2_1e4_net20_SNR": {
+      "value": 0.47845049698244785,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_asym_km2_1e4_FRET_SNR": {
+      "value": 51.87648894649369,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dim_single_mol_n1_dis20_net20_SNR": {
+      "value": 2.7841720868819015,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dim_single_mol_n1_dis20_FRET_SNR": {
+      "value": 2.8500130295936574,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_single_mol_n1_dis20_net20_SNR": {
+      "value": 3.0851619666903716,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_single_mol_n1_dis20_FRET_SNR": {
+      "value": 2.8956290079727496,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dim_dis20_tau0_net20_SNR": {
+      "value": 6.089036140108194,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dim_dis20_tau0p05_net20_SNR": {
+      "value": 2.3887890082328775,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dim_dis20_tau0p05_FRET_SNR": {
+      "value": 7.325874928316647,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_1uM_dis20_tau5ms_net20_SNR": {
+      "value": 8.247508269501475,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_1uM_dis20_tau5ms_FRET_SNR": {
+      "value": 11.709224659684,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_1uM_dis20_critical_tau_mix_max_net20_ms": {
+      "value": 11.959997767588218,
+      "uncertainty_or_tol": 0.05,
+      "units": "ms",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau0ms_SNR_net20": {
+      "value": 10.626677697183105,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau0ms_SNR_FRET": {
+      "value": 11.730674280975126,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau2ms_SNR_net20": {
+      "value": 9.987385528822601,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau2ms_SNR_FRET": {
+      "value": 11.726956469478171,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau5ms_SNR_net20": {
+      "value": 8.247508269501475,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau5ms_SNR_FRET": {
+      "value": 11.709224659684,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau10ms_SNR_net20": {
+      "value": 5.933999035087614,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau10ms_SNR_FRET": {
+      "value": 11.666442035509943,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau25ms_SNR_net20": {
+      "value": 2.435162651280139,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau25ms_SNR_FRET": {
+      "value": 11.581039187670605,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau50ms_SNR_net20": {
+      "value": 1.224643688134967,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau50ms_SNR_FRET": {
+      "value": 11.427537633091502,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau100ms_SNR_net20": {
+      "value": 0.6133667150250287,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau100ms_SNR_FRET": {
+      "value": 11.423360692751212,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau250ms_SNR_net20": {
+      "value": 0.24546726591001547,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kt3_dhfr_dis20_tau250ms_SNR_FRET": {
+      "value": 11.394249796251483,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless SNR",
+      "precision_digits": 4
+    },
+    "kmc262k_vs_mp55_max_rel_err": {
+      "value": 0.007157139261825648,
+      "uncertainty_or_tol": 0.002,
+      "units": "dimensionless Monte Carlo rel discrepancy across 3x262,144 KMC trajectories",
+      "precision_digits": 3
+    },
+    "kt4_blind1024_single_S_mean_turnovers": {
+      "value": 99014.373046875,
+      "uncertainty_or_tol": 100.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_single_S_roc_auc_1w": {
+      "value": 0.6788482666015625,
+      "uncertainty_or_tol": 0.015,
+      "units": "dimensionless ROC-AUC",
+      "precision_digits": 3
+    },
+    "kt4_blind1024_single_S_tpr_5pct_fpr_1w": {
+      "value": 0.2109375,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless TPR",
+      "precision_digits": 3
+    },
+    "kt4_blind1024_single_S_roc_auc_2w": {
+      "value": 0.5482749938964844,
+      "uncertainty_or_tol": 0.015,
+      "units": "dimensionless ROC-AUC",
+      "precision_digits": 3
+    },
+    "kt4_blind1024_single_S_tpr_5pct_fpr_2w": {
+      "value": 0.046875,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless TPR",
+      "precision_digits": 3
+    },
+    "kt4_blind1024_dual_P_mean_net_turnovers": {
+      "value": 99066.2216796875,
+      "uncertainty_or_tol": 100.0,
+      "units": "turnovers",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_dual_P_FRET_roc_auc": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ROC-AUC",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_dual_P_FRET_tpr_5pct_fpr": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless TPR",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_dual_P_net20_roc_auc": {
+      "value": 0.9937057495117188,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ROC-AUC",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_dual_P_net20_tpr_5pct_fpr": {
+      "value": 0.984375,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless TPR",
+      "precision_digits": 4
+    },
+    "kt4_blind1024_dual_P_log10_snr": {
+      "value": 4.0667285151201344,
+      "uncertainty_or_tol": 0.15,
+      "units": "dimensionless SNR",
+      "precision_digits": 3
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_generator_col_sum_symbolic_residual_N2_to_N5": 0.0,
+      "th1_haldane_smw_symbolic_residual_N2_to_N4": 0.0,
+      "th1_dyson_harmonic_m1_to_m4_symbolic_residual": 0.0,
+      "th2_schur_complement_generator_symbolic_residual": 0.0,
+      "th3_cleland_2d_steady_state_symbolic_residual": 0.0,
+      "prop4_compound_poisson_hf_limit_symbolic_residual": 0.0,
+      "mpmath55_active_site_prob_norm_max_residual": 1.835241881624585e-55,
+      "mpmath55_floquet_monodromy_fixed_point_max_residual": 1.937199763937062e-55,
+      "sinitsyn_nemenman_1param_detailed_balance_no_pump_flux": 6.0851628589546614e-58,
+      "kt1_N4_steady_state_degeneracy_max_residual": 9.381384558082573e-15,
+      "kt1_ESS_steady_state_degeneracy_max_residual": 1.2212453270876722e-15
+    },
+    "solver_cross_checks": {
+      "float64_vs_mpmath55_gl12_max_abs_diff": 6.661338147750939e-16,
+      "mpmath55_gl12_step_halving_24_vs_48_max_diff": 9.023065503609447e-21,
+      "berry_pump_analytic_vs_mpmath55_floquet_rel_err": 1.0722712321386841e-17,
+      "kt2_square_wave_expm_f64_vs_mpmath55_max_err": 2.604628232417064e-16,
+      "kou_xie_2005_analytic_vs_tilted_generator_abs_err": 6.641043106874594e-20,
+      "moffitt_bustamante_erlang3_analytic_vs_floquet_abs_err": 2.222222222222222e-19,
+      "barato_seifert_equilibrium_tur_fdt_abs_err": 8.881784197001252e-16
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_minimax_2state_mm_across_unpinned_k10",
+        "matched_components": "Exact static steady-state turnover v_ss([S]) AND stationary entropy production sigma_ss([S]) across all [S] > 0 (k_cat = 1.0, K_M = 1.0, A_0 = 6.0 at [S]_0 = 1.0), scanning all feasible 2-state Michaelis--Menten controls across unpinned k_10' > k_cat / K_M.",
+        "treatment_result": "Across all 18 (Lambda, k_10, K_chem) bottleneck models at eps_S = 0.20 and N_turnovers = 10^5 (eta_det = 0.60, B_bg = 0.10*v_0), single-channel quadrature SNR_1w <= 1.4596 (< 5.0), vector SNR_1w <= 2.0624 (< 5.0), and SNR_2w <= 0.5457 (ideal <= 0.7697).",
+        "control_result": "Two-sided Schur-complement adiabatic pole collapse (Theorem 2) matches reversible fast chemistry to k_10' = k_10 and downhill fast chemistry to k_10' = k_10^eff < k_10 up to O(Lambda^-1).",
+        "conclusion": "Confirms the single-channel periodic substrate modulation no-go bound (preserving CLM-WS07-RET-01)."
+      },
+      {
+        "control_id": "MC2_cleland_2d_surface_matched_catalysis_limited_twins",
+        "matched_components": "Exact 2D static Cleland surface v_ss([S], [P]) and sigma_ss([S], [P]) across ALL static ([S], [P]) in (0, +oo)^2 (identical k_cat^f, K_M, k_cat^r, K_P), comparing product-release-choked enzymes (Lambda >= 10, including E. coli DHFR Lambda = 18.65 and 77.05) against Cleland-identical catalysis-limited 3-state controls (k_3 >= 5*k_cat^f across k_{-2}/k_cat^f in [0.22, 20] dimensionless and k_{-2} <= 50 s^-1 in DHFR for signed net current J_20, and unconditionally across all k_{-2} in (k_cat^r, +oo) for unidirectional FRET release J_{+,20}).",
+        "treatment_result": "Dual-channel / product back-admittance (eps <= 0.20, N = 10^5) achieves minimax SNR = 10.08 (net J_20) and 11.89 (FRET release J_fwd20, remaining 51.88 even at k_{-2} = 10^4) at [P]_0/K_P = 0.25, and SNR = 19.82 (FRET) / 19.86 (net) on E. coli DHFR at [THF]_0 = 1.0 uM.",
+        "control_result": "Single-channel [S](t) alone on the exact same Cleland pairs collapses to SNR_S_only = 0.667 (< 5.0) on the dimensionless manifold and 0.882 (< 5.0) on E. coli DHFR.",
+        "conclusion": "Proves that O(eps_P^1) product back-admittance cleanly breaks unpinned-k_10 Schur-complement degeneracy where single-channel [S](t) fails."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (N = 4 Sequential Chain & Off-Pathway ESS Substrate-Inhibition Topology Stress Test): Test whether adding a 4th sequential intermediate (E <-> ES <-> EI <-> EP) or dead-end substrate inhibition (ES + S <-> ESS across K_I/K_M in {2, 5, 20}) rescues single-channel [S](t) harmonic SNR >= 5.0 at eps_S <= 0.20, N_turnovers = 10^5.",
+        "passed": true,
+        "metric": 1.8986876963963422,
+        "notes": "SINGLE-CHANNEL NO-GO SURVIVES N=4 & BRANCHED ESS TOPOLOGIES: Across 12 N=4 sequential bottleneck models (v_ss degeneracy < 9.38e-15), unpinned SNR_1w <= 1.899 < 5.0 and SNR_2w <= 0.0956; across 6 branched ESS substrate-inhibition models (v_ss degeneracy < 1.22e-15), unpinned SNR_1w <= 1.210 < 5.0 and SNR_2w <= 0.5230."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (L_inf-Optimal Discontinuous Square-Wave / Multi-Harmonic Switching Attack): Test whether bang-bang zero-order-hold substrate switching (|delta[S](t)|/[S]_0 <= 0.20, 4/pi fundamental amplitude gain + harmonics m = 1..6) overcomes two-sided Schur-complement collapse across unpinned k_10.",
+        "passed": true,
+        "metric": 1.886067307466817,
+        "notes": "SINGLE-CHANNEL NO-GO SURVIVES L_INF-OPTIMAL SQUARE-WAVE SWITCHING: Exact matrix-exponential Floquet harmonics (f64 vs 55d mpmath diff 2.60e-16) cap unpinned 1*omega quadrature SNR_1w^sq <= 1.886 < 2.0 < 5.0 and optimal 6-harmonic complex matched-filter SNR_multi6^sq <= 2.714 < 5.0 across all 18 grid models."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Static Enzyme-to-Enzyme Disorder, Microfluidic Taylor--Aris Mixing Low-Pass Roll-Off & Fluorogenic Background Wall on Dual-Channel Escape): Attack dual-channel product-admittance escape with exact inter-enzyme modulation variance sigma_dis^2(omega)/N_enz across 20%--35% log-normal static rate disorder (N_enz = 1 vs N_enz >= 10--25), microfluidic mixing cutoff tau_mix, and dark background B_bg / v_0 up to 2.0.",
+        "passed": true,
+        "metric": 8.247508269501475,
+        "notes": "DUAL-CHANNEL ESCAPE SURVIVES IN MULTI-ENZYME POOLS WITH EXPLICIT HETEROGENEITY & MIXING BOUNDS: Including exact Gauss--Hermite second-moment static disorder variance sigma_dis^2(omega)/N_enz at 20% log-normal disorder (English et al. 2006) shows an uncalibrated single molecule (N_enz = 1) hits a heterogeneity ceiling (SNR_net = 2.78, SNR_FRET = 2.85 < 5.0), whereas co-trapping N_enz = 10 enzymes at the same N_turnovers = 10^5 retains dimensionless SNR_net = 6.09 at tau_mix = 0 (2.39 net / 7.33 FRET at tau_mix*k_cat = 0.05), and N_enz = 25 co-trapped E. coli DHFR ([THF]_0 = 1.0 uM) retains SNR_net = 8.25 and SNR_FRET = 11.71 at tau_mix = 5 ms (net-flux SNR=5 cutoff tau_mix,max = 11.96 ms; FRET retains 11.39 at 250 ms)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (1,024-Experiment Blind Synthetic Microfluidic Lock-In Classification Benchmark): Run 1,024 blind continuous-time Extrande KMC + compound-Poisson photon-counting microfluidic experiments at N_turnovers = 10^5 (eps = 0.20, random unpinned k_10 and 20% static disorder), comparing single-channel [S](t) vs. dual-channel [P](t) net-flux and FRET release lock-in.",
+        "passed": true,
+        "metric": 1.0,
+        "notes": "BLIND 1,024-EXPERIMENT KMC BENCHMARK CONFIRMS DICHOTOMY AT N = 10^5 TURNOVERS: Single-channel [S](t) (mean 99014 turnovers/well) fails near chance (direction-agnostic 1*omega ROC-AUC = 0.6788, TPR@5%FPR = 0.2109; 2*omega ROC-AUC = 0.5483, TPR@5%FPR = 0.0469), whereas dual-channel product lock-in ([P]_0/K_P = 0.25, mean 99066 net turnovers/well) achieves FRET release ROC-AUC = 1.0000 (TPR@5%FPR = 1.0000) and signed net-flux ROC-AUC = 0.9937 (TPR@5%FPR = 0.9844; 262,144-trajectory KMC vs 55d mpmath cross-check max rel err = 0.7157%)."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Thermodynamically consistent continuous-time Markov jump networks on non-interacting conserved catalytic active sites (monomeric or independent oligomeric protomers) driven by bounded zero-mean periodic substrate and/or product chemostats in isothermal aqueous solution.",
+      "caveats": [
+        "Static Cleland Pre-Characterization vs. Uncharacterized 1D Slice (Theorem 3 & Stage 2): Measuring static product inhibition K_P alongside (k_cat^f, K_M, k_cat^r) pins k_{P,on} = [(k_cat^f + k_cat^r)/K_P]*[Lambda/(Lambda - 1)], enabling SNR >= 5.0 at sub-KP product backgrounds ([P]_0/K_P >= 0.0872 FRET / >= 0.1057 net current; [THF]_0 >= 0.1258--0.1529 uM in E. coli DHFR where K_{P,THF} = 1.2519 uM). Without static K_P measurement (matching only a 1D v_ss([S]) curve at fixed [P]_0 against 3-state catalysis-limited twins k_3 >= 5*k_cat), unpinned product rebinding requires A_0 <= 2.35 ([S]_eq/[S]_0 >= 0.096) to clear SNR = 5.0 at 10^5 turnovers.",
+        "Product-Release Choke vs. Multi-Step Catalysis-Limited (N >= 3), Fleeting-EP Bandwidth & Internal Cofactor Readout (Theorems 2--3 & KT3): Unidirectional FRET product release J_{+,20} separates product-release-choked enzymes (Lambda >= 10) from Cleland-identical catalysis-limited N >= 3 twins unconditionally across all k_{-2} in (k_cat^r, +oo) (retaining SNR = 51.88 even at fleeting-EP k_{-2} = 10^4), whereas signed net product current J_20 requires drive bandwidth reaching the control's fast pole omega_max >= lambda_fast^ctrl ~ k_{-2} + k_3 (holding SNR >= 5.0 over k_{-2}/k_cat^f <= 20 and k_{-2} <= 50 s^-1 in DHFR, while collapsing to SNR = 0.48 < 5.0 at k_{-2} = 10^4 when omega_max = 300 << lambda_fast^ctrl). Separating a fast-chemistry 3-state choke from a literal 1-intermediate 2-state MM model via external [S](t), [P](t) chemostats remains O(Lambda^-1) suppressed unless internal chemical/cofactor flux J_12 (e.g., NADPH burst admittance) is monitored directly.",
+        "Single-Molecule Conformer Heterogeneity Ceiling vs. Multi-Enzyme Co-Trapping & Mixing Roll-Off (KT3): Including exact static inter-enzyme modulation variance sigma_dis^2(omega)/N_enz at 20% log-normal disorder (English et al. 2006) caps an uncalibrated single molecule (N_enz = 1) at SNR < 5.0 (dimensionless 2.78 net / 2.85 FRET; E. coli DHFR 3.09 net / 2.90 FRET), requiring either per-molecule static calibration or co-trapping/pooling N_enz >= 10--25 enzymes in a microfluidic chamber (where DHFR net-flux SNR >= 5.0 holds for tau_mix <= 11.96 ms at [THF]_0 = 1.0 uM, while unidirectional FRET release retains SNR = 11.39 at 250 ms).",
+        "Pseudo-Uni-Uni DHFR Coarse-Graining, Futile-Cycling Event Budget & Stationary-Noise Perturbative Evaluation (Stage 2, KT3 & KT4): Physiological E. coli DHFR is a 5-intermediate Bi-Bi cofactor-exchange cycle coarse-grained here to a 3-state pseudo-Uni-Uni cycle at saturating [NADPH]; fixing net turnovers N_turnovers = v_0 T_obs = 10^5 increases total forward FRET release events J_{+,20} T_obs (141701 mean detected Bernoulli-thinned conformational release events at eta_det = 0.60 vs 99066 net turnovers in KT4) under product rebinding; analytical SNR scans evaluate S_JJ(m*omega) about stationary eps = 0 (accurate to O(eps^2 <= 0.04) and verified without approximation by 1,024-well Extrande KMC in KT4); and second-order Berry DC pumping remains shot-noise-attenuated (SNR <= 0.04 at 10^5 turnovers)."
+      ]
+    }
+  }
+}

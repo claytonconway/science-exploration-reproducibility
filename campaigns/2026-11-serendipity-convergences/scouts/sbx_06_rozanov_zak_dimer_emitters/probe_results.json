@@ -1,0 +1,359 @@
+{
+  "lane_id": "WS-06",
+  "spark_id": "SPK-20261129-239E",
+  "session_status": "KILLED",
+  "elapsed_seconds": 30.75,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "baseline_recovery": {
+    "reference": "Rozanov (2000) IEEE Trans. Antennas Propag. 48, 1230 Eq. (12); Xiao, Zhang & Chan (2014) Phys. Rev. X 4, 021017 Eq. (6)",
+    "target_metric": 197.39208802178717,
+    "computed_metric": 197.39208802178717,
+    "abs_or_rel_error": 1.3180473199764696e-37,
+    "passed": true,
+    "additional_exact_baselines": {
+      "zak_phase_u0_band1_rad": 0.0,
+      "zak_phase_upi_band1_rad": 3.141592653589793,
+      "zak_phase_quantization_abs_err": 0.0,
+      "lossless_jr_wavelength_um": 11.737293073114401,
+      "lossless_jr_im_Z_L_plus_im_Z_R_abs": 5.0978941156238473e-57,
+      "lossless_2port_T_0_pi_at_jr": 1.0000000000000013,
+      "lossless_2port_T_0_0_twin_at_jr": 0.0032249052914285125,
+      "lossless_2port_contrast_dB": 24.91483035141567
+    }
+  },
+  "invariants": {
+    "min_im_epsilon_3_to_50um": 0.00029182017649759847,
+    "kramers_kronig_rel_residual_sic": 1.6297969661714814e-56,
+    "kramers_kronig_rel_residual_sio2": 6.341852636756678e-56,
+    "kramers_kronig_rel_residual_inas": 0.0,
+    "unclamped_passivity_max_deficit_pec_float64": 3.1086244689504383e-15,
+    "unclamped_passivity_max_deficit_2port_float64": 1.3322676295501878e-15,
+    "vieta_pole_trace_symbolic_residual": 0,
+    "vieta_zero_trace_symbolic_residual": 0,
+    "max_wide_spectrum_eta_rozanov": 0.13691948414129818,
+    "rozanov_bound_respected_all_stacks": true,
+    "zero_ep2_coalescence_cost": 7.9776850614229805e-19
+  },
+  "solver_cross_check": {
+    "method_a": "Exact 2x2 Causal Transfer-Matrix Method on PEC (55-digit mpmath & float64)",
+    "method_b": "Redheffer S-Matrix Star-Product Terminated on PEC (55-digit mpmath)",
+    "max_discrepancy": 1.4671399165038238e-55,
+    "max_reflectivity_amp_diff_mpmath55": 1.4671399165038238e-55,
+    "max_absorptivity_diff_mpmath55": 9.176209408122925e-56,
+    "rozanov_integral_8_13um_tmm_mpmath55_um": 3.624119756163877,
+    "rozanov_integral_8_13um_smatrix_mpmath55_um": 3.624119756163877,
+    "rozanov_integral_diff_mpmath55_um": 0.0,
+    "float64_vs_mpmath55_max_absorptivity_diff": 1.887379141862766e-15,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "Unified PEC-backed mid-IR (8--13 um) Ge + 300 K n-InAs benchmark at strictly identical total stack thickness D_tot = 6.40 um, comparing globally optimized Biscale Conjugate Zak-Phase SSH dimer (0|pi) and Single-Scale SSH (0|pi) against (a) identical-parity SSH twins (0|0), (b) exact coalesced-zero Zero-EP2, (c1) 17-layer composition-matched non-topological Chebyshev stack (identical total InAs and Ge thicknesses), and (c2) 9-layer thickness-matched non-topological Chebyshev / staggered Fabry--Perot stack, plus cross-platform 300 K 4H-SiC and a-SiO2 phonon-polariton controls at D_tot = 5.00 um.",
+    "candidate_biscale_ssh_0_pi_mean_A": 0.6858165387034705,
+    "twin_biscale_ssh_0_0_mean_A": 0.6843146089757133,
+    "single_scale_ssh_0_pi_mean_A": 0.6849987939430149,
+    "single_scale_ssh_0_0_twin_mean_A": 0.6695370878004608,
+    "zero_ep2_mean_A": 0.206679813796434,
+    "nontopo_comp_matched_chebyshev_mean_A": 0.7521558559776499,
+    "nontopo_thickness_matched_chebyshev_mean_A": 0.7010758652436954,
+    "candidate_to_best_nontopo_ratio": 0.9118011024617341,
+    "candidate_to_twin_ratio": 1.0021947941897738,
+    "candidate_to_zero_ep2_ratio": 3.3182560314233425
+  },
+  "kill_test": {
+    "attack_description": "Adversarial 300 K mid-IR (8--13 um) full-wave PEC-backed thermal-emitter / Rozanov-absorber kill-test across 4H-SiC phonon-polaritons (gamma = 4.76 cm^-1), a-SiO2 broadband phonon-polaritons (gamma = 42--65 cm^-1), and doped n-InAs (gamma/w_s in [0.005, 0.160]), testing whether single-scale or biscale conjugate Zak-phase SSH dimers (0|pi) outperform ALL THREE controls: (a) identical-parity 0|0 twins, (b) Zero-EP2 stacks, and (c) thickness-matched non-topological Chebyshev / staggered Fabry--Perot stacks in 8--13 um mean absorptivity, 300 K Planck emissivity, and Rozanov efficiency.",
+    "threshold_for_survival": "Survival requires conjugate Zak-phase SSH dimers (single-scale or biscale 0|pi) to beat ALL THREE matched controls ((a) 0|0 twin, (b) Zero-EP2, and (c) thickness-matched non-topological Chebyshev / staggered Fabry--Perot) by >= 3% (ratio >= 1.03) in 8--13 um absorptivity/emissivity and eta_Roz.",
+    "observed_value": 0.9118011024617341,
+    "survived": false,
+    "diagnosis": "KILLED on the mirror-backed 300 K causal Rozanov ridge by a double structural and dissipative wall, despite exact verification of lossless open-waveguide Jackiw--Rebbi reactance cancellation (|Im Z_L + Im Z_R| < 1e-50, > 20 dB 2-port transmission contrast): (1) Redundant Back-Cladding & Mode-Depletion Tax vs. Non-Topological Chebyshev Controls: on a PEC-backed absorber (R_PEC = -1 at zero thickness), spending half the thickness budget D_tot/2 on an inversion-symmetric U_pi back-cladding doubles the Rozanov denominator 2*pi^2*D_tot while opening an SSH stopband that expels 2N-1 bulk modes to host a single buried interface state. While biscale 0|pi beats coalesced Zero-EP2 cleanly, non-topological Chebyshev / staggered Fabry--Perot stacks at strictly identical D_tot (and even identical InAs/Ge material composition!) strictly dominate conjugate SSH dimers across ALL THREE 300 K mid-IR platforms (4H-SiC, a-SiO2, and n-InAs) in both 8--13 um absorptivity and Rozanov utilization. (2) Passband Spectral-Flow Waterbed & 300 K Skin-Depth Wash-Out vs. 0|0 Twins: in a fixed sub-wavelength SSH dimer, 0|pi boosts absorptivity by 2.01x--2.47x strictly inside the narrow minigap [11.04, 12.50] um, but pulling 1 Jackiw--Rebbi state into the gap depletes bulk passband-edge states so full 8--13 um absorptivity is actually lower than 0|0 at low/moderate loss, while strong 300 K damping (a-SiO2 or gamma/w_s >= 0.08) introduces a positive Herglotz resistive floor Re(Z_L + Z_R) > 0 and front skin-layer attenuation that washes out the 0|pi vs 0|0 difference to < 0.3%.",
+    "primary_benchmark_D_tot_6p40um": {
+      "biscale_ssh_0_pi": {
+        "mean_absorptivity_8_13um": 0.6858165387034705,
+        "planck_300K_emissivity_8_13um": 0.6817981425767885,
+        "rozanov_integral_8_13um_um": 3.6241189390092967,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.028687501606330882,
+        "peak_absorptivity_8_13um": 0.9803489963942494,
+        "min_absorptivity_8_13um": 0.22593822876777503,
+        "eta_rozanov_wide_0p35_600um": 0.09297920667320832,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.697080452502706,
+        "num_layers": 17
+      },
+      "biscale_ssh_0_0_twin": {
+        "mean_absorptivity_8_13um": 0.6843146089757133,
+        "planck_300K_emissivity_8_13um": 0.6775696266601572,
+        "rozanov_integral_8_13um_um": 4.142221983600959,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.03278865892873136,
+        "peak_absorptivity_8_13um": 0.9841748838636438,
+        "min_absorptivity_8_13um": 0.18076041109729313,
+        "eta_rozanov_wide_0p35_600um": 0.09829610145932251,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.697080452502706,
+        "num_layers": 17
+      },
+      "single_scale_ssh_0_pi": {
+        "mean_absorptivity_8_13um": 0.6849987939430149,
+        "planck_300K_emissivity_8_13um": 0.6826035118911542,
+        "rozanov_integral_8_13um_um": 3.877047202831398,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.030689610283444694,
+        "peak_absorptivity_8_13um": 0.9879749161864378,
+        "min_absorptivity_8_13um": 0.12426955504127413,
+        "eta_rozanov_wide_0p35_600um": 0.09390876185385703,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.7223118668622126,
+        "num_layers": 17
+      },
+      "single_scale_ssh_alt_0_pi_0_pi": {
+        "mean_absorptivity_8_13um": 0.6777230946214734,
+        "planck_300K_emissivity_8_13um": 0.6755698214348782,
+        "rozanov_integral_8_13um_um": 3.470359928461889,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.027470388720054473,
+        "peak_absorptivity_8_13um": 0.9802910786804581,
+        "min_absorptivity_8_13um": 0.23338231746761595,
+        "eta_rozanov_wide_0p35_600um": 0.08994819832525548,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.7223118668622126,
+        "num_layers": 17
+      },
+      "single_scale_ssh_0_0_twin": {
+        "mean_absorptivity_8_13um": 0.6695370878004608,
+        "planck_300K_emissivity_8_13um": 0.6649856542452035,
+        "rozanov_integral_8_13um_um": 3.7530489660131328,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.02970807527375801,
+        "peak_absorptivity_8_13um": 0.9712417171261898,
+        "min_absorptivity_8_13um": 0.1855618871640512,
+        "eta_rozanov_wide_0p35_600um": 0.09349963799442848,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.7223118668622126,
+        "num_layers": 17
+      },
+      "zero_ep2_4layer": {
+        "mean_absorptivity_8_13um": 0.206679813796434,
+        "planck_300K_emissivity_8_13um": 0.20280670029607717,
+        "rozanov_integral_8_13um_um": 1.2072193677427372,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.00955600744184756,
+        "peak_absorptivity_8_13um": 0.9999999996963053,
+        "min_absorptivity_8_13um": 0.020367021865117185,
+        "eta_rozanov_wide_0p35_600um": 0.13691948414129818,
+        "D_tot_um": 6.400000000000001,
+        "D_polaritonic_um": 1.5708180810019219,
+        "num_layers": 4
+      },
+      "nontopo_comp_matched_chebyshev_17layer": {
+        "mean_absorptivity_8_13um": 0.7521558559776499,
+        "planck_300K_emissivity_8_13um": 0.7517239232035521,
+        "rozanov_integral_8_13um_um": 3.858880702809695,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.030545809401816764,
+        "peak_absorptivity_8_13um": 0.9510123162890298,
+        "min_absorptivity_8_13um": 0.3424424023507957,
+        "eta_rozanov_wide_0p35_600um": 0.09578964057165641,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.697080452502706,
+        "num_layers": 17
+      },
+      "nontopo_thickness_matched_chebyshev_9layer": {
+        "mean_absorptivity_8_13um": 0.7010758652436954,
+        "planck_300K_emissivity_8_13um": 0.7021818805291239,
+        "rozanov_integral_8_13um_um": 3.1741018411921953,
+        "rozanov_bound_um": 126.33093633394378,
+        "eta_rozanov_8_13um": 0.025125293402415382,
+        "peak_absorptivity_8_13um": 0.8657806957627331,
+        "min_absorptivity_8_13um": 0.25818432903661415,
+        "eta_rozanov_wide_0p35_600um": 0.08352306489400907,
+        "D_tot_um": 6.4,
+        "D_polaritonic_um": 2.745524932358061,
+        "num_layers": 9
+      }
+    },
+    "primary_layer_thicknesses_um": {
+      "biscale_ssh_0_pi": [
+        0.290524,
+        0.32427,
+        0.348629,
+        0.32427,
+        0.464838,
+        0.32427,
+        0.581048,
+        0.32427,
+        0.462372,
+        0.35,
+        0.345669,
+        0.35,
+        0.460892,
+        0.35,
+        0.576115,
+        0.35,
+        0.172834
+      ],
+      "zero_ep2_4layer": [
+        0.246843,
+        3.674843,
+        1.323975,
+        1.154339
+      ],
+      "nontopo_comp_matched_chebyshev_17layer": [
+        0.28365,
+        0.373475,
+        0.396489,
+        0.198368,
+        0.347907,
+        0.237156,
+        0.333823,
+        0.257932,
+        0.320127,
+        0.251119,
+        0.318149,
+        0.376787,
+        0.255759,
+        0.327234,
+        0.300413,
+        0.675008,
+        1.146603
+      ],
+      "nontopo_thickness_matched_chebyshev_9layer": [
+        0.314426,
+        0.490577,
+        0.603737,
+        0.494269,
+        0.548002,
+        0.646274,
+        0.451238,
+        1.114405,
+        1.737072
+      ]
+    },
+    "cross_platform_300K_D_tot_5p00um": {
+      "4H_SiC_300K_phonon_polariton": {
+        "biscale_ssh_0_pi_mean_A": 0.15384843880844293,
+        "biscale_ssh_0_0_twin_mean_A": 0.14853547140080814,
+        "nontopo_chebyshev_8L_mean_A": 0.19352850007662417,
+        "biscale_ssh_0_pi_eta_roz": 0.005860928596215452,
+        "biscale_ssh_0_0_twin_eta_roz": 0.0052440524076089136,
+        "nontopo_chebyshev_8L_eta_roz": 0.01055360485057418,
+        "ssh_to_chebyshev_mean_A_ratio": 0.7949652828783842
+      },
+      "a_SiO2_300K_phonon_polariton": {
+        "biscale_ssh_0_pi_mean_A": 0.7506296463138058,
+        "biscale_ssh_0_0_twin_mean_A": 0.7492932078305365,
+        "nontopo_chebyshev_8L_mean_A": 0.8269310864157651,
+        "biscale_ssh_0_pi_eta_roz": 0.04593397197941945,
+        "biscale_ssh_0_0_twin_eta_roz": 0.046279688692672905,
+        "nontopo_chebyshev_8L_eta_roz": 0.05725607938236494,
+        "ssh_to_chebyshev_mean_A_ratio": 0.9077293847632711
+      },
+      "n_InAs_300K_plasmonic_drude": {
+        "biscale_ssh_0_pi_mean_A": 0.43706878936304205,
+        "biscale_ssh_0_0_twin_mean_A": 0.43549293809868245,
+        "nontopo_chebyshev_8L_mean_A": 0.4464681299935161,
+        "biscale_ssh_0_pi_eta_roz": 0.015241768920165849,
+        "biscale_ssh_0_0_twin_eta_roz": 0.015198917843846112,
+        "nontopo_chebyshev_8L_eta_roz": 0.015798295548180075,
+        "ssh_to_chebyshev_mean_A_ratio": 0.9789473424886777
+      }
+    },
+    "damping_washout_sweep": [
+      {
+        "gamma_over_ws": 0.005,
+        "minigap_11p04_12p50um_A_0_pi": 0.05644339869750933,
+        "minigap_11p04_12p50um_A_0_0": 0.022821185341691554,
+        "minigap_enhancement_ratio": 2.4732895269201483,
+        "broadband_8_13um_A_0_pi": 0.039216600181293707,
+        "broadband_8_13um_A_0_0": 0.048410163659600644,
+        "broadband_enhancement_ratio": 0.810090221075225,
+        "eta_roz_8_13um_0_pi": 0.0007470225187205627,
+        "eta_roz_8_13um_0_0": 0.000961641626527627
+      },
+      {
+        "gamma_over_ws": 0.015,
+        "minigap_11p04_12p50um_A_0_pi": 0.1526124283049797,
+        "minigap_11p04_12p50um_A_0_0": 0.06677156225159454,
+        "minigap_enhancement_ratio": 2.2855901997610553,
+        "broadband_8_13um_A_0_pi": 0.10799809561563756,
+        "broadband_8_13um_A_0_0": 0.12571073299192462,
+        "broadband_enhancement_ratio": 0.8591000389964724,
+        "eta_roz_8_13um_0_pi": 0.0022400913656099855,
+        "eta_roz_8_13um_0_0": 0.002883590367335764
+      },
+      {
+        "gamma_over_ws": 0.035,
+        "minigap_11p04_12p50um_A_0_pi": 0.2967247709827652,
+        "minigap_11p04_12p50um_A_0_0": 0.14794179888483286,
+        "minigap_enhancement_ratio": 2.005685838751726,
+        "broadband_8_13um_A_0_pi": 0.21647583970955814,
+        "broadband_8_13um_A_0_0": 0.23609123562713838,
+        "broadband_enhancement_ratio": 0.9169160351697296,
+        "eta_roz_8_13um_0_pi": 0.005215559369684565,
+        "eta_roz_8_13um_0_0": 0.006573930218143372
+      },
+      {
+        "gamma_over_ws": 0.08,
+        "minigap_11p04_12p50um_A_0_pi": 0.4906308124653405,
+        "minigap_11p04_12p50um_A_0_0": 0.29928555833905446,
+        "minigap_enhancement_ratio": 1.639340084393631,
+        "broadband_8_13um_A_0_pi": 0.37467691619660953,
+        "broadband_8_13um_A_0_0": 0.38611435349899936,
+        "broadband_enhancement_ratio": 0.9703781089753778,
+        "eta_roz_8_13um_0_pi": 0.01179136760223119,
+        "eta_roz_8_13um_0_0": 0.010841292494208461
+      },
+      {
+        "gamma_over_ws": 0.16,
+        "minigap_11p04_12p50um_A_0_pi": 0.6503747342747558,
+        "minigap_11p04_12p50um_A_0_0": 0.47931930947507506,
+        "minigap_enhancement_ratio": 1.3568715497546124,
+        "broadband_8_13um_A_0_pi": 0.517398469608582,
+        "broadband_8_13um_A_0_0": 0.5188984237309593,
+        "broadband_enhancement_ratio": 0.9971093492410473,
+        "eta_roz_8_13um_0_pi": 0.016579043660574583,
+        "eta_roz_8_13um_0_0": 0.015381676918147551
+      }
+    ]
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "arXiv API: all:\"Rozanov\" AND (all:\"Zak phase\" OR all:\"topological\" OR all:\"SSH\") -> 0 photonics/EM hits (3 astro-ph Baikal-GVD neutrino cascade papers by author M. I. Rozanov)",
+      "arXiv API: all:\"Jackiw-Rebbi\" AND all:\"thermal\" AND (all:\"emitter\" OR all:\"emission\" OR all:\"bandwidth\") -> 0 hits",
+      "OpenAlex citation intersection: filter works --filter \"cites:W2165714801,cites:W2024866259\" (co-citing Rozanov 2000 & Xiao-Zhang-Chan 2014) -> 0 hits out of 896 and 678 citations",
+      "OpenAlex citation intersection: filter works --filter \"cites:W2165714801,cites:W4399394711\" (co-citing Rozanov 2000 & Ergoktas et al. Science 2024 topological thermal emission) -> 0 hits",
+      "Campaign 2 baseline exact OpenAlex 2020--2026 count (serendipity_campaign2_baseline.json): 0 hits",
+      "Local book-shelf FTS5: \"Rozanov Zak phase topological SSH multilayer Kramers Kronig\" -> 0 photonics/electrodynamics hits"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Rozanov (2000), IEEE Trans. Antennas Propag. 48, 1230",
+        "url": "https://doi.org/10.1109/8.884491",
+        "scope": "Establishes the causal thickness-to-bandwidth reflection integral bound int_0^oo |ln|R(lam)|| d_lam <= 2*pi^2 * sum_j mu_s,j d_j for PEC-backed LTI absorbers, without topological SSH/Zak-phase structures."
+      },
+      {
+        "citation": "Xiao, Zhang & Chan (2014), Phys. Rev. X 4, 021017 (arXiv:1401.1309)",
+        "url": "https://doi.org/10.1103/PhysRevX.4.021017",
+        "scope": "Proves the 1D bulk Zak-phase to lossless bandgap surface-reactance relation and Im Z_L + Im Z_R = 0 interface state criterion, without causal absorption sum rules, PEC backing, or thermal emission."
+      },
+      {
+        "citation": "Henriques et al. (2020), Phys. Rev. A 101, 043811 (arXiv:2001.10628); Ergoktas et al. (2024), Science 384, 1122",
+        "url": "https://doi.org/10.1126/science.ado0534",
+        "scope": "Demonstrate narrowband topological Tamm (https://doi.org/10.1103/PhysRevA.101.043811) and localized single-mode Jackiw--Rebbi thermal emission at conjugate photonic-crystal domain walls, without evaluating broadband Rozanov efficiency or thickness-matched Chebyshev controls."
+      },
+      {
+        "citation": "Firestein, Shlivinski & Hadad (2023), Phys. Rev. B 108, 014308 (arXiv:2210.06949)",
+        "url": "https://doi.org/10.1103/PhysRevB.108.014308",
+        "scope": "Analyzes sum-rule bounds for LTI thin absorbers with penetrable vs. PEC backings, without topological dimerization or Zak-phase domain walls."
+      }
+    ],
+    "exact_unreported_delta": "First exact electrodynamic and sum-rule evaluation bridging 1D topological Zak-phase / Jackiw--Rebbi dimer emitters with the causal Rozanov thickness-bandwidth bound under realistic 300 K mid-IR polaritonic/Drude loss: proves that while conjugate 0|pi SSH dimers achieve exact lossless open-port reactance cancellation and beat coalesced Zero-EP2 stacks in 8--13 um bandwidth, they are strictly dominated at identical total thickness D_tot by non-topological Chebyshev / staggered Fabry--Perot absorbers across 4H-SiC, a-SiO2, and n-InAs due to redundant U_pi back-cladding thickness on a PEC mirror, spectral-flow passband mode depletion, and 300 K resistive/skin-depth wash-out."
+  }
+}

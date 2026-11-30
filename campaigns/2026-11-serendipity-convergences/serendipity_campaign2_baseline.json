@@ -1,0 +1,80 @@
+{
+  "campaign_id": "2026-11-serendipity-convergences",
+  "created_at": "2026-11-29T13:00:00Z",
+  "blinded_lenses_evaluated": [
+    "Acoustic Waveguides, Horn Tapers & Phononic Bandgaps (Move D, wave_signal_physics)",
+    "Mycelial & Slime-Mold Decentralized Routing (Move B, decentralized_bio_ecology)",
+    "Plant Hydraulics & Hygroscopic Snap-Actuation (Move A, organismal_biomechanics)",
+    "Auction Mechanism Design & Market Circuit Breakers (Move C, protocols_and_markets)"
+  ],
+  "grounded_convergences": [
+    {
+      "cluster": "Static Determinant-Parity & Shadow-Price Pre-Scoring",
+      "spark_ids": [
+        "SPK-20261129-8925",
+        "SPK-20261129-41C7"
+      ],
+      "shared_cost_class": "spatial_preload_precompute"
+    },
+    {
+      "cluster": "Sub-Scale Parity Inversion & Zero-Sum Harmonic Splitting",
+      "spark_ids": [
+        "SPK-20261129-239E",
+        "SPK-20261129-E3D1"
+      ],
+      "shared_cost_class": "reversible_dissipation_deadband"
+    }
+  ],
+  "lanes": [
+    {
+      "lane_id": "WS-06",
+      "spark_id": "SPK-20261129-239E",
+      "domain": "photonics",
+      "sandbox_dir": "sandbox/sbx_06_rozanov_zak_dimer_emitters",
+      "title": "Biscale Sub-Wavelength Dimer Split & Conjugate Zak-Phase Passbands on the Causal Rozanov Ridge",
+      "openalex_2020_2026_exact_count": 0,
+      "parent_hole_pair": "T10657+T12442",
+      "parent_hole_score": 3.104
+    },
+    {
+      "lane_id": "WS-07",
+      "spark_id": "SPK-20261129-E3D1",
+      "domain": "biophysics",
+      "sandbox_dir": "sandbox/sbx_07_floquet_tur_enzyme_harmonics",
+      "title": "Zero-Mean Oscillatory Harmonics (1w Quadrature vs 2w Rectification) & Floquet TUR in Bottlenecked Enzymes",
+      "openalex_2020_2026_exact_count": 0,
+      "parent_hole_pair": "T11520+T10404",
+      "parent_hole_score": 5.111
+    },
+    {
+      "lane_id": "WS-08",
+      "spark_id": "SPK-20261129-9C60",
+      "domain": "cheminformatics",
+      "sandbox_dir": "sandbox/sbx_08_hodge_cycle_activity_cliffs",
+      "title": "Graph Hodge Cycle-Cut Quotient (ker B) for Protocol-Free Multi-Assay Cliff Discovery",
+      "openalex_2020_2026_exact_count": 0,
+      "parent_hole_pair": "T10281+T10211",
+      "parent_hole_score": 6.593
+    },
+    {
+      "lane_id": "WS-09",
+      "spark_id": "SPK-20261129-41C7",
+      "domain": "materials-informatics",
+      "sandbox_dir": "sandbox/sbx_09_mof_clarke_pivot_sorbents",
+      "title": "Clarke-Pivot VCG Shadow-Price Scoring Under Conserved Pore-Volume Sum Rules in Porous Sorbents",
+      "openalex_2020_2026_exact_count": 0,
+      "parent_hole_pair": "T11869+T10096",
+      "parent_hole_score": 3.634
+    },
+    {
+      "lane_id": "WS-10",
+      "spark_id": "SPK-20261129-8925",
+      "domain": "structural-biology",
+      "sandbox_dir": "sandbox/sbx_10_petase_gaussian_curvature",
+      "title": "Gaussian-Curvature Sign-Parity (K = kappa_1 * kappa_2) & Isometric Barriers in Twilight Plastic Hydrolases",
+      "openalex_2020_2026_exact_count": 0,
+      "parent_hole_pair": "T10753+T10044",
+      "parent_hole_score": 5.249
+    }
+  ]
+}

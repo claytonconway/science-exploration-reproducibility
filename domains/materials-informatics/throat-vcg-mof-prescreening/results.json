@@ -1,0 +1,1363 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_09_throat_vcg_mof_prescreening",
+  "title": "Throat-Scaled Clarke--Groves Shadow-Price Pre-Screening, Connolly Dead-Shell vs. Ortho-Tucking Volume Laws, and the Zero-Shot Cross-Scaffold vs. Intra-Scaffold Regime Boundary in Functionalized Porous Sorbents",
+  "status": "verified",
+  "updated_at": "2026-11-29",
+  "conventions": {
+    "crystallographic_and_si_units": "Unit-cell and steric volumes (V_cell, V_free, Delta V_vdW, W_max) in A^3; pore and kinetic diameters (PLD, LCD, d_kin, r_He = 1.29 A) in A; unit-cell mass M_cell in g mol^-1 (amu); crystal density rho_cryst in g cm^-3 (N_A * 10^-24 = 0.602214076); accessible pore volume AV in cm^3 g^-1 (L kg^-1); equilibrium pressures in bar; gravimetric working capacity Delta q_acc = I{PLD >= d_kin}[q(P_hi) - q(P_lo)] in mol kg^-1. Note: hMOF CO2 and CH4 tracks are single-component 298 K isotherms, hMOF Xe/Kr is 273 K 20:80 Xe+Kr total mixture uptake gated at d_kin(Xe) = 4.05 A, and ARC-MOF DB12 CoRE-MOF 2019 tracks are binary-mixture CO2 partial-pressure swings (CO2/N2 post-combustion VSA, CO2/CH4 natural-gas and biogas/landfill PSA).",
+    "clarke_groves_throat_and_physical_valuations": "Throat-scaled steric budget W_max^throat = V_free,0 * (PLD_0 / LCD_0)^3 * [1 - (d_kin / PLD_0)^2]_+. Leave-One-Out Clarke tax T_Clarke(w; W_max) = W*(W_max) - W*(W_max - w) >= 0 against the synthetic round-robin positive-valuation substituent orbit pool on the discrete 0.1 A^3 integer lattice (regularized above W_max by Dantzig marginal density rho_max). Pure S_VCG,throat scores dilute Henry log-affinity v(x) = sum_R n_R hat_v_R; hybrid Langmuir-gravimetric + Clarke S_VCG,phys combines analytical zero-parameter two-pressure Langmuir-gravimetric capacity shift Delta q_phys(x) (from parent AV_0, M_0 + sum_R n_R Delta M_R, NIST liquid molar density, and K_H(x) = K_H,0 exp(v(x)) / gamma_grav(x)) with physical throat tax T_Clarke,phys and over-budget choking drop, audited directly against zero-tax LangmuirPhys and zero-knapsack LangmuirPhys_Sieve controls.",
+    "zero_leakage_partitioning": "Dilute-to-high-loading extrapolation estimates single-substituent (hat_v_R, hat_w_R) and 1-parameter baselines strictly on dilute crystals (n_sub / Z_cat <= 3) and evaluates on held-out multi-substituted crystals (n_sub / Z_cat > 3). LOSO, non-pcu holdout, chemically deduplicated CoRE-MOF 2019 DFT-REPEAT transfer, and KT3 500-split 12-feature input-parity learning curves enforce disjoint scaffold-family partitions (0 shared parent scaffolds between calibration and test sets)."
+  },
+  "parameters": {
+    "scale_int_lattice_per_A3": 10,
+    "dilute_loading_cutoff_per_zcat": 3.0,
+    "near_wall_pld_margin_A": 3.0,
+    "he_connolly_probe_radius_A": 1.29,
+    "d_kin_co2_A": 3.3,
+    "d_kin_n2_A": 3.64,
+    "d_kin_ch4_A": 3.8,
+    "d_kin_xekr_A": 4.05,
+    "kt3_supervised_input_parity_features": 12,
+    "kt3_max_high_loading_budget": 480,
+    "kt3_family_block_bootstrap_splits": 500,
+    "kt3_paired_y_scramble_splits": 500,
+    "kt4_cartesian_grid_n": 72,
+    "kt4_monte_carlo_points": 256000
+  },
+  "quantities": {
+    "hmof_total_crystallographic_rows": {
+      "value": 3291.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "crystals",
+      "precision_digits": 16
+    },
+    "hmof_clean_isoreticular_families": {
+      "value": 72.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "scaffold families",
+      "precision_digits": 16
+    },
+    "hmof_clean_functionalized_crystals": {
+      "value": 1383.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "functionalized crystals",
+      "precision_digits": 16
+    },
+    "coremof_total_crystallographic_rows": {
+      "value": 54.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "experimental crystals",
+      "precision_digits": 16
+    },
+    "coremof_rcsr_locked_families": {
+      "value": 23.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "experimental families",
+      "precision_digits": 16
+    },
+    "coremof_functionalized_crystals": {
+      "value": 31.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "experimental crystals",
+      "precision_digits": 16
+    },
+    "hmof0_cif_density_rel_err": {
+      "value": 1.0652552486063223e-05,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless relative error",
+      "precision_digits": 6
+    },
+    "max_isoreticular_cell_vol_rel_drift": {
+      "value": 6.800044229175835e-05,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless relative drift",
+      "precision_digits": 6
+    },
+    "monotone_free_vol_loss_pct": {
+      "value": 97.9,
+      "uncertainty_or_tol": 0.05,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "hard_vdw_deficit_rigid_pct": {
+      "value": 75.33,
+      "uncertainty_or_tol": 0.05,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "hard_vdw_deficit_alkyl_pct": {
+      "value": 17.8,
+      "uncertainty_or_tol": 0.05,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "median_bulk_occupancy_at_choking": {
+      "value": 0.1657,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless fraction",
+      "precision_digits": 4
+    },
+    "clarke_pivot_ir_checks": {
+      "value": 8719.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "LOO checks",
+      "precision_digits": 16
+    },
+    "three_solver_cross_checked_instances": {
+      "value": 1564.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "0-1 optimization instances",
+      "precision_digits": 16
+    },
+    "thm1_random_pivot_checks": {
+      "value": 5000.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "LOO checks",
+      "precision_digits": 16
+    },
+    "thm2_3family_near_wall_ols_fraction": {
+      "value": 0.046833,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless penalty ratio",
+      "precision_digits": 6
+    },
+    "prop3_fluoro_hemisphere_eta_exact": {
+      "value": 2.075,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless excluded/vdW ratio",
+      "precision_digits": 6
+    },
+    "prop3_trihedral_corner_tucked_eta_net": {
+      "value": 0.6474,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless excluded/vdW ratio",
+      "precision_digits": 4
+    },
+    "fg_br_median_he_to_vdw_ratio": {
+      "value": 1.1104,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_br_rdkit_vdw_A3": {
+      "value": 19.8079,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_c2h5_median_he_to_vdw_ratio": {
+      "value": 0.5855,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_c2h5_rdkit_vdw_A3": {
+      "value": 33.5374,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_ch3_median_he_to_vdw_ratio": {
+      "value": 0.6651,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_ch3_rdkit_vdw_A3": {
+      "value": 16.7906,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_cn_median_he_to_vdw_ratio": {
+      "value": 1.4428,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_cn_rdkit_vdw_A3": {
+      "value": 18.198,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_cl_median_he_to_vdw_ratio": {
+      "value": 1.0313,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_cl_rdkit_vdw_A3": {
+      "value": 15.2212,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_f_median_he_to_vdw_ratio": {
+      "value": 2.0737,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_f_rdkit_vdw_A3": {
+      "value": 5.1098,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_nh2_median_he_to_vdw_ratio": {
+      "value": 1.3485,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_nh2_rdkit_vdw_A3": {
+      "value": 12.0217,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_oc2h5_median_he_to_vdw_ratio": {
+      "value": 1.1752,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_oc2h5_rdkit_vdw_A3": {
+      "value": 42.2854,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_oc3h7_median_he_to_vdw_ratio": {
+      "value": 0.9334,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_oc3h7_rdkit_vdw_A3": {
+      "value": 59.0625,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_och3_median_he_to_vdw_ratio": {
+      "value": 1.0148,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_och3_rdkit_vdw_A3": {
+      "value": 25.5656,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_oh_median_he_to_vdw_ratio": {
+      "value": 1.8746,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_oh_rdkit_vdw_A3": {
+      "value": 8.4915,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_ph_median_he_to_vdw_ratio": {
+      "value": 1.2437,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_ph_rdkit_vdw_A3": {
+      "value": 71.9921,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "fg_npr_median_he_to_vdw_ratio": {
+      "value": 0.6146,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "fg_npr_rdkit_vdw_A3": {
+      "value": 50.1592,
+      "uncertainty_or_tol": 0.02,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_slack_wide_pct": {
+      "value": 94.72,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_vcg_phys": {
+      "value": 0.7388,
+      "uncertainty_or_tol": 0.0603,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_lang_pure": {
+      "value": 0.686,
+      "uncertainty_or_tol": 0.0669,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_lang_sieve": {
+      "value": 0.6944,
+      "uncertainty_or_tol": 0.0638,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_vcg_throat": {
+      "value": 0.5727,
+      "uncertainty_or_tol": 0.0726,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_vcg_bulk": {
+      "value": 0.397,
+      "uncertainty_or_tol": 0.0903,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_aff": {
+      "value": 0.2477,
+      "uncertainty_or_tol": 0.1322,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_lin_raw": {
+      "value": 0.2599,
+      "uncertainty_or_tol": 0.1235,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_lin_norm": {
+      "value": 0.5057,
+      "uncertainty_or_tol": 0.0855,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_rho_lin_norm_he": {
+      "value": 0.59,
+      "uncertainty_or_tol": 0.0786,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_slack_wide_pct": {
+      "value": 94.72,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_vcg_phys": {
+      "value": 0.5373,
+      "uncertainty_or_tol": 0.0988,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_lang_pure": {
+      "value": 0.5204,
+      "uncertainty_or_tol": 0.0874,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_lang_sieve": {
+      "value": 0.535,
+      "uncertainty_or_tol": 0.0801,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_vcg_throat": {
+      "value": 0.5483,
+      "uncertainty_or_tol": 0.07,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_vcg_bulk": {
+      "value": 0.5351,
+      "uncertainty_or_tol": 0.0686,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_aff": {
+      "value": 0.4176,
+      "uncertainty_or_tol": 0.0882,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_lin_raw": {
+      "value": 0.4176,
+      "uncertainty_or_tol": 0.0882,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_lin_norm": {
+      "value": 0.4176,
+      "uncertainty_or_tol": 0.0882,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_vsa_rho_lin_norm_he": {
+      "value": 0.5339,
+      "uncertainty_or_tol": 0.0783,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_slack_wide_pct": {
+      "value": 94.39,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_vcg_phys": {
+      "value": 0.7533,
+      "uncertainty_or_tol": 0.0768,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_lang_pure": {
+      "value": 0.6916,
+      "uncertainty_or_tol": 0.0749,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_lang_sieve": {
+      "value": 0.7431,
+      "uncertainty_or_tol": 0.0596,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_vcg_throat": {
+      "value": 0.7418,
+      "uncertainty_or_tol": 0.0786,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_vcg_bulk": {
+      "value": 0.6946,
+      "uncertainty_or_tol": 0.0846,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_aff": {
+      "value": 0.5542,
+      "uncertainty_or_tol": 0.1098,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_lin_raw": {
+      "value": 0.6117,
+      "uncertainty_or_tol": 0.1195,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_lin_norm": {
+      "value": 0.6938,
+      "uncertainty_or_tol": 0.073,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_ch4_psa_rho_lin_norm_he": {
+      "value": 0.7198,
+      "uncertainty_or_tol": 0.071,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_slack_wide_pct": {
+      "value": 94.24,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_vcg_phys": {
+      "value": 0.7635,
+      "uncertainty_or_tol": 0.1035,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_lang_pure": {
+      "value": 0.7711,
+      "uncertainty_or_tol": 0.0973,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_lang_sieve": {
+      "value": 0.7511,
+      "uncertainty_or_tol": 0.1023,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_vcg_throat": {
+      "value": 0.4853,
+      "uncertainty_or_tol": 0.152,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_vcg_bulk": {
+      "value": 0.3414,
+      "uncertainty_or_tol": 0.1759,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_aff": {
+      "value": 0.2581,
+      "uncertainty_or_tol": 0.1725,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_lin_raw": {
+      "value": 0.4934,
+      "uncertainty_or_tol": 0.1295,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_lin_norm": {
+      "value": 0.6284,
+      "uncertainty_or_tol": 0.1301,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_xekr_psa_rho_lin_norm_he": {
+      "value": 0.574,
+      "uncertainty_or_tol": 0.1438,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "intensive_z0_hmof_mean_rho_vcg_throat": {
+      "value": 0.6157,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "intensive_z0_hmof_mean_rho_vcg_phys": {
+      "value": 0.725,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "intensive_z0_coremof_mean_rho_vcg_phys": {
+      "value": 0.3237,
+      "uncertainty_or_tol": 0.06,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "intensive_z0_coremof_mean_rho_lang_pure": {
+      "value": 0.3352,
+      "uncertainty_or_tol": 0.06,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "intensive_z0_coremof_mean_rho_vcg_throat": {
+      "value": 0.0094,
+      "uncertainty_or_tol": 0.06,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_cluster_boot_p2_phys_vs_lang_pure": {
+      "value": 0.001,
+      "uncertainty_or_tol": 0.002,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "extrap_co2_psa_cluster_boot_p2_phys_vs_lang_sieve": {
+      "value": 0.004,
+      "uncertainty_or_tol": 0.002,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_psa_rho_vcg_phys": {
+      "value": 0.7374,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_psa_rho_lang_pure": {
+      "value": 0.6912,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_psa_rho_vcg_throat": {
+      "value": 0.5819,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_psa_rho_lin_raw": {
+      "value": 0.3072,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_psa_rho_lin_norm": {
+      "value": 0.5068,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_co2_psa_rho_vcg_throat": {
+      "value": 0.2615,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_co2_psa_rho_lin_norm": {
+      "value": 0.4727,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_vsa_rho_vcg_phys": {
+      "value": 0.5329,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_vsa_rho_lang_pure": {
+      "value": 0.5382,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_vsa_rho_vcg_throat": {
+      "value": 0.5411,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_vsa_rho_lin_raw": {
+      "value": 0.4452,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_co2_vsa_rho_lin_norm": {
+      "value": 0.5302,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_co2_vsa_rho_vcg_throat": {
+      "value": 0.4071,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_co2_vsa_rho_lin_norm": {
+      "value": 0.4826,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_ch4_psa_rho_vcg_phys": {
+      "value": 0.7671,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_ch4_psa_rho_lang_pure": {
+      "value": 0.6887,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_ch4_psa_rho_vcg_throat": {
+      "value": 0.7516,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_ch4_psa_rho_lin_raw": {
+      "value": 0.6616,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_ch4_psa_rho_lin_norm": {
+      "value": 0.746,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_ch4_psa_rho_vcg_throat": {
+      "value": 0.391,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_ch4_psa_rho_lin_norm": {
+      "value": 0.5067,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_xekr_psa_rho_vcg_phys": {
+      "value": 0.7677,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_xekr_psa_rho_lang_pure": {
+      "value": 0.7667,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_xekr_psa_rho_vcg_throat": {
+      "value": 0.4886,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_xekr_psa_rho_lin_raw": {
+      "value": 0.4132,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_pooled_xekr_psa_rho_lin_norm": {
+      "value": 0.68,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_xekr_psa_rho_vcg_throat": {
+      "value": 0.1626,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "loso_intranw_xekr_psa_rho_lin_norm": {
+      "value": 0.5503,
+      "uncertainty_or_tol": 0.03,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_rho_vcg_phys": {
+      "value": 0.2677,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_rho_lang_pure": {
+      "value": 0.2797,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_rho_vcg_throat": {
+      "value": -0.0271,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_rho_lin_norm": {
+      "value": -0.0246,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_rho_aff": {
+      "value": -0.098,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_vsa_cidx_vcg_phys": {
+      "value": 0.5899,
+      "uncertainty_or_tol": 0.04,
+      "units": "Harrell C-index",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_rho_vcg_phys": {
+      "value": 0.491,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_rho_lang_pure": {
+      "value": 0.5249,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_rho_vcg_throat": {
+      "value": 0.3082,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_rho_lin_norm": {
+      "value": 0.1034,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_rho_aff": {
+      "value": 0.2193,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_ng_cidx_vcg_phys": {
+      "value": 0.6825,
+      "uncertainty_or_tol": 0.04,
+      "units": "Harrell C-index",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_rho_vcg_phys": {
+      "value": 0.4767,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_rho_lang_pure": {
+      "value": 0.5369,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_rho_vcg_throat": {
+      "value": 0.2094,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_rho_lin_norm": {
+      "value": 0.1527,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_rho_aff": {
+      "value": 0.15,
+      "uncertainty_or_tol": 0.08,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_coremof_lf_cidx_vcg_phys": {
+      "value": 0.6772,
+      "uncertainty_or_tol": 0.04,
+      "units": "Harrell C-index",
+      "precision_digits": 4
+    },
+    "kt1_coremof_cluster_boot_p2_vs_linraw": {
+      "value": 0.03898,
+      "uncertainty_or_tol": 0.005,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "kt1_coremof_cluster_boot_p2_vs_linnorm": {
+      "value": 0.01899,
+      "uncertainty_or_tol": 0.005,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "kt1_coremof_cluster_boot_p2_vs_aff": {
+      "value": 0.10495,
+      "uncertainty_or_tol": 0.005,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "kt1_coremof_fambase20_boot_p2_vs_linraw": {
+      "value": 0.03298,
+      "uncertainty_or_tol": 0.005,
+      "units": "two-sided p-value",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_rho_vcg_phys": {
+      "value": 0.7736,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_rho_lang_pure": {
+      "value": 0.7273,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_rho_lin_norm": {
+      "value": 0.6526,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_rho_vcg_throat": {
+      "value": 0.462,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_rho_lin_raw": {
+      "value": -0.0262,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_psa_cidx_vcg_phys": {
+      "value": 0.7969,
+      "uncertainty_or_tol": 0.02,
+      "units": "Harrell C-index",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_vsa_rho_vcg_phys": {
+      "value": 0.6779,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_vsa_rho_lang_pure": {
+      "value": 0.5391,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_co2_vsa_rho_lin_norm": {
+      "value": 0.5288,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_ch4_psa_rho_vcg_phys": {
+      "value": 0.6761,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_ch4_psa_rho_lang_pure": {
+      "value": 0.6214,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_ch4_psa_rho_lin_norm": {
+      "value": 0.4784,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_xekr_psa_rho_vcg_phys": {
+      "value": 0.6369,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_xekr_psa_rho_lang_pure": {
+      "value": 0.7105,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt1_nonpcu_xekr_psa_rho_lin_norm": {
+      "value": 0.3449,
+      "uncertainty_or_tol": 0.04,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_mean_rho_throat_alpha_0p0": {
+      "value": 0.492,
+      "uncertainty_or_tol": 0.01,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_mean_rho_throat_alpha_1p0": {
+      "value": 0.5449,
+      "uncertainty_or_tol": 0.01,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_mean_rho_throat_alpha_2p0": {
+      "value": 0.573,
+      "uncertainty_or_tol": 0.01,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_mean_rho_throat_alpha_3p0": {
+      "value": 0.587,
+      "uncertainty_or_tol": 0.01,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_mean_rho_throat_alpha_4p0": {
+      "value": 0.5938,
+      "uncertainty_or_tol": 0.01,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_gain_alpha3_over_alpha0_throat": {
+      "value": 0.095,
+      "uncertainty_or_tol": 0.01,
+      "units": "Delta Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_gain_alpha3_over_alpha0_phys": {
+      "value": -0.0001,
+      "uncertainty_or_tol": 0.01,
+      "units": "Delta Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_plateau_2p5_3p5_span_throat": {
+      "value": 0.007,
+      "uncertainty_or_tol": 0.005,
+      "units": "Delta Spearman rho",
+      "precision_digits": 4
+    },
+    "kt2_max_dkin_pm0p25_drift_throat": {
+      "value": 0.0291,
+      "uncertainty_or_tol": 0.005,
+      "units": "Delta Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b0_rho_ridge_cv": {
+      "value": 0.2748,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b0_rho_hist_gbdt": {
+      "value": 0.2748,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b10_rho_ridge_cv": {
+      "value": 0.4334,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b10_rho_hist_gbdt": {
+      "value": 0.4431,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b40_rho_ridge_cv": {
+      "value": 0.5718,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b40_rho_hist_gbdt": {
+      "value": 0.7022,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b160_rho_ridge_cv": {
+      "value": 0.6304,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b160_rho_hist_gbdt": {
+      "value": 0.8041,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b320_rho_ridge_cv": {
+      "value": 0.6446,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b320_rho_hist_gbdt": {
+      "value": 0.8239,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b480_rho_ridge_cv": {
+      "value": 0.6508,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b480_rho_hist_gbdt": {
+      "value": 0.8287,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b0_rho_vcg_phys": {
+      "value": 0.7127,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b0_rho_lang_pure": {
+      "value": 0.655,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_b0_rho_vcg_throat": {
+      "value": 0.5583,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_dilute_warmstart_linnorm_rho": {
+      "value": 0.5895,
+      "uncertainty_or_tol": 0.02,
+      "units": "Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_n_cross_linnorm_he_vs_vcg_throat": {
+      "value": 8.17,
+      "uncertainty_or_tol": 2.0,
+      "units": "high-loading labels",
+      "precision_digits": 4
+    },
+    "kt3_n_cross_ridgecv12_vs_vcg_throat": {
+      "value": 34.12,
+      "uncertainty_or_tol": 2.0,
+      "units": "high-loading labels",
+      "precision_digits": 4
+    },
+    "kt3_n_cross_histgbdt12_vs_vcg_throat": {
+      "value": 17.62,
+      "uncertainty_or_tol": 2.0,
+      "units": "high-loading labels",
+      "precision_digits": 4
+    },
+    "kt3_n_cross_histgbdt12_vs_lang_pure": {
+      "value": 31.25,
+      "uncertainty_or_tol": 2.0,
+      "units": "high-loading labels",
+      "precision_digits": 4
+    },
+    "kt3_n_cross_histgbdt12_vs_vcg_phys": {
+      "value": 46.55,
+      "uncertainty_or_tol": 2.0,
+      "units": "high-loading labels",
+      "precision_digits": 4
+    },
+    "kt3_b480_vcg_phys_minus_ridgecv12_deficit": {
+      "value": 0.0619,
+      "uncertainty_or_tol": 0.02,
+      "units": "Delta Spearman rho",
+      "precision_digits": 4
+    },
+    "kt3_y_scramble_empirical_p_ridge": {
+      "value": 0.00798,
+      "uncertainty_or_tol": 0.002,
+      "units": "empirical p-value",
+      "precision_digits": 4
+    },
+    "kt3_y_scramble_empirical_p_gbdt": {
+      "value": 0.002,
+      "uncertainty_or_tol": 0.002,
+      "units": "empirical p-value",
+      "precision_digits": 4
+    },
+    "prop3_fluoro_grid_vs_exact_rel_err": {
+      "value": 0.00026762256367622697,
+      "uncertainty_or_tol": 0.0005,
+      "units": "dimensionless relative error",
+      "precision_digits": 4
+    },
+    "kt4_grid72_vs_mc256k_connolly_rel_err": {
+      "value": 0.0026266626020824573,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless relative error",
+      "precision_digits": 4
+    },
+    "kt4_parent_connolly_vol_A3": {
+      "value": 996.584,
+      "uncertainty_or_tol": 2.0,
+      "units": "A^3",
+      "precision_digits": 4
+    },
+    "kt4_parent_uff_widom_void_fraction": {
+      "value": 0.77126,
+      "uncertainty_or_tol": 0.003,
+      "units": "dimensionless void fraction",
+      "precision_digits": 4
+    },
+    "kt4_mean_small_rigid_eta_connolly": {
+      "value": 2.2109,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_small_rigid_eta_widom": {
+      "value": 2.0768,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_alkyl_eta_connolly": {
+      "value": 1.4504,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_alkyl_eta_widom": {
+      "value": 0.8058,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_small_rigid_corner_shield_drop": {
+      "value": 0.033,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_all_rigid_corner_shield_drop": {
+      "value": 0.0335,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_mean_alkyl_corner_shield_drop": {
+      "value": 0.3515,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_irmof1_f_eta_widom": {
+      "value": 2.4264,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_irmof1_oh_eta_widom": {
+      "value": 1.8321,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_irmof1_ch3_eta_widom": {
+      "value": 0.7549,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt4_irmof1_c2h5_eta_widom": {
+      "value": 0.8359,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_thm1_lp_convexity_residual": 0.0,
+      "sympy_thm1_lp_monotone_wmax_residual": 0.0,
+      "sympy_thm1_slack_dead_zone_residual": 0.0,
+      "sympy_thm1_dsic_ir_residual": 0.0,
+      "thm1_pivot_equivalence_violations": 0.0,
+      "thm1_slack_dead_zone_violations": 0.0,
+      "thm1_dantzig_gap_bound_violations": 0.0,
+      "thm1_uniform_lattice_monotone_violations": 0.0,
+      "thm1_mpmath_55d_lp_monotone_violations": 0.0,
+      "thm1_mpmath_55d_lp_convex_violations": 0.0,
+      "sympy_thm2_throat_scaling_residual": 0.0,
+      "sympy_thm2_langmuir_optimum_residual": 0.0,
+      "sympy_thm2_gravimetric_slack_slope_residual": 0.0,
+      "mpmath_55d_gravimetric_slope_rel_err": 2.5264213642181254e-34,
+      "sympy_thm2_linnorm_unbiased_residual": 0.0,
+      "sympy_thm2_linraw_spec_mse_residual": 0.0,
+      "sympy_prop3_vdw_cap_integral_residual": 0.0,
+      "sympy_prop3_excl_cap_integral_residual": 0.0,
+      "sympy_prop3_eta_shell_ratio_residual": 0.0,
+      "sympy_prop3_shell_excess_residual": 0.0,
+      "sympy_prop3_tucking_threshold_residual": 0.0,
+      "hmof_clarke_pivot_ir_violations": 0.0,
+      "kt3_scaffold_family_leakage_violations": 0.0
+    },
+    "solver_cross_checks": {
+      "thm1_dp_vs_bnb_500inst_max_diff": 2.1316282072803006e-14,
+      "thm1_dp_vs_highs_milp_500inst_max_diff": 1.4210854715202004e-14,
+      "thm1_lp_float64_vs_mpmath55_rel_err": 2.754001911701313e-16,
+      "solve_1564inst_dp_vs_bnb_max_diff": 1.4210854715202004e-14,
+      "solve_1564inst_dp_vs_highs_milp_max_diff": 1.0658141036401503e-14,
+      "prop3_scipy_quad_vs_mpmath55_rel_err": 1.4457831325301204e-16,
+      "kt3_svd_ridge_vs_sklearn_ridge_max_diff": 1.7763568394002505e-14,
+      "kt4_atomloop_vs_tensor_grid72_rel_diff": 4.3184594066057403e-16,
+      "kt4_eta_additive_closure_max_err": 4.440892098500626e-16,
+      "intensive_z0_supercell_k8_unknown_k_langmuir_max_diff": 0.0,
+      "intensive_z0_supercell_k8_zred_dp_max_diff": 1.4210854715202004e-14
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_throat_aperture_budget_vs_naive_bulk_cavity_budget",
+        "matched_components": "Identical 72 hMOF isoreticular families, identical dilute single-substituent (hat_v_R, hat_w_R), identical 0.1 A^3 0-1 integer DP solver, and identical held-out high-loading test crystals (n_sub/Z_cat > 3, N = 1,040--1,096).",
+        "treatment_result": "Throat-scaled budget W_max^throat = V_free,0 * (PLD_0/LCD_0)^3 * [1 - (d_kin/PLD_0)^2]_+ achieves Spearman rho = +0.5727 (CO2 PSA), +0.5483 (CO2 VSA), +0.7418 (CH4 PSA), and +0.4853 (Xe/Kr PSA; 4-track mean +0.5870), gaining +0.0950 mean rho over bulk scaling.",
+        "control_result": "Naive bulk cavity budget W_max^bulk = V_free,0 * [1 - (d_kin/PLD_0)^2]_+ degrades to +0.3970 (CO2 PSA) and +0.3414 (Xe/Kr PSA; 4-track mean +0.4920, losing on Xe/Kr to unnormalized linear regression +0.4934) because real MOF windows choke at 16.57% median bulk pore occupancy.",
+        "conclusion": "Percolation choking in reticular sorbents is governed by 1D window throats (PLD_0/LCD_0)^3 rather than bulk 3D cage volume."
+      },
+      {
+        "control_id": "MC2_zero_parameter_vcg_throat_and_vcg_phys_vs_dilute_linear_controls",
+        "matched_components": "Identical dilute training calibration (n_sub/Z_cat <= 3, N_train = 199--202) evaluated zero-shot on held-out multi-substituted crystals (n_sub/Z_cat > 3, N_test = 1,040--1,096) across all 4 gas tracks, auditing both conventional Bondi LinNorm(vdW) and matched empirical He-Widom LinNorm(w_m).",
+        "treatment_result": "Zero-parameter S_VCG,throat (requiring 0 two-pressure PSA swing labels) beats standalone Affinity (4/4), dilute-fit LinRaw (3/4), and conventional Bondi LinNorm(vdW) on 3/4 tracks (+0.5727 vs +0.2599/+0.5057 on CO2 PSA). When LinNorm is additionally supplied Proposition 3's empirical He-Widom footprint w_m AND ~200 dilute two-pressure swing labels, LinNorm(w_m) rises to +0.5900 (CO2 PSA) and +0.5740 (Xe/Kr PSA), matching/edging pure S_VCG,throat once swing labels exist, whereas hybrid Langmuir-gravimetric + Clarke S_VCG,phys beats Aff, LinRaw, LinNorm(vdW), AND LinNorm(w_m) across all 4/4 tracks (+0.7388 CO2 PSA, +0.5373 CO2 VSA, +0.7533 CH4 PSA, +0.7635 Xe/Kr PSA).",
+        "control_result": "Standalone dilute affinity drops to +0.2477 (CO2 PSA) and +0.2581 (Xe/Kr PSA), while dilute-calibrated LinRaw collapses to lambda_raw in [0.000, 0.007] (+0.2599 CO2 PSA, +0.4176 CO2 VSA) because dilute samples reside in the unchoked regime and cross-scaffold OLS attenuates 1/W_max.",
+        "conclusion": "Pure S_VCG,throat provides a true zero-swing-label mechanism prior, Proposition 3's He-Widom footprint accounts for ~+0.08 of the dilute-swing gap between LinNorm(vdW) and LinNorm(w_m), and hybrid S_VCG,phys dominates all dilute-calibrated linear baselines across 4/4 tracks."
+      },
+      {
+        "control_id": "MC3_adversarial_intra_scaffold_supervised_lin_norm_control",
+        "matched_components": "Leave-One-Scaffold-Out (LOSO) intra-family near-wall ranking (PLD_0 < d_kin + 3 A) comparing piecewise-convex S_VCG,throat against 1-parameter throat-normalized LinNorm trained with high-loading labels.",
+        "treatment_result": "Supervised 1-parameter LinNorm outperforms flat-slack S_VCG,throat on intra-family near-wall Spearman across all 4/4 tracks (+0.4727 vs +0.2615 CO2 PSA, +0.4826 vs +0.4071 CO2 VSA, +0.5067 vs +0.3910 CH4 PSA, +0.5503 vs +0.1626 Xe/Kr PSA), whereas hybrid S_VCG,phys restores most of the slack-zone slope without fitted weights (+0.4409 CO2 PSA, +0.5589 Xe/Kr PSA).",
+        "conclusion": "Inside a fixed scaffold when high-loading labels exist, Theorem 1's zero-tax slack dead-zone causes pure log-affinity VCG to miss continuous gravimetric/packing dilution, bounding VCG's utility strictly to the low-label / cross-scaffold pre-screening regime."
+      },
+      {
+        "control_id": "MC4_ablation_vcg_phys_vs_zero_tax_langmuir_phys_and_throat_sieve",
+        "matched_components": "Exact input-matched ablation comparing hybrid S_VCG,phys (Delta q_phys - T_Clarke,phys + over-budget choking drop) against zero-tax LangmuirPhys (Delta q_phys alone, T_Clarke,phys == 0) and zero-knapsack LangmuirPhys_Sieve (Delta q_phys with hard throat sieve w <= W_max^throat, no VCG knapsack).",
+        "treatment_result": "On heavily substituted narrow-throat separations, T_Clarke,phys adds substantial concordance on top of both LangmuirPhys and LangmuirPhys_Sieve: hMOF extrapolation CO2 PSA +0.7388 vs +0.6860 (LangmuirPhys; 62-scaffold paired cluster-bootstrap 95% CI [0.0215, 0.0857], two-sided p = 0.0010) / +0.6944 (LangmuirPhys_Sieve; two-sided p = 0.0040), CH4 PSA +0.7533 vs +0.6916 / +0.7431, and non-pcu holdout CO2 VSA +0.6779 vs +0.5391 / +0.5754 (two-sided p = 0.0340).",
+        "control_result": "Conversely, on high-pressure packing (Xe/Kr 10 -> 1 bar, where substituents have Delta q_fg <= 0 so T_Clarke,phys == 0 inside W_max^throat) and lightly substituted unchoked CoRE-MOF 2019 (25/28 open crystals, 3 choked), zero-tax LangmuirPhys alone provides the primary lift (Xe/Kr +0.7711 vs +0.7635; CoRE-MOF 3-track mean +0.4472 vs +0.4118; KT2 4-track S_VCG,phys alpha=3 vs alpha=0 delta -0.0001).",
+        "conclusion": "S_VCG,phys is a two-mechanism hybrid: analytical Langmuir-gravimetric physics resolves wide-pore mass/desorption dilution, while the throat-scaled Clarke tax provides incremental congestion ranking specifically when positive-valuation substituents compete near narrow window throats."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Out-of-Database Experimental CoRE-MOF 2019 DFT-REPEAT & Unseen Non-pcu Topology Transfer Test): Test whether zero-parameter S_VCG,throat, LangmuirPhys, and S_VCG,phys generalize without parameter refitting beyond hypothetical MofGen pcu crystals onto (a) chemically deduplicated, RCSR-locked experimental CoRE-MOF 2019 structures with ARC-MOF DB12 binary-mixture DFT-REPEAT isotherms and (b) held-out non-pcu SBU topologies (Cu2_paddlewheel, Zn2_pillared, VO_MIL47_sra, Zr6_other) against Aff, LinRaw, and throat-normalized LinNorm.",
+        "passed": true,
+        "metric": 0.491,
+        "notes": "PASSED: On 28 chemically distinct functionalized CoRE-MOF 2019 crystals across 21 RCSR-locked families (3 binary-mixture CO2 swing processes), zero-refit S_VCG,phys beats Aff, LinRaw, and LinNorm on all 3 tracks (VSA +0.2677 vs -0.0246 LinNorm / -0.1673 LinRaw; NG PSA +0.4910 and pure S_VCG,throat +0.3082 vs +0.1034 LinNorm / +0.1610 LinRaw; Landfill +0.4767 and S_VCG,throat +0.2094 vs +0.1527 / +0.0548; re-ranked 21-family scaffold-cluster bootstrap two-sided p = 0.0390 vs LinRaw, 0.0190 vs LinNorm(vdW), 0.0340 vs LinNorm(w_m), 0.1050 vs Aff; 20-chemical-scaffold fam_base cluster-bootstrap p = 0.0330 vs LinRaw, 0.0150 vs LinNorm(vdW)), and on 23 unseen non-pcu SBU families (N=186--219) boosts CO2 PSA rho from -0.0262 (LinRaw) and +0.6526 (LinNorm) to +0.7736 (S_VCG,phys; pure S_VCG,throat +0.4620)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Throat-Scaling Exponent alpha in [0, 4] & Kinetic-Diameter Perturbation Audit): Test whether (PLD_0/LCD_0)^3 is a fragile fine-tuned exponent or sits on a broad 3D geometric plateau robust to d_kin +/- 0.25 A kinetic-diameter uncertainty.",
+        "passed": true,
+        "metric": 0.095,
+        "notes": "PASSED: Across all 4 gas benchmarks, 4-track mean S_VCG,throat Spearman rises monotonically from bulk alpha=0 (+0.4920) to a broad 3D throat plateau at alpha in [2.5, 3.5] (alpha=2.5: +0.5820, alpha=3.0: +0.5870, alpha=3.5: +0.5890; plateau span 0.0070, gain +0.0950 over bulk alpha=0; S_VCG,phys CO2 PSA gain +0.0323, 4-track mean delta -0.0001 because zero-tax Langmuir physics already dominates CH4/XeKr slack regimes), with maximum d_kin +/- 0.25 A perturbation drift 0.0291."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (12-Feature Input-Parity High-Loading Label-Budget Crossover Curve vs. Supervised LinNorm, RidgeCV & HistGBDT): Determine across 500 zero-leakage scaffold-family block-bootstrap splits (granting RidgeCV and HistGBDT full 12-feature input parity including ln K_H,0 and w_m) the exact high-loading calibration budget N*_cross where supervised linear and nonlinear ML overtake zero-label S_VCG,throat, LangmuirPhys, and S_VCG,phys.",
+        "passed": true,
+        "metric": 17.62,
+        "notes": "PASSED: Across 500 disjoint-family splits on CO2 PSA (0 scaffold leakage violations; 500-split paired Y-scramble p = 0.0080 RidgeCV, 0.0020 HistGBDT), 12-feature HistGBDT overtakes zero-label S_VCG,throat (+0.5583) at N*_cross = 17.62 labels, overtakes LangmuirPhys (+0.6550) at N*_cross = 31.25 labels, and overtakes hybrid S_VCG,phys (+0.7127) at N*_cross = 46.55 labels (reaching +0.8287 at N=480), while 12-feature RidgeCV crosses S_VCG,throat at N*_cross = 34.12 labels (+0.6508 at N=480, remaining +0.0619 below S_VCG,phys through N=480 without clamping)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Explicit 3D Crystallographic CIF Connolly Probe-Exclusion, SBU Corner-Crevice & 298 K Helium-Widom Audit): Test Proposition 3 directly on atomic .cif coordinates of IRMOF-1 (-H vs -F, -OH, -NH2, -CN, -Br, -Ph, -CH3, -C2H5, -nPr) via 72^3 Cartesian grid and 256,000-point stratified Monte Carlo integration.",
+        "passed": true,
+        "metric": 0.8058,
+        "notes": "PASSED: 72^3 periodic Cartesian grid (atom-loop vs tensor-broadcast diff 4.32e-16) and 256k-point stratified Monte Carlo agree to 2.6267e-03. Small rigid polar/halide groups (-F, -OH, -NH2) exhibit mean hard-sphere Connolly amplification 2.211x and 298 K UFF Widom 2.077x (size-unconfounded corner-shielding drop Delta eta_shield = +0.033; all-rigid mean +0.034), whereas ortho-tucking n-alkyls (-CH3, -C2H5, -nPr) combine a 10.5x larger size-unconfounded Zn4O(COO)6 corner-shielding drop (Delta eta_shield = +0.351, cutting hard-sphere eta_Conn to 1.450x) with attractive C-H corner dispersion pockets (64.5% vs 13.4% of Delta V_vdW) to yield sub-unity 298 K Widom exclusion 0.806x < 1.0."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Zero-shot and scarce-label (N_train^high < N*_cross) cross-scaffold and dilute-to-high-loading pre-screening of rigid closed-shell physisorptive porous crystals (|Delta V_cell|/V_cell <= 15%, parent PLD_0 > d_kin) governed by window-throat percolation budgets W_max^throat = V_free,0 * (PLD_0/LCD_0)^3 * [1 - (d_kin/PLD_0)^2]_+.",
+      "caveats": [
+        "Falsification of Broad Bulk-Cavity Convexity & Slack Dead-Zone Intra-Scaffold Limitation: Naive bulk-volume VCG (alpha = 0) fails on high-pressure packing (losing to unnormalized linear regression on Xe/Kr PSA: +0.3414 vs +0.4934) because apertures choke at 16.57% median bulk occupancy. Inside fixed parent scaffolds when high-loading training data exist, Theorem 1's slack dead-zone (T_Clarke == 0 on 94.2%--94.7% of wide-pore designs) causes pure log-affinity S_VCG,throat to lose intra-scaffold near-wall ranking across 4/4 tracks to 1-parameter LinNorm (and to lose non-pcu Xe/Kr holdout +0.0877 vs +0.1547 LinRaw / +0.3449 LinNorm).",
+        "Unconfounded Decomposition of Hybrid S_VCG,phys vs. Zero-Tax LangmuirPhys (MC4 & KT2): In S_VCG,phys, analytical two-pressure Langmuir-gravimetric physics (LangmuirPhys) supplies the wide-pore mass/desorption baseline (accounting for Xe/Kr +0.7711, KT2's -0.0001 4-track alpha=3 vs alpha=0 mean delta, and unchoked CoRE-MOF 2019 gains), whereas the throat-scaled Clarke shadow tax adds incremental congestion discrimination specifically when positive-valuation substituents compete near narrow window throats (CO2 PSA +0.7388 vs +0.6860 LangmuirPhys / +0.6944 LangmuirPhys_Sieve; non-pcu CO2 VSA +0.6779 vs +0.5391 / +0.5754).",
+        "Supervised Input-Parity Sample-Complexity Crossover Boundary (KT3): Under strict 12-feature input parity (including parent ln K_H,0 and w_m), nonlinear HistGBDT overtakes pure S_VCG,throat at N*_cross = 17.62 high-loading CO2 PSA labels and overtakes hybrid S_VCG,phys at N*_cross = 46.55 labels; mechanism-design pre-screening is strictly a zero-shot / scarce-label tool rather than a replacement for supervised QSPR once >= 40--60 target-regime isotherms are available.",
+        "Hard-Sphere Connolly vs. 298 K Helium-Widom Dispersion Distinction (Proposition 3 & KT4) & Mixture Scope: Pure hard-sphere Connolly geometry lowers excluded-to-vdW ratios from 2.03x--2.44x (-F, -OH, -NH2) down to 1.21x--1.60x (-CH3, -C2H5, -nPr) via size-unconfounded Zn4O(COO)6 SBU corner-shielding drops (Delta eta_shield = +0.3515 vs +0.0330), while sub-unity (< 1.0x) 298 K RASPA Helium-Widom ratios additionally reflect attractive Lennard-Jones Boltzmann factors exp(-beta U_He) > 1 in C-H corner pockets. Rigid-cell single-component Langmuir proxies do not explicitly model cooperative breathing transitions (>15%--20% cell-volume jumps), chemisorption, or competitive coadsorption displacement (observed in 6 narrow-pore ARC-MOF CO2/CH4 mixture rows).",
+        "Primitive-Cell Extensive Count vs. Supercell-Invariant Z^0 Site-Fraction Valuation: Baseline benchmarks sum extensive substituent counts v(x) = sum_R n_R hat_v_R on reduced Z_red = 1 primitive cells (requiring min(8.0, v(x)) on 14/4,272 catenated rows). Normalizing by functionalizable site count v_int(x) = sum_R (n_R / N_sites) hat_beta_R makes v_int(x), u_throat, and LangmuirPhys unconditionally Z^0-invariant for unknown supercell k (k=8 max diff 0.00e+00 across all 1,096 CO2 PSA crystals, and 0.0 for Z_red-reduced 0-1 DP; unreduced unknown-k 0-1 DP shifts active-tax scores by <= 0.1490 with rho +0.6092 -> +0.6038), eliminates all cap activations (0/4,272), and raises 4-track mean hMOF extrapolation Spearman to +0.6157 (S_VCG,throat) and +0.7250 (S_VCG,phys), while on CoRE-MOF 2019 perfluorinated (-F4) ring-dipole cancellation lowers pure vcg_throat_z0 to +0.0094 vs -0.1136 (Aff) and +0.3237 (S_VCG,phys) / +0.3352 (LangmuirPhys)."
+      ]
+    }
+  }
+}

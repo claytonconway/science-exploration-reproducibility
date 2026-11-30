@@ -1,10 +1,10 @@
-# Cross-Disciplinary Science Exploration: Open Reproducibility Archive (`v1.0.0`)
+# Cross-Disciplinary Science Exploration: Open Reproducibility Archive (`v2.0.0`)
 
 [![Domain Smoke Tests](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml/badge.svg)](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641734.svg)](https://doi.org/10.5281/zenodo.24641734)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An open, domain-organized, self-verifying computational research archive containing executable verification scripts, deterministic JSON datasets, a permanent Claim Ledger (preserving falsified dead ends alongside verified theorems), and standalone technical reports with **Plain-Language Summaries** across **Condensed Matter**, **Cheminformatics**, **Photonics**, and **Structural Biology**.
+An open, domain-organized, self-verifying computational research archive containing executable verification scripts, deterministic JSON datasets, `10` Wave 1 fast-falsification scout capsules across two discovery campaigns, a permanent `24`-entry Claim Ledger (preserving `10` falsified dead ends alongside `14` verified theorems and caveated discoveries), and `7` standalone technical reports with **Plain-Language Summaries** across **Condensed Matter**, **Cheminformatics**, **Materials Informatics**, **Biophysics**, **Photonics**, and **Structural Biology**.
 
 ***
 
@@ -13,51 +13,58 @@ An open, domain-organized, self-verifying computational research archive contain
 This archive is produced through a **human-directed, AI-assisted falsification-first symbolic and numerical workflow** designed so that nothing relies on credentials or authority:
 
 - **Falsify first, promote second:** Every exploration begins as a disposable fast-falsification scout (`campaigns/`) tasked with breaking its own headline hypothesis against matched negative controls before any formal derivation or report is written.
-- **Self-verifying proofs & dual solvers:** Every analytical theorem and numerical table in `domains/` is backed by executable Python, `SymPy`, `NumPy`/`SciPy`, 55-digit `mpmath`, `RDKit`, and `BioPython` scripts with independent solver cross-checks and un-clamped conservation residuals logged in `results.json`.
-- **Permanent negative-result memory:** The [Claim Ledger](ledger/CLAIMS.md) (`ledger/claims.json`) permanently preserves **retracted / falsified claims (`RETRACTED`)** and their quantitative root causes so others never waste time repeating dead ends.
+- **Self-verifying proofs & dual solvers:** Every analytical theorem and numerical table in `domains/` is backed by executable Python, `SymPy`, `NumPy`/`SciPy`, `55`-digit `mpmath`, `RDKit`, `scikit-learn`, and `BioPython` scripts with independent solver cross-checks and un-clamped conservation residuals logged in `results.json`.
+- **Permanent negative-result memory:** The [Claim Ledger](ledger/CLAIMS.md) (`ledger/claims.json`) permanently preserves **retracted / falsified claims (`RETRACTED`)** (`CLM-WS01-RET-01` through `CLM-WS10-RET-01`) and their quantitative root causes so others never waste time repeating dead ends.
 - **Plain-Language Accessibility:** Every technical report begins on Page 2 with a jargon-free **Plain-Language Summary** explaining what question was asked, what failed, what worked, and why it matters.
 
 Independent scrutiny, reproduction, issue reports, and reuse of any solver or dataset are warmly welcomed.
 
 ***
 
-## Plain-Language Guide to the Archive
+## Plain-Language Guide to the Archive (`7` Domain Studies + `2` Purely Falsified Scouts)
 
 1. **Condensed Matter ([superionic-shot-noise-tur](domains/condensed-matter/superionic-shot-noise-tur/)):** In the fastest ceramic battery electrolytes, lithium ions slide forward together like linked train cars (`3--4` at a time) rather than hopping one by one, yet ordinary electrical impedance tests cannot tell the difference. Naive DC noise tests on thick battery pellets fail because crystal grain boundaries act like tollbooths that back up traffic and muffle the signal (`CLM-WS01-RET-01`). Driving an ultrathin `15--30 nm` nanoscale pore with a fast alternating voltage unjams the traffic pile-up so high-frequency current crackle ("shot noise") counts the exact ion-train length in milliseconds without overheating the crystal.
-2. **Cheminformatics ([zero-fluorine-electrolyte-cliffs](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/)):** High-energy "anode-free" lithium batteries normally rely on fluorinated solvents (`PFAS`) to stay stable. Auditing public battery tables showed that merging data from different lab protocols creates fake single-atom "breakthroughs" (`CLM-WS03-RET-01`), and uncovered `76` placeholder rows in an active-learning archive. Within strictly matched `1.0 M LiFSI` cells, lengthening a fluorine-free ether's bridge between two oxygen atoms by one carbon (`5`-ring glyme to `6`-ring `1,3-diether`) loosens its grip on `Li+` just enough to protect the cell, pointing to eight PFAS-free solvent candidates led by `1-ethoxy-3-methoxypropane`.
-3. **Photonics ([nonreciprocal-ep-sum-rule](domains/photonics/nonreciprocal-ep-sum-rule/)):** Magnetic and topological "Weyl" materials act as one-way mirrors for infrared heat, while optical "Exceptional Points" (EPs) merge cavities into flat-topped filters. We proved an exact `1/N` area-conservation law showing why combining them for broadband `8--13 um` sky cooling fails (`CLM-WS02-RET-01`): flattening the peak squeezes total bandwidth by `1/N`, causing net heating on a warm-ground vertical wall in full 3D light. Conversely, that exact bandwidth squeeze makes `Zero-EP2` and `Zero-EP3` stacks ideal for `500 K` narrowband thermal diodes and thermophotovoltaics (`90%` window selectivity at `95.4%` one-way contrast).
-4. **Structural Biology ([foldseek-twilight-attrition-benchmark](domains/structural-biology/foldseek-twilight-attrition-benchmark/)):** Ultra-fast 3D protein shape search (`Foldseek`) finds `16.2x` more distant cousins (`< 25%` sequence identity) than sequence search, inspiring hopes of finding ready-made `PFAS`-degrading enzymes or repurposable off-patent FDA drugs. Testing `8,222` alignments showed **`0` out of `7,712`** twilight hits work off the shelf (`CLM-WS04-RET-01`, `CLM-WS05-RET-01`), even with flexing pocket side chains, due to four independent walls (cluster holo masking/off-site domains, tight caps co-evolving with fluoride cages, lost drug contacts below `15%` identity, and human toxicity / bacterial membrane `eNTRy` rules). A 4-step pre-filter screens all `8,222` hits in `0.89 s` (`2,494x` faster than brute-force 3D docking).
+2. **Cheminformatics I ([zero-fluorine-electrolyte-cliffs](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/)):** High-energy "anode-free" lithium batteries normally rely on fluorinated solvents (`PFAS`) to stay stable. Auditing public battery tables showed that merging data from different lab protocols creates fake single-atom "breakthroughs" (`CLM-WS03-RET-01`), and uncovered `76` placeholder rows in an active-learning archive. Within strictly matched `1.0 M LiFSI` cells, lengthening a fluorine-free ether's bridge between two oxygen atoms by one carbon (`5`-ring glyme to `6`-ring `1,3-diether`) loosens its grip on `Li+` just enough to protect the cell, pointing to eight PFAS-free solvent candidates led by `1-ethoxy-3-methoxypropane`.
+3. **Cheminformatics II ([bipartite-hodge-chembl-curation](domains/cheminformatics/bipartite-hodge-chembl-curation/)):** Public medicinal-chemistry databases like `ChEMBL` combine drug-potency numbers from thousands of laboratories whose experimental setups differ by three- to six-fold, creating fake single-atom "breakthroughs" when tables are merged naively. Auditing `202.9 million` molecule pairs showed why loop-based network alignment cannot double cross-lab dataset size (`CLM-WS08-RET-01`): over `98%` of public assays connect like isolated spokes on a wheel rather than closed loops, expanding valid cross-scaffold pairs by only `+3.4%`. Where closed loops *do* exist (`683` audited assay pairs), checking whether potency differences add up to zero around each loop strips `89.8%` of fake cross-lab cliffs without reading assay text and catches `171` hidden database mix-ups (wrong target proteins, collapsed multi-column patent tables, and swapped mirror-image drug isomers) that slip straight through standard metadata filters.
+4. **Materials Informatics ([throat-vcg-mof-prescreening](domains/materials-informatics/throat-vcg-mof-prescreening/)):** Metal-organic frameworks (`MOFs`) are crystalline sponges built from metal hubs and organic struts. Decorating struts with sticky chemical side groups helps capture carbon dioxide or methane at low pressure, but extra atoms also make the sponge heavier, trap gas during release, and can suddenly plug the narrow doorways ("window throats") between internal cages. Pricing each side group's crowding cost against total cage volume failed (`CLM-WS09-RET-01`) because doorways plug shut when the main cage is still `83%` empty, while wide-doorway crystals feel zero congestion penalty. Rescaling the crowding budget to doorway size and pairing it with analytical gas-loading and weight physics ranks unseen crystal families with *zero* fitted parameters until `18--47` high-pressure experiments have accumulated (where supervised machine learning takes over), while 3D crystal maps show why tiny rigid side groups block over twice their own volume (`2.21x`) whereas flexible hydrocarbon chains tuck neatly into metal-corner pockets (`0.81x`).
+5. **Biophysics ([dyson-schur-floquet-enzyme-nogo](domains/biophysics/dyson-schur-floquet-enzyme-nogo/)):** Many vital enzymes break chemical bonds rapidly on their active site yet stall waiting for a molecular "lid" to open and release the finished product, producing the exact same steady-state reaction curve as an enzyme whose bond-breaking step is genuinely slow. We proved mathematically why gently pulsing the incoming fuel (substrate) concentration fails to tell them apart (`CLM-WS07-RET-01`): because fuel enters only the empty enzyme, fast internal chemistry collapses a multi-step choked enzyme onto the exact dynamic response of a simple two-step enzyme, burying the signal under photon-counting static over `100,000` turnovers. Gently pulsing unlabeled *product* molecules in the background opens a second back-door entry into the active site, cleanly separating product-release-choked enzymes (such as *E. coli* `DHFR`) from slow-chemistry twins in small `10--25`-enzyme microfluidic traps.
+6. **Photonics ([nonreciprocal-ep-sum-rule](domains/photonics/nonreciprocal-ep-sum-rule/)):** Magnetic and topological "Weyl" materials act as one-way mirrors for infrared heat, while optical "Exceptional Points" (`EPs`) merge cavities into flat-topped filters. We proved an exact `1/N` area-conservation law showing why combining them for broadband `8--13 um` sky cooling fails (`CLM-WS02-RET-01`): flattening the peak squeezes total bandwidth by `1/N`, causing net heating on a warm-ground vertical wall in full 3D light. Conversely, that exact bandwidth squeeze makes `Zero-EP2` and `Zero-EP3` stacks ideal for `500 K` narrowband thermal diodes and thermophotovoltaics (`90%` window selectivity at `95.4%` one-way contrast).
+7. **Structural Biology ([foldseek-twilight-attrition-benchmark](domains/structural-biology/foldseek-twilight-attrition-benchmark/)):** Ultra-fast 3D protein shape search (`Foldseek`) finds `16.2x` more distant cousins (`< 25%` sequence identity) than sequence search, inspiring hopes of finding ready-made `PFAS`-degrading enzymes or repurposable off-patent FDA drugs. Testing `8,222` alignments showed **`0` out of `7,712`** twilight hits work off the shelf (`CLM-WS04-RET-01`, `CLM-WS05-RET-01`), even with flexing pocket side chains, due to four independent walls. A 4-step pre-filter screens all `8,222` hits in `0.89 s` (`2,494x` faster than brute-force 3D docking).
+8. **Preserved Campaign 2 Scout Kills (`campaigns/2026-11-serendipity-convergences/scouts/`):** Pairing mirror-image topological optical stacks (`CLM-WS06-RET-01`) loses to ordinary non-topological graded coatings (`0.686` vs. `0.752` infrared emission) because a back mirror already cancels reflection phase while `300 K` material heat loss blurs the interface state; and measuring saddle-shaped 3D surface curvature around plastic-eating enzyme active sites (`CLM-WS10-RET-01`) flips sign in nearly half (`47.6%`) of `42` crystal structures when the patch radius shifts by `2 A`, adding zero predictive power over simple pocket openness (`p = 0.86`).
 
 ***
 
 ## Catalog by Scientific Realm (`domains/`)
 
-Each domain study below is archived as its own **standalone Zenodo Technical Note** (with an inline browser PDF preview, study-specific metadata, and a self-contained `<study-slug>-capsule.zip`), while [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734) indexes the overarching cross-domain repository snapshot:
+Each domain study below is structured as a standalone Technical Note capsule (with `report.pdf`, `zenodo.json`, and self-contained verification scripts/datasets), while [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734) indexes the overarching cross-domain repository archive:
 
-| Scientific Realm | Study Capsule | Standalone Technical Report | Zenodo Technical Note DOI | Key Verified Claims & Datasets |
+| Scientific Realm | Study Capsule | Standalone Technical Report | Zenodo Technical Note | Key Verified Claims & Datasets |
 | :--- | :--- | :--- | :--- | :--- |
 | **Condensed Matter** | [superionic-shot-noise-tur/](domains/condensed-matter/superionic-shot-noise-tur/) | [report.pdf](domains/condensed-matter/superionic-shot-noise-tur/report.pdf) (20 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651457.svg)](https://doi.org/10.5281/zenodo.24651457) | Exact string-parity theorem ($W\mathbf{1}=\mathbf{0}$), $F_{\mathrm{HF}} \to m_{\max}$, `+819.3%` Floquet GB rescue, `37.1 mK` nanopore bound (`CLM-WS01-01`, `CLM-WS01-02`, `CLM-WS01-RET-01`) |
 | **Cheminformatics** | [zero-fluorine-electrolyte-cliffs/](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/) | [report.pdf](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/report.pdf) (21 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651455.svg)](https://doi.org/10.5281/zenodo.24651455) | `48` protocol-locked `1.0 M LiFSI` cliffs (`22` at `0% F`), `6`-ring `1,3-diether` sweet spot ($q \le 0.0324$), [pfas_free_candidate_dossier.csv](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/pfas_free_candidate_dossier.csv) (`CLM-WS03-01`, `CLM-WS03-02`, `CLM-WS03-RET-01`) |
+| **Cheminformatics** | [bipartite-hodge-chembl-curation/](domains/cheminformatics/bipartite-hodge-chembl-curation/) | [report.pdf](domains/cheminformatics/bipartite-hodge-chembl-curation/report.pdf) (24 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24683693.svg)](https://doi.org/10.5281/zenodo.24683693) | Tarjan block Hodge split, `98.04%` `ChEMBL_37` star-forest sparsity, `89.78%` false-cliff removal, `171` LR2024-leaking collisions in [forensic_collision_catalog.csv](domains/cheminformatics/bipartite-hodge-chembl-curation/forensic_collision_catalog.csv) (`CLM-WS08-01`, `CLM-WS08-02`, `CLM-WS08-RET-01`) |
+| **Materials Informatics** | [throat-vcg-mof-prescreening/](domains/materials-informatics/throat-vcg-mof-prescreening/) | [report.pdf](domains/materials-informatics/throat-vcg-mof-prescreening/report.pdf) (22 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24683719.svg)](https://doi.org/10.5281/zenodo.24683719) | $(\mathrm{PLD}_0/\mathrm{LCD}_0)^3$ choking & Slack Dead-Zone, Connolly `2.21x` vs. ortho-tucking `0.81x`, `+0.6982` `S_VCG,phys` across `hMOF` + `CoRE-MOF`, `HistGBDT` $N^*_{\mathrm{cross}} = 17.6\text{--}46.6$ (`CLM-WS09-01`, `CLM-WS09-02`, `CLM-WS09-RET-01`) |
+| **Biophysics** | [dyson-schur-floquet-enzyme-nogo/](domains/biophysics/dyson-schur-floquet-enzyme-nogo/) | [report.pdf](domains/biophysics/dyson-schur-floquet-enzyme-nogo/report.pdf) (26 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24683681.svg)](https://doi.org/10.5281/zenodo.24683681) | Rank-`1` Dyson factorization + two-sided Schur collapse (`SNR_2w <= 0.55`, `SNR_1w <= 2.06`), Cleland `[P](t)` escape (`DHFR` `SNR = 19.86`, `1.0000` `FRET` `ROC-AUC`) (`CLM-WS07-01`, `CLM-WS07-02`, `CLM-WS07-RET-01`) |
 | **Photonics** | [nonreciprocal-ep-sum-rule/](domains/photonics/nonreciprocal-ep-sum-rule/) | [report.pdf](domains/photonics/nonreciprocal-ep-sum-rule/report.pdf) (23 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651464.svg)](https://doi.org/10.5281/zenodo.24651464) | Exact $(2\pi/N)\gamma_N$ `Zero-EP_N` area law, $\mathrm{SU}(1,1)$ Mobius contrast (`0.9544`), 3D Berreman cooling no-go vs. `500 K` narrowband rectifier (`CLM-WS02-01`, `CLM-WS02-02`, `CLM-WS02-RET-01`) |
-| **Structural Biology** | [foldseek-twilight-attrition-benchmark/](domains/structural-biology/foldseek-twilight-attrition-benchmark/) | [report.pdf](domains/structural-biology/foldseek-twilight-attrition-benchmark/report.pdf) (20 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651468.svg)](https://doi.org/10.5281/zenodo.24651468) | Exact $\mathrm{SO}(3)$ $4\sigma_3$ chiral gap, `16.21x` `< 25%` recall vs. `0 / 7,712` survival across 4 walls, `0.9778` de-rep ROC-AUC, `2,494x` pre-filter (`CLM-WS0405-01`, `CLM-WS0405-02`, `CLM-WS04-RET-01`, `CLM-WS05-RET-01`) |
+| **Structural Biology** | [foldseek-twilight-attrition-benchmark/](domains/structural-biology/foldseek-twilight-attrition-benchmark/) | [report.pdf](domains/structural-biology/foldseek-twilight-attrition-benchmark/report.pdf) (20 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651468.svg)](https://doi.org/10.5281/zenodo.24651468) | Exact $\mathrm{SO}(3)$ $4\sigma_3$ chiral gap, `16.21x` `< 25%` recall vs. `0 / 7,712` survival across 4 walls, `0.9778` de-rep `ROC-AUC`, `2,494x` pre-filter (`CLM-WS0405-01`, `CLM-WS0405-02`, `CLM-WS04-RET-01`, `CLM-WS05-RET-01`) |
 
 ***
 
 ## Quick Start (`< 60 s` Verification: Full Archive or Per-Domain)
 
-Install either the full cross-domain suite (`requirements/all.txt`) or only the lightweight dependencies for a specific realm (`requirements/core.txt` for `condensed-matter` and `photonics`; `requirements/cheminformatics.txt`; or `requirements/structural-biology.txt`):
+Install either the full cross-domain suite (`requirements/all.txt`) or only the lightweight dependencies for a specific realm (`requirements/core.txt` for `condensed-matter`, `photonics`, and `biophysics`; `requirements/materials-informatics.txt`; `requirements/cheminformatics.txt`; or `requirements/structural-biology.txt`):
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Option A: Verify the entire archive across all 4 realms (< 2 s)
+# Option A: Verify the entire archive across all 6 realms / 7 domain capsules (< 2 s)
 pip install -r requirements/all.txt
 python3 -B run_smoke_tests.py
 
 # Option B: Verify a single scientific realm with minimal dependencies
 pip install -r requirements/core.txt
-python3 -B run_smoke_tests.py --domain photonics
+python3 -B run_smoke_tests.py --domain biophysics
 ```
 
 ***
@@ -66,19 +73,25 @@ python3 -B run_smoke_tests.py --domain photonics
 
 ```text
 .
-├── .zenodo.json                 # Zenodo v1.0.0 archival metadata (ORCID + MIT)
+├── .zenodo.json                 # Zenodo v2.0.0 archival metadata (ORCID + MIT)
 ├── CITATION.cff                 # GitHub / Zenodo citation metadata
 ├── LICENSE                      # MIT License (code)
 ├── .licenses/                   # Third-party database & dataset license attributions
 ├── pyproject.toml               # Modular core + per-domain optional extras
-├── requirements/                # core.txt, cheminformatics.txt, structural-biology.txt, all.txt
+├── requirements/                # core.txt, materials-informatics.txt, biophysics.txt, cheminformatics.txt, structural-biology.txt, all.txt
+├── src/                         # Shared runtime watchdog & thread-cap helpers (runtime_guard.py)
 ├── run_smoke_tests.py           # < 2 s verification suite (full archive or --domain <realm>)
-├── ledger/                      # 13-claim ledger (CLAIMS.md + claims.json, incl. 5 RETRACTED)
+├── ledger/                      # 24-claim ledger (CLAIMS.md + claims.json, incl. 10 RETRACTED)
 ├── campaigns/
-│   └── 2026-11-openalex-structural-holes/   # Frozen tournament JSONs + 5 Wave-1 scout capsules
+│   ├── 2026-11-openalex-structural-holes/     # Campaign 1 tournament JSONs + 5 Wave-1 scout capsules (sbx_01..05)
+│   └── 2026-11-serendipity-convergences/      # Campaign 2 serendipity JSON + 5 Wave-1 scout capsules (sbx_06..10)
 └── domains/
     ├── condensed-matter/superionic-shot-noise-tur/
-    ├── cheminformatics/zero-fluorine-electrolyte-cliffs/
+    ├── cheminformatics/
+    │   ├── zero-fluorine-electrolyte-cliffs/
+    │   └── bipartite-hodge-chembl-curation/
+    ├── materials-informatics/throat-vcg-mof-prescreening/
+    ├── biophysics/dyson-schur-floquet-enzyme-nogo/
     ├── photonics/nonreciprocal-ep-sum-rule/
     └── structural-biology/foldseek-twilight-attrition-benchmark/
 ```

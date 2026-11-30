@@ -1,0 +1,89 @@
+{
+  "stream_id": "ws_08_hodge_curl_chembl_curation",
+  "stage": "01_derive",
+  "elapsed_seconds": 0.83,
+  "python_env": {
+    "python": "3.12.13",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5"
+  },
+  "theorem_1_bipartite_hodge_and_tarjan_decoupling": {
+    "n_molecules": 6,
+    "n_assays": 6,
+    "n_edges": 12,
+    "n_components": 2,
+    "betti_1_exact": 2,
+    "trace_p_cycle_exact": 2,
+    "trace_p_cut_exact": 10,
+    "sympy_idempotence_and_orthogonality_max_err": 0,
+    "sympy_pythagorean_residual": 0.0,
+    "sympy_offset_leakage_residual": 0.0,
+    "sympy_tarjan_block_decoupling_residual": 0.0,
+    "bridge_iff_zero_cycle_leverage_verified": true,
+    "bridge_edge_indices": [
+      4,
+      9,
+      10,
+      11
+    ],
+    "mpmath_55digit_pythagorean_rel_err": 8.21499206405491e-67,
+    "mpmath_55digit_1e30_offset_leakage": 1.7287812600966957e-37,
+    "mpmath_55digit_offset_relative_leakage": 1.7462569322830136e-67,
+    "scipy_svd_vs_exact_rational_projector_diff": 6.661338147750939e-16
+  },
+  "theorem_2_k_anchor_variance_chi2_and_hat_leverage": {
+    "symbolic_unbiasedness_and_variance_law_residual": 0.0,
+    "symbolic_chi2_quadratic_form_residual": 0.0,
+    "symbolic_leave_edge_out_hat_residual": 0.0,
+    "symbolic_leave_pair_out_2x2_hat_residual": 0.0,
+    "k1_star_bridge_error_variance_multiplier": 4.0,
+    "k_anchor_table": {
+      "K_1": {
+        "betti_1": 0,
+        "variance_multiplier_over_sigma_rep_sq": 4.0,
+        "h_cut_anchor_leverage": 1.0,
+        "h_cycle_anchor_leverage": 0.0
+      },
+      "K_2": {
+        "betti_1": 1,
+        "variance_multiplier_over_sigma_rep_sq": 3.0,
+        "h_cut_anchor_leverage": 0.75,
+        "h_cycle_anchor_leverage": 0.25
+      },
+      "K_3": {
+        "betti_1": 2,
+        "variance_multiplier_over_sigma_rep_sq": 2.6666666666666665,
+        "h_cut_anchor_leverage": 0.6666666666666666,
+        "h_cycle_anchor_leverage": 0.3333333333333333
+      },
+      "K_5": {
+        "betti_1": 4,
+        "variance_multiplier_over_sigma_rep_sq": 2.4,
+        "h_cut_anchor_leverage": 0.6,
+        "h_cycle_anchor_leverage": 0.4
+      }
+    },
+    "monte_carlo_K5_trials": 100000,
+    "monte_carlo_K5_emp_var_multiplier": 2.40434,
+    "monte_carlo_K5_exact_var_multiplier": 2.4,
+    "monte_carlo_K5_chi2_df4_ks_stat": 0.00241,
+    "monte_carlo_K5_chi2_df4_ks_pvalue": 0.608
+  },
+  "propositions_3_and_4_heteroscedastic_and_slope_compression": {
+    "prop3_dual_cycle_projector_exact_err": 0.0,
+    "prop3_w_idempotence_selfadjoint_div_err": 0.0,
+    "prop3_symbolic_w_pythagorean_residual": 0.0,
+    "prop3_symbolic_w_offset_leakage_residual": 0.0,
+    "prop3_cochran_q_equivalence_residual": 0.0,
+    "prop3_general_symbolic_weights_verified": true,
+    "prop3_gauss_markov_wls_shift_var": 0.44352617,
+    "prop3_unweighted_ols_shift_var": 0.65582011,
+    "prop3_wls_variance_reduction_pct": 32.3708,
+    "prop3_mpmath_55digit_dual_projector_diff": 1.1869459682199748e-66,
+    "prop3_mpmath_55digit_w_pythagorean_rel_err": 0.0,
+    "prop4_slope_compression_curl_identity_residual": 0.0,
+    "prop4_slope_compression_cycle_energy_residual": 0.0
+  }
+}

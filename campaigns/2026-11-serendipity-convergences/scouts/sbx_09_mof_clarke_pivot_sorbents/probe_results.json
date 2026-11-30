@@ -1,0 +1,658 @@
+{
+  "lane_id": "WS-09",
+  "spark_id": "SPK-20261129-41C7",
+  "parent_hole_pair": "T11869+T10096",
+  "parent_hole_score": 3.634,
+  "session_status": "NARROWED",
+  "elapsed_seconds": 23.42,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "rdkit_version": "2026.09.2"
+  },
+  "dataset_provenance": {
+    "source_database": "Northwestern Snurr Lab MOFX-DB / hMOF (Wilmer et al., Nat. Chem. 2012; Bobbitt et al., J. Chem. Eng. Data 2023; CC-BY 4.0)",
+    "source_api_endpoint": "https://mof.tech.northwestern.edu/mofs.json?database=hMOF",
+    "cache_file": "hmof_functionalized_isoreticular_cache.tsv",
+    "cache_sha256": "35ba7bd649e617db5eac28b5190451504157c264d3358bed6aec6b7dcc803334",
+    "cache_size_mb": 1.534,
+    "harvested_crystallographic_rows": 3291,
+    "clean_mofid_isoreticular_families": 72,
+    "clean_functionalized_crystals": 1383,
+    "sbu_topologies_covered": [
+      "Cu2_paddlewheel",
+      "VO_MIL47_sra",
+      "Zn2_pillared",
+      "Zn4O_pcu",
+      "Zr6_other"
+    ],
+    "functional_groups_observed_clean_families": [
+      "-H",
+      "-Br",
+      "-C2H5",
+      "-CH3",
+      "-CN",
+      "-Cl",
+      "-F",
+      "-NH2",
+      "-OC2H5",
+      "-OC3H7",
+      "-OCH3",
+      "-OH",
+      "-Ph",
+      "-nPr"
+    ],
+    "functional_groups_observed_all_harvested": [
+      "-H",
+      "-Br",
+      "-C2H5",
+      "-CH3",
+      "-CN",
+      "-Cl",
+      "-F",
+      "-NH2",
+      "-OC2H5",
+      "-OC3H7",
+      "-OCH3",
+      "-OH",
+      "-Ph",
+      "-nPr"
+    ]
+  },
+  "baseline_recovery": {
+    "reference": "Wilmer et al. (2012) Nat. Chem. 4, 83--89 hMOF-0 ([Zn4O](BDC)3 IRMOF-1 pcu.cat0) crystallographic density consistency & Clarke (1971) Public Choice 11, 17--33 / Groves (1973) Econometrica 41, 617--631 VCG pivot incentive-compatibility equivalence",
+    "target_metric": 0.615429,
+    "computed_metric": 0.615422,
+    "abs_or_rel_error": 1.0652552486063223e-05,
+    "passed": true,
+    "additional_baselines": {
+      "hmof0_av_cm3_g": 1.292673,
+      "hmof0_pld_A": 10.75,
+      "hmof0_lcd_A": 11.75,
+      "clarke_groves_pivot_equivalence_checks": 8719,
+      "clarke_groves_pivot_equivalence_violations": 0
+    }
+  },
+  "invariants": {
+    "max_isoreticular_cell_volume_rel_drift": 6.800044229175835e-05,
+    "monotone_steric_free_volume_loss_pct": 97.9,
+    "hard_vdw_sum_rule_all_fgs_pct": 62.47,
+    "hard_vdw_sum_rule_rigid_polar_halide_aryl_pct": 75.33,
+    "hard_vdw_sum_rule_flexible_alkyl_pct": 17.8,
+    "median_he_widom_to_vdw_ratio_by_fg": {
+      "-Br": 1.11,
+      "-C2H5": 0.586,
+      "-CH3": 0.665,
+      "-CN": 1.443,
+      "-Cl": 1.031,
+      "-F": 2.074,
+      "-NH2": 1.349,
+      "-OC2H5": 1.175,
+      "-OC3H7": 0.933,
+      "-OCH3": 1.015,
+      "-OH": 1.875,
+      "-Ph": 1.244,
+      "-nPr": 0.615
+    },
+    "rdkit_3d_vdw_increments_A3": {
+      "-Br": 19.8079,
+      "-C2H5": 33.5374,
+      "-CF3": 32.9704,
+      "-CH3": 16.7906,
+      "-CN": 18.198,
+      "-COOH": 28.0733,
+      "-Cl": 15.2212,
+      "-F": 5.1098,
+      "-H": 0.0,
+      "-HCO": 19.9395,
+      "-I": 29.3558,
+      "-NH2": 12.0217,
+      "-NO2": 24.5396,
+      "-OC2H5": 42.2854,
+      "-OC3H7": 59.0625,
+      "-OC4H9": 75.843,
+      "-OCH3": 25.5656,
+      "-OH": 8.4915,
+      "-Ph": 71.9921,
+      "-SO3H": 42.903,
+      "-nBu": 67.1355,
+      "-nPr": 50.1592
+    },
+    "bulk_pore_occupancy_at_pld_3p8A_choking_median": 0.1657,
+    "bulk_pore_occupancy_at_pld_3p8A_choking_min_max": [
+      0.0313,
+      0.91
+    ],
+    "percolation_cliff_incidence_by_gas": {
+      "CO2": {
+        "d_kinetic_A": 3.3,
+        "open_parent_children": 1298,
+        "choked_children": 77,
+        "choked_pct": 5.93,
+        "near_wall_children": 492,
+        "near_wall_choked": 72,
+        "near_wall_choked_pct": 14.63
+      },
+      "N2": {
+        "d_kinetic_A": 3.64,
+        "open_parent_children": 1298,
+        "choked_children": 77,
+        "choked_pct": 5.93,
+        "near_wall_children": 492,
+        "near_wall_choked": 72,
+        "near_wall_choked_pct": 14.63
+      },
+      "CH4": {
+        "d_kinetic_A": 3.8,
+        "open_parent_children": 1239,
+        "choked_children": 119,
+        "choked_pct": 9.6,
+        "near_wall_children": 480,
+        "near_wall_choked": 110,
+        "near_wall_choked_pct": 22.92
+      },
+      "XeKr": {
+        "d_kinetic_A": 4.05,
+        "open_parent_children": 1239,
+        "choked_children": 119,
+        "choked_pct": 9.6,
+        "near_wall_children": 480,
+        "near_wall_choked": 110,
+        "near_wall_choked_pct": 22.92
+      }
+    },
+    "min_clarke_tax_observed": 0.0,
+    "clarke_tax_non_negative": true,
+    "clarke_pivot_ir_violations": 0
+  },
+  "solver_cross_check": {
+    "method_a": "Exact 0-1 integer-lattice Dynamic Programming & Dantzig-LP-pruned Branch-and-Bound enumeration",
+    "method_b": "scipy.optimize.milp (HiGHS mixed-integer linear programming, mip_rel_gap = 0.0)",
+    "n_cross_checked_instances": 868,
+    "max_discrepancy": 2.6645352591003757e-15,
+    "max_dp_vs_milp_diff": 2.6645352591003757e-15,
+    "max_dp_vs_bnb_diff": 1.7763568394002505e-15,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "Held-out high-loading multi-substituted MOF working-capacity ranking (CO2 PSA 2.5--0.1 bar, N_test=1,096; and 56-family LOSO CV, N=1,271) comparing parameter-free throat-budget S_VCG against (a) standalone dilute Henry affinity (Delta ln K_H), (b1) 1-parameter unnormalized linear volume regression (Delta ln K_H - lambda * Delta V_vdW), and (b2) adversarial 1-parameter throat-capacity-normalized linear regression (Delta ln K_H - lambda_norm * Delta V_vdW / W_max_throat).",
+    "candidate_signal": 0.5819,
+    "control_standalone_affinity_signal": 0.3031,
+    "control_linear_raw_loso_signal": 0.3072,
+    "control_linear_throat_norm_loso_signal": 0.5068,
+    "contrast_vs_standalone_ratio": 1.9198,
+    "contrast_vs_linear_raw_ratio": 1.8942,
+    "intra_family_near_wall_vcg_vs_lin_norm": [
+      0.2615,
+      0.4727
+    ],
+    "dilute_to_high_loading_extrapolation_co2_psa": {
+      "vcg_throat": 0.5727,
+      "vcg_throat_ci95": [
+        0.5287,
+        0.618
+      ],
+      "vcg_bulk": 0.397,
+      "vcg_bulk_ci95": [
+        0.34,
+        0.4554
+      ],
+      "standalone_affinity": 0.2477,
+      "standalone_affinity_ci95": [
+        0.1864,
+        0.3137
+      ],
+      "linear_raw_dilute_fit": 0.2599,
+      "linear_raw_ci95": [
+        0.1993,
+        0.3234
+      ],
+      "linear_throat_norm_dilute_fit": 0.5057,
+      "linear_throat_norm_ci95": [
+        0.4548,
+        0.5574
+      ]
+    }
+  },
+  "kill_test": {
+    "attack_description": "(1) Bulk-Cavity Slackness & Throat-Decoupling Attack: test whether conserved bulk pore volume V_free hits convex shadow-price walls or whether real MOF apertures choke at low bulk occupancy while >90% of open-parent structures remain unchoked; (2) Matched 1-Parameter Linear Control Attack: test whether piecewise-convex Clarke-pivot S_VCG beats BOTH unnormalized (Delta ln K_H - lambda * Delta V_vdW) AND throat-budget-normalized (Delta ln K_H - lambda_norm * Delta V_vdW / W_max_throat) linear regressions across pooled LOSO and intra-scaffold rankings.",
+    "threshold_for_survival": "Unqualified SURVIVED requires S_VCG to beat standalone affinity AND 1-parameter linear volume penalties on both cross-scaffold and intra-scaffold rankings under conserved bulk pore volume. Failure on intra-scaffold / budget-normalized linear controls kills broad piecewise-convex superiority claims and narrows S_VCG strictly to zero-parameter throat-scaled cross-scaffold / dilute-to-high-loading extrapolation.",
+    "observed_value": 0.2615,
+    "survived": false,
+    "narrowed_throat_zeroshot_extrapolation_survived": true,
+    "diagnosis": "NARROWED: (1) Broad bulk-pore-volume VCG convexity is FALSIFIED across real crystallographic MOF series. First, 94.07% (CO2/N2) and 90.40% (CH4/Xe) of open-parent functionalized crystals remain above PLD >= d_kinetic, and crystals that choke cross PLD < 3.80 A at a median bulk free-volume occupancy of just 16.57% (range 3.13%--91.00%) because percolation is governed by 1D window throats (PLD_0/LCD_0)^3 rather than 3D cavities; consequently, naive bulk-volume S_VCG loses to 1-parameter unnormalized linear regression on Xe/Kr PSA (LOSO Spearman +0.3412 vs +0.4132; near-wall -0.1158 vs +0.4471). Second, inside fixed parent scaffolds (or against a throat-budget-normalized 1-parameter fit Delta ln K_H - lambda_norm * Delta V_vdW / W_max_throat), the 1-parameter linear ratio score outperforms piecewise-convex S_VCG on intra-family near-wall Spearman across all 4 gas tracks (CO2 PSA +0.4727 vs +0.2615, CO2 VSA +0.4826 vs +0.4071, CH4 PSA +0.5067 vs +0.3910, Xe/Kr PSA +0.5503 vs +0.1626) and cuts Top-1 choked false positives from 6--12 down to 4--5, because VCG sets T_Clarke = 0 across the slack regime (94.24%--94.72% of wide-pore high-loading designs), missing continuous linear gravimetric/packing dilution and small-substituent (-F, -OH) Langmuir desorption saturation. (2) NARROWED SURVIVING REGIME: Replacing bulk cavity volume with parameter-free throat-scaled aperture capacity W_max_throat = V_parent * (PLD_0/LCD_0)^3 * [1 - (d_kin/PLD_0)^2]_+ rescues zero-parameter S_VCG against standalone affinity across 4/4 tracks and against unnormalized 1-parameter LOSO linear regression across all 4 pooled cross-scaffold benchmarks (CO2 PSA +0.5819 vs +0.3072; CO2 VSA +0.5411 vs +0.4452; CH4 PSA +0.7516 vs +0.6616; Xe/Kr PSA +0.4886 vs +0.4132), as well as 3/4 dilute-to-high-loading extrapolation tracks (CO2 PSA +0.5727 vs +0.2599/+0.5057, CO2 VSA +0.5483 vs +0.4176, CH4 PSA +0.7418 vs +0.6117/+0.6938; losing only on high-pressure 10-bar Xe/Kr packing where linear fits reach +0.4934/+0.6284 vs +0.4853).",
+    "extrapolation_benchmarks": {
+      "CO2_PSA_2p5_0p1": {
+        "n_train_low_loading": 202,
+        "n_test_high_loading": 1096,
+        "n_test_choked": 76,
+        "lambda_dilute_raw": 0.001,
+        "lambda_dilute_throat_norm": 2.4,
+        "slack_zero_tax_pct_bulk_all": 76.09,
+        "slack_zero_tax_pct_bulk_wide": 97.51,
+        "slack_zero_tax_pct_throat_all": 61.22,
+        "slack_zero_tax_pct_throat_wide": 94.72,
+        "slack_zero_tax_pct_throat_nearwall": 6.04,
+        "spearman_dwc_acc": {
+          "vcg_throat": 0.5727,
+          "vcg_throat_ci95": [
+            0.5287,
+            0.618
+          ],
+          "vcg_bulk": 0.397,
+          "vcg_bulk_ci95": [
+            0.34,
+            0.4554
+          ],
+          "standalone_affinity": 0.2477,
+          "standalone_affinity_ci95": [
+            0.1864,
+            0.3137
+          ],
+          "linear_raw_dilute_fit": 0.2599,
+          "linear_raw_ci95": [
+            0.1993,
+            0.3234
+          ],
+          "linear_throat_norm_dilute_fit": 0.5057,
+          "linear_throat_norm_ci95": [
+            0.4548,
+            0.5574
+          ]
+        },
+        "spearman_dwc_eq_ungated": {
+          "vcg_throat": 0.6015,
+          "vcg_bulk": 0.4239,
+          "standalone_affinity": 0.2707,
+          "linear_raw_dilute_fit": 0.2836,
+          "linear_throat_norm_dilute_fit": 0.5301
+        }
+      },
+      "CO2_VSA_0p5_0p05": {
+        "n_train_low_loading": 202,
+        "n_test_high_loading": 1096,
+        "n_test_choked": 76,
+        "lambda_dilute_raw": 0.0,
+        "lambda_dilute_throat_norm": 0.0,
+        "slack_zero_tax_pct_bulk_all": 76.09,
+        "slack_zero_tax_pct_bulk_wide": 97.51,
+        "slack_zero_tax_pct_throat_all": 61.22,
+        "slack_zero_tax_pct_throat_wide": 94.72,
+        "slack_zero_tax_pct_throat_nearwall": 6.04,
+        "spearman_dwc_acc": {
+          "vcg_throat": 0.5483,
+          "vcg_throat_ci95": [
+            0.4978,
+            0.5929
+          ],
+          "vcg_bulk": 0.5351,
+          "vcg_bulk_ci95": [
+            0.4886,
+            0.5793
+          ],
+          "standalone_affinity": 0.4176,
+          "standalone_affinity_ci95": [
+            0.3611,
+            0.468
+          ],
+          "linear_raw_dilute_fit": 0.4176,
+          "linear_raw_ci95": [
+            0.3611,
+            0.468
+          ],
+          "linear_throat_norm_dilute_fit": 0.4176,
+          "linear_throat_norm_ci95": [
+            0.3611,
+            0.468
+          ]
+        },
+        "spearman_dwc_eq_ungated": {
+          "vcg_throat": 0.5772,
+          "vcg_bulk": 0.5842,
+          "standalone_affinity": 0.4683,
+          "linear_raw_dilute_fit": 0.4683,
+          "linear_throat_norm_dilute_fit": 0.4683
+        }
+      },
+      "CH4_PSA_4p5_0p5": {
+        "n_train_low_loading": 199,
+        "n_test_high_loading": 1040,
+        "n_test_choked": 112,
+        "lambda_dilute_raw": 0.003,
+        "lambda_dilute_throat_norm": 0.75,
+        "slack_zero_tax_pct_bulk_all": 74.23,
+        "slack_zero_tax_pct_bulk_wide": 95.17,
+        "slack_zero_tax_pct_throat_all": 62.5,
+        "slack_zero_tax_pct_throat_wide": 94.39,
+        "slack_zero_tax_pct_throat_nearwall": 11.06,
+        "spearman_dwc_acc": {
+          "vcg_throat": 0.7418,
+          "vcg_throat_ci95": [
+            0.7051,
+            0.7775
+          ],
+          "vcg_bulk": 0.6946,
+          "vcg_bulk_ci95": [
+            0.6521,
+            0.7375
+          ],
+          "standalone_affinity": 0.5542,
+          "standalone_affinity_ci95": [
+            0.4985,
+            0.6028
+          ],
+          "linear_raw_dilute_fit": 0.6117,
+          "linear_raw_ci95": [
+            0.5589,
+            0.6634
+          ],
+          "linear_throat_norm_dilute_fit": 0.6938,
+          "linear_throat_norm_ci95": [
+            0.6483,
+            0.7372
+          ]
+        },
+        "spearman_dwc_eq_ungated": {
+          "vcg_throat": 0.7789,
+          "vcg_bulk": 0.75,
+          "standalone_affinity": 0.6235,
+          "linear_raw_dilute_fit": 0.6835,
+          "linear_throat_norm_dilute_fit": 0.7594
+        }
+      },
+      "XeKr_PSA_10_1": {
+        "n_train_low_loading": 199,
+        "n_test_high_loading": 1040,
+        "n_test_choked": 112,
+        "lambda_dilute_raw": 0.007,
+        "lambda_dilute_throat_norm": 5.85,
+        "slack_zero_tax_pct_bulk_all": 71.92,
+        "slack_zero_tax_pct_bulk_wide": 95.17,
+        "slack_zero_tax_pct_throat_all": 62.31,
+        "slack_zero_tax_pct_throat_wide": 94.24,
+        "slack_zero_tax_pct_throat_nearwall": 10.8,
+        "spearman_dwc_acc": {
+          "vcg_throat": 0.4853,
+          "vcg_throat_ci95": [
+            0.4206,
+            0.5451
+          ],
+          "vcg_bulk": 0.3414,
+          "vcg_bulk_ci95": [
+            0.2714,
+            0.4036
+          ],
+          "standalone_affinity": 0.2581,
+          "standalone_affinity_ci95": [
+            0.1845,
+            0.3201
+          ],
+          "linear_raw_dilute_fit": 0.4934,
+          "linear_raw_ci95": [
+            0.4385,
+            0.5501
+          ],
+          "linear_throat_norm_dilute_fit": 0.6284,
+          "linear_throat_norm_ci95": [
+            0.5757,
+            0.6765
+          ]
+        },
+        "spearman_dwc_eq_ungated": {
+          "vcg_throat": 0.4421,
+          "vcg_bulk": 0.2986,
+          "standalone_affinity": 0.2476,
+          "linear_raw_dilute_fit": 0.4767,
+          "linear_throat_norm_dilute_fit": 0.5774
+        }
+      }
+    },
+    "loso_benchmarks": {
+      "CO2_PSA_2p5_0p1": {
+        "n_families": 56,
+        "n_crystals": 1271,
+        "pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.5819,
+          "vcg_bulk": 0.4323,
+          "aff": 0.3031,
+          "lin_raw": 0.3072,
+          "lin_norm": 0.5068
+        },
+        "near_wall_pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.3815,
+          "vcg_bulk": 0.281,
+          "aff": 0.0812,
+          "lin_raw": 0.1049,
+          "lin_norm": 0.452
+        },
+        "mean_intra_family_spearman_all": {
+          "vcg_throat": 0.4421,
+          "vcg_bulk": 0.386,
+          "aff": 0.3419,
+          "lin_raw": 0.3347,
+          "lin_norm": 0.4148
+        },
+        "mean_intra_family_spearman_near_wall": {
+          "vcg_throat": 0.2615,
+          "vcg_bulk": 0.1505,
+          "aff": 0.0611,
+          "lin_raw": 0.089,
+          "lin_norm": 0.4727
+        },
+        "mean_top1_regret_mol_kg_all": {
+          "vcg_throat": 1.9405,
+          "vcg_bulk": 2.0792,
+          "aff": 2.266,
+          "lin_raw": 2.2505,
+          "lin_norm": 2.0044
+        },
+        "mean_top1_regret_mol_kg_near_wall": {
+          "vcg_throat": 2.6278,
+          "vcg_bulk": 2.9103,
+          "aff": 3.2908,
+          "lin_raw": 3.0611,
+          "lin_norm": 1.8392
+        },
+        "top1_choked_pore_false_positives": {
+          "vcg_bulk": 7,
+          "aff": 9,
+          "lin_raw": 8,
+          "vcg_throat": 6,
+          "lin_norm": 4
+        }
+      },
+      "CO2_VSA_0p5_0p05": {
+        "n_families": 56,
+        "n_crystals": 1271,
+        "pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.5411,
+          "vcg_bulk": 0.5491,
+          "aff": 0.4564,
+          "lin_raw": 0.4452,
+          "lin_norm": 0.5302
+        },
+        "near_wall_pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.4668,
+          "vcg_bulk": 0.4907,
+          "aff": 0.3272,
+          "lin_raw": 0.3173,
+          "lin_norm": 0.5165
+        },
+        "mean_intra_family_spearman_all": {
+          "vcg_throat": 0.5066,
+          "vcg_bulk": 0.473,
+          "aff": 0.446,
+          "lin_raw": 0.4309,
+          "lin_norm": 0.5285
+        },
+        "mean_intra_family_spearman_near_wall": {
+          "vcg_throat": 0.4071,
+          "vcg_bulk": 0.3405,
+          "aff": 0.2859,
+          "lin_raw": 0.2855,
+          "lin_norm": 0.4826
+        },
+        "mean_top1_regret_mol_kg_all": {
+          "vcg_throat": 0.8276,
+          "vcg_bulk": 0.9173,
+          "aff": 1.0401,
+          "lin_raw": 1.1442,
+          "lin_norm": 0.7803
+        },
+        "mean_top1_regret_mol_kg_near_wall": {
+          "vcg_throat": 1.3395,
+          "vcg_bulk": 1.5222,
+          "aff": 1.7724,
+          "lin_raw": 1.7724,
+          "lin_norm": 1.1371
+        },
+        "top1_choked_pore_false_positives": {
+          "vcg_bulk": 7,
+          "aff": 9,
+          "lin_raw": 10,
+          "vcg_throat": 6,
+          "lin_norm": 5
+        }
+      },
+      "CH4_PSA_4p5_0p5": {
+        "n_families": 51,
+        "n_crystals": 1219,
+        "pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.7516,
+          "vcg_bulk": 0.7132,
+          "aff": 0.5607,
+          "lin_raw": 0.6616,
+          "lin_norm": 0.746
+        },
+        "near_wall_pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.5636,
+          "vcg_bulk": 0.5206,
+          "aff": 0.2595,
+          "lin_raw": 0.3542,
+          "lin_norm": 0.6
+        },
+        "mean_intra_family_spearman_all": {
+          "vcg_throat": 0.6056,
+          "vcg_bulk": 0.5754,
+          "aff": 0.4745,
+          "lin_raw": 0.5811,
+          "lin_norm": 0.6609
+        },
+        "mean_intra_family_spearman_near_wall": {
+          "vcg_throat": 0.391,
+          "vcg_bulk": 0.3479,
+          "aff": 0.1337,
+          "lin_raw": 0.3146,
+          "lin_norm": 0.5067
+        },
+        "mean_top1_regret_mol_kg_all": {
+          "vcg_throat": 0.7807,
+          "vcg_bulk": 0.7348,
+          "aff": 0.8152,
+          "lin_raw": 0.7981,
+          "lin_norm": 0.5382
+        },
+        "mean_top1_regret_mol_kg_near_wall": {
+          "vcg_throat": 1.3378,
+          "vcg_bulk": 1.2403,
+          "aff": 1.4112,
+          "lin_raw": 1.3058,
+          "lin_norm": 0.8092
+        },
+        "top1_choked_pore_false_positives": {
+          "vcg_throat": 12,
+          "vcg_bulk": 11,
+          "aff": 12,
+          "lin_raw": 11,
+          "lin_norm": 5
+        }
+      },
+      "XeKr_PSA_10_1": {
+        "n_families": 51,
+        "n_crystals": 1219,
+        "pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.4886,
+          "vcg_bulk": 0.3412,
+          "aff": 0.2285,
+          "lin_raw": 0.4132,
+          "lin_norm": 0.68
+        },
+        "near_wall_pooled_spearman_dwc_acc": {
+          "vcg_throat": 0.2261,
+          "vcg_bulk": -0.1158,
+          "aff": -0.1874,
+          "lin_raw": 0.4471,
+          "lin_norm": 0.192
+        },
+        "mean_intra_family_spearman_all": {
+          "vcg_throat": 0.3392,
+          "vcg_bulk": 0.2773,
+          "aff": 0.1392,
+          "lin_raw": 0.3513,
+          "lin_norm": 0.6227
+        },
+        "mean_intra_family_spearman_near_wall": {
+          "vcg_throat": 0.1626,
+          "vcg_bulk": 0.0212,
+          "aff": -0.2771,
+          "lin_raw": 0.4441,
+          "lin_norm": 0.5503
+        },
+        "mean_top1_regret_mol_kg_all": {
+          "vcg_throat": 3.116,
+          "vcg_bulk": 3.1233,
+          "aff": 3.1845,
+          "lin_raw": 2.0328,
+          "lin_norm": 1.6253
+        },
+        "mean_top1_regret_mol_kg_near_wall": {
+          "vcg_throat": 3.0556,
+          "vcg_bulk": 3.0711,
+          "aff": 3.205,
+          "lin_raw": 1.7203,
+          "lin_norm": 1.1127
+        },
+        "top1_choked_pore_false_positives": {
+          "vcg_throat": 8,
+          "vcg_bulk": 9,
+          "aff": 10,
+          "lin_raw": 7,
+          "lin_norm": 4
+        }
+      }
+    }
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex works title_and_abstract.search: (\"Vickrey-Clarke-Groves\" OR \"Clarke pivot\" OR \"VCG\" OR \"shadow price\") AND (\"metal-organic framework\" OR \"isoreticular\" OR \"pore limiting diameter\" OR \"porous sorbent\") -> 0 hits",
+      "OpenAlex works title_and_abstract.search: (\"Vickrey-Clarke-Groves\" OR \"Clarke pivot\" OR \"mechanism design\" OR \"shadow price\") AND (\"metal-organic framework\" OR \"isoreticular\" OR \"pore limiting diameter\") -> 23 hits, all false-positive punctuation splits on \"mechanisms, design strategies\" (0 auction/VCG/shadow-price sorbent papers)",
+      "arXiv API: (all:\"Vickrey-Clarke-Groves\" OR all:\"Clarke pivot\" OR all:\"mechanism design\" OR all:\"shadow price\") AND (all:\"metal-organic framework\" OR all:\"isoreticular\" OR all:\"pore limiting diameter\") -> 0 hits",
+      "OpenAlex tournament baseline (2020--2026): lane WS-09 exact intersection count = 0 (parent hole T11869+T10096 score 3.634)"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Clarke (1971), Public Choice 11, 17--33; Groves (1973), Econometrica 41, 617--631; Vickrey (1961), J. Finance 16, 8--37",
+        "url": "https://doi.org/10.1007/bf01726210",
+        "scope": "Foundational VCG Clarke-pivot externality pricing for constrained public-goods and combinatorial allocation; never applied to conserved crystal unit-cell / pore-aperture steric budgets."
+      },
+      {
+        "citation": "Deng et al. (2010), Science 327, 846--850",
+        "url": "https://doi.org/10.1126/science.1181761",
+        "scope": "Experimental multivariate MOF-5 (MTV-MOF-5) demonstrating non-linear CO2/H2 uptake synergies across mixed functional groups, without conserved-volume shadow-price or percolation modeling."
+      },
+      {
+        "citation": "Wilmer et al. (2012), Nat. Chem. 4, 83--89; Bobbitt et al. (2023), J. Chem. Eng. Data 68, 483--498",
+        "url": "https://doi.org/10.1038/nchem.1192",
+        "scope": "hMOF / MOFX-DB high-throughput crystallographic and GCMC adsorption database establishing structure-property optima across PLD, LCD, void fraction, and functional groups empirically."
+      },
+      {
+        "citation": "Boyd et al. (2019), Nature 576, 253--256; Burner et al. (2023), Chem. Mater. 35, 900--916",
+        "url": "https://doi.org/10.1038/s41586-019-1798-7",
+        "scope": "Adsorbaphore and DFT-REPEAT machine-learning screening of functionalized MOFs for CO2/N2 separation; uses black-box ML/GCMC rather than analytical conserved-capacity shadow taxes."
+      }
+    ],
+    "exact_unreported_delta": "First formulation and fast-falsification audit of Leave-One-Out VCG Clarke-pivot shadow-price scoring on 3291 real crystallographic functionalized MOFs (72 clean isoreticular families, 1383 functionalized crystals across Zn4O, Zn2, Cu2, VO, and Zr6 SBUs): (i) falsifies bulk free-volume VCG convexity by showing real MOF windows choke (PLD < 3.80 A) at 16.57% median bulk cavity occupancy while VCG's zero-tax slack dead-zone misses continuous gravimetric/saturation dilution, losing intra-scaffold near-wall ranking across all 4 tracks to a 1-parameter throat-normalized linear penalty; (ii) establishes a parameter-free throat-scaled budget W_max_throat = V_parent*(PLD_0/LCD_0)^3*[1-(d_kin/PLD_0)^2]_+ that beats standalone affinity (4/4 tracks) and unnormalized 1-parameter LOSO linear regression across 4/4 pooled cross-scaffold benchmarks and 3/4 dilute-to-high-loading extrapolation benchmarks without high-loading labels."
+  }
+}

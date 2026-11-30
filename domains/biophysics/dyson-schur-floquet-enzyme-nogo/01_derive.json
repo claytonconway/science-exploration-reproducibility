@@ -1,0 +1,147 @@
+{
+  "stream_id": "ws_07_dyson_schur_floquet_enzyme_nogo",
+  "stage": "01_derive",
+  "status": "verified",
+  "elapsed_seconds": 5.136,
+  "mpmath_dps": 55,
+  "sympy_version": "1.14.0",
+  "theorem_1_nstate_haldane_and_rank1_dyson": {
+    "n_state_verifications": {
+      "N_2": {
+        "col_sum_residual": 0,
+        "haldane_smw_identity_residual": 0,
+        "schnakenberg_affinity_residual": 0,
+        "dyson_harmonics_m1_to_m4_residual": 0,
+        "quasistatic_taylor_m1_to_m4_residual": 0
+      },
+      "N_3": {
+        "col_sum_residual": 0,
+        "haldane_smw_identity_residual": 0,
+        "schnakenberg_affinity_residual": 0,
+        "dyson_harmonics_m1_to_m4_residual": 0,
+        "quasistatic_taylor_m1_to_m4_residual": 0
+      },
+      "N_4": {
+        "col_sum_residual": 0,
+        "haldane_smw_identity_residual": 0,
+        "schnakenberg_affinity_residual": 0,
+        "dyson_harmonics_m1_to_m4_residual": 0,
+        "quasistatic_taylor_m1_to_m4_residual": 0
+      },
+      "N_5": {
+        "col_sum_residual": 0,
+        "exact_rational_haldane_degree_1_verified": true
+      }
+    },
+    "haldane_injectivity_iff_residual": 0,
+    "max_col_sum_residual": 0,
+    "max_smw_haldane_residual": 0,
+    "max_schnakenberg_residual": 0,
+    "max_dyson_harmonic_residual": 0,
+    "max_quasistatic_taylor_residual": 0,
+    "nonperturbative_quasistatic_fourier_m1_to_m4_55d_residual": 1.3001050839014296e-56
+  },
+  "theorem_2_two_sided_schur_adiabatic_collapse": {
+    "branch_i_reversible_symbolic_residual": 0,
+    "branch_ii_eq6_and_discriminant_symbolic_residual": 0,
+    "branch_ii_schur_generator_symbolic_residual": 0,
+    "branch_ii_k10_eff_closed_form": "k10*kcat*(km2_r + 1)/(KM*k10 + kcat*km2_r)",
+    "branch_ii_k10_eff_A0_6_value": 1.6718548843646426,
+    "branch_i_decade_scaling_ratio_1e3_to_1e4": 9.985077701064448,
+    "branch_ii_decade_scaling_ratio_1e3_to_1e4": 9.973141114247209,
+    "branch_i_mpmath55_ladder": [
+      {
+        "Lambda": 10.0,
+        "abs_d_lam_slow": 1.425076859004228,
+        "abs_d_chi1": 0.024111401585054402,
+        "abs_d_chi2": 0.01192907599234142,
+        "abs_d_F_DC": 0.055069432535965385,
+        "abs_d_S_w": 0.025380135333017948
+      },
+      {
+        "Lambda": 100.0,
+        "abs_d_lam_slow": 0.14954889164990057,
+        "abs_d_chi1": 0.002812593739319363,
+        "abs_d_chi2": 0.001445934045498931,
+        "abs_d_F_DC": 0.006378317073658206,
+        "abs_d_S_w": 0.003026154938547676
+      },
+      {
+        "Lambda": 1000.0,
+        "abs_d_lam_slow": 0.014981853549427908,
+        "abs_d_chi1": 0.00028550547859843413,
+        "abs_d_chi2": 0.0001472306084561242,
+        "abs_d_F_DC": 0.0006471867826460652,
+        "abs_d_S_w": 0.0003078475550250923
+      },
+      {
+        "Lambda": 10000.0,
+        "abs_d_lam_slow": 0.0014984234592477985,
+        "abs_d_chi1": 2.8593215510781467e-05,
+        "abs_d_chi2": 1.4749438453739636e-05,
+        "abs_d_F_DC": 6.481293441749573e-05,
+        "abs_d_S_w": 3.083736427621802e-05
+      }
+    ],
+    "branch_ii_mpmath55_ladder": [
+      {
+        "Lambda": 10.0,
+        "km1": 21.897592078335034,
+        "abs_d_lam_slow": 0.07954883484688516,
+        "abs_d_chi1": 0.008800466980844496,
+        "abs_d_chi2": 0.0011023745521500552,
+        "abs_d_F_DC": 0.021006588242225156,
+        "abs_d_S_w": 0.008977237692599685
+      },
+      {
+        "Lambda": 100.0,
+        "km1": 201.05970908289441,
+        "abs_d_lam_slow": 0.00408626690722167,
+        "abs_d_chi1": 0.0011681908827923249,
+        "abs_d_chi2": 6.041657571946161e-05,
+        "abs_d_F_DC": 0.0029092349373092334,
+        "abs_d_S_w": 0.0011723713694144504
+      },
+      {
+        "Lambda": 1000.0,
+        "km1": 1992.6808791284882,
+        "abs_d_lam_slow": 0.00037107367502570295,
+        "abs_d_chi1": 0.00012001716025244003,
+        "abs_d_chi2": 5.468289070127998e-06,
+        "abs_d_F_DC": 0.00029980894552308505,
+        "abs_d_S_w": 0.00012040141590618494
+      },
+      {
+        "Lambda": 10000.0,
+        "km1": 19908.892579584426,
+        "abs_d_lam_slow": 3.6732771757658546e-05,
+        "abs_d_chi1": 1.203403811072006e-05,
+        "abs_d_chi2": 5.410306468711276e-07,
+        "abs_d_F_DC": 3.007062864200037e-05,
+        "abs_d_S_w": 1.2072264872620279e-05
+      }
+    ]
+  },
+  "theorem_3_dual_channel_cleland_and_berry_pump": {
+    "n3_joint_input_rank": 2,
+    "n3_commutator_SP_rank": 1,
+    "n3_commutator_S_rel_barrier_rank": 2,
+    "n2_mm_joint_input_rank": 1,
+    "n2_mm_commutator_SP_rank": 0,
+    "cleland_2d_steady_state_identity_residual": 0,
+    "product_back_admittance_symbolic_residual": 0,
+    "product_cofactor_chem12_admittance_symbolic_residual": 0,
+    "product_quasistatic_and_hf_limit_residual": 0,
+    "berry_pump_choke_B_coeff": -0.022838862845107853,
+    "berry_pump_catlim_B_coeff": -0.008526944463400549,
+    "berry_pump_choke_vs_catlim_ratio": 0.37335240905950107,
+    "berry_pump_analytic_vs_floquet_rel_err": 1.0722712321386841e-17
+  },
+  "proposition_4_compound_poisson_counting_spectrum": {
+    "bernoulli_thinned_hf_poisson_limit_residual": 0,
+    "macdonald_chay_hill_2state_spectrum_residual": 0,
+    "kou_xie_dc_fano_limit_residual": 0,
+    "high_freq_poisson_shot_limit_residual": 0,
+    "S_2state_closed_form": "v0 * (1 - 2*k10*S0*k2 / (Omega^2 + (k10*S0 + km1 + k2)^2))"
+  }
+}

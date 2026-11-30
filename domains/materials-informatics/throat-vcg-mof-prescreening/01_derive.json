@@ -1,0 +1,70 @@
+{
+  "stream_id": "ws_09_throat_vcg_mof_prescreening",
+  "stage": "01_derive",
+  "status": "verified",
+  "elapsed_seconds": 2.112,
+  "python_env": {
+    "python_version": "3.12.13",
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1"
+  },
+  "theorem_1_clarke_groves_pivot_and_dead_zone": {
+    "concavity_knot_jumps_all_negative": true,
+    "sympy_lp_convexity_residual": 0.0,
+    "sympy_lp_monotone_wmax_residual": 0.0,
+    "sympy_slack_dead_zone_residual": 0.0,
+    "sympy_dsic_ir_residual": 0.0,
+    "discrete_step_counterexample_taxes_w4_w5_w7": {
+      "4": 0.0,
+      "5": 10.0,
+      "7": 0.0
+    },
+    "uniform_lattice_monotone_violations": 0,
+    "uniform_lattice_convex_violations": 0,
+    "n_random_knapsack_instances": 500,
+    "n_pivot_equivalence_checks": 5000,
+    "pivot_equivalence_violations": 0,
+    "slack_dead_zone_violations": 0,
+    "dantzig_gap_bound_violations": 0,
+    "mpmath_55d_lp_monotone_violations": 0,
+    "mpmath_55d_lp_convex_violations": 0,
+    "min_clarke_tax_observed": 0.0,
+    "max_dp_vs_bnb_diff": 2.1316282072803006e-14,
+    "max_dp_vs_milp_diff": 1.4210854715202004e-14,
+    "max_lp_float64_vs_mpmath55_rel_err": 2.754001911701313e-16
+  },
+  "theorem_2_throat_scaling_langmuir_slack_and_ols_attenuation": {
+    "sympy_throat_scaling_residual": 0.0,
+    "sympy_langmuir_optimum_residual": 0.0,
+    "langmuir_concave_at_optimum": true,
+    "langmuir_overbinding_negative_slope": true,
+    "sympy_gravimetric_slack_slope_residual": 0.0,
+    "gravimetric_slack_slope_strictly_negative": true,
+    "mpmath_55d_gravimetric_slope_rel_err": 2.5264213642181254e-34,
+    "sympy_linnorm_unbiased_residual": 0.0,
+    "sympy_linraw_spec_mse_residual": 0.0,
+    "chebyshev_ols_attenuation_strictly_positive": true,
+    "near_wall_scaffold_strictly_underpenalized": true,
+    "illustrative_3family_near_wall_penalty_fraction": 0.046833
+  },
+  "proposition_3_connolly_shell_vs_corner_ortho_tucking": {
+    "sympy_vdw_cap_integral_residual": 0.0,
+    "sympy_excl_cap_integral_residual": 0.0,
+    "sympy_eta_shell_ratio_residual": 0.0,
+    "eta_shell_strictly_decreasing_in_rR": true,
+    "sympy_shell_excess_residual": 0.0,
+    "sympy_tucking_threshold_residual": 0.0,
+    "fluoro_hemisphere_eta_exact": 2.075,
+    "fluoro_scipy_quad_vs_mpmath55_rel_err": 1.4457831325301204e-16,
+    "fluoro_hemisphere_3d_grid_eta": 2.074445,
+    "fluoro_3d_grid_rel_err": 0.00026762256367622697,
+    "trihedral_sbu_corner_tucked_alkyl_vdw_A3": 27.9462,
+    "trihedral_sbu_corner_tucked_alkyl_excl_flat_A3": 88.5775,
+    "trihedral_sbu_corner_tucked_alkyl_overlap_A3": 70.4841,
+    "trihedral_sbu_corner_tucked_alkyl_excl_net_A3": 18.0934,
+    "trihedral_sbu_corner_tucked_alkyl_eta_net": 0.6474,
+    "trihedral_sbu_corner_subunity_verified": true
+  }
+}

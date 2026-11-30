@@ -1,0 +1,968 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_08_hodge_curl_chembl_curation",
+  "title": "Bipartite Graph Hodge Star-Forest Sparsity, Curl-Gated Multi-Assay Harmonization, and Metadata-Free Ontology/Patent-Collision Curation in ChEMBL and Battery Electrolytes",
+  "status": "verified",
+  "updated_at": "2026-11-29",
+  "conventions": {
+    "observables_and_units": "ChEMBL_37 bioactivity (potential_duplicate = 0, exact standard_relation = '=', non-null pchembl_value, null data_validity_comment): pChEMBL = -log10(IC50 or Ki / 1 M); Electrolyte_LCE (Kim et al., PNAS 2023 + Ma et al., Nat. Commun. 2025 physical coin-cell rows): LCE = -log10(1 - CE) and LCE20 = -log10(1 - C_{norm,20}^{1/20}); Electrolyte_Cond (Kumar et al., Chem. Mater. 2025): log10(sigma / 1 mS cm^-1).",
+    "bipartite_hodge_incidence_and_potentials": "Directed bipartite measurement graph G_bip = (V_M |_| V_A, E_obs) with signed incidence B in {-1, 0, +1}^{(|V_M|+|V_A|) x |E_obs|}, B_{i,e} = +1 on standardized parent molecule i in V_M and B_{alpha,e} = -1 on assay/protocol alpha in V_A. Under y_{i,alpha} = theta_i + beta_alpha + eps_{i,alpha}, setting phi = (theta^T, -beta^T)^T maps all potencies and protocol offsets into coboundary cut space im(B^T) orthogonal to cycle space ker(B) of dimension b_1 = |E_obs| - |V_M| - |V_A| + c.",
+    "heteroscedastic_and_mmpa_conventions": "Precision-weighted Hodge projector P_cut^(W) = B^T (B W B^T)^+ B W with exact dual cycle representation P_cycle^(W) = W^{-1} C (C^T W^{-1} C)^{-1} C^T under empirical-Bayes assay/replicate edge precisions w_e = hat_sigma_e^{-2}; RDKit LargestFragmentChooser + Uncharger canonical isomeric SMILES; leaf-peeled Bemis--Murcko frameworks (ethereal chelate spacer classes for acyclic solvents); single-cut Hussain--Rea MMPA (core_HA >= max(3, R_HA), R_HA <= 10, symmetry-unique [H][*:1] cuts)."
+  },
+  "parameters": {
+    "n_chembl_target_families": 6,
+    "n_chembl_cohorts": 12,
+    "n_electrolyte_cohorts": 2,
+    "n_total_cohorts": 14,
+    "chembl_cliff_threshold_log10": 1.0,
+    "chembl_noncliff_threshold_log10": 0.5,
+    "electrolyte_cliff_threshold_log10": 0.5,
+    "electrolyte_noncliff_threshold_log10": 0.2,
+    "curl_outlier_z_threshold": 3.0,
+    "forensic_cochran_q_bh_fdr_ceiling": 0.01,
+    "empirical_bayes_assay_prior_df": 4.0,
+    "huber_irls_scale_multiplier": 1.345,
+    "qsar_morgan_radius": 2,
+    "qsar_morgan_nbits": 2048,
+    "qsar_butina_tanimoto_distance_cutoff": 0.4,
+    "qsar_butina_tanimoto_similarity_floor": 0.6,
+    "qsar_group_kfold_splits": 5,
+    "qsar_cluster_bootstrap_resamples": 1000,
+    "qsar_y_scramble_permutations": 100
+  },
+  "quantities": {
+    "n_total_cohorts": {
+      "value": 14.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "experimental cohorts (12 ChEMBL + 2 electrolyte)",
+      "precision_digits": 16
+    },
+    "n_chembl_target_families": {
+      "value": 6.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "human single-protein target families",
+      "precision_digits": 16
+    },
+    "chembl_raw_quantitative_rows": {
+      "value": 77628.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "ChEMBL_37 activity rows",
+      "precision_digits": 16
+    },
+    "chembl_potential_duplicates_excluded": {
+      "value": 8558.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "rows",
+      "precision_digits": 16
+    },
+    "chembl_retained_rows": {
+      "value": 69070.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "potential_duplicate=0 ChEMBL_37 rows",
+      "precision_digits": 16
+    },
+    "chembl_unique_standardized_edges": {
+      "value": 67322.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "bipartite edges",
+      "precision_digits": 16
+    },
+    "chembl_total_cross_assay_mol_pairs": {
+      "value": 202940695.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "molecular pairs",
+      "precision_digits": 16
+    },
+    "chembl_assay_biconnected_pair_pct": {
+      "value": 1.9594,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "chembl_single_anchor_b1_zero_bridges": {
+      "value": 27735.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "K=1 bridges",
+      "precision_digits": 16
+    },
+    "chembl_multi_anchor_cyclic_assay_pairs": {
+      "value": 2371.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "K>=2 pairs",
+      "precision_digits": 16
+    },
+    "chembl_intra_assay_cross_scaffold_mmps": {
+      "value": 139888.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "cross-scaffold MMPs",
+      "precision_digits": 16
+    },
+    "chembl_unfiltered_xscaf_gain_ratio": {
+      "value": 1.0695,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless ratio",
+      "precision_digits": 5
+    },
+    "chembl_curl_verified_xscaf_gain_ratio": {
+      "value": 1.0336,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless ratio",
+      "precision_digits": 5
+    },
+    "chembl_curl_verified_xscaf_mmps_added": {
+      "value": 4701.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "cross-scaffold MMPs",
+      "precision_digits": 16
+    },
+    "thm2_k1_star_bridge_variance_multiplier": {
+      "value": 4.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "sigma_rep^2 units",
+      "precision_digits": 16
+    },
+    "thm2_mc_k5_empirical_variance_multiplier": {
+      "value": 2.40434,
+      "uncertainty_or_tol": 0.015,
+      "units": "sigma_rep^2 units (exact 2.4)",
+      "precision_digits": 4
+    },
+    "prop3_heteroscedastic_wls_variance_reduction_pct": {
+      "value": 32.3708,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent variance reduction",
+      "precision_digits": 4
+    },
+    "pooled_lpo_unfiltered_mae_raw": {
+      "value": 0.8025,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "pooled_lpo_unfiltered_mae_hodge": {
+      "value": 0.4076,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "pooled_lpo_unfiltered_strip_pct": {
+      "value": 77.04,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent false cliffs removed",
+      "precision_digits": 4
+    },
+    "pooled_lpo_curl_gated_mae_raw": {
+      "value": 0.5902,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "pooled_lpo_curl_gated_mae_hodge": {
+      "value": 0.2521,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "pooled_lpo_curl_gated_strip_pct": {
+      "value": 89.78,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent false cliffs removed",
+      "precision_digits": 4
+    },
+    "pooled_lpo_w_curl_gated_mae_hodge": {
+      "value": 0.2523,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "pooled_lpo_w_curl_gated_strip_pct": {
+      "value": 89.64,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent false cliffs removed",
+      "precision_digits": 4
+    },
+    "forensic_total_audited_pairs": {
+      "value": 683.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "forensic_unannotated_bao_collisions": {
+      "value": 116.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "forensic_patent_mutant_offtarget_collisions": {
+      "value": 55.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "forensic_orthogonal_counterscreens": {
+      "value": 488.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "forensic_unflagged_verbatim_duplicates": {
+      "value": 24.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "forensic_lr2024_metadata_leaked_collisions": {
+      "value": 171.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "kt1_unit_shift_3log_repair_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent repaired",
+      "precision_digits": 4
+    },
+    "kt1_laplace_typo_irls_huber_auc": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.005,
+      "units": "ROC-AUC",
+      "precision_digits": 4
+    },
+    "kt1_laplace_typo_irls_huber_f1": {
+      "value": 0.9786,
+      "uncertainty_or_tol": 0.01,
+      "units": "F1 score",
+      "precision_digits": 4
+    },
+    "kt1_irls_huber_bias_reduction_pct": {
+      "value": 77.94,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent MAE reduction vs L2",
+      "precision_digits": 4
+    },
+    "kt2_lr2024_raw_mae": {
+      "value": 0.7861,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt2_lr2024_plus_pcut_mae": {
+      "value": 0.4188,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt2_lr2024_plus_pcut_strip_pct": {
+      "value": 75.19,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_metadata_free_pcycle_pcut_w_mae": {
+      "value": 0.2523,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt2_metadata_free_pcycle_pcut_w_strip_pct": {
+      "value": 89.64,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_cross_bao_rescued_assay_pairs": {
+      "value": 292.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "assay pairs",
+      "precision_digits": 16
+    },
+    "kt3_butina_ridge_single_rmse": {
+      "value": 0.979,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_raw_rmse": {
+      "value": 1.4543,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_blind_pcut_rmse": {
+      "value": 1.0889,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_curl_gated_rmse": {
+      "value": 0.9941,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_curl_gated_cliff_sign_pct": {
+      "value": 74.32,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt3_butina_gbdt_single_rmse": {
+      "value": 0.9062,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_gbdt_curl_gated_rmse": {
+      "value": 0.9359,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_raw_rmse": {
+      "value": 1.4291,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_curl_gated_rmse": {
+      "value": 0.6746,
+      "uncertainty_or_tol": 0.01,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt3_y_scramble_empirical_p": {
+      "value": 0.0099,
+      "uncertainty_or_tol": 0.0001,
+      "units": "empirical p-value",
+      "precision_digits": 4
+    },
+    "kt4_safe_zone_max_mae": {
+      "value": 0.2811,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt4_safe_zone_min_strip_pct": {
+      "value": 97.95,
+      "uncertainty_or_tol": 0.1,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt4_severe_compression_gamma025_reject_pct": {
+      "value": 90.42,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent rejected",
+      "precision_digits": 4
+    },
+    "kt4_rank_inversion_neg050_reject_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent rejected",
+      "precision_digits": 4
+    },
+    "coh_herg_ki_n_molecules": {
+      "value": 1485.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_herg_ki_n_protocols": {
+      "value": 159.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_herg_ki_betti_1": {
+      "value": 8.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_herg_ki_assay_biconnected_pct": {
+      "value": 0.1147,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_herg_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_herg_ki_lpo_curl_hodge_mae": {
+      "value": 0.302,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_bace1_ki_n_molecules": {
+      "value": 2217.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_bace1_ki_n_protocols": {
+      "value": 112.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_bace1_ki_betti_1": {
+      "value": 27.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_bace1_ki_assay_biconnected_pct": {
+      "value": 0.0356,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_bace1_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0004,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_bace1_ki_lpo_curl_hodge_mae": {
+      "value": 0.3493,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_egfr_ki_n_molecules": {
+      "value": 429.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_egfr_ki_n_protocols": {
+      "value": 78.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_egfr_ki_betti_1": {
+      "value": 150.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_egfr_ki_assay_biconnected_pct": {
+      "value": 0.6463,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_egfr_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0561,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_egfr_ki_lpo_curl_hodge_mae": {
+      "value": 0.5471,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_drd2_ki_n_molecules": {
+      "value": 8383.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_drd2_ki_n_protocols": {
+      "value": 892.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_drd2_ki_betti_1": {
+      "value": 1155.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_drd2_ki_assay_biconnected_pct": {
+      "value": 2.3149,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_drd2_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0061,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_drd2_ki_lpo_curl_hodge_mae": {
+      "value": 0.1566,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ki_n_molecules": {
+      "value": 3524.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ki_n_protocols": {
+      "value": 346.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ki_betti_1": {
+      "value": 82.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ki_assay_biconnected_pct": {
+      "value": 0.1264,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0109,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ki_lpo_curl_hodge_mae": {
+      "value": 0.2576,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ki_n_molecules": {
+      "value": 1357.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ki_n_protocols": {
+      "value": 61.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ki_betti_1": {
+      "value": 37.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ki_assay_biconnected_pct": {
+      "value": 1.6819,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ki_xscaf_curl_gain_ratio": {
+      "value": 1.0998,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ki_lpo_curl_hodge_mae": {
+      "value": 0.195,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_herg_ic50_n_molecules": {
+      "value": 9586.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_herg_ic50_n_protocols": {
+      "value": 1804.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_herg_ic50_betti_1": {
+      "value": 290.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_herg_ic50_assay_biconnected_pct": {
+      "value": 0.2121,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_herg_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.0028,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_herg_ic50_lpo_curl_hodge_mae": {
+      "value": 0.2891,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_bace1_ic50_n_molecules": {
+      "value": 8087.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_bace1_ic50_n_protocols": {
+      "value": 651.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_bace1_ic50_betti_1": {
+      "value": 1951.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_bace1_ic50_assay_biconnected_pct": {
+      "value": 0.8106,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_bace1_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.1193,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_bace1_ic50_lpo_curl_hodge_mae": {
+      "value": 0.2308,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_egfr_ic50_n_molecules": {
+      "value": 10689.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_egfr_ic50_n_protocols": {
+      "value": 1845.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_egfr_ic50_betti_1": {
+      "value": 5044.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_egfr_ic50_assay_biconnected_pct": {
+      "value": 4.8029,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_egfr_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.0275,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_egfr_ic50_lpo_curl_hodge_mae": {
+      "value": 0.2858,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_drd2_ic50_n_molecules": {
+      "value": 880.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_drd2_ic50_n_protocols": {
+      "value": 144.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_drd2_ic50_betti_1": {
+      "value": 58.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_drd2_ic50_assay_biconnected_pct": {
+      "value": 3.6983,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_drd2_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.035,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_drd2_ic50_lpo_curl_hodge_mae": {
+      "value": 0.3714,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ic50_n_molecules": {
+      "value": 2113.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ic50_n_protocols": {
+      "value": 247.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ic50_betti_1": {
+      "value": 72.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_thrombin_ic50_assay_biconnected_pct": {
+      "value": 0.9039,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_thrombin_ic50_lpo_curl_hodge_mae": {
+      "value": 0.9367,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ic50_n_molecules": {
+      "value": 6408.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ic50_n_protocols": {
+      "value": 544.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ic50_betti_1": {
+      "value": 274.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_pik3ca_ic50_assay_biconnected_pct": {
+      "value": 0.1681,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ic50_xscaf_curl_gain_ratio": {
+      "value": 1.0038,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_pik3ca_ic50_lpo_curl_hodge_mae": {
+      "value": 0.2518,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_lce_n_molecules": {
+      "value": 75.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_lce_n_protocols": {
+      "value": 45.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_lce_betti_1": {
+      "value": 7.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_lce_assay_biconnected_pct": {
+      "value": 14.9314,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_lce_xscaf_curl_gain_ratio": {
+      "value": 1.1383,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_lce_lpo_curl_hodge_mae": {
+      "value": 0.2203,
+      "uncertainty_or_tol": 0.005,
+      "units": "LCE units",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_cond_n_molecules": {
+      "value": 152.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "unique standardized molecules",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_cond_n_protocols": {
+      "value": 803.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "distinct assays/protocols",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_cond_betti_1": {
+      "value": 247.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent bipartite cycles",
+      "precision_digits": 16
+    },
+    "coh_electrolyte_cond_assay_biconnected_pct": {
+      "value": 33.8585,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of cross-assay pairs",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_cond_xscaf_curl_gain_ratio": {
+      "value": 1.3571,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless MMP expansion ratio",
+      "precision_digits": 4
+    },
+    "coh_electrolyte_cond_lpo_curl_hodge_mae": {
+      "value": 0.1455,
+      "uncertainty_or_tol": 0.005,
+      "units": "log10(mS/cm)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_bipartite_pythagorean_residual": 0.0,
+      "sympy_offset_leakage_residual": 0.0,
+      "sympy_tarjan_block_decoupling_residual": 0.0,
+      "sympy_k_anchor_variance_law_residual": 0.0,
+      "sympy_chi2_quadratic_form_residual": 0.0,
+      "sympy_leave_edge_out_hat_residual": 0.0,
+      "sympy_leave_pair_out_2x2_hat_residual": 0.0,
+      "sympy_w_pythagorean_residual": 0.0,
+      "sympy_w_offset_leakage_residual": 0.0,
+      "sympy_cochran_q_equivalence_residual": 0.0,
+      "sympy_slope_compression_curl_residual": 0.0,
+      "mpmath_55d_pythagorean_rel_err": 8.21499206405491e-67,
+      "mpmath_55d_offset_relative_leakage": 1.7462569322830136e-67,
+      "max_14cohort_bipartite_pythagorean_rel_err": 1.88840878635571e-16,
+      "max_14cohort_w_pythagorean_rel_err": 1.621743042304596e-16,
+      "max_14cohort_mmp_pythagorean_rel_err": 2.6180051828037393e-16,
+      "max_14cohort_cut_cycle_orthogonality_rel_err": 2.1680210666162506e-18,
+      "max_14cohort_cycle_divergence_linf_err": 3.608224830031759e-15,
+      "max_14cohort_w_cycle_divergence_linf_err": 1.2789769243681803e-13,
+      "max_14cohort_offset_cycle_leakage": 9.880984919163893e-15,
+      "max_14cohort_w_offset_cycle_leakage": 1.2448375663609568e-14,
+      "max_14cohort_svd_trace_betti1_abs_err": 0.0,
+      "kt1_pure_3log_unit_shift_max_curl_leakage": 2.220446049250313e-14,
+      "kt3_group_kfold_scaffold_and_butina_leakage_residual": 0.0,
+      "kt4_analytic_slope_curl_formula_residual": 1.9975340825872934e-15
+    },
+    "solver_cross_checks": {
+      "scipy_svd_vs_exact_rational_projector_diff": 6.661338147750939e-16,
+      "mpmath_55d_dual_w_projector_diff": 1.1869459682199748e-66,
+      "max_14cohort_svd_vs_tarjan_cycle_basis_diff": 6.190603585309873e-13,
+      "max_14cohort_lsqr_vs_tarjan_cycle_basis_diff": 1.4622969501942862e-11,
+      "max_14cohort_w_laplacian_vs_w_cycle_basis_diff": 3.182965002679339e-11,
+      "kt1_irls_huber_inf_delta_vs_exact_l2_diff": 0.0
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_blind_unfiltered_pcut_vs_zero_leakage_curl_gated_pcut_w",
+        "matched_components": "Identical 12 ChEMBL_37 cohorts (69,070 potential_duplicate=0 rows), identical K>=4 cyclic assay bridges, and strictly out-of-sample Leave-Pair-Out (LPO) evaluation holding out (u, v) from both shift estimation and curl gating.",
+        "treatment_result": "Zero-leakage P_cycle-gated P_cut and heteroscedastic P_cut^(W) reduce cross-assay MAE from 0.5902 to 0.2521 / 0.2523 log10 units and strip 89.78% / 89.64% of inter-assay false cliffs (~90%).",
+        "control_result": "Blind unfiltered P_cut WITHOUT P_cycle gating strips only 77.04% (residual MAE 0.4076) because multi-assay overlaps connect non-additive secondary counterscreens and patent-column collisions.",
+        "conclusion": "Additive offset calibration (P_cut) alone is insufficient on public bioactivity graphs; orthogonal cycle-curl gating (P_cycle) is essential to raise false-cliff suppression from ~77% to ~90%."
+      },
+      {
+        "control_id": "MC2_landrum_riniker_strict_metadata_lock_vs_metadata_free_pcycle",
+        "matched_components": "Identical cyclic ChEMBL_37 LPO benchmark comparing strict (assay_type + bao_format + assay_variant_mutation) metadata locking (Landrum & Riniker, JCIM 2024) against metadata-free P_cycle-gated P_cut^(W).",
+        "treatment_result": "Metadata-free P_cycle-gated P_cut^(W) achieves MAE = 0.2523 (89.64% false-cliff stripping, 2.52% residual non-cliff false-positive rate) while rescuing 292 curl-consistent cross-BAO assay pairs.",
+        "control_result": "Strict LR2024 metadata locking still leaks 171 severe |z_curl|>3 (BH-FDR q<0.01) ontology/patent collisions (e.g., PIK3CA mitochondrial Complex I, EGFR 9-kinase/HER2 panel, BACE1 spiro-stereocenter swaps, hERG patch-clamp vs [3H]-astemizole, DRD2 agonism vs antagonism, Thrombin clotting vs amidolysis), yielding raw MAE = 0.7861 and LR2024+P_cut MAE = 0.4188.",
+        "conclusion": "Structured ChEMBL ontology tags cannot prevent unannotated patent NLP target/column/stereoisomer collisions, whereas metadata-free P_cycle curl auditing catches them directly from measurement topology."
+      },
+      {
+        "control_id": "MC3_arrhenius_temperature_control_and_100perm_qsar_null",
+        "matched_components": "Concordant single-salt Arrhenius temperature shifts vs discordant salt-anion switches in Electrolyte_Cond (n=389 cyclic protocol pairs), paired with a 100-permutation Y-scrambled QSAR null on chiral ECFP4+2D GroupKFold.",
+        "treatment_result": "In Electrolyte_Cond, discordant salt switches (LiPF6 vs LiBF4/LiClO4) exhibit 0.3022 median curl (2.55x above concordant temperature shifts), and 1-hop curl-gated Huber WLS cuts pooled ChEMBL Scaffold RidgeCV QSAR RMSE to 0.6746 (two-sided cluster Wilcoxon p = 1.807e-06).",
+        "control_result": "Concordant single-salt temperature shifts exhibit near-additive 0.1186 log10(mS/cm) median curl, and 100-permutation 4-panel ChEMBL Scaffold Y-scrambling degrades QSAR RMSE from 0.6746 to 0.9347 (cliff sign 37.8%, empirical p = 0.0099).",
+        "conclusion": "Both cycle-curl mechanism separation and downstream QSAR harmonization gains reflect genuine physical/chemical signal rather than noise or split leakage."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Benjamini--Hochberg FDR & Heavy-Tail Laplace / IRLS Huber + Unit-Shift vs. Single-Point Typo Robustness Sweep): Attack sensitivity of LPO false-cliff stripping to curl threshold tau in [1.5, 5.0] and Cochran-Q BH-FDR q in [0.001, 0.10], and test whether heavy-tailed Laplace noise, assay-wide 3.0-log (uM vs nM) unit shifts, or single-compound +3.0-log decimal typos break Hodge curation.",
+        "passed": true,
+        "metric": 1.0,
+        "notes": "PASSED: Across 60,827 out-of-sample LPO instances, false-cliff stripping remains robust across tau in [1.5, 3.0] (~90% plateau). Pure assay-wide +/-3.0-log unit shifts yield max curl leakage 2.22e-14 (0 false rejections) and 100.00% false-cliff repair by P_cut. Under heavy-tailed Laplace noise + 1 typo, both L2 cycle and IRLS Huber achieve ROC-AUC = 1.0000 (matched FPR=0.5% F1 = 0.9786), while IRLS Huber cuts clean-anchor shift bias by 77.94% (1-typo) and 79.45% (2-typo breakdown, 4-sigma F1 1.0000 vs L2 0.7141)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Head-to-Head vs. Landrum--Riniker 2024 Strict Metadata & Overlap Curation): Test whether existing ChEMBL BAO + assay_type + variant_mutation metadata locking already eliminates inter-assay false cliffs without needing bipartite P_cycle curl auditing.",
+        "passed": true,
+        "metric": 0.2523,
+        "notes": "PASSED: Strict LR2024 metadata locking (assay_type + bao_format + variant) leaks 171 statistically significant (|z_curl|>3, BH-FDR q<0.01) ontology and patent-table collisions (MAE = 0.7861 raw; 0.4188 with blind P_cut), whereas metadata-free P_cycle-gated P_cut^(W) cuts MAE to 0.2523 (89.64% false-cliff stripping) and rescues 292 curl-consistent cross-BAO assay pairs."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Downstream Multi-Assay QSAR & Activity-Cliff Generalization Rescue): Test whether 1-hop reference-star Cochran-Q^(W) curl-gated IRLS Huber WLS harmonization improves strictly zero-leakage (global all_mols scaffold & Butina Tanimoto < 0.60 cross-assay excluded) 5-fold GroupKFold QSAR generalization over raw pooling and blind P_cut while matching or improving on single-assay restriction.",
+        "passed": true,
+        "metric": 0.9941,
+        "notes": "PASSED: Across 4 non-overlapping ChEMBL_37 pChEMBL panels from 4 distinct documents spanning 3 target families (EGFR RTK, BACE1 aspartic protease, DRD2 Class A GPCR; 3 src_id=37 patents + 1 src_id=1 literature; N = 142 unique reference molecules, 0 cross-panel shared molecules, 0 intra- or cross-assay scaffold/Butina leakage, global unprefixed chemical clustering, sample-weight cap 1.5) plus Electrolyte_Cond (N = 44), 1-hop curl-gated Huber WLS reduces pooled ChEMBL Butina RidgeCV OOF RMSE from 1.4543 (raw pool) and 1.0889 (blind P_cut) to 0.9941 vs 0.9790 single-assay (95% cluster-bootstrap Delta-RMSE vs raw [-0.8511, -0.0073], two-sided cluster Wilcoxon p = 2.098e-02; vs single-assay 95% CI [-0.0516, 0.0927]; full-pipeline multi-assay 100-perm Y-scramble p = 0.0099)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Non-Linear Hill-Slope / Assay-Dynamic-Range Compression Stress Test): Quantify exact breakdown boundary when two assays differ by multiplicative slope gamma != 1 (y_{i,beta} = th_bar + gamma * (theta_i - th_bar) + beta_beta), testing curl(Q) = (1 - gamma)(theta_j - theta_i) and non-central chi^2_{K-1} rejection.",
+        "passed": true,
+        "metric": 97.95,
+        "notes": "PASSED: Exact slope-compression curl formula verified to 2.00e-15 and non-central chi^2_(K-1) rejection power matches Monte Carlo within 0.0220. Within moderate slope tolerance |1 - gamma| <= 0.15, curl-gated P_cut retains >= 97.95% false-cliff removal (max MAE 0.2811), transitions through partial power for moderate compression 0.50 <= gamma <= 0.75 at small K, and quarantines severe compression (gamma = 0.25) and rank inversions (gamma = -0.50) at 90.42% and 100.00%."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Quantitative logarithmic potency and electrochemical compilations (pChEMBL = -log10(M), LCE, log10(sigma)) on simple deduplicated, vertex-biconnected (b_1 >= 1, K >= 2 shared anchor compounds; K >= 3 recommended for variance < 2.67 sigma_rep^2 and df >= 2 chi^2 testing) bipartite molecule-assay subgraphs within the near-additive dynamic-range regime (|1 - gamma| <= 0.15).",
+      "caveats": [
+        "Topological Star-Forest Sparsity & Falsification of Broad MMP Expansion: Across 202,940,695 cross-assay molecular pairs spanning 6 human target families in ChEMBL_37, only 1.96% reside on biconnected assays (with 27,735 single-anchor K=1 bridges vs 2,371 K>=2 cyclic pairs), capping curl-verified cross-scaffold Hussain--Rea MMP expansion at 1.0336x (+3.36%). Bipartite Hodge decomposition is therefore strictly a curation, harmonization, and forensic collision-detection operator rather than a 2x corpus-expansion engine.",
+        "Single-Anchor (K = 1, b_1 = 0) Unidentifiability & Multi-Hop Effective-Resistance Drift: By Theorem 2, singly-connected K = 1 reference bridges have identically zero cycle support (h_ee^cycle = 0), absorbing 100% of single-control error into the assay shift and doubling cross-assay difference variance to 4 sigma_rep^2. Similarly, chaining unregularized shifts across long sparse paths accumulates random-walk variance proportional to effective graph resistance R_eff; multi-assay QSAR harmonization should restrict calibration to low-R_eff (1--2 hop, K >= 3) curl-verified anchors or apply ridge shrinkage toward the prior offset mean.",
+        "Pairwise Anchor Identifiability vs. Higher-Degree IRLS Huber Localization: On an isolated 2-assay subgraph K_{K,2}, edges (r, alpha) and (r, beta) on the same anchor compound r share equal-magnitude cycle residuals |(P_cycle y)_{r,alpha}| = |(P_cycle y)_{r,beta}| = 0.5 |d_r - d_bar|, identifying WHICH anchor compound r is discordant (ROC-AUC = 1.000 on 1-typo) while requiring degree >= 3 assay overlap (3-way cycle closure) to attribute the typo to assay alpha vs assay beta specifically.",
+        "Multiplicative Hill-Slope Power Law & Censored Inequality Boundaries: Linear Hodge cut projection assumes unit multiplicative slope (gamma = 1) on log-potency scales. While mild dynamic-range compression (|1 - gamma| <= 0.15) preserves >= 97.95% false-cliff suppression, Cochran-Q power follows ncx2(df=K-1, lambda_nc=(1-gamma)^2 S_thth / (2 sigma_rep^2)): moderate compression (0.50 <= gamma <= 0.75) has partial rejection power at small K unless K or anchor spread S_thth is large, whereas severe compression and rank inversions (gamma <= 0.25, |1 - gamma| >= 0.75 at K >= 8) achieve >= 90.42% quarantine; censored inequalities ('>', '<') are excluded and require interval-censored convex estimation."
+      ]
+    }
+  }
+}
