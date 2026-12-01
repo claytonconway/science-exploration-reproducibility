@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A2Z5PI84",
+  "entry_id": "AF-A0A2Z5PI84-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A2Z5PI84-F1-model_v6.cif",
+  "global_plddt": 92.44,
+  "fraction_very_low": 0.041,
+  "fraction_low": 0.028,
+  "fraction_confident": 0.038,
+  "fraction_very_high": 0.893,
+  "sequence_length": 773,
+  "organism": "Methanococcus maripaludis KA1",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha",
+  "is_fragment": false
+}

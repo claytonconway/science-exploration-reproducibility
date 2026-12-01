@@ -1,6 +1,6 @@
 [project]
 name = "science-exploration-reproducibility"
-version = "2.1.0"
+version = "2.2.0"
 description = "Domain-organized, falsification-first open computational research archive and self-verifying smoke suite"
 readme = "README.md"
 license = { text = "MIT" }

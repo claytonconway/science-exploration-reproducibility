@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "Q8TXF7",
+  "entry_id": "AF-Q8TXF7-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q8TXF7-F1-model_v6.cif",
+  "global_plddt": 94.44,
+  "fraction_very_low": 0.028,
+  "fraction_low": 0.009,
+  "fraction_confident": 0.039,
+  "fraction_very_high": 0.924,
+  "sequence_length": 760,
+  "organism": "Methanopyrus kandleri (strain AV19 / DSM 6324 / JCM 9639 / NBRC 100938)",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Methanomada group",
+    "Methanopyri",
+    "Methanopyrales",
+    "Methanopyraceae",
+    "Methanopyrus"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha 1",
+  "is_fragment": false
+}

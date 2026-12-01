@@ -1,0 +1,49 @@
+{
+  "study_slug": "archaeal-nife4s4-co2r-twilight-boundary",
+  "domain": "structural-biology",
+  "pdf_filename": "archaeal-nife4s4-co2r-twilight-boundary.pdf",
+  "metadata": {
+    "title": "Chelate Bite-Angle Kinematics, Curved-Tunnel Percolation, and Sequence-Twilight Archaeal [NiFe4S4] CO2-Reductase Pocket Mining Across 6,577 Foldseek Alignments",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "2.2.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Microbes that reduce carbon dioxide to carbon monoxide or formate rely on ancient metalloenzymes whose active site grips a reactive metal cluster from below while a histidine and cationic lysine/arginine vice bends linear CO2 from above. Across 6,577 Foldseek 3D alignments (5,402 at &lt; 25% sequence identity; stripping a 20-residue His6 affinity tag eliminates 1,874 spurious PDB sequence hits, 1,988 to 114, isolating 3.47x &lt; 25% recall amplification) and 58 atomic 3D structures (30 X-ray crystals, 1 cryo-EM structure, and 27 AlphaFold v6 models), blanket cross-fold repurposing failed completely (CLM-WS11-RET-01): 0/778 &lt; 25% CATH50 domains, 0/123 Foldseek-only &lt; 25% formate dehydrogenase PDBs, and 17/18 (94.4%) Foldseek-only &lt; 25% carbon monoxide dehydrogenase PDBs failed (10 [4Fe-2S-2O] hybrid-cluster prismanes pinched below theta_crit = 83.844 deg via Cys295 to Glu/Gly/gap plus 7 cofactor-less fold decoys). Combining inner-chelate strain gating, contact-softened Warshel-Coulomb transition-state preorganization, and zero-deletion 0.50 A 3D widest-path percolation uncovered 14/18 (77.8%) &lt; 25% archaeal and metagenomic [NiFe4S4] CdhA/ferredoxin-clade survivors (11.9%-17.5% sequence identity, sub-0.3 A active-site donor superposition on PDB: 3CF4 and MSBL1 AF:A0A133U9R6), explained why C1 gas enzymes survive via curved hydrophobic tunnels (1.16-1.40 A static throats dilated by ~0.25 A thermal breathing vs. 0% straight-line sightlines and 0% bulky C6-C8 PFAS access), and separated active crystal constructs from single-point knockouts and decoys with 1.000 ROC-AUC and 1.000 PR-AUC across 25 de-replicated crystal proteins/constructs (and 1.000 across 15 strictly out-of-template &lt; 25% twilight crystals).</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves proper-SO(3) Kabsch 4*sigma_3 chiral penalty, B_delta 3D Gaussian tail-splitting drift/variance vs. 9-point Monge-Weingarten curvature instability (13.80x lower sign-flip rate at 0.40 A), cis-coplanar mu2-eta2-CO2 dihedral minimization and theta_crit chelate span inversion, and baffled-shell curved-tunnel dominance + Pollack-Hu Maximin Dijkstra == Union-Find MST equivalence (exact 0.0 A discrepancy across 186,729 graph vertices and 65-digit mpmath parity &lt;= 2.13e-14). Attached files include the 23-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "structural bioinformatics",
+      "Foldseek",
+      "AlphaFold",
+      "carbon monoxide dehydrogenase",
+      "CO2 reduction",
+      "iron-sulfur clusters",
+      "Archaea",
+      "electrostatic preorganization",
+      "tunnel percolation",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/structural-biology/archaeal-nife4s4-co2r-twilight-boundary",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24721730,
+  "doi": "10.5281/zenodo.24721730",
+  "conceptdoi": "10.5281/zenodo.24721729",
+  "zenodo_url": "https://zenodo.org/record/24721730"
+}

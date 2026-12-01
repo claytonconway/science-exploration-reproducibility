@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "A0A0E3P790",
+  "entry_id": "AF-A0A0E3P790-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A0E3P790-F1-model_v6.cif",
+  "global_plddt": 91.88,
+  "fraction_very_low": 0.053,
+  "fraction_low": 0.047,
+  "fraction_confident": 0.047,
+  "fraction_very_high": 0.854,
+  "sequence_length": 664,
+  "organism": "Methanosarcina siciliae T4/M",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Stenosarchaea group",
+    "Methanomicrobia",
+    "Methanosarcinales",
+    "Methanosarcinaceae",
+    "Methanosarcina"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "CO dehydrogenase/acetyl-CoA synthase subunit alpha, CO dehydrogenase subcomplex",
+  "is_fragment": false
+}

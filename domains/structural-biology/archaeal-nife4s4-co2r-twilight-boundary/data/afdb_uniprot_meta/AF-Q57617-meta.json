@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "Q57617",
+  "entry_id": "AF-Q57617-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q57617-F1-model_v6.cif",
+  "global_plddt": 94.44,
+  "fraction_very_low": 0.037,
+  "fraction_low": 0.013,
+  "fraction_confident": 0.014,
+  "fraction_very_high": 0.935,
+  "sequence_length": 774,
+  "organism": "Methanocaldococcus jannaschii (strain ATCC 43067 / DSM 2661 / JAL-1 / JCM 10045 / NBRC 100440)",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Methanomada group",
+    "Methanococci",
+    "Methanococcales",
+    "Methanocaldococcaceae",
+    "Methanocaldococcus"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha",
+  "is_fragment": false
+}

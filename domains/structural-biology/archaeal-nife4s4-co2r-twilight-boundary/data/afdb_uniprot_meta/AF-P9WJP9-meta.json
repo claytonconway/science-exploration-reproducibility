@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "P9WJP9",
+  "entry_id": "AF-P9WJP9-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P9WJP9-F1-model_v6.cif",
+  "global_plddt": 94.69,
+  "fraction_very_low": 0.017,
+  "fraction_low": 0.009,
+  "fraction_confident": 0.06,
+  "fraction_very_high": 0.914,
+  "sequence_length": 779,
+  "organism": "Mycobacterium tuberculosis (strain ATCC 25618 / H37Rv)",
+  "lineage": [
+    "Bacteria",
+    "Bacillati",
+    "Actinomycetota",
+    "Actinomycetes",
+    "Mycobacteriales",
+    "Mycobacteriaceae",
+    "Mycobacterium",
+    "Mycobacterium tuberculosis complex"
+  ],
+  "domain_superkingdom": "Bacteria",
+  "protein_description": "Uncharacterized oxidoreductase Rv2900c",
+  "is_fragment": false
+}

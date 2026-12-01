@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "O27502",
+  "entry_id": "AF-O27502-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-O27502-F1-model_v6.cif",
+  "global_plddt": 97.06,
+  "fraction_very_low": 0.0,
+  "fraction_low": 0.0,
+  "fraction_confident": 0.03,
+  "fraction_very_high": 0.97,
+  "sequence_length": 427,
+  "organism": "Methanothermobacter thermautotrophicus (strain ATCC 29096 / DSM 1053 / JCM 10044 / NBRC 100330 / Delta H)",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Methanomada group",
+    "Methanobacteria",
+    "Methanobacteriales",
+    "Methanobacteriaceae",
+    "Methanothermobacter"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "Hydroxylamine reductase",
+  "is_fragment": false
+}

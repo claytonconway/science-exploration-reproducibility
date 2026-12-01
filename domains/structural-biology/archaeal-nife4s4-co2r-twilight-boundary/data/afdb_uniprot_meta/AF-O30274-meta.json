@@ -1,0 +1,24 @@
+{
+  "uniprot_id": "O30274",
+  "entry_id": "AF-O30274-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-O30274-F1-model_v6.cif",
+  "global_plddt": 95.0,
+  "fraction_very_low": 0.011,
+  "fraction_low": 0.028,
+  "fraction_confident": 0.018,
+  "fraction_very_high": 0.944,
+  "sequence_length": 798,
+  "organism": "Archaeoglobus fulgidus (strain ATCC 49558 / DSM 4304 / JCM 9628 / NBRC 100126 / VC-16)",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Archaeoglobi",
+    "Archaeoglobales",
+    "Archaeoglobaceae",
+    "Archaeoglobus"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha 2",
+  "is_fragment": false
+}

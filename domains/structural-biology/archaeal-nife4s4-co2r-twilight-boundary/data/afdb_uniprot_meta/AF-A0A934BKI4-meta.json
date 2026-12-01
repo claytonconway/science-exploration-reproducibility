@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A934BKI4",
+  "entry_id": "AF-A0A934BKI4-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A934BKI4-F1-model_v6.cif",
+  "global_plddt": 91.0,
+  "fraction_very_low": 0.034,
+  "fraction_low": 0.033,
+  "fraction_confident": 0.156,
+  "fraction_very_high": 0.776,
+  "sequence_length": 671,
+  "organism": "Deltaproteobacteria bacterium",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "Anaerobic carbon-monoxide dehydrogenase",
+  "is_fragment": false
+}

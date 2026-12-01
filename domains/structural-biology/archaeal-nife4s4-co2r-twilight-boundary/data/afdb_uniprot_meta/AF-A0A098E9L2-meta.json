@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A098E9L2",
+  "entry_id": "AF-A0A098E9L2-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A098E9L2-F1-model_v6.cif",
+  "global_plddt": 83.94,
+  "fraction_very_low": 0.074,
+  "fraction_low": 0.133,
+  "fraction_confident": 0.208,
+  "fraction_very_high": 0.585,
+  "sequence_length": 1077,
+  "organism": "groundwater metagenome",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "Putative CO dehydrogenase/acetyl-CoA synthase subunit alpha 1",
+  "is_fragment": false
+}

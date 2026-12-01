@@ -1,0 +1,24 @@
+{
+  "uniprot_id": "A1HNI2",
+  "entry_id": "AF-A1HNI2-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A1HNI2-F1-model_v6.cif",
+  "global_plddt": 89.94,
+  "fraction_very_low": 0.01,
+  "fraction_low": 0.064,
+  "fraction_confident": 0.239,
+  "fraction_very_high": 0.687,
+  "sequence_length": 482,
+  "organism": "Thermosinus carboxydivorans Nor1",
+  "lineage": [
+    "Bacteria",
+    "Bacillati",
+    "Bacillota",
+    "Negativicutes",
+    "Selenomonadales",
+    "Sporomusaceae",
+    "Thermosinus"
+  ],
+  "domain_superkingdom": "Bacteria",
+  "protein_description": "Prismane",
+  "is_fragment": false
+}

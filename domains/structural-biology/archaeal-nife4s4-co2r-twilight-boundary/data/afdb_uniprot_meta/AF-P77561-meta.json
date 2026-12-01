@@ -1,0 +1,24 @@
+{
+  "uniprot_id": "P77561",
+  "entry_id": "AF-P77561-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P77561-F1-model_v6.cif",
+  "global_plddt": 94.38,
+  "fraction_very_low": 0.001,
+  "fraction_low": 0.017,
+  "fraction_confident": 0.103,
+  "fraction_very_high": 0.879,
+  "sequence_length": 759,
+  "organism": "Escherichia coli (strain K12)",
+  "lineage": [
+    "Bacteria",
+    "Pseudomonadati",
+    "Pseudomonadota",
+    "Gammaproteobacteria",
+    "Enterobacterales",
+    "Enterobacteriaceae",
+    "Escherichia"
+  ],
+  "domain_superkingdom": "Bacteria",
+  "protein_description": "Protein YdeP",
+  "is_fragment": false
+}

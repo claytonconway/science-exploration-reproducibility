@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A2I0QHF3",
+  "entry_id": "AF-A0A2I0QHF3-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A2I0QHF3-F1-model_v6.cif",
+  "global_plddt": 82.06,
+  "fraction_very_low": 0.091,
+  "fraction_low": 0.128,
+  "fraction_confident": 0.283,
+  "fraction_very_high": 0.497,
+  "sequence_length": 794,
+  "organism": "Candidatus Altiarchaeales archaeon HGW-Altiarchaeales-1",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "4Fe-4S ferredoxin-type domain-containing protein",
+  "is_fragment": false
+}

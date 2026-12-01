@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A8J8K0X4",
+  "entry_id": "AF-A0A8J8K0X4-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A8J8K0X4-F1-model_v6.cif",
+  "global_plddt": 94.38,
+  "fraction_very_low": 0.013,
+  "fraction_low": 0.018,
+  "fraction_confident": 0.068,
+  "fraction_very_high": 0.9,
+  "sequence_length": 762,
+  "organism": "Methanopyri archaeon",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha",
+  "is_fragment": false
+}

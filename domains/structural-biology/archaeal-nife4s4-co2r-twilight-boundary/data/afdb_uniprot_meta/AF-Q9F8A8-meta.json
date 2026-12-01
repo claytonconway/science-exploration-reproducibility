@@ -1,0 +1,24 @@
+{
+  "uniprot_id": "Q9F8A8",
+  "entry_id": "AF-Q9F8A8-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-Q9F8A8-F1-model_v6.cif",
+  "global_plddt": 98.19,
+  "fraction_very_low": 0.0,
+  "fraction_low": 0.002,
+  "fraction_confident": 0.011,
+  "fraction_very_high": 0.987,
+  "sequence_length": 636,
+  "organism": "Carboxydothermus hydrogenoformans (strain ATCC BAA-161 / DSM 6008 / Z-2901)",
+  "lineage": [
+    "Bacteria",
+    "Bacillati",
+    "Bacillota",
+    "Clostridia",
+    "Thermoanaerobacterales",
+    "Thermoanaerobacteraceae",
+    "Carboxydothermus"
+  ],
+  "domain_superkingdom": "Bacteria",
+  "protein_description": "Carbon monoxide dehydrogenase 2",
+  "is_fragment": false
+}

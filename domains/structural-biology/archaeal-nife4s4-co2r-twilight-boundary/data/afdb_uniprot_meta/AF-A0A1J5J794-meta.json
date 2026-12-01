@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A1J5J794",
+  "entry_id": "AF-A0A1J5J794-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A1J5J794-F1-model_v6.cif",
+  "global_plddt": 90.06,
+  "fraction_very_low": 0.057,
+  "fraction_low": 0.033,
+  "fraction_confident": 0.12,
+  "fraction_very_high": 0.791,
+  "sequence_length": 828,
+  "organism": "Candidatus Altarchaeum sp. CG2_30_32_3053",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "4Fe-4S ferredoxin-type domain-containing protein",
+  "is_fragment": false
+}

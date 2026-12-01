@@ -1,0 +1,25 @@
+{
+  "uniprot_id": "P26692",
+  "entry_id": "AF-P26692-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P26692-F1-model_v6.cif",
+  "global_plddt": 95.5,
+  "fraction_very_low": 0.02,
+  "fraction_low": 0.004,
+  "fraction_confident": 0.016,
+  "fraction_very_high": 0.96,
+  "sequence_length": 793,
+  "organism": "Methanothrix soehngenii",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "Stenosarchaea group",
+    "Methanomicrobia",
+    "Methanotrichales",
+    "Methanotrichaceae",
+    "Methanothrix"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "Acetyl-CoA decarbonylase/synthase complex subunit alpha",
+  "is_fragment": false
+}

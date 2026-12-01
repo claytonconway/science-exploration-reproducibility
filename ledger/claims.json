@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "program_name": "White-Space Structural-Hole Research Program (science-exploration)",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "claims": [
     {
       "id": "CLM-WS02-RET-01",
@@ -622,6 +622,52 @@
       "audited_by": "referee-critic (6 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
       "updated_at": "2026-11-30",
       "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS11-01",
+      "stream": "ws_11_archaeal_nife4s4_co2r_pocket_mining",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "For 3D active-site transfer across sequence-twilight (< 25% identity) metalloenzyme backbones: (1) contact-softened distance-screened Warshel--Coulomb transition-state stabilization Delta E_TS(X, Y) with contact floor r_min > 0 is globally bounded (|Delta E_TS| <= M_max < inf), strictly E(3)-invariant on row-vector configurations g(z) = z Q + t^T, incurs exact proper-SO(3) Kabsch chiral MSE penalty E*_SO(3) - E*_O(3) = 4*sigma_3 when det(U V^T) = -1, obeys exact Gaussian tail-splitting asymptotics on the open non-contact domain d_min > r_min > 0 with E[Delta E_TS(X + Xi)] = Delta E_TS(X) + (sigma_coord^2 / 6)*sum_a Laplacian_{x_a} Delta E_TS(X) + O(sigma_coord^4) and Var(Delta E_TS(X + Xi)) = (sigma_coord^2 / 3)*sum_a ||grad_{x_a} Delta E_TS(X)||_2^2 + O(sigma_coord^4) = O(sigma_coord^2 / r_0^6), whereas 9-point Monge--Weingarten Gaussian curvature K_hat suffers Var_lin(K_hat_Hess) = 2*(kappa_1^2 + kappa_2^2)*sigma_coord^2 / (3*h^4) and flat-umbilic Var(K_hat_Hess) = (11/24)*sigma_coord^4 / h^8 (with deterministic polynomial sandwich correction Var(K_hat_Weingarten) - Var(K_hat_Hess) = -(11/54)*sigma_coord^6 / h^10 + O(sigma_coord^8 / h^12)); (2) bimetallic mu_2-eta^2-(C, O_1) CO2 bridging achieves its unique global squared-distance minimum d(Ni, Fe_u; phi)^2 at cis-coplanar torsion phi = 0 on psi_1, psi_2 in (0, pi), and for fixed three-anchor lever arms L_1, L_2 > 0 (or opposing-hemisphere obtuse opening chi in [chi_0, pi], chi_0 in [pi/2, pi)), inter-anchor span S(theta_bite) = sqrt(L_1^2 + L_2^2 - 2*L_1*L_2*cos(theta_bite)) is strictly increasing on (0, pi) and violates S >= S_min iff theta_bite < theta_crit(L_1, L_2, S_min) = arccos((L_1^2 + L_2^2 - S_min^2) / (2*L_1*L_2)); and (3) curved 3D widest-path percolation r_path* dominates straight-line radial sightlines r_ray* everywhere (strictly separating r_path* >= min((R_2 - R_1)/2, R_1*sin(alpha_0)) - r_VdW > 0 > -r_VdW >= r_ray* across antipodally punctured baffled spherical shells), equates Maximin Priority-Queue Dijkstra and Descending-Capacity Union-Find / Kruskal MST percolation identically on every finite connected undirected graph, and shifts motif-channel survival covariance by Delta Cov(r_1 -> r_2) = (1 - p_M)*P(M = 1, r_1 <= r_path* < r_2) - p_M*P(M = 0, r_1 <= r_path* < r_2).",
+      "evidence_paths": [
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/01_derive.py",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/01_derive.json",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/results.json",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track IX (q-bio.BM / JACS) Theorems 2.1, 2.2 & 2.3",
+      "depends_on": [],
+      "caveats": [],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (8 cold stream rounds + 3 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-12-01",
+      "created_at": "2026-12-01"
+    },
+    {
+      "id": "CLM-WS11-02",
+      "stream": "ws_11_archaeal_nife4s4_co2r_pocket_mining",
+      "status": "CAVEATED",
+      "statement": "Across 6,577 Foldseek 3D alignments (3,974 primary 3B51 + 1FDI plus 2,603 2IV2 sensitivity hits; 5,402 at < 25% sequence identity; stripping 3B51's 20-aa His6 tag removes 1,874 spurious PDB hits, 1,988 -> 114, isolating 3.47x < 25% Foldseek recall amplification) and 58 evaluated atomic 3D structures (31 experimental PDB structures: 30 X-ray crystals + 1 cryo-EM 7XQW, plus 27 AlphaFold v6 models; 65-digit mpmath vs BioPython/SciPy float64 parity <= 2.13e-14; exact 0.0 A Maximin Dijkstra vs Union-Find MST percolation parity across 186,729 vertices at h_grid = 0.50 A with zero residue deletion): 0/778 < 25% CATH50 hits, 0/123 Foldseek-only < 25% FDH PDBs, and 0/7 [4Fe-2S-2O] Hybrid Cluster Protein prismanes pass Gates 1--3 (5/5 mapped HCPs exhibit acute chelate bite angles 60.464--82.776 deg < theta_crit = 83.844 deg, with fixed-arm span collapse 5.5631--5.8493 A < 6.50 A on 1W9M/7E0L and elongated-arm Cys295->Glu/Gly strain on 1OA1/O27502/A0A4R1Q6U2, plus 2/7 locus-295 gaps), whereas 14/18 (77.8%) < 25% archaeal/metagenomic [NiFe4S4] CdhA/ferredoxin-clade scaffolds (13 Archaea + 1 groundwater metagenome at 11.9%--17.5% Foldseek seq id, including sequence-invisible crystal PDB: 3CF4 at 14.3% seq id, 0.2561 A 6-donor RMSD, -13.9105 kcal/mol, r_path* = 1.3785 A and candidate division MSBL1 archaeon AF:A0A133U9R6 at 14.4% seq id, 0.2304 A 6-donor RMSD, -16.4975 kcal/mol, r_path* = 1.2005 A) and 5/9 (55.6%) < 25% [Mo/W]-FDH clade scaffolds pass all 3 gates. Unmasked electrostatics strictly separates all 14 [NiFe4S4] survivors from outer-clamp knockouts 7ZXJ (K563A) and 7ZXL (H93A) by +3.127 to +19.694 kcal/mol across all 9 dielectric/Yukawa/His-tautomer regimes and +4.123 kcal/mol under +-15 deg chi_1/chi_2 perturbations while rejecting inner-sphere 7ZX3 (C295D) and 7/7 HCPs jointly (KT1); zero-derivative Warshel--Coulomb preorganization achieves 0.0% 0.40 A jitter sign-flip across all 20 3-gate CODH pockets and 13.80x lower flip rate than Monge--Weingarten curvature K (r = 0.99122 analytical-vs-MC variance match across n = 34 smooth pockets at 0.20 A; KT2); tie-grouped experimental PDB ranking achieves ROC-AUC = 1.00000 and PR-AUC = 1.00000 on 25 de-replicated crystal proteins/constructs (perm p = 0.00010, vs 0.76623 TM-score and 0.75974 pdb100 bits), 1.00000 on 15 out-of-template < 25% twilight PDBs, and ROC-AUC = 0.96042 / PR-AUC = 0.97508 across all 31 experimental PDB structures (KT3); and zero-deletion all-protein + holo-cofactor (+XCC/+bis-MGD) + matched single-chain WS-04 percolation rescues C1 gas access on 14/14 [NiFe4S4] survivors at static 1.15 A and +0.25 A breathing-dilated CO 1.40 A (Cov = +0.02920 static; +0.03461 at 1.50 A CO2; +0.01622 at 1.52 A CO2 vs -0.07031 straight-ray with 0/14 ray pass) while hitting 0.0% survival at >= 2.60 A PFHxA/PFOA across both studies (KT4).",
+      "evidence_paths": [
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/02_solve.json",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/archaeal_nife4s4_mining_catalog.csv",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/03_kill_tests.json",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/results.json",
+        "streams/ws_11_archaeal_nife4s4_co2r_pocket_mining/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track IX (q-bio.BM / JACS) Sections 3--5",
+      "depends_on": [
+        "CLM-WS11-01"
+      ],
+      "caveats": [
+        "Cross-Fold, Foldseek-Only Bis-MGD & CODH Decoy Attrition Wall (CLM-WS11-RET-01): Cofactor-free cross-fold CATH50 domains fail 100% (0/451 primary, p_upper_95 = 0.00662; 0/778 3-query, p_upper_95 = 0.00384), Foldseek-exclusive <25% [Mo/W]-FDH PDB hits fail 100% (0/123, p_upper_95 = 0.02406) due to prosthetic-cluster loss (e.g., Aquifex aeolicus Complex I NuoG crystal PDB: 7Q5Y; Wave 2 also corrected Wave 1's 1Y5N cath50 split-domain coordinate-offset entry, which was E. coli NarGHI nitrate reductase A, by restricting all PDB entries strictly to full-chain pdb100 alignments) or outer-clamp divergence in nitrate/DMSO/TMAO/arsenate reductases, and 17/18 (94.44%) Foldseek-exclusive <25% CODH PDB hits fail via 10 [4Fe-2S-2O] Hybrid Cluster Protein prismanes (1E1D, 1GN9, 1OA1, 1UPX, 1W9M, 7DE4, 7E0L, 7WSX, 8CNR, 8CNS; chelate pinch < 83.844 deg + Cys295->Glu/Gly/gap) plus 7 cofactor-less enzyme/ribosomal fold decoys (3ORR, 3TSA, 4PG4, 4PG5, 4PG6, 7QEP, 7QIZ), while the 5 entry-level <25% CODH overlaps with MMseqs2 (1MJG, 6X5K, 6YTT, 6YUA, 7ZKJ) are heteromeric CODH/ACS complexes matching >=30% CODH chains vs paralogous <25% ACS chains (0 chain-level <25% MMseqs2 CODH PDB hits); genuine <25% FDH survivors (5 strict 3-gate survivors plus oxidized PDB: 6SDR at 0.0500 jitter) remain sequence-detectable.",
+        "Apo Cofactor Absence, Classical Electrostatics & Static vs. Breathing Channel Boundaries: Standard AlphaFold v6 models omit explicit [NiFe4S4]/Fe4S4/bis-MGD cofactors and quaternary ACDS interfaces (addressed in silico via +XCC/+bis-MGD holo-grafting and biological-multimer controls, certifying apoprotein pocket preorganization and gas-channel compatibility rather than metallochaperone CooC/CooJ/CooT maturation); Gate 2 evaluates classical point-multipole outer-sphere stabilization rather than broken-symmetry DFT/QM-MM d_z2 covalency or PCET barrier heights; and tightening Wave 1's inner-sphere-excluded 0.75 A percolation to Wave 2's zero-deletion all-protein h_grid = 0.50 A lattice yields 1.1638--1.4011 A static throats across the 14 [NiFe4S4] survivors (relying on ~0.25--0.35 A thermal side-chain breathing to pass 1.52 A CO2), moving MSBL1 AF:A0A133V3V0 (1.0661 A; paralog AF:A0A133U9R6 passes at 1.2005 A) into 4 static-constricted intact-cradle candidates (0.8679--1.1233 A) and isolating O2-oxidized 3TM-state PDB: 6B6Y (0.8250 A), while bulky C6--C8 substrates (>= 2.60 A) remain 100% sterically occluded."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (8 cold stream rounds + 3 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-12-01",
+      "created_at": "2026-12-01"
     }
   ]
 }

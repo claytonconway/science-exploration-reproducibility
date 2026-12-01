@@ -1,0 +1,21 @@
+{
+  "uniprot_id": "A0A133U9R6",
+  "entry_id": "AF-A0A133U9R6-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A133U9R6-F1-model_v6.cif",
+  "global_plddt": 94.0,
+  "fraction_very_low": 0.014,
+  "fraction_low": 0.026,
+  "fraction_confident": 0.052,
+  "fraction_very_high": 0.908,
+  "sequence_length": 795,
+  "organism": "candidate division MSBL1 archaeon SCGC-AAA259A05",
+  "lineage": [
+    "Archaea",
+    "Methanobacteriati",
+    "Methanobacteriota",
+    "candidate division MSBL1"
+  ],
+  "domain_superkingdom": "Archaea",
+  "protein_description": "4Fe-4S ferredoxin-type domain-containing protein",
+  "is_fragment": false
+}

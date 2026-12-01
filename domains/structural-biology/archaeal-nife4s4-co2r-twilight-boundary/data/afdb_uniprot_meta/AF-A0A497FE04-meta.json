@@ -1,0 +1,16 @@
+{
+  "uniprot_id": "A0A497FE04",
+  "entry_id": "AF-A0A497FE04-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A497FE04-F1-model_v6.cif",
+  "global_plddt": 86.31,
+  "fraction_very_low": 0.039,
+  "fraction_low": 0.088,
+  "fraction_confident": 0.314,
+  "fraction_very_high": 0.559,
+  "sequence_length": 685,
+  "organism": "Thermoprotei archaeon",
+  "lineage": [],
+  "domain_superkingdom": "",
+  "protein_description": "4Fe-4S ferredoxin-type domain-containing protein",
+  "is_fragment": false
+}

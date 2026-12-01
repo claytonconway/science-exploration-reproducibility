@@ -1,0 +1,24 @@
+{
+  "uniprot_id": "A0A4R1Q6U2",
+  "entry_id": "AF-A0A4R1Q6U2-F1",
+  "cif_url": "https://alphafold.ebi.ac.uk/files/AF-A0A4R1Q6U2-F1-model_v6.cif",
+  "global_plddt": 89.12,
+  "fraction_very_low": 0.013,
+  "fraction_low": 0.062,
+  "fraction_confident": 0.26,
+  "fraction_very_high": 0.666,
+  "sequence_length": 470,
+  "organism": "Anaerospora hongkongensis",
+  "lineage": [
+    "Bacteria",
+    "Bacillati",
+    "Bacillota",
+    "Negativicutes",
+    "Selenomonadales",
+    "Sporomusaceae",
+    "Anaerospora"
+  ],
+  "domain_superkingdom": "Bacteria",
+  "protein_description": "Prismane/CO dehydrogenase family protein",
+  "is_fragment": false
+}

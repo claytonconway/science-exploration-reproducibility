@@ -73,6 +73,7 @@ DOMAIN_CAPSULES: dict[str, list[Path]] = {
     ],
     "structural-biology": [
         ARCHIVE_ROOT / "domains" / "structural-biology" / "foldseek-twilight-attrition-benchmark",
+        ARCHIVE_ROOT / "domains" / "structural-biology" / "archaeal-nife4s4-co2r-twilight-boundary",
     ],
 }
 
@@ -405,6 +406,27 @@ def _check_structural_biology() -> None:
     cp_7712 = 1.0 - (0.05 ** (1.0 / 7712.0))
     assert abs(r45["quantities"]["clopper_pearson_95_onesided_upper_bound_lt25_7712"]["value"] - cp_7712) < 1e-15
     assert abs(r45["quantities"]["unified_twilight_lt25_pdb_recall_ratio"]["value"] - (1135.0 / 70.0)) < 1e-12
+
+    # Study 2: archaeal-nife4s4-co2r-twilight-boundary (WS-11)
+    cdir_11 = DOMAIN_CAPSULES["structural-biology"][1]
+    r11 = _verify_capsule_common(cdir_11)
+    assert (cdir_11 / "archaeal_nife4s4_mining_catalog.csv").is_file()
+    # Live chelate bite-angle threshold inversion & Monge 9-point flat curvature variance 11/24 check
+    l1, l2, s_min = 5.1963, 4.5018, 6.50
+    theta_crit = math.degrees(math.acos((l1 * l1 + l2 * l2 - s_min * s_min) / (2.0 * l1 * l2)))
+    assert abs(theta_crit - r11["quantities"]["ref_3b52_theta_crit_6p50A_span_deg"]["value"]) < 2e-3
+    s_inv = math.sqrt(l1 * l1 + l2 * l2 - 2.0 * l1 * l2 * math.cos(math.radians(theta_crit)))
+    assert abs(s_inv - s_min) < 1e-14
+    pts_9 = np.array([(u, v) for u in (-1.0, 0.0, 1.0) for v in (-1.0, 0.0, 1.0)], dtype=float)
+    a_monge = np.column_stack([np.ones(9), pts_9[:, 0], pts_9[:, 1], 0.5 * pts_9[:, 0] ** 2, 0.5 * pts_9[:, 1] ** 2, pts_9[:, 0] * pts_9[:, 1]])
+    g_inv = linalg.inv(a_monge.T @ a_monge)
+    assert abs(g_inv[3, 3] - 2.0) < 1e-14 and abs(g_inv[5, 5] - 0.25) < 1e-14
+    var_huu, var_huv = g_inv[3, 3] / 3.0, g_inv[5, 5] / 3.0
+    var_k_coeff = var_huu * var_huu + 2.0 * (var_huv * var_huv)
+    assert abs(var_k_coeff - 11.0 / 24.0) < 1e-15
+    assert r11["quantities"]["total_foldseek_alignments_audited"]["value"] == 6577.0
+    assert r11["quantities"]["twilight_lt25_nife4s4_survivors_count"]["value"] == 14.0
+    assert r11["quantities"]["kt3_dereplicated_crystal_3gate_roc_auc"]["value"] == 1.0
 
 
 DOMAIN_CHECKERS = {

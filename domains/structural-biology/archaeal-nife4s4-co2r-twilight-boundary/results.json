@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_11_archaeal_nife4s4_co2r_pocket_mining",
+  "title": "Chelate Bite-Angle Kinematics, Curved-Tunnel Percolation, and Sequence-Twilight Archaeal [NiFe4S4] CO2-Reductase Pocket Mining Across 6,577 Foldseek Alignments",
+  "status": "verified",
+  "updated_at": "2026-12-01",
+  "conventions": {
+    "structural_superposition_and_chirality": "Row-vector proper SO(3) Kabsch--Umeyama superposition X_aln = X_mov @ R + 1*t^T with R = U diag(1, 1, det(U V^T)) V^T in SO(3) (det R = +1, ||R^T R - I_3||_F < 1e-14), restricting all PDB: entries strictly to full-chain pdb100 alignments and enforcing exact chiral mirror-reflection MSE penalty E*_SO(3) - E*_O(3) = 4*sigma_3 on improper reflections (det(U V^T) = -1). Occupancy-aware altloc conformer selection (highest occupancy, tie-broken by '.', '?', 'A') is verified across MMCIF2Dict and BioPython MMCIFParser (0.0 A float32 diff). Cross-checked across 65-digit mpmath SVD, SciPy float64 SVD, and BioPython SVDSuperimposer across all 58 atomic 3D structures.",
+    "electrostatic_transition_state_preorganization": "Contact-softened distance-screened Warshel--Coulomb transition-state stabilization Delta E_TS = E_elec(bent mu2-eta2-CO2^delta-) - E_elec(linear CO2) in kcal/mol under eps(r) = 4*r with denominator max(r_min, ||x_a - y_b||_2)^2 (C_el = 332.06371329919216 kcal A mol^-1 e^-2, contact floor r_min = 1.50 A; bent CO2^delta- q_C = +0.56, q_O = -0.78, net -1.00 e on PDB: 3B52 CO2 and PDB: 1FDI co-crystallized nitrite NO2- N, O1, O2 transition-state-analog crystallographic coordinates vs linear CO2 d_CO = 1.160 A, q_C = +0.70, q_O = -0.35, net 0.00 e). Outer-sphere site placement applies a uniform label-blind clash-free covalent (Delta chi_1, Delta chi_2, Delta chi_3) staggered torsion scan (including the unrotated (0, 0, 0) pose) around CA-CB, CB-CG, and CG-CD to every distal ARG residue within 8.5 A of C_sub across all 58 structures (>= 2.45 A heavy-atom VdW clearance of all 6 moving side-chain heavy atoms CG, CD, NE, CZ, NH1, NH2 against all inner- and outer-sphere protein residues plus metal center, >= 2.45 A intra-residue 1-5+ clearance of distal CD, NE, CZ, NH1, NH2 against own backbone N and O, >= 2.40 A clearance of all 6 moving side-chain heavy atoms CG, CD, NE, CZ, NH1, NH2 against substrate atoms, and 2.02e-14 A < 2.4e-14 A max covalent bond-length drift). Stress-tested unmasked against outer-clamp knockouts (7ZXJ K563A, 7ZXL H93A) across constant eps in {4, 8, 20}, Yukawa kappa in {0.0, 0.10, 0.15} A^-1, His tautomers/imidazolium, and +-15 deg chi_1/chi_2 rotamer perturbations.",
+    "chelate_bite_kinematics_and_percolation": "3-anchor C_beta chelate bite angle theta_bite = angle(r_526 - r_295, r_261 - r_295) in degrees with inter-anchor span S(theta_bite) = sqrt(L_1^2 + L_2^2 - 2*L_1*L_2*cos(theta_bite)). Gate 3 enforces completeness-weighted AlphaFold active-site pLDDT >= 85.0 (evaluate_af_plddt_subgate: global_plddt >= 78.0, >= 6 mapped active-site loci, sum(mapped_bfs)/N_loci >= 85.0 over the 8 CODH or 7 FDH active-site loci), 0 heavy-atom substrate clashes (< 2.35 A) outside the active-site clamp (8 loci 261, 295, 333, 446, 476, 526, 93, 563 in CODH; 4 catalytic cradle/clamp loci 140, 141, 333, 335 in FDH), 0.40 A jitter sign-flip < 5%, and all-protein 3D gas-channel bottleneck radius r_path* = max_gamma min_{e in gamma} w(e) >= 1.15 A (in A, including all protein heavy atoms with zero residue deletion, subtracting 1.70 A carbon/wall VdW radius outside r >= 2.35 A coordination core up to R_esc = 14.0 A on the 6-connected h_grid = 0.50 A cubic lattice of 57^3 = 185,193 nodes + 64 x 24 = 1,536 Fibonacci ray nodes = 186,729 total vertices, plus holo +XCC / +bis-MGD cofactor obstacle controls and single-chain vs. multimer controls) solved via both Maximin Priority-Queue Dijkstra and Descending-Capacity Union-Find / Kruskal MST percolation (exact 0.0 A dual-solver difference, guaranteeing r_path* >= r_ray*)."
+  },
+  "parameters": {
+    "mpmath_dps": 65,
+    "total_foldseek_alignments_3queries": 6577,
+    "primary_foldseek_alignments_2queries": 3974,
+    "evaluated_3d_structures_count": 58,
+    "evaluated_xray_crystal_count": 30,
+    "evaluated_cryoem_count": 1,
+    "evaluated_experimental_pdb_count": 31,
+    "evaluated_alphafold_v6_count": 27,
+    "codh_lt25_fs_only_pdb_survivor_count": 1,
+    "codh_lt25_fs_only_pdb_failed_total": 17,
+    "codh_lt25_fs_only_pdb_failed_hcp_count": 10,
+    "codh_lt25_fs_only_pdb_failed_non_hcp_decoy_count": 7,
+    "codh_lt25_fs_only_pdb_fail_pct": 94.44,
+    "codh_lt25_chain_level_mmseqs2_pdb_count": 0,
+    "coulomb_constant_kcal_A_mol_e2": 332.06371329919216,
+    "warshel_dielectric_slope_inv_A": 4.0,
+    "contact_softening_floor_r_min_A": 1.5,
+    "percolation_grid_spacing_h_A": 0.5,
+    "percolation_graph_vertices": 186729,
+    "gate1_active_ca_rmsd_max_A": 2.0,
+    "gate1_chelate_bite_strain_max_deg": 12.0,
+    "gate2_delta_e_ts_cutoff_kcal_mol": -2.0,
+    "gate3_afdb_active_site_plddt_min": 85.0,
+    "gate3_static_curved_throat_min_A": 1.15,
+    "thermal_breathing_dilation_A": 0.25,
+    "jitter_monte_carlo_trials_per_sigma": 500,
+    "permutation_null_resamples": 10000
+  },
+  "quantities": {
+    "total_foldseek_alignments_audited": {
+      "value": 6577.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "3D alignments (3B51 + 1FDI + 2IV2)",
+      "precision_digits": 16
+    },
+    "his6_tag_spurious_pdb_hits_eliminated": {
+      "value": 1874.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "confounded PDB hits (1988 -> 114)",
+      "precision_digits": 16
+    },
+    "cath50_lt25_3query_zero_survivor_95_upper_bound": {
+      "value": 0.003843,
+      "uncertainty_or_tol": 1e-06,
+      "units": "probability (0/778 CATH50 <25% hits)",
+      "precision_digits": 6
+    },
+    "fdh_foldseek_only_lt25_pdb_zero_survivor_95_upper_bound": {
+      "value": 0.024061,
+      "uncertainty_or_tol": 1e-06,
+      "units": "probability (0/123 Foldseek-only FDH PDBs)",
+      "precision_digits": 6
+    },
+    "ref_3b52_bridge_dihedral_phi_deg": {
+      "value": 0.5182,
+      "uncertainty_or_tol": 0.0001,
+      "units": "degrees",
+      "precision_digits": 6
+    },
+    "ref_3b52_theta_crit_6p50A_span_deg": {
+      "value": 83.844,
+      "uncertainty_or_tol": 0.001,
+      "units": "degrees",
+      "precision_digits": 6
+    },
+    "evaluated_atomic_3d_structures": {
+      "value": 58.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "structures (31 experimental PDB: 30 X-ray crystals + 1 cryo-EM 7XQW, and 27 AlphaFold v6)",
+      "precision_digits": 16
+    },
+    "twilight_lt25_nife4s4_survivors_count": {
+      "value": 14.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "3-gate static-channel survivors (13 Archaea, 0 Bacteria, 1 Metagenome; 18 intact cradle+clamp)",
+      "precision_digits": 16
+    },
+    "twilight_nife4s4_pdb_3cf4_6donor_rmsd_A": {
+      "value": 0.2561,
+      "uncertainty_or_tol": 0.0001,
+      "units": "Angstrom",
+      "precision_digits": 4
+    },
+    "ref_3b52_static_all_protein_vs_holo_r_path_A": {
+      "value": 1.3616,
+      "uncertainty_or_tol": 0.0001,
+      "units": "Angstrom (all-protein at h=0.50 A; holo +XCC = 1.1615 A vs ray 0.3465 A)",
+      "precision_digits": 4
+    },
+    "cov_wide_ray_vs_motif_lt25": {
+      "value": -0.07031,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless covariance (r_ray* >= 1.40 A)",
+      "precision_digits": 5
+    },
+    "cov_curved_static_r1p15_vs_motif_lt25": {
+      "value": 0.0292,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless covariance (static r_path* >= 1.15 A)",
+      "precision_digits": 5
+    },
+    "cov_curved_breathing0p25_co2_r1p52_vs_motif_lt25": {
+      "value": 0.01622,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless covariance (r_path* + 0.25 A >= 1.52 A CO2)",
+      "precision_digits": 5
+    },
+    "kt1_min_unmasked_electrostatic_gap_9regimes_kcal_mol": {
+      "value": 3.127,
+      "uncertainty_or_tol": 0.001,
+      "units": "kcal mol^-1 (min(7ZXJ, 7ZXL) minus worst survivor, unmasked)",
+      "precision_digits": 4
+    },
+    "kt1_chi1_chi2_unmasked_electrostatic_gap_kcal_mol": {
+      "value": 4.123,
+      "uncertainty_or_tol": 0.001,
+      "units": "kcal mol^-1 (+-15 deg rotamer best outer KO minus worst survivor, unmasked)",
+      "precision_digits": 4
+    },
+    "kt2_jitter_0p4A_delta_e_ts_mean_flip_rate": {
+      "value": 0.004,
+      "uncertainty_or_tol": 0.001,
+      "units": "probability",
+      "precision_digits": 5
+    },
+    "kt2_jitter_0p4A_curvature_K_mean_flip_rate": {
+      "value": 0.05519,
+      "uncertainty_or_tol": 0.001,
+      "units": "probability",
+      "precision_digits": 5
+    },
+    "kt2_curvature_over_electrostatic_flip_ratio_0p4A": {
+      "value": 13.8,
+      "uncertainty_or_tol": 0.1,
+      "units": "dimensionless ratio",
+      "precision_digits": 4
+    },
+    "kt3_all_31_crystal_3gate_roc_auc": {
+      "value": 0.96042,
+      "uncertainty_or_tol": 0.001,
+      "units": "ROC-AUC (all 31 crystals, tie-grouped permutation-invariant)",
+      "precision_digits": 5
+    },
+    "kt3_all_31_crystal_3gate_pr_auc": {
+      "value": 0.97508,
+      "uncertainty_or_tol": 0.001,
+      "units": "PR-AUC (all 31 crystals, tie-grouped permutation-invariant)",
+      "precision_digits": 5
+    },
+    "kt3_dereplicated_crystal_3gate_roc_auc": {
+      "value": 1.0,
+      "uncertainty_or_tol": 0.001,
+      "units": "ROC-AUC (25 de-replicated crystal species)",
+      "precision_digits": 5
+    },
+    "kt3_dereplicated_crystal_tm_only_roc_auc": {
+      "value": 0.76623,
+      "uncertainty_or_tol": 0.001,
+      "units": "ROC-AUC (25 de-replicated crystal species)",
+      "precision_digits": 5
+    },
+    "kt3_dereplicated_crystal_bits_only_roc_auc": {
+      "value": 0.75974,
+      "uncertainty_or_tol": 0.001,
+      "units": "ROC-AUC (25 de-replicated crystal species, real pdb100 WT bits)",
+      "precision_digits": 5
+    },
+    "kt4_nife4s4_survivors_static_1p15A_and_breathing_co_pass": {
+      "value": 14.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "survivors passing static 1.15 A & breathing-dilated 1.40 A CO curved tunnel (vs 0/14 straight ray)",
+      "precision_digits": 16
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_so3_orthogonality_residual": 0.0,
+      "sympy_so3_determinant_residual": 0.0,
+      "sympy_warshel_coulomb_se3_invariance_residual": 0.0,
+      "sympy_warshel_contact_softened_e3_residual": 0.0,
+      "sympy_kabsch_ht_q_trace_residual": 0.0,
+      "sympy_om3_eigen_trace_deficit_residual": 0.0,
+      "sympy_om3_zyx_cauchy_schwarz_residual": 0.0,
+      "sympy_om3_weighted_sigma_gap_residual": 0.0,
+      "sympy_chiral_kabsch_4sigma3_gap_residual": 0.0,
+      "sympy_maxwell_3d_tail_cdf_derivative_residual": 0.0,
+      "sympy_gaussian_jitter_variance_law_residual": 0.0,
+      "sympy_monge_9pt_linear_var_K_residual": 0.0,
+      "sympy_en_k_sq_residual": 0.0,
+      "sympy_weingarten_deterministic_sandwich_residual": 0.0,
+      "sympy_weingarten_flat_var_lead6_residual": 0.0,
+      "sympy_bimetallic_dihedral_d2_residual": 0.0,
+      "sympy_theta_crit_span_inversion_residual": 0.0,
+      "sympy_two_gate_covariance_decomposition_residual": 0.0,
+      "sympy_substrate_radius_shift_identity_residual": 0.0,
+      "mpmath65_max_se3_delta_e_ts_abs_error_50trials": 1.0635035875250975e-63,
+      "mpmath65_max_softened_clamp_e3_abs_error_50trials": 1.2913972134233326e-63,
+      "mpmath65_max_chiral_4sigma3_gap_abs_error_50trials": 6.646897422031859e-65,
+      "mpmath65_3b52_dihedral_reconstruction_abs_error_A": 0.0,
+      "max_58struct_kabsch_orthogonality_fro_error": 1.8286669012281026e-15,
+      "max_58struct_kabsch_proper_det_error": 1.3322676295501878e-15,
+      "max_58struct_covalent_rotamer_bond_length_drift_A": 2.020605904817785e-14,
+      "max_58struct_r_ray_exceeding_r_path_violation_A": 0.0
+    },
+    "solver_cross_checks": {
+      "max_mmcif2dict_vs_biopython_multi_altloc_f32_diff_A": 0.0,
+      "max_mmcif2dict_vs_biopython_multi_altloc_f64_diff_A": 4.96792522651471e-06,
+      "max_58struct_rmsd_mpmath65_vs_scipy_diff_A": 1.755884783019315e-14,
+      "max_58struct_rmsd_biopython_vs_scipy_diff_A": 1.9539925233402755e-14,
+      "max_58struct_bite_angle_mpmath65_vs_float64_diff_deg": 1.4210854715202004e-14,
+      "max_58struct_delta_e_ts_mpmath65_vs_float64_diff_kcal_mol": 2.1316282072803006e-14,
+      "max_58struct_r_path_dijkstra_vs_union_find_mst_diff_A": 0.0,
+      "max_200lattice_dijkstra_vs_union_find_mst_diff_A": 0.0,
+      "max_ws04_12struct_dijkstra_vs_union_find_mst_diff_A": 0.0,
+      "mpmath65_analytic_vs_central_fd_grad_sq_rel_error": 8.763316841129052e-45
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_tag_stripped_vs_unstripped_3b51_sequence_baseline",
+        "matched_components": "Identical Carboxydothermus hydrogenoformans [NiFe]-CODH II sequence (UniProt Q9F8A8) queried against RCSB PDB MMseqs2 with vs. without the 20-residue N-terminal His6 affinity tag MGSSHHHHHHSSGLVPRGSH.",
+        "treatment_result": "Tag-stripped native sequence returns 114 genuine CODH/HCP homologs and misses archaeal Class IV CdhA PDB: 3CF4 (14.3% Foldseek seq id), isolating true 3.47x Foldseek <25% recall amplification (198 vs 57 unique PDBs).",
+        "control_result": "Unstripped 3B51 PDB sequence returns 1988 PDB hits (1874 spurious His6-tagged unrelated proteins), which would severely confound sequence-recall baselines.",
+        "conclusion": "Confirms mandatory expression-tag stripping before evaluating sequence-vs-3D twilight discovery."
+      },
+      {
+        "control_id": "MC2_basak_dobbek_single_point_knockouts_and_hcp_prismanes_vs_archaeal_cdha",
+        "matched_components": "Identical proper-SO(3) Kabsch alignment, 3B52 bent-CO2 coordinates, uniform label-blind covalent Arg rotamer scan, and unmasked 9-regime dielectric/Yukawa/His-tautomer/rotamer electrostatic protocol across canonical reduced/active WT CODH/FDH controls (9), <25% [NiFe4S4] survivors, outer-clamp knockouts (7ZXJ K563A, 7ZXL H93A), inner-chelate knockout (7ZX3 C295D), and [4Fe-2S-2O] Hybrid Cluster Proteins (7).",
+        "treatment_result": "9/9 canonical WT/ortholog positive controls and 14/14 <25% [NiFe4S4] 3-gate survivors (0.2175--0.7356 A 6-donor RMSD, 95.486--101.687 deg bite angle, -13.9105 to -18.2805 kcal/mol Delta E_TS) pass all 3 gates with unmasked electrostatic gap >= +3.127 kcal/mol (+4.123 kcal/mol under +-15 deg rotamers) over 7ZXJ/7ZXL.",
+        "control_result": "Outer-clamp knockouts 7ZXJ (-3.3916 kcal/mol) and 7ZXL (-2.8499 kcal/mol) are strictly less stabilizing than every survivor across all 10 unmasked regimes; inner-chelate mutant 7ZX3 C295D (-17.0305 kcal/mol intact outer clamp) is rejected by Gate 1 (Cys295->Asp); and 0/7 [4Fe-2S-2O] HCP prismanes (1W9M 5.5631 A & 7E0L 5.8493 A fixed-arm span pinch < 6.50 A; 1OA1, O27502, A0A4R1Q6U2 60.464--82.776 deg acute bite-angle strain < 83.844 deg; 2/7 gap at 295; up to 5/7 crossing -2 kcal/mol unmasked) pass joint Gates 1+2.",
+        "conclusion": "Demonstrates both unmasked electrostatic separation against outer-clamp knockouts and joint Gate-1 + Gate-2 necessity against inner-sphere mutants and prismanes."
+      },
+      {
+        "control_id": "MC3_zero_derivative_warshel_electrostatics_vs_second_order_weingarten_curvature",
+        "matched_components": "Identical 37 aligned CODH-family 3D pockets subjected to 500 Monte Carlo 3D Gaussian coordinate-jitter trials at sigma_coord in {0.20, 0.40, 0.60, 0.80} A.",
+        "treatment_result": "Zero-derivative contact-softened r^-2 Warshel--Coulomb Delta E_TS matches Theorem 1's analytical O(sigma_coord^2 / r_0^6) variance law (Pearson r = 0.99122 across n = 34 smooth d_min > 1.85 A pockets at 0.20 A; r = 0.98905 across n = 34 d_min > 1.75 A pockets at 0.05 A) with 0.0% sign-flip rate across all 20 3-gate CODH pockets (6 WT/>=30% controls + 14 <25% survivors) at 0.40 A (mean 0.004 across all 37 pockets).",
+        "control_result": "Second-order Monge--Weingarten Gaussian curvature K = kappa_1 * kappa_2 suffers O(sigma_coord^2 / h^4) instability, flipping sgn(K) 13.80x more frequently at 0.40 A (0/18500 vs 716/18500 flips at 0.20 A, and 8.33x--13.80x across 0.40--0.80 A) on the identical jittered pockets.",
+        "conclusion": "Resolves CLM-WS10-RET-01 by replacing second-derivative surface curvature with zero-derivative multipole preorganization."
+      },
+      {
+        "control_id": "MC4_all_protein_and_holo_percolation_vs_straight_ray_and_matched_ws04_single_chain",
+        "matched_components": "Identical all-protein (zero deleted residues, h_grid = 0.50 A, r_0 = 2.35 A, R_esc = 14.0 A) dual-solver (Dijkstra == Union-Find MST) 3D percolation, holo +XCC/+bis-MGD cofactor obstacle controls, biological multimer controls, and matched single-catalytic-chain WS-04 dehalogenase controls across r_sub in [1.10, 3.00] A.",
+        "treatment_result": "At the static hydrophobic throat r_sub = 1.15 A (and breathing-dilated CO r_sub = 1.40 A under Delta r_breath = 0.25 A), curved widest-path percolation admits 14/14 (100.0%) [NiFe4S4] 3-gate survivors (static Cov = +0.02920; breathing-dilated CO2 1.50 A: 10/14 [NiFe4S4] + 5/5 strict 3-gate FDH survivors and 6/8 motif-intact <25% FDH pockets incl. 6SDR at 0.0500 jitter, Cov = +0.03461; 1.52 A Cov = +0.01622; WT 3B52 apo 1.3616 A / holo +XCC 1.1615 A; 3CF4 single-chain 1.3785 A == dimer 1.3785 A).",
+        "control_result": "Straight-line 64-ray sightlines pass 0/14 (0.0%, max r_ray* = 0.3382 A) [NiFe4S4] survivors even with +0.25 A breathing (0/14 at 1.40 A), and at PFHxA/PFOA radii (2.60--2.70 A) both WS-11 (<25%) and matched single-chain/full-assembly WS-04 (<30%) collapse to 0.0% joint survival under both static and +0.25 A breathing regimes.",
+        "conclusion": "Unifies CLM-WS04-RET-01 and WS-11 without residue-deletion or multimer confounds: buried active sites require curved hydrophobic gas channels (1.1638--1.4011 A static, dilated by ~0.25 A side-chain breathing for C1 gases) while blocking straight-line exposure and bulky C6--C8 chains."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Unmasked Electrostatic Separation & 3-Gate Stress Across Dielectric, Yukawa, His Tautomer & chi_1/chi_2 Rotamer Perturbations): Test without boolean masking whether [NiFe4S4] twilight survivors strictly out-stabilize outer-clamp knockouts (7ZXJ K563A, 7ZXL H93A) across all dielectric, ionic-strength, protonation, and +-15 deg rotamer regimes, while verifying joint Gate-1 + Gate-2 necessity on inner-sphere mutant 7ZX3 C295D and HCP prismanes.",
+        "passed": true,
+        "metric": 3.127,
+        "notes": "PASSED: Unmasked best outer-clamp knockout (min of 7ZXJ K563A, 7ZXL H93A) minus worst [NiFe4S4] survivor remains strictly positive across all 9 electrostatic regimes (min gap = +3.127 kcal/mol, baseline +10.519 kcal/mol) and across adversarial +-15 deg chi_1/chi_2 rotamers (+4.123 kcal/mol: worst survivor -7.885 vs best outer KO -3.762 kcal/mol), with 100.0% survivor retention and 0/3 knockout & 0/7 HCP joint 3-gate passes."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (AlphaFold Active-Site pLDDT >= 85 Gate, 500-Trial 0.2--0.8 A Jitter vs. Weingarten Curvature K, & Sequence-Visibility Stratification): Test whether AFDB survivors rely on disordered low-pLDDT loops, suffer coordinate-jitter sign flips, or are trivially found by standard pairwise sequence search.",
+        "passed": true,
+        "metric": 13.8,
+        "notes": "PASSED: 13/13 AFDB [NiFe4S4] survivors (completeness-weighted active-site pLDDT 96.2--98.5) and 3/3 AFDB FDH survivors clear evaluate_af_plddt_subgate >= 85 (while 4 disordered afdb50 tail hits are rejected); Theorem 1 analytical variance matches 500-trial MC variance at r = 0.99122 (n = 34 smooth pockets at 0.20 A; r = 0.98905, n = 34 at 0.05 A); at 0.40 A jitter Delta E_TS has 0.0% survivor sign flip and 13.80x lower mean flip rate than Gaussian curvature K (0/18500 vs 716/18500 flips at 0.20 A; 8.33x--13.80x across 0.40--0.80 A); and 14/14 [NiFe4S4] survivors have <20% Foldseek identity (10/14 <20% global NW identity, max 21.86%; PDB: 3CF4 missed by tag-stripped RCSB MMseqs2 at E <= 10)."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Permutation-Invariant Tie-Grouped Experimental PDB ROC-AUC / PR-AUC Across All 31 Experimental PDB Structures [30 X-Ray Crystals + 1 Cryo-EM 7XQW], 29 Closed/Holo Crystals, 25 De-Replicated Crystals, and 15 Twilight Crystals, 10,000-Permutation Mann--Whitney U, & Clopper--Pearson Bounds): Test with exact order-invariant tie handling whether global Foldseek TM-score or real pdb100 bit-score alone suffices to separate active CO2 reductases from knockouts, prismanes, and non-FDH bis-MGD enzymes.",
+        "passed": true,
+        "metric": 1.0,
+        "notes": "PASSED: Exact tie-grouped ROC-AUC and PR-AUC (verified 0.0 forward-vs-reverse order discrepancy) achieve ROC-AUC = 1.0, PR-AUC = 1.0 (10,000-perm p = 0.0001) on 25 de-replicated crystal species vs global TM-score ROC-AUC = 0.76623 and pdb100 bit-score ROC-AUC = 0.75974 (1.0 on 15 <25% crystals; 1.0 on 29 closed/holo crystals incl. 6SDV & O2-exposed 6B6Y; and ROC-AUC = 0.96042, PR-AUC = 0.97508 across all 31 experimental PDB structures [30 X-ray crystals + 1 cryo-EM open-loop 7XQW, incl. shifted-loop 2IV2])."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (All-Protein, Holo-Cofactor & Matched Single-Chain Substrate-Radius Percolation Phase Diagram Across WS-11 & WS-04 at h_grid = 0.50 A): Test without residue deletion or multimer confounds why <25% Foldseek mining yields positive survival for C1 gas channels in WS-11 yet 0% survival for C6--C8 fluorocarboxylates in WS-04.",
+        "passed": true,
+        "metric": 0.0,
+        "notes": "PASSED: All-protein (zero residue deletion) + holo-cofactor (+XCC/+bis-MGD) + matched single-chain WS-04 percolation at h_grid = 0.50 A matches Dijkstra vs Union-Find MST to exact 0.0 A. At PFHxA/PFOA (2.60--2.70 A), both WS-11 (<25%) and WS-04 (<30%) hit 0.0% survival under both static and +0.25 A breathing regimes. At static 1.15 A (and +0.25 A breathing-dilated CO 1.40 A), curved tunnels pass 14/14 (100.0%) [NiFe4S4] survivors vs 0/14 straight rays; at +0.25 A breathing-dilated CO2 1.50 A, curved tunnels pass 10/14 [NiFe4S4] survivors plus 5/5 strict 3-gate <25% FDH survivors (6/8 motif-intact <25% FDH pockets incl. PDB: 6SDR at 0.0500 jitter, yielding (10 + 6)/43 = 37.21% joint survival, Cov = +0.03461)."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "In-silico 3D active-site chelate kinematics, contact-softened point-multipole Warshel--Coulomb transition-state preorganization (with uniform label-blind covalent Arg torsion sampling), and all-protein + holo-cofactor 3D Van der Waals widest-path gas-channel percolation (h_grid = 0.50 A, r_0 = 2.35 A, R_esc = 14.0 A) on crystal structures and high-confidence (active-site pLDDT >= 85) AlphaFold v6 models of bimetallic [NiFe4S4] and mononuclear [Mo/W]-bis-MGD oxidoreductases for compact triatomic C1 substrates (CO2, CO, HCOO-).",
+      "caveats": [
+        "Cross-Fold & Foldseek-Only Bis-MGD Attrition Wall (CLM-WS11-RET-01): Cofactor-free cross-fold CATH50 domains fail 100% (0/451 primary, p_upper_95 = 0.00662; 0/778 3-query, p_upper_95 = 0.00384), and Foldseek-exclusive <25% [Mo/W]-FDH PDB hits fail 100% (0/123, p_upper_95 = 0.02406) due to prosthetic-cluster loss (e.g., Aquifex aeolicus Complex I NuoG crystal PDB: 7Q5Y; Wave 2 also corrected Wave 1's 1Y5N label and cath50 split-domain coordinate-offset entry, which was E. coli NarGHI nitrate reductase A, by enforcing strict full-chain pdb100 alignment lookup on all PDB entries) or outer-clamp divergence in nitrate/DMSO/TMAO/arsenate reductases; genuine <25% FDH survivors (5 strict 3-gate survivors: PDB:1H0H_WFDH, PDB:1KQF_FDHN, AF:P77561_YdeP, AF:P9WJP9_Rv2900c, AF:A0A5C7NCM3, plus oxidized PDB: 6SDR on the 0.0500 Gate 3 jitter boundary) remain detectable by sequence profile search.",
+        "Apo Cofactor Absence in AlphaFold v6 Predictions: Standard AlphaFold DB models predict polypeptide coordinates without explicit [NiFe4S4], Fe4S4, or bis-MGD metal cofactors and without multi-subunit quaternary ACDS assembly interfaces (evaluated via explicit +XCC/+bis-MGD holo-grafting and biological-multimer controls on 3CF4, 1JQK, 3I01, 6YU9, and 6B6Y); passing Gates 1--3 certifies pre-organized apoprotein 6-donor chelate geometry, outer-sphere His+Lys electrostatics, and hydrophobic gas-channel compatibility, not in-vivo metallochaperone cluster insertion (`CooC`/`CooJ`/`CooT`) or electron-transfer chain coupling.",
+        "Classical Point-Multipole Electrostatics vs. Explicit QM/MM Covalency: Gate 2 evaluates classical outer-sphere hydrogen-bond/salt-bridge stabilization of bent CO2^delta- relative to linear CO2 and does not compute inner-sphere Ni(I)/Ni(0) -> C d_z2 charge-transfer barrier heights, Fe_u--OH2 pKa shifts, or explicit proton-coupled electron-transfer (PCET) tunneling rates.",
+        "Static Rigid-Lattice Bottlenecks vs. Thermal Side-Chain Breathing & Wave 1 -> Wave 2 Percolation Provenance: Tightening Wave 1's inner-sphere-excluded 0.75 A percolation (1.53--2.09 A in probe_results.json / CLM-WS11-RET-01 caveats) to Wave 2's zero-deletion all-protein h_grid = 0.50 A lattice yields 1.1866--1.4811 A static hydrophobic gas-tunnel throats across canonical reduced/active [NiFe]-CODH crystals (1JQK = 1.1866 A, 3B51 = 1.3097 A, 3B52 = 1.3616 A, 3CF4 = 1.3785 A, 6YU9 = 1.4582 A, 3I01 = 1.4811 A; holo +XCC 3B52 = 1.1615 A) and 1.1638--1.4011 A across the 14 3-gate [NiFe4S4] survivors (which rely on ~0.25--0.35 A thermal side-chain breathing, Doukov et al. 2008; Chovancova et al. 2012, to pass 1.52 A linear CO2), while moving MSBL1 AF:A0A133V3V0 (1.53 A -> 1.0661 A < 1.1500 A; MSBL1 paralog AF:A0A133U9R6 clears all 3 gates at 1.2005 A) into the 4 static-constricted intact-cradle/clamp AFDB candidates (AF:A0A133V3V0, AF:A0A497FE04, AF:A0A934BKI4, AF:A0A0E3P790; 0.8679--1.1233 A) and isolating O2-oxidized 3TM-state D. vulgaris crystal PDB: 6B6Y (1.48 A -> 0.8250 A < 1.1500 A, Wittenborn et al. 2018), alongside Haloarcula AF:A0A830FG81 (1.1496 A < 1.1500 A), AF:A0A537LBZ5 (1.1176 A < 1.1500 A), apo open-loop FDH crystals (7XQW, 2IV2), and formate-reduced 6SDV; bulky C6--C8 substrates (>= 2.60 A) remain 100% sterically occluded under both static and breathing-dilated regimes."
+      ]
+    }
+  }
+}

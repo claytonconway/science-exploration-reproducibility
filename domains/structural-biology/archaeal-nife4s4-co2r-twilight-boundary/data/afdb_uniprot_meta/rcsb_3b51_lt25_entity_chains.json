@@ -1,0 +1,50 @@
+{
+  "7ZKJ": {
+    "rcsb_mmseqs2_entity_id": "7ZKJ_1",
+    "auth_asym_ids": [
+      "A"
+    ],
+    "sequence_length": 669,
+    "description": "Carbon monoxide dehydrogenase"
+  },
+  "1MJG": {
+    "rcsb_mmseqs2_entity_id": "1MJG_1",
+    "auth_asym_ids": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sequence_length": 674,
+    "description": "CARBON MONOXIDE DEHYDROGENASE BETA SUBUNIT"
+  },
+  "6X5K": {
+    "rcsb_mmseqs2_entity_id": "6X5K_1",
+    "auth_asym_ids": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "sequence_length": 674,
+    "description": "Carbon monoxide dehydrogenase/acetyl-CoA synthase subunit beta"
+  },
+  "6YTT": {
+    "rcsb_mmseqs2_entity_id": "6YTT_2",
+    "auth_asym_ids": [
+      "B",
+      "C"
+    ],
+    "sequence_length": 631,
+    "description": "Carbon-monoxide dehydrogenase (Acceptor),Carbon-monoxide dehydrogenase (Acceptor)"
+  },
+  "6YUA": {
+    "rcsb_mmseqs2_entity_id": "6YUA_2",
+    "auth_asym_ids": [
+      "B",
+      "C"
+    ],
+    "sequence_length": 631,
+    "description": "Carbon-monoxide dehydrogenase (Acceptor),CO-dehydrogenase from Clostridium autoethanogenum DSM 10061"
+  }
+}

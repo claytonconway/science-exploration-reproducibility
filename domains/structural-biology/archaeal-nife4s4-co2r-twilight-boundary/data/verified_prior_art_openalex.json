@@ -1,0 +1,431 @@
+[
+  {
+    "doi": "10.1126/science.1148481",
+    "openalex_id": "https://openalex.org/W2009436238",
+    "title": "Carbon Dioxide Activation at the Ni,Fe-Cluster of Anaerobic Carbon Monoxide Dehydrogenase",
+    "year": 2007,
+    "journal": "Science",
+    "volume": "318",
+    "issue": "5855",
+    "first_page": "1461",
+    "last_page": "1464",
+    "authors": [
+      "Jae\u2010Hun Jeoung",
+      "Holger Dobbek"
+    ]
+  },
+  {
+    "doi": "10.1021/acscatal.2c02922",
+    "openalex_id": "https://openalex.org/W4302299198",
+    "title": "Substrate Activation at the Ni,Fe Cluster of CO Dehydrogenases: The Influence of the Protein Matrix",
+    "year": 2022,
+    "journal": "ACS Catalysis",
+    "volume": "12",
+    "issue": "20",
+    "first_page": "12711",
+    "last_page": "12719",
+    "authors": [
+      "Yudhajeet Basak",
+      "Jae\u2010Hun Jeoung",
+      "Lilith Domnik",
+      "Jakob Ruickoldt",
+      "Holger Dobbek"
+    ]
+  },
+  {
+    "doi": "10.1073/pnas.0800415105",
+    "openalex_id": "https://openalex.org/W2081296920",
+    "title": "Structure of the \u03b1 2 \u03b5 2 Ni-dependent CO dehydrogenase component of the Methanosarcina barkeri acetyl-CoA decarbonylase/synthase complex",
+    "year": 2008,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "volume": "105",
+    "issue": "28",
+    "first_page": "9558",
+    "last_page": "9563",
+    "authors": [
+      "Weimin Gong",
+      "Bing Hao",
+      "Zhiyi Wei",
+      "Donald J. Ferguson",
+      "Thomas C. Tallant",
+      "Joseph Adrian Krzycki",
+      "Michael K. Chan"
+    ]
+  },
+  {
+    "doi": "10.1126/science.275.5304.1305",
+    "openalex_id": "https://openalex.org/W2101639848",
+    "title": "Crystal Structure of Formate Dehydrogenase H: Catalysis Involving Mo, Molybdopterin, Selenocysteine, and an Fe 4 S 4 Cluster",
+    "year": 1997,
+    "journal": "Science",
+    "volume": "275",
+    "issue": "5304",
+    "first_page": "1305",
+    "last_page": "1308",
+    "authors": [
+      "Jeffrey C. Boyington",
+      "Vadim N. Gladyshev",
+      "Sergei V. Khangulov",
+      "Thressa Campbell Stadtman",
+      "Peter D. Sun"
+    ]
+  },
+  {
+    "doi": "10.1007/s00775-006-0129-2",
+    "openalex_id": "https://openalex.org/W1990034672",
+    "title": "Formate-reduced E. coli formate dehydrogenase H: the reinterpretation of the crystal structure suggests a new reaction mechanism",
+    "year": 2006,
+    "journal": "JBIC Journal of Biological Inorganic Chemistry",
+    "volume": "11",
+    "issue": "7",
+    "first_page": "849",
+    "last_page": "854",
+    "authors": [
+      "Hans C. A. Raaijmakers",
+      "Maria Jo\u00e3o Rom\u00e3o"
+    ]
+  },
+  {
+    "doi": "10.1016/s0969-2126(02)00826-2",
+    "openalex_id": "https://openalex.org/W1999051569",
+    "title": "Gene Sequence and the 1.8 \u00c5 Crystal Structure of the Tungsten-Containing Formate Dehydrogenase from Desulfovibrio gigas",
+    "year": 2002,
+    "journal": "Structure",
+    "volume": "10",
+    "issue": "9",
+    "first_page": "1261",
+    "last_page": "1272",
+    "authors": [
+      "Hans C. A. Raaijmakers",
+      "Sofia Macieira",
+      "Jo\u00e3o M Dias",
+      "Susana C. M. Teixeira",
+      "Sergey A. Bursakov",
+      "Robert Huber",
+      "Jos\u00e9 J. G. Moura",
+      "Isabel Moura",
+      "Maria Jo\u00e3o Rom\u00e3o"
+    ]
+  },
+  {
+    "doi": "10.1126/science.1068186",
+    "openalex_id": "https://openalex.org/W2057702599",
+    "title": "Molecular Basis of Proton Motive Force Generation: Structure of Formate Dehydrogenase-N",
+    "year": 2002,
+    "journal": "Science",
+    "volume": "295",
+    "issue": "5561",
+    "first_page": "1863",
+    "last_page": "1868",
+    "authors": [
+      "Mika Jormakka",
+      "Susanna T\u00f6rnroth\u2010Horsefield",
+      "Bernadette Byrne",
+      "So Iwata"
+    ]
+  },
+  {
+    "doi": "10.1021/acscatal.0c00086",
+    "openalex_id": "https://openalex.org/W3006887849",
+    "title": "Toward the Mechanistic Understanding of Enzymatic CO2 Reduction",
+    "year": 2020,
+    "journal": "ACS Catalysis",
+    "volume": "10",
+    "issue": "6",
+    "first_page": "3844",
+    "last_page": "3856",
+    "authors": [
+      "Ana Rita Oliveira",
+      "Cristiano Mota",
+      "Cl\u00e1udia Mourato",
+      "Renato Mateus Domingos",
+      "Marino F. A. Santos",
+      "Diana Gesto",
+      "Bruno Guigliarelli",
+      "Teresa Santos\u2010Silva",
+      "Maria Jo\u00e3o Rom\u00e3o",
+      "In\u00eas A. C. Pereira"
+    ]
+  },
+  {
+    "doi": "10.1107/S0907444908009165",
+    "openalex_id": "https://openalex.org/W2081994376",
+    "title": "Structural and functional relationships in the hybrid cluster protein family: structure of the anaerobically purified hybrid cluster protein fromDesulfovibrio vulgarisat 1.35 \u00c5 resolution",
+    "year": 2008,
+    "journal": "Acta Crystallographica Section D Biological Crystallography",
+    "volume": "64",
+    "issue": "6",
+    "first_page": "665",
+    "last_page": "674",
+    "authors": [
+      "David Arag\u00e3o",
+      "Edward P. Mitchell",
+      "Carlos Fraz\u00e3o",
+      "M.A. Carrondo",
+      "Peter F. Lindley"
+    ]
+  },
+  {
+    "doi": "10.1038/s41587-023-01773-0",
+    "openalex_id": "https://openalex.org/W4375858802",
+    "title": "Fast and accurate protein structure search with Foldseek",
+    "year": 2023,
+    "print_year": 2024,
+    "publication_note": "2023 online / 2024 print vol. 42, pp. 243-246",
+    "journal": "Nature Biotechnology",
+    "volume": "42",
+    "issue": "2",
+    "first_page": "243",
+    "last_page": "246",
+    "authors": [
+      "Michel van Kempen",
+      "Stephanie S. Kim",
+      "Charlotte Tumescheit",
+      "Milot Mirdita",
+      "Jeong-Jae Lee",
+      "Cameron L. M. Gilchrist",
+      "Johannes S\u00f6ding",
+      "Martin Steinegger"
+    ]
+  },
+  {
+    "doi": "10.1021/jacs.6c07615",
+    "openalex_id": "https://openalex.org/W7167843768",
+    "title": "A De Novo CO 2 Reductase Featuring a Cysteine-Ligated Cobalt Porphyrin Cofactor",
+    "year": 2026,
+    "journal": "Journal of the American Chemical Society",
+    "volume": "148",
+    "issue": "28",
+    "first_page": "30194",
+    "last_page": "30201",
+    "authors": [
+      "Emily Radley",
+      "Alessia C. Andrews",
+      "Indrek Kalvet",
+      "Yunling Deng",
+      "Elizabeth L. Bell",
+      "Colin Levy",
+      "Mary Ortmayer",
+      "Derren J. Heyes",
+      "Clare F. Megarity",
+      "Reyes N\u00fa\u00f1ez\u2010Franco",
+      "Amy E. Hutton",
+      "Yi Lu",
+      "David A. Baker",
+      "Anthony P. Green"
+    ]
+  },
+  {
+    "doi": "10.1126/science.aej3009",
+    "openalex_id": "https://openalex.org/W7155623016",
+    "title": "Zero-shot de novo design of a metalloenzyme",
+    "year": 2026,
+    "journal": "Science",
+    "volume": null,
+    "issue": null,
+    "first_page": "eaej3009",
+    "last_page": "eaej3009",
+    "authors": [
+      "Gina El Nesr",
+      "Simon D\u00fcrr",
+      "Irimpan I. Mathews",
+      "Qi Wen Deng",
+      "Kewei Zhao",
+      "Ritimukta Sarangi",
+      "Ursula R\u00f6thlisberger",
+      "Fanny Sunden",
+      "Po\u2010Ssu Huang"
+    ]
+  },
+  {
+    "doi": "10.1021/cr0503106",
+    "openalex_id": "https://openalex.org/W2024872256",
+    "title": "Electrostatic Basis for Enzyme Catalysis",
+    "year": 2006,
+    "journal": "Chemical Reviews",
+    "volume": "106",
+    "issue": "8",
+    "first_page": "3210",
+    "last_page": "3235",
+    "authors": [
+      "Arieh Warshel",
+      "Pankaz Kumar Sharma",
+      "Mitsunori Kato",
+      "Yun Xiang",
+      "Hanbin Liu",
+      "Mats H. M. Olsson"
+    ]
+  },
+  {
+    "doi": "10.1371/journal.pcbi.1002708",
+    "openalex_id": "https://openalex.org/W2137825366",
+    "title": "CAVER 3.0: A Tool for the Analysis of Transport Pathways in Dynamic Protein Structures",
+    "year": 2012,
+    "journal": "PLoS Computational Biology",
+    "volume": "8",
+    "issue": "10",
+    "first_page": "e1002708",
+    "last_page": "e1002708",
+    "authors": [
+      "Eva Chovancov\u00e1",
+      "Anton\u00edn Pavelka",
+      "Petr Bene\u0161",
+      "Ond\u0159ej Strnad",
+      "Jan Brezovsk\u00fd",
+      "Barbora Kozl\u00edkov\u00e1",
+      "Artur G\u00f3ra",
+      "Vil\u00e9m \u0160ustr",
+      "Martin Klva\u0148a",
+      "Petr Medek",
+      "Lada Biedermannov\u00e1",
+      "Ji\u0159\u00ed Sochor",
+      "Ji\u0159\u00ed Damborsk\u00fd"
+    ]
+  },
+  {
+    "doi": "10.1107/S0567739476001873",
+    "openalex_id": "https://openalex.org/W2136567909",
+    "title": "A solution for the best rotation to relate two sets of vectors",
+    "year": 1976,
+    "journal": "Acta Crystallographica Section A",
+    "volume": "32",
+    "issue": "5",
+    "first_page": "922",
+    "last_page": "923",
+    "authors": [
+      "Wolfgang Kabsch"
+    ]
+  },
+  {
+    "doi": "10.1109/34.88573",
+    "openalex_id": "https://openalex.org/W2128019145",
+    "title": "Least-squares estimation of transformation parameters between two point patterns",
+    "year": 1991,
+    "journal": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "volume": "13",
+    "issue": "4",
+    "first_page": "376",
+    "last_page": "380",
+    "authors": [
+      "Shinji Umeyama"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1126/science.1075843",
+    "title": "A Ni-Fe-Cu Center in a Bifunctional Carbon Monoxide Dehydrogenase/ Acetyl-CoA Synthase",
+    "publication_year": 2002,
+    "journal": "Science",
+    "volume": "298",
+    "issue": "5593",
+    "first_page": "567",
+    "last_page": "572",
+    "authors": [
+      "Tzanko I. Doukov",
+      "T.M. Iverson",
+      "Javier Seravalli",
+      "Stephen Wiley Ragsdale",
+      "Catherine Luschinsky Drennan"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1038/nsb912",
+    "title": "Ni-Zn-[Fe4-S4] and Ni-Ni-[Fe4-S4] clusters in closed and open \u03b1 subunits of acetyl-CoA synthase/carbon monoxide dehydrogenase",
+    "publication_year": 2003,
+    "journal": "Nature Structural & Molecular Biology",
+    "volume": "10",
+    "issue": "4",
+    "first_page": "271",
+    "last_page": "279",
+    "authors": [
+      "Claudine Darnault",
+      "Anne Volbeda",
+      "Eun\u2010jin Kim",
+      "Pierre Legrand",
+      "X. Vern\u00e8de",
+      "Paul A. Lindahl",
+      "Juan Carlos Fontecilla-Camps"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1021/bi702386t",
+    "title": "Xenon in and at the End of the Tunnel of Bifunctional Carbon Monoxide Dehydrogenase/Acetyl-CoA Synthase,",
+    "publication_year": 2008,
+    "journal": "Biochemistry",
+    "volume": "47",
+    "issue": "11",
+    "first_page": "3474",
+    "last_page": "3483",
+    "authors": [
+      "Tzanko I. Doukov",
+      "Leah C. Blasiak",
+      "Javier Seravalli",
+      "Stephen Wiley Ragsdale",
+      "Catherine Luschinsky Drennan"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.7554/eLife.39451",
+    "openalex_id": "https://openalex.org/W2894881505",
+    "title": "Redox-dependent rearrangements of the NiFeS cluster of carbon monoxide dehydrogenase",
+    "publication_year": 2018,
+    "journal": "eLife",
+    "volume": "7",
+    "issue": null,
+    "first_page": "e39451",
+    "last_page": null,
+    "authors": [
+      "Elizabeth C. Wittenborn",
+      "M\u00e9riem Merrouch",
+      "Chie Ueda",
+      "Laura Fradale",
+      "Christophe L\u00e9ger",
+      "Vincent Fourmond",
+      "Maria-Eirini Pandelia",
+      "S\u00e9bastien Dementin",
+      "Catherine Luschinsky Drennan"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1287/opre.8.5.733",
+    "openalex_id": "https://openalex.org/W2133228819",
+    "title": "Letter to the Editor: The Maximum Capacity Through a Network",
+    "publication_year": 1960,
+    "journal": "Operations Research",
+    "volume": "8",
+    "issue": "5",
+    "first_page": "733",
+    "last_page": "736",
+    "authors": [
+      "Maurice Pollack"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1287/opre.9.6.898",
+    "openalex_id": "https://openalex.org/W1982444805",
+    "title": "Letter to the Editor: The Maximum Capacity Route Problem",
+    "publication_year": 1961,
+    "journal": "Operations Research",
+    "volume": "9",
+    "issue": "6",
+    "first_page": "898",
+    "last_page": "900",
+    "authors": [
+      "T. C. Hu"
+    ]
+  },
+  {
+    "doi": "https://doi.org/10.1002/prot.20264",
+    "openalex_id": "https://openalex.org/W2161151688",
+    "title": "Scoring function for automated assessment of protein structure template quality",
+    "publication_year": 2004,
+    "journal": "Proteins: Structure, Function, and Bioinformatics",
+    "volume": "57",
+    "issue": "4",
+    "first_page": "702",
+    "last_page": "710",
+    "authors": [
+      "Yang Zhang",
+      "Jeffrey Skolnick"
+    ]
+  }
+]
