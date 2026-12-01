@@ -1,0 +1,49 @@
+{
+  "study_slug": "formal-farkas-iis-chembl-curation",
+  "domain": "cheminformatics",
+  "pdf_filename": "formal-farkas-iis-chembl-curation.pdf",
+  "metadata": {
+    "title": "Hybrid Hodge-Screened Rational Farkas IIS Certificates, Coding-Theoretic Witness-Triangle Identifiability, and Mixed-Integer L0 Fault Localization Across ChEMBL_37 and Battery Electrolyte Networks",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "2.1.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Public medicinal-chemistry and battery-materials databases merge thousands of laboratory tables measured under different setups, occasionally mixing mutant proteins, cellular screens, swapped stereoisomers, or diluted salt branches under identical metadata tags. Blind database-wide formal verification across ChEMBL_37 (67,322 standardized edges) hits three mathematical walls preserved in CLM-WS12-RET-01: 73.39% acyclic star-forest bridges with zero loop visibility, 25.04% two-assay collisions with exact 2-way Z_2 blame symmetry, and 16.25% closed single-document cliques subject to mutant-majority inversion unless anchored to an external wild-type reference. Within >= 3-assay witness blocks (58.71% of cross-document collisions; 94.75% of cyclic electrolyte conductivity edges), smooth convex estimators (L2 Hodge, IRLS Huber, and midpoint L1 LAD) split degree-2 residuals 50/50 and invert root-mean-square error rankings (0.0%-0.5% accuracy) under asymmetric potency spans, whereas hybrid quadratic-Hodge-screened Chebyshev LP + articulation-union Parker-Ryan / MILP L0 audits all 68,593 edges in 4.32 s (37.79x faster than unscreened MILP with zero objective gap across all 13 exact-converged cohorts), verifies 100% of inconsistent blocks in exact rational arithmetic, pinpoints 100.0% of rogue triangle hubs, cuts zero-leakage LOMO potency error by 57.4% vs. raw pooling (24.2% vs. L2-LEO Top-k, preserving 2 clean low-leverage spoke assays), and improves all four Scaffold/Butina GroupKFold QSAR benchmarks under strict single-variable parity.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves bipartite Chebyshev-Karp cycle-mean duality, primal domination, O(L) exact rational Farkas IIS minimality, K >= 2s + 1 anchor vs. 2^s series-twin vs. clean-witness expansion identifiability on H_A^(K>=2), exact disjoint-triangle RMS-inversion thresholds (9/5 at (20, 12, 4)), and exact Huber 2*s*delta/(K-s) and L1 LAD (3/sqrt(2*pi))*sigma_rep bias laws; archives 237 rational-verified IIS cycle certificates (iis_certificate_catalog.csv); and validates heavy-tail Sidak calibration, matched-FPR convex benchmarks, zero-leakage LOMO + GroupKFold QSAR, and Byzantine/Hill-slope breakdown maps. Attached files include the 24-page standalone PDF technical report and the complete MIT-licensed executable verification capsule (.zip).</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "cheminformatics",
+      "ChEMBL",
+      "formal verification",
+      "Farkas lemma",
+      "irreducible inconsistent subsystem",
+      "mixed-integer linear programming",
+      "Hodge decomposition",
+      "bioactivity curation",
+      "QSAR",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/cheminformatics/formal-farkas-iis-chembl-curation",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24704811,
+  "doi": "10.5281/zenodo.24704811",
+  "conceptdoi": "10.5281/zenodo.24704810",
+  "zenodo_url": "https://zenodo.org/record/24704811"
+}

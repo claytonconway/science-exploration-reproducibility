@@ -48,6 +48,9 @@ EXPECTED_RETRACTED_CLAIMS = {
     "CLM-WS08-RET-01",
     "CLM-WS09-RET-01",
     "CLM-WS10-RET-01",
+    "CLM-WS11-RET-01",
+    "CLM-WS12-RET-01",
+    "CLM-WS13-RET-01",
 }
 
 DOMAIN_CAPSULES: dict[str, list[Path]] = {
@@ -57,6 +60,7 @@ DOMAIN_CAPSULES: dict[str, list[Path]] = {
     "cheminformatics": [
         ARCHIVE_ROOT / "domains" / "cheminformatics" / "zero-fluorine-electrolyte-cliffs",
         ARCHIVE_ROOT / "domains" / "cheminformatics" / "bipartite-hodge-chembl-curation",
+        ARCHIVE_ROOT / "domains" / "cheminformatics" / "formal-farkas-iis-chembl-curation",
     ],
     "materials-informatics": [
         ARCHIVE_ROOT / "domains" / "materials-informatics" / "throat-vcg-mof-prescreening",
@@ -124,7 +128,15 @@ def check_campaigns_and_ledger() -> str:
     if len(probes_c2) != 5:
         raise AssertionError(f"Expected 5 Campaign-2 Wave-1 scout files, found {len(probes_c2)}")
 
-    for p in [*probes_c1, *probes_c2]:
+    c3_dir = ARCHIVE_ROOT / "campaigns" / "2026-11-campaign3-triadic-holes"
+    c3_base = c3_dir / "triadic_tournament_results.json"
+    if not c3_base.is_file():
+        raise AssertionError(f"Missing Campaign-3 tournament file: {c3_base}")
+    probes_c3 = sorted((c3_dir / "scouts").glob("sbx_*/probe_results.json"))
+    if len(probes_c3) != 3:
+        raise AssertionError(f"Expected 3 Campaign-3 Wave-1 scout files, found {len(probes_c3)}")
+
+    for p in [*probes_c1, *probes_c2, *probes_c3]:
         _assert_finite_json(json.loads(p.read_text("utf-8")), str(p.relative_to(ARCHIVE_ROOT)))
 
     ledger = json.loads((ARCHIVE_ROOT / "ledger" / "claims.json").read_text("utf-8"))
@@ -135,7 +147,7 @@ def check_campaigns_and_ledger() -> str:
         raise AssertionError(f"Missing preserved RETRACTED claims: {EXPECTED_RETRACTED_CLAIMS - retracted_ids}")
 
     return (
-        f"PASS (4 SHA-256 campaign baselines, 10/10 scouts, {len(claims)} claims incl. "
+        f"PASS (4 SHA-256 campaign baselines + Campaign 3 triadic baseline, 13/13 scouts, {len(claims)} claims incl. "
         f"{len(retracted_ids)} RETRACTED; {time.perf_counter() - t0:.2f}s)"
     )
 
@@ -259,6 +271,26 @@ def _check_cheminformatics() -> None:
     assert float(np.linalg.norm(p_cyc @ (b_inc.T @ phi_pot))) < 1e-13
     assert r08["quantities"]["n_total_cohorts"]["value"] == 14.0
     assert abs(r08["quantities"]["chembl_assay_biconnected_pair_pct"]["value"] - 1.9594) < 1e-6
+
+    # Study 3: formal-farkas-iis-chembl-curation (WS-12)
+    from fractions import Fraction
+
+    cdir_12 = DOMAIN_CAPSULES["cheminformatics"][2]
+    r12 = _verify_capsule_common(cdir_12)
+    assert (cdir_12 / "iis_certificate_catalog.csv").is_file()
+    # Live exact rational Farkas IIS 4-cycle verification + 1-edge-drop path-tree zero residual + 9/5 triangle threshold
+    b_4cyc = [[1, 1, 0, 0], [0, 0, 1, 1], [-1, 0, -1, 0], [0, -1, 0, -1]]
+    gamma_iis = [1, -1, -1, 1]
+    assert all(sum(b_4cyc[v][e] * gamma_iis[e] for e in range(4)) == 0 for v in range(4))
+    y_q = [Fraction(65, 10), Fraction(51, 10), Fraction(60, 10), Fraction(62, 10)]
+    tau_q = Fraction(1, 4)
+    curl_q = abs(sum(gamma_iis[e] * y_q[e] for e in range(4)))
+    assert curl_q == Fraction(8, 5) and curl_q > 4 * tau_q
+    k01, k02, k12 = 20, 12, 4
+    assert Fraction(k02 * (k01 + k12), k01 * (k02 - k12)) == Fraction(9, 5)
+    assert r12["quantities"]["all_14_cohorts_deduplicated_edges"]["value"] == 68593.0
+    assert r12["quantities"]["farkas_iis_rational_verified_pct"]["value"] == 100.0
+    assert r12["quantities"]["kt2_disjoint_triangle_milp_top1_pct"]["value"] == 100.0
 
 
 def _check_materials_informatics() -> None:

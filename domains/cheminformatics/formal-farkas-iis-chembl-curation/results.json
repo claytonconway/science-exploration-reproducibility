@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_12_formal_iis_chembl_certificates",
+  "title": "Hybrid Hodge-Screened Rational Farkas IIS Certificates, Coding-Theoretic Witness-Triangle Identifiability, and MILP L_0 Fault Localization in Multi-Assay Bioactivity and Electrolyte Networks",
+  "status": "verified",
+  "updated_at": "2026-11-30",
+  "conventions": {
+    "observables_and_units": "ChEMBL_37 bioactivity (12 cohorts across hERG, BACE1, EGFR, DRD2, Thrombin, PIK3CA in Ki/IC50; 77,628 raw '=' rows -> 69,070 potential_duplicate=0 rows -> 67,322 deduplicated edges): pChEMBL = -log10(IC50 or Ki / 1 M); Electrolyte_LCE (108 edges): LCE = -log10(1 - CE) and LCE20; Electrolyte_Cond (1,163 edges): log10(sigma / 1 mS cm^-1).",
+    "bipartite_incidence_and_chebyshev_potentials": "Simple deduplicated bipartite graph G_bip = (V_M |_| V_A, E_obs) with signed incidence B[i, e] = +1 (molecule i in V_M) and B[alpha, e] = -1 (assay alpha in V_A). Stacking phi = (theta^T, beta^T)^T gives (B^T phi)_e = theta_i - beta_alpha (related to ws_08 additive theta_i + beta_tilde_alpha by beta_alpha = -beta_tilde_alpha). Bounded-noise consistency |y_e - (theta_i - beta_alpha)| <= tau holds iff tau >= tau*(G, y) = max_{gamma in C_elem} |gamma^T y| / ||gamma||_1.",
+    "farkas_iis_and_hybrid_milp_conventions": "Every violating simple cycle gamma in {-1, 0, +1}^m cap ker(B) is a strictly minimal Irreducible Inconsistent Subsystem (IIS) verified over exact rationals Q (fractions.Fraction: B*gamma == 0, 2-regularity, |gamma^T y|_Q > tau_Q * |gamma|, and exact 0/1 single-edge-drop path-tree residual). Hybrid L_2-Hodge-Screened Articulation-Union MILP L_0 applies O(|V|+|E|) Tarjan block decomposition + cohort-level sparse L_2 Hodge curl screening (||P_cycle y_blk||_inf <= tau) + connected-component union of tau-inconsistent blocks solved via Big-M-free Parker--Ryan lazy-IIS set cover and diameter-safe joint multi-block primal MILP (`scipy.optimize.milp`, `time_limit = 2.0s`)."
+  },
+  "parameters": {
+    "n_chembl_cohorts": 12,
+    "n_electrolyte_cohorts": 2,
+    "n_total_cohorts": 14,
+    "mpmath_precision_digits": 65,
+    "milp_per_call_time_limit_s": 2.0,
+    "sidak_extreme_value_alpha": 0.05,
+    "fixed_diagnostic_tau_chembl_log10": 0.25,
+    "fixed_diagnostic_tau_electrolyte_lce": 0.08,
+    "fixed_diagnostic_tau_electrolyte_cond": 0.06,
+    "huber_irls_scale_multiplier": 1.345,
+    "qsar_morgan_radius": 2,
+    "qsar_morgan_nbits": 2048,
+    "qsar_butina_tanimoto_similarity_floor": 0.6,
+    "qsar_group_kfold_splits": 5,
+    "qsar_cluster_bootstrap_resamples": 1000,
+    "qsar_y_scramble_permutations": 100
+  },
+  "quantities": {
+    "n_total_cohorts": {
+      "value": 14.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "experimental cohorts (12 ChEMBL_37 + 2 electrolyte)",
+      "precision_digits": 16
+    },
+    "all_14_cohorts_deduplicated_edges": {
+      "value": 68593.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "bipartite edges",
+      "precision_digits": 16
+    },
+    "chembl_12_cohorts_deduplicated_edges": {
+      "value": 67322.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "ChEMBL_37 bipartite edges",
+      "precision_digits": 16
+    },
+    "electrolyte_2_cohorts_deduplicated_edges": {
+      "value": 1271.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "electrolyte bipartite edges",
+      "precision_digits": 16
+    },
+    "chembl_b1_zero_bridge_edge_pct": {
+      "value": 73.39,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of ChEMBL edges",
+      "precision_digits": 4
+    },
+    "chembl_cyclic_edge_pct": {
+      "value": 26.61,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of ChEMBL edges",
+      "precision_digits": 4
+    },
+    "chembl_cyclic_z2_dipole_pct": {
+      "value": 40.8,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of cyclic edges",
+      "precision_digits": 4
+    },
+    "chembl_cyclic_multi_assay_witness_pct": {
+      "value": 59.2,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of cyclic edges",
+      "precision_digits": 4
+    },
+    "electrolyte_cond_cyclic_witness_pct": {
+      "value": 94.75,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of cyclic Electrolyte_Cond edges",
+      "precision_digits": 4
+    },
+    "forensic_683_z2_ambiguous_pct": {
+      "value": 25.04,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of 683 forensic pairs",
+      "precision_digits": 4
+    },
+    "forensic_683_single_doc_clique_pct": {
+      "value": 16.25,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of 683 forensic pairs",
+      "precision_digits": 4
+    },
+    "forensic_683_cross_doc_witness_pct": {
+      "value": 58.71,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of 683 forensic pairs",
+      "precision_digits": 4
+    },
+    "forensic_683_total_witness_triangle_pct": {
+      "value": 74.96,
+      "uncertainty_or_tol": 0.01,
+      "units": "percent of 683 forensic pairs",
+      "precision_digits": 4
+    },
+    "total_cyclic_tarjan_blocks_14_cohorts": {
+      "value": 537.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "blocks",
+      "precision_digits": 16
+    },
+    "inconsistent_cyclic_blocks_tau_fixed": {
+      "value": 237.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "blocks",
+      "precision_digits": 16
+    },
+    "farkas_iis_rational_verified_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "percent",
+      "precision_digits": 6
+    },
+    "hybrid_calibrated_68593_edges_wall_clock_s": {
+      "value": 4.3201,
+      "uncertainty_or_tol": 0.05,
+      "units": "seconds",
+      "precision_digits": 4
+    },
+    "exact_converged_13cohort_speedup_x": {
+      "value": 37.79,
+      "uncertainty_or_tol": 1.0,
+      "units": "dimensionless speedup",
+      "precision_digits": 4
+    },
+    "censored_14cohort_speedup_lower_bound_x": {
+      "value": 5.69,
+      "uncertainty_or_tol": 1.0,
+      "units": "dimensionless speedup",
+      "precision_digits": 4
+    },
+    "kt1_max_clean_fqr_calibrated_gaussian_pct": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent false quarantine",
+      "precision_digits": 4
+    },
+    "kt1_max_clean_fqr_calibrated_laplace_pct": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent false quarantine",
+      "precision_digits": 4
+    },
+    "kt1_max_clean_fqr_calibrated_student_t4_pct": {
+      "value": 1.33,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent false quarantine",
+      "precision_digits": 4
+    },
+    "kt1_max_clean_fqr_naive_2sigma_student_t4_pct": {
+      "value": 96.67,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent false quarantine",
+      "precision_digits": 4
+    },
+    "kt1_min_gross_fault_power_calibrated_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent power",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_het_milp_exact_recovery_pct": {
+      "value": 99.5,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_het_l2_leo_matched_fpr_recovery_pct": {
+      "value": 14.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_clean_shift_mae_milp": {
+      "value": 0.064,
+      "uncertainty_or_tol": 0.005,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_clean_shift_mae_l1_lad": {
+      "value": 0.1299,
+      "uncertainty_or_tol": 0.005,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_clean_shift_mae_irls_huber": {
+      "value": 0.1995,
+      "uncertainty_or_tol": 0.005,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt2_k5_s2_clean_shift_mae_l2_hodge": {
+      "value": 1.1989,
+      "uncertainty_or_tol": 0.005,
+      "units": "log10 units",
+      "precision_digits": 4
+    },
+    "kt2_disjoint_triangle_milp_top1_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_disjoint_triangle_l2_rms_top1_pct": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_disjoint_triangle_huber_rms_top1_pct": {
+      "value": 0.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt2_disjoint_triangle_l1_midpoint_rms_top1_pct": {
+      "value": 0.5,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt3_witness_held_out_mae_raw": {
+      "value": 0.5091,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_witness_held_out_mae_blind_pcut": {
+      "value": 0.3078,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_witness_held_out_mae_l2_leo_topk": {
+      "value": 0.2861,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_witness_held_out_mae_milp_l0": {
+      "value": 0.2168,
+      "uncertainty_or_tol": 0.005,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_raw_rmse": {
+      "value": 1.3129,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_blind_pcut_rmse": {
+      "value": 0.8267,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_l2_leo_topk_rmse": {
+      "value": 0.7474,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_scaffold_ridge_milp_l0_rmse": {
+      "value": 0.6764,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_raw_rmse": {
+      "value": 1.4134,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_blind_pcut_rmse": {
+      "value": 1.0796,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_l2_leo_topk_rmse": {
+      "value": 1.1838,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_butina_ridge_milp_l0_rmse": {
+      "value": 1.0237,
+      "uncertainty_or_tol": 0.01,
+      "units": "pChEMBL log10 units",
+      "precision_digits": 4
+    },
+    "kt3_y_scramble_empirical_p": {
+      "value": 0.0099,
+      "uncertainty_or_tol": 0.0001,
+      "units": "empirical p-value",
+      "precision_digits": 4
+    },
+    "kt4_byzantine_f_lt_half_min_recovery_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt4_byzantine_wt_anchored_min_recovery_pct": {
+      "value": 100.0,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    },
+    "kt4_severe_inversion_min_quarantine_pct": {
+      "value": 94.17,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "sympy_ker_b_divergence_residual": 0.0,
+      "sympy_protocol_offset_leakage_residual": 0.0,
+      "sympy_cycle_coboundary_cancellation_residual": 0.0,
+      "sympy_single_edge_drop_path_tree_residual": 0.0,
+      "sympy_degree2_l2_50_50_split_residual": 0.0,
+      "sympy_degree2_irls_midpoint_invariant_residual": 0.0,
+      "sympy_degree2_huber_flat_interval_derivative_residual": 0.0,
+      "sympy_degree2_l1_lad_flat_face_derivative_residual": 0.0,
+      "sympy_disjoint_triangle_rms_dilution_law_residual": 0.0,
+      "sympy_equal_corruption_non_inversion_residual": 0.0,
+      "max_primal_domination_linf_violation_200_trials": 0.0,
+      "sympy_huber_linear_influence_bias_residual": 0.0,
+      "max_30block_protocol_offset_float64_leakage": 1.176836406102666e-14,
+      "max_30block_protocol_offset_mpmath65_rel_leakage": 8.714832998352243e-67,
+      "max_30block_protocol_offset_rational_leakage": 0.0,
+      "tarjan_block_tau_star_decoupling_abs_err": 0.0,
+      "tarjan_block_l0_additivity_gap": 0.0,
+      "max_237block_farkas_iis_integer_divergence": 0.0,
+      "max_237block_single_edge_drop_lp_tau_star": 0.0,
+      "max_numerical_degree2_l2_split_asymmetry": 2.7533531010703882e-14,
+      "max_numerical_degree2_huber_split_asymmetry": 4.4586556668946287e-13,
+      "kt1_pure_3log_unit_shift_tau_star_leakage": 4.440892098500626e-16,
+      "kt3_qsar_scaffold_and_butina_group_leakage_residual": 0.0,
+      "kt4_analytic_slope_compression_curl_residual": 8.881784197001252e-16
+    },
+    "solver_cross_checks": {
+      "max_30block_chebyshev_tau_star_mpmath65_vs_highs_diff": 4.440892098500626e-16,
+      "max_30block_bigm_milp_vs_exact_bnb_l0_gap": 0.0,
+      "max_30block_parker_ryan_iis_cover_vs_exact_bnb_l0_gap": 0.0,
+      "max_exact_converged_cohort_hybrid_vs_unscreened_l0_gap": 0.0,
+      "max_huber_bias_law_float64_vs_exact_formula_diff": 2.4424906541753444e-15,
+      "max_huber_bias_law_mpmath65_vs_exact_formula_diff": 0.0,
+      "max_milp_noiseless_clean_shift_bias_diff": 3.3306690738754696e-16,
+      "l1_lad_k5_s2_order_stat_bias_analytic_vs_quadrature_diff": 4.163336342344337e-17,
+      "ws08_baseline_edge_and_forensic_count_abs_diff": 0.0
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_sidak_extreme_value_calibrated_vs_naive_fixed_tau",
+        "matched_components": "Identical K_{K,3} witness topologies across m_cyc in {12, 36, 90, 210, 420} and identical Gaussian, Laplace, and heavy-tailed Student-t_4 replicate realizations (SD = 0.14).",
+        "treatment_result": "Sidak extreme-value calibrated tau_cal(m_cyc, 0.05) = sqrt(2)*sigma_rep*Phi^-1((1 + (1 - 0.05)^(1/m_cyc))/2) holds max clean-block false quarantine at 0.00% (Gaussian), 0.00% (Laplace), and 1.33% (Student-t_4) while achieving 100.00% min gross-fault detection power.",
+        "control_result": "Naive fixed tau = 2.0*sigma_rep suffers severe extreme-value over-quarantine as block size grows, reaching 92.67% clean-block false quarantine under Laplace noise and 96.67% under Student-t_4 noise.",
+        "conclusion": "Multi-edge cycle supremum scaling requires Sidak extreme-value threshold calibration."
+      },
+      {
+        "control_id": "MC2_milp_l0_vs_convex_l1_lad_irls_huber_and_l2_leo",
+        "matched_components": "Identical 200-trial realizations across K = 5, s = 2 (40% homogeneous & heterogeneous typos), real ChEMBL |V_A| >= 3 witness blocks, and disjoint-anchor 3-assay degree-2 witness triangles.",
+        "treatment_result": "Exact MILP L_0 achieves 99.50% exact recovery on heterogeneous K=5, s=2 typos, lowest clean-shift MAE (0.0640), and 100.00% rogue-assay pinpointing on disjoint-anchor degree-2 witness triangles.",
+        "control_result": "At matched empirical clean-edge FPR, L_2 LEO collapses to 14.00% under heterogeneous s=2 masking; clean-shift MAE rises to 0.1299 (L_1 LAD order-statistic bias), 0.1995 (Huber 2*s*delta/(K-s) bias), and 1.1989 (L_2); and on degree-2 witness triangles L_2 RMS (0.00%), Huber RMS (0.00%), and midpoint L_1 LAD RMS (0.50% vs simplex-vertex mean 91.00%) collapse under 50/50 residual splitting.",
+        "conclusion": "Separable convex edge-summed M-estimators cannot break degree-2 50/50 symmetry or avoid order-statistic/linear-tail shift bias; discrete cycle-hitting-set MILP L_0 resolves both."
+      },
+      {
+        "control_id": "MC3_milp_l0_witness_quarantine_vs_l2_leo_spoke_pruning_and_blind_pcut",
+        "matched_components": "Identical 5 unmodified ChEMBL_37 witness subnetworks (PIK3CA, DRD2, BACE1, EGFR, hERG) and identical zero-leakage 5-fold Butina/Scaffold GroupKFold QSAR splits at matched pruning count K.",
+        "treatment_result": "MILP L_0 witness quarantine reduces held-out cross-assay potency MAE to 0.2168 (retaining clean low-leverage spoke assays) and reduces QSAR RMSE to 0.6764 (Scaffold RidgeCV, Y-scramble p = 0.0099) and 1.0237 (Butina RidgeCV).",
+        "control_result": "L_2-LEO Top-K assay pruning mis-prunes 2 clean low-leverage spoke assays via 1/h_ee^cycle inflation (held-out MAE 0.2861 vs Blind P_cut 0.3078 and Raw 0.5091; Scaffold RidgeCV Raw 1.3129, Blind P_cut 0.8267, L_2-LEO 0.7474).",
+        "conclusion": "Hat-matrix spoke inflation mis-prunes clean low-degree witnesses, whereas MILP L_0 isolates discordant hubs."
+      },
+      {
+        "control_id": "MC4_witness_triangle_vs_z2_dipole_and_byzantine_single_patent_clique",
+        "matched_components": "Matched potency spans comparing 2-assay dipoles vs 3-assay witness triangles (K = 2..50) and unanchored vs WT-literature-anchored mutant cliques across rogue fractions f_A in [1/7, 5/7].",
+        "treatment_result": "Adding 1 clean witness assay jumps whole-assay accuracy from 50.0% (2-way Z_2 tie) to 100.0% across all K >= 2, and pinning 1 external WT literature witness restores 100.00% min mutant quarantine even at f_A = 5/7.",
+        "control_result": "2-assay dipoles stay 2-way Z_2-degenerate for all K >= 2, and unanchored cliques with f_A > 1/2 suffer 100.00% Byzantine majority inversion.",
+        "conclusion": "Confirms the exact CLM-WS12-RET-01 identifiability boundaries and cross-document witness rescue."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Extreme-Value Noise Threshold Calibration & Heavy-Tail False-Quarantine Stress Test): Attack naive fixed-threshold MILP L_0 (tau = 2*sigma_rep) against primal-domination Sidak extreme-value calibrated tau_cal(m_cyc, 0.05) across block sizes m_cyc in {12..420} and Gaussian, Laplace, and heavy-tailed Student-t_4 noise.",
+        "passed": true,
+        "metric": 0.0,
+        "notes": "PASSED: Naive fixed tau = 2.0*sigma_rep over-quarantines up to 92.67% (Laplace) and 96.67% (Student-t_4) of clean blocks as m_cyc grows to 420, whereas Sidak calibrated tau_cal holds max clean-block FQR at 0.00% (Gaussian), 0.00% (Laplace), and 1.33% (Student-t_4) with 100.00% min gross-fault power and 4.44e-16 3.0-log unit-shift leakage."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Matched Convex L_1 LAD, IRLS Huber, and L_2 LEO Head-to-Head Benchmark): Test whether exact LP L_1 LAD or IRLS Huber eliminates the need for binary MILP L_0 across dense s = 2 edge corruptions and degree-2 disjoint-anchor 3-assay witness triangles.",
+        "passed": true,
+        "metric": 100.0,
+        "notes": "PASSED: At matched empirical clean-edge FPR, MILP L_0 achieves 99.50% on heterogeneous K=5, s=2 typos (vs 14.00% L_2 LEO) and 85.00% on s=2 real witness blocks (vs 63.50% L_1 LAD, 77.00% Huber), avoids L_1 LAD order-statistic shift bias (MAE 0.0640 vs L_1 0.1299, Huber 0.1995, L_2 1.1989), and hits 100.00% rogue-assay recovery on disjoint-anchor degree-2 witness triangles where L_2 RMS (0.00%), Huber RMS (0.00%), and midpoint L_1 LAD RMS (0.50%) collapse."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (End-to-End Witness-Block MILP L_0 Harmonization & Multi-Assay QSAR Rescue): Test whether MILP L_0 witness quarantine + clean P_cut^(W) beats Raw Pooled, Blind P_cut, and L_2-LEO Top-K assay pruning on real ChEMBL witness networks and GroupKFold QSAR.",
+        "passed": true,
+        "metric": 0.2168,
+        "notes": "PASSED: Across 5 real ChEMBL witness subnetworks (PIK3CA, DRD2, BACE1, EGFR, hERG), MILP L_0 reduces held-out cross-assay potency MAE from 0.5091 (Raw), 0.3078 (Blind P_cut), and 0.2861 (L_2-LEO Top-K, which mis-prunes 2 clean spoke assays) to 0.2168. In zero-leakage 5-fold GroupKFold QSAR across 4 non-overlapping panels (N = 142 unique ref molecules, 0 group leakage), MILP L_0 + P_cut^(W) cuts Scaffold RidgeCV RMSE from 1.3129 (Raw) and 0.8267 (Blind P_cut) to 0.6764 (100-perm Y-scramble p = 0.0099)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Exact Adversarial Breakdown Map: Z_2 Dipoles, Byzantine Majority f_A >= 1/2, and Hill-Slope Compression gamma != 1): Empirically map exact failure walls and external WT rescue.",
+        "passed": true,
+        "metric": 100.0,
+        "notes": "PASSED: Verified exact 2-way Z_2 dipole ambiguity across all K in {2..50} (100.0% resolved by 1 witness assay), sharp Byzantine phase transition at f_A = 1/2 (100.00% min recovery for f_A < 1/2 vs 100.00% WT inversion for f_A > 1/2, rescued to 100.00% by pinning 1 WT literature witness), and Hill-slope safe acceptance for |1 - gamma| <= 0.15 (0.00% max quarantine) vs 94.17%--100.00% quarantine for rank inversions gamma <= 0.0."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Simple deduplicated bipartite measurement graphs G_bip = (V_M |_| V_A, E_obs) with b_1 >= 1 for zero-solver-trust rational Farkas IIS certification; K >= 2s + 1 shared anchors for s-anchor fault uniqueness (plus molecule degree >= 3 for single-edge series-twin resolution); and >= 3-assay witness blocks satisfying strict clean-witness expansion on H_A^(K>=2) (|N_{H_A}(S') \\ S| > |S'| for all non-empty S' <= S, f_A < 1/2) and near-unit log-potency dynamic-range slope (|1 - gamma| <= 0.15) under Sidak extreme-value calibrated tau_cal(m_cyc, alpha) for unique whole-assay MILP L_0 quarantine.",
+      "caveats": [
+        "Star-Forest Bridge Sparsity Wall (CLM-WS08-RET-01 & CLM-WS12-RET-01): Across 67,322 deduplicated ChEMBL_37 edges, 73.39% (49,407 edges; 82.41% Electrolyte_LCE, 67.24% Electrolyte_Cond) sit on b_1 = 0 tree/star bridges where ker(B) = {0} and tau* == 0 identically; no graph-only cycle certificate can audit singly-connected or disconnected observations without external priors.",
+        "Universal Z_2 2-Assay Dipole Degeneracy & Series-Twin Edge Ties: Across cyclic ChEMBL_37 edges, 40.80% (7,310 / 17,915) and 25.04% (171 / 683) of forensic collision pairs sit in isolated 2-assay dipoles or H_A^(K>=2) bridges possessing exact 2-way Z_2 whole-assay blame symmetry for all K >= 2 (and K = 2 4-cycles have 4-way edge degeneracy, while degree-2 anchors retain 2^s series-twin edge ties). Rational Farkas IIS certificates rigorously prove pairwise incompatibility on dipoles, but automated whole-assay quarantine must defer Z_2 dipoles to metadata/human review unless bridged by a third witness assay.",
+        "Closed Single-Patent Byzantine Majority Inversion (f_A >= 1/2): In unanchored single-document multi-assay cliques (16.25% = 111 / 683 of forensic pairs, e.g., EGFR_IC50 patent CHEMBL5728438 where mutant/HER2 columns outnumber wild-type), minimum-cardinality MILP L_0 inverts blame onto the wild-type minority when f_A > 1/2 (or ties at f_A = 1/2); reliable automation requires cross-document anchoring to verified wild-type literature reference assays.",
+        "Extreme-Value Threshold Scaling, Hill-Slope Compression & Censored Inequalities: Uncalibrated fixed thresholds over-quarantine large blocks under heavy-tailed replicate noise, requiring Sidak calibration tau_cal(m_cyc, alpha) (and heavy-tail t-quantiles if nu < 4). Multiplicative dynamic-range compression gamma != 1 induces noiseless curl (1 - gamma)(theta_j - theta_i), accepted within |1 - gamma| <= 0.15, passing largely unquarantined (98.33%--100.0% accepted under sqrt(2) Sidak calibration, requiring affine slope-intercept modeling) for moderate 0.50 <= gamma <= 0.75, partially quarantined (60.83%) near gamma = 0.25, and quarantined at 94.17%--100.0% for severe compression/inversion gamma <= 0.0 (and 88.33% at gamma = 1.80); censored inequalities ('>', '<') are excluded and require one-sided interval-censored feasibility constraints."
+      ]
+    }
+  }
+}

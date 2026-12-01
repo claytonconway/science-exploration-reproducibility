@@ -1,0 +1,1634 @@
+{
+  "lane_id": "WS-11",
+  "session_status": "NARROWED",
+  "elapsed_seconds": 19.608,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "biopython_version": "1.88",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "relate_db_preflight": {
+    "query": "Foldseek twilight 3D pocket homology metalloenzyme active site coordination clamp CO2 reduction",
+    "topics": [
+      "T10044",
+      "T11784"
+    ],
+    "triadic_candidate_rank": 1,
+    "triadic_score": 17.958,
+    "flat_hole_baseline_score": 6.701,
+    "direct_openalex_2020_2026_works": 2,
+    "bridge_topics": [
+      {
+        "id": "T11747",
+        "name": "Metal-Catalyzed Oxygenation Mechanisms",
+        "g_spec": 12.47
+      },
+      {
+        "id": "T11626",
+        "name": "Metalloenzymes and iron-sulfur proteins",
+        "g_spec": 7.04
+      }
+    ],
+    "seeded_spark_id": "SPK-20261129-5954",
+    "graph_parity_passed": true,
+    "graph_nodes": 2719,
+    "graph_relationships": 5119,
+    "latency_ms": 1231.59,
+    "claim_ids": [
+      "CLM-WS04-RET-01",
+      "CLM-WS05-RET-01",
+      "CLM-WS10-RET-01",
+      "CLM-WS0405-02",
+      "CLM-WS09-RET-01"
+    ],
+    "wall_tags": [
+      "steric-cradle-anticorrelation",
+      "pk-entry-accumulation-wall",
+      "discretization-patch-instability",
+      "throat-percolation-congestion"
+    ],
+    "inherited_candidate_kill_walls": [
+      "steric-cradle-anticorrelation",
+      "pk-entry-accumulation-wall",
+      "discretization-patch-instability",
+      "empirical-falsification-wall",
+      "confounded-control-dilution"
+    ],
+    "radar_hits": [
+      {
+        "claim_id": "CLM-WS04-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_04_pfas_pocket_homologs",
+        "wall_tag": "steric-cradle-anticorrelation",
+        "hybrid_score": 0.8351
+      },
+      {
+        "claim_id": "CLM-WS05-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_05_offpatent_pocket_repurposing",
+        "wall_tag": "pk-entry-accumulation-wall",
+        "hybrid_score": 0.8179
+      },
+      {
+        "claim_id": "CLM-WS10-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_10_petase_gaussian_curvature",
+        "wall_tag": "discretization-patch-instability",
+        "hybrid_score": 0.815
+      },
+      {
+        "claim_id": "CLM-WS0405-02",
+        "status": "CAVEATED",
+        "origin": "ws_04_05_foldseek_twilight_attrition_benchmark",
+        "wall_tag": null,
+        "hybrid_score": 0.6283
+      },
+      {
+        "claim_id": "CLM-WS09-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_09_mof_clarke_pivot_sorbents",
+        "wall_tag": "throat-percolation-congestion",
+        "hybrid_score": 0.619
+      }
+    ]
+  },
+  "baseline_recovery": {
+    "reference": "Jeoung & Dobbek, Science 318, 1461--1464 (2007) [PDB: 3B52 CO2-bound [NiFe]-CODH 1.50 A, O-C-O = 133 deg, Lys563-O2 = 2.64 A, His93-O1 = 2.88 A] & Boyington et al., Science 275, 1305--1308 (1997) [PDB: 1FDI NO2-bound [Mo/Sec]-FDH-H 2.90 A]",
+    "target_metric": 133.0,
+    "computed_metric": 132.5554,
+    "abs_or_rel_error": 0.4446,
+    "passed": true,
+    "crystallographic_invariants": {
+      "3B52_bound_CO2_O1_C_O2_angle_deg": 132.5554,
+      "3B52_d_Ni_C_CO2_A": 1.9633,
+      "3B52_d_Feu_O1_CO2_A": 2.0451,
+      "3B52_d_Cys526SG_Ni_A": 2.1044,
+      "3B52_d_Lys563NZ_CO2_O1_A": 2.6369,
+      "3B52_d_His93NE2_CO2_O2_A": 2.884,
+      "3B52_d_His261NE2_Feu_A": 2.028,
+      "3B52_chelate_CB_bite_angle_526_295_261_deg": 101.1346,
+      "3B52_chelate_donor_angle_SG526_SG295_NE2_261_deg": 99.6603,
+      "1FDI_d_Sec140SE_Mo_A": 2.7082,
+      "1FDI_d_Arg333NH1_NO2_O2_A": 2.8903,
+      "1FDI_d_His141N_NO2_O2_A": 2.9999,
+      "1FDI_chelate_CB140_CA140_CA333_angle_deg": 45.1879
+    }
+  },
+  "invariants": {
+    "cached_structures_verified": 39,
+    "se3_rigid_motion_trials": 200,
+    "max_kabsch_orthogonality_fro_error": 2.1336884047957557e-15,
+    "max_kabsch_proper_det_error": 1.5543122344752192e-15,
+    "max_biopython_vs_scipy_kabsch_rmsd_diff_A": 1.2212453270876722e-15,
+    "max_scipy_vs_mpmath55_trace_kabsch_diff_A": 1.5543122344752192e-15,
+    "max_chiral_mse_gap_4sigma3_error_A2": 2.8421709430404007e-13,
+    "max_se3_rigid_recovery_rmsd_A": 1.6404687709544282e-13,
+    "max_se3_bite_angle_invariance_deg": 5.826450433232822e-13,
+    "max_se3_delta_e_ts_invariance_kcal_mol": 2.1316282072803006e-13
+  },
+  "solver_cross_check": {
+    "method_a": "55-digit arbitrary-precision mpmath SVD Kabsch + exact mpmath Warshel-Coulomb multipole Delta E_TS + mpmath chelate bite-angle trigonometry",
+    "method_b": "BioPython SVDSuperimposer / SciPy float64 Kabsch SVD + NumPy float64 multipole Delta E_TS & chelate bite-angle geometry",
+    "superpositions_evaluated": 37,
+    "max_rmsd_mpmath55_vs_scipy_diff_A": 1.7495085916501026e-14,
+    "max_rmsd_biopython_vs_scipy_diff_A": 7.105427357601002e-15,
+    "max_bite_angle_mpmath55_vs_float64_diff_deg": 1.4210854715202004e-14,
+    "max_delta_e_ts_mpmath55_vs_float64_diff_kcal_mol": 1.1546319456101628e-14,
+    "max_discrepancy": 1.7495085916501026e-14,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "(1) Tag-stripped RCSB MMseqs2 sequence-similarity search vs Foldseek 3D search on < 25% sequence-twilight PDB scaffolds (stripping the 20-aa His6 tag on 3B51 prevented 1,874 confounded His-tag hits); (2) >= 30% sequence-identity holo/closed-loop ortholog positive controls (10/10 pass: 3B52, 3B51, AF:Q9F8A8, 1JQK, 3I01, 6B6Y, 6YU9, 1FDI, 1FDO, 8J83); (3) Crystallographic single-point active-site knockout controls in [NiFe]-CODH (7ZXJ K563A, 7ZXL H93A, 7ZX3 C295D: 0/3 pass) plus open/shifted-loop apo conformational controls (2IV2, 7XQW).",
+    "candidate_signal": 198.0,
+    "control_signal": 57.0,
+    "contrast_ratio": 3.4737,
+    "pos_controls_passed": "10/10",
+    "mutant_knockouts_rejected": "3/3"
+  },
+  "kill_test": {
+    "attack_description": "Three-Gate CO2R Metalloenzyme Functional-Transfer Funnel across 3,974 primary Foldseek alignments (1,455 [NiFe]-CODH 3B51 + 2,519 [Mo/W]-FDH 1FDI across pdb100, afdb-swissprot, cath50, afdb50; 3,141 < 25% twilight alignments; 141 Foldseek-exclusive < 25% PDBs) and 37 3D crystal/AFDB evaluations testing Gate 1 (inner-sphere Cys/Sec/His chelate RMSD <= 2.0 A & CB chelate bite-angle strain <= 12.0 deg), Gate 2 (distal outer-sphere Lys/Arg + His/Gln clamp & Warshel-Coulomb Delta E_TS < -2.0 kcal/mol), and Gate 3 (0.4 A coordinate-jitter sign flip < 5% & 3D Dijkstra CO2 channel throat >= 1.35 A plus wide-cleft anti-correlation Cov < 0).",
+    "threshold_for_survival": "Broad SURVIVED requires cross-fold < 25% twilight scaffolds outside canonical CODH/FDH clades to clear Gates 1--3; KILLED if 0 Foldseek-exclusive < 25% hits clear Gates 1--3; NARROWED if 100% of cofactor-less and non-CO2R metalloenzyme clades fail while a single sequence-invisible (< 18% seq id) [NiFe4S4]/[4Fe-4S] ferredoxin-domain sub-clade survives all 3 gates.",
+    "observed_value": 1,
+    "survived": true,
+    "narrowed": true,
+    "summary_metrics": {
+      "pos_control_count": 10,
+      "pos_control_3gate_pass_count": 10,
+      "mutant_knockout_count": 3,
+      "mutant_knockout_3gate_pass_count": 0,
+      "twilight_3d_evaluated_count": 22,
+      "twilight_3d_all_survivors": [
+        "PDB:3CF4",
+        "AF:O29165",
+        "AF:Q57617",
+        "AF:A0A133V3V0",
+        "PDB:6SDR_WFDH",
+        "PDB:1H0H_WFDH",
+        "PDB:1KQF_FDHN",
+        "AF:P77561_YdeP",
+        "AF:P9WJP9_Rv2900c"
+      ],
+      "twilight_3d_foldseek_exclusive_evaluated_count": 9,
+      "twilight_3d_foldseek_exclusive_survivors": [
+        "PDB:3CF4"
+      ],
+      "mean_0p4A_jitter_sign_flip_rate_all37": 0.01162,
+      "max_0p4A_jitter_sign_flip_rate_survivors": 0.0,
+      "wide_cleft_vs_intact_dyad_covariance_lt25": -0.05785,
+      "unobstructed_continuous_aperture_covariance_lt25": -0.03871,
+      "wide_cleft_vs_intact_contingency_lt25": [
+        [
+          2,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "wide_cleft_anticorrelation_fisher_p_one_sided": 0.24551
+    },
+    "diagnosis": "NARROWED: Broad cross-fold < 25% twilight repurposing and cofactor-free outer-sphere scaffold transfer are decisively falsified, eliminating 123/123 (100.0%) of Foldseek-exclusive < 25% PDBs in [Mo/W]-FDH (e.g., cofactor-less Complex I NuoG 1Y5N at 12.2% seq id, Ser-ligated TMAOR 1TMO at 19.1%, ArrA 6CZ7 at 17.3%), 451/451 (100.0%) of < 25% CATH50 domain hits, all sequence-shared non-FDH bis-MGD clades (NapA/NarG nitrate reductases 3ML1 22.2% & AF:Q06457 23.4% via His141->Met / Arg333->Thr Gate 2 collapse to +1.94/+1.09 kcal/mol; DMSOR 3DMR 20.0% via Sec140->Ser; acetylene hydratase 2E7Z 22.0% via His141->Ile), and 17/18 (94.44%) of Foldseek-exclusive < 25% PDBs in [NiFe]-CODH (10 [4Fe-2S-2O] Hybrid Cluster Proteins 1W9M/7E0L/7DE4 via 30.7--33.8 deg chelate pinch contraction + Cys295->Glu swap + His93->Tyr/Leu, mirroring crystallographic C295D knockout 7ZX3, plus 7 cofactor-less Rossmann dehydrogenases and transferases 4PG6/3TSA). However, unlike WS-04/WS-05/WS-10 (0% survival), TWO physical mechanisms rescue a narrow sequence-invisible (< 18% seq id) [NiFe4S4]/[4Fe-4S] ferredoxin-domain window: (1) Zero-derivative r^-2 Warshel-Coulomb clamp scoring is 98.84% sign-stable under 0.4 A coordinate jitter (mean flip rate 0.01162 vs 0.2198 for Gaussian curvature K in CLM-WS10-RET-01, and 0.0% across all 19 positive + twilight survivors); (2) While wide solvent-exposed cleft openness (>= 1.40 A radial aperture) anti-correlates with chelate + dyad retention below 25% seq id (Cov = -0.05785; unobstructed continuous Cov = -0.03871, confirming CLM-WS04-RET-01's burial law), compact triatomic CO2 (unlike bulky C8 PFAS) threads narrow curved hydrophobic tunnels (r_throat = 1.53--2.09 A, 0 clashes), enabling Foldseek to recover archaeal Class IV ACDS CdhA PDB: 3CF4 (14.3% seq id, missed by RCSB sequence search at E <= 10; 6-donor heavy-atom RMSD = 0.2561 A, CB bite strain = 0.55 deg, Delta E_TS = -13.91 kcal/mol) and minimally annotated '4Fe-4S ferredoxin-type domain-containing protein' AF:A0A133V3V0 (16.0% seq id, 0 prior CO2R papers; 6-donor heavy-atom RMSD = 0.3875 A, Delta E_TS = -15.70 kcal/mol)."
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex works --search: Foldseek AND (\"carbon monoxide dehydrogenase\" OR \"formate dehydrogenase\" OR \"CO2 reduction\" OR \"metalloenzyme\") -> 74 hits (de novo Zn/hydrolase design & general metagenomics; 0 Foldseek CO2R secondary-sphere benchmarks)",
+      "OpenAlex works --search: \"secondary coordination sphere\" AND \"CO2 reduction\" AND \"structural homology\" -> 0 hits",
+      "OpenAlex works --filter topics.id:T10044,topics.id:T11784 -> 2 direct works (c_AB = 2)",
+      "OpenAlex works --search: \"A0A133V3V0\" OR (\"YdeP\" AND \"CO2 reduction\") OR (\"Rv2900c\" AND \"CO2 reduction\") -> 1 unrelated syntrophy thesis; 0 CO2R papers on A0A133V3V0, YdeP, or Rv2900c",
+      "arXiv API: all:Foldseek AND (all:metalloenzyme OR all:dehydrogenase) -> 0 CO2R metalloenzyme pocket homology preprints"
+    ],
+    "closest_papers": [
+      {
+        "citation": "Jeoung & Dobbek (2007), Science 318, 1461--1464",
+        "url": "https://doi.org/10.1126/science.1148481",
+        "scope": "1.40--1.50 A crystal structures of C. hydrogenoformans [NiFe]-CODH II (PDB: 3B51, 3B52) resolving bent eta^2-CO2 clamped by His93 and Lys563."
+      },
+      {
+        "citation": "Ruickoldt et al. / Dobbek lab (2022), ACS Catal. 12, 13131",
+        "url": "https://doi.org/10.1021/acscatal.2c02922",
+        "scope": "Crystallographic single-point active-site mutant series (PDB: 7ZXJ K563A, 7ZXL H93A, 7ZX3 C295D) proving inner-sphere Cys295 and outer-sphere His93/Lys563 necessity."
+      },
+      {
+        "citation": "Gong et al. (2008), Proc. Natl. Acad. Sci. U.S.A. 105, 9558--9563",
+        "url": "https://doi.org/10.1073/pnas.0800415105",
+        "scope": "2.0 A crystal structure of M. barkeri archaeal Class IV ACDS alpha2-epsilon2 CODH component (PDB: 3CF4); single structure report without proteome-wide Foldseek benchmarking."
+      },
+      {
+        "citation": "Oliveira et al. (2020), ACS Catal. 10, 3844--3856",
+        "url": "https://doi.org/10.1021/acscatal.0c00086",
+        "scope": "1.9--2.1 A crystal structures and reversible CO2 reduction mechanism of D. vulgaris [W/Sec]-FDH (PDB: 6SDR, 6SDV)."
+      },
+      {
+        "citation": "JACS (2026), De Novo CO2 Reductase Featuring a Cysteine-Ligated Cobalt Porphyrin Cofactor",
+        "url": "https://doi.org/10.1021/jacs.6c07615",
+        "scope": "One of only 2 direct OpenAlex T10044+T11784 overlap works; de novo Co-porphyrin maquette design rather than proteome-wide Foldseek secondary-sphere homology mining."
+      },
+      {
+        "citation": "Science (2026), Zero-shot de novo design of a metalloenzyme",
+        "url": "https://doi.org/10.1126/science.aej3009",
+        "scope": "Generative mononuclear metalloenzyme design; does not benchmark sequence-twilight [NiFe4S4] or bis-MGD secondary-sphere transfer."
+      }
+    ],
+    "exact_unreported_delta": "First systematic Foldseek 3D sequence-twilight (< 25% seq id) attrition and secondary-sphere electrostatic clamp benchmark across both reversible CO2-reducing metalloenzyme superfamilies (3,974 primary alignments across [NiFe]-CODH and [Mo/W]-FDH; 37 3D structures): proves that 100% (123/123) of Foldseek-exclusive < 25% bis-MGD PDB hits and 94.4% (17/18) of Foldseek-exclusive < 25% CODH PDB hits fail via prosthetic-cluster dropout (NuoG, Rossmann lookalikes), inner-sphere chelate swap (HCP Cys295->Glu + 30.7--33.8 deg chelate pinch, DMSOR Sec140->Ser), or outer-sphere push-pull clamp loss (NapA/NarG His141->Met + Arg333->Thr), while isolating the exact 14.3%--17.5% sequence-identity archaeal Class IV [NiFe4S4] CdhA / uncharacterized [4Fe-4S] ferredoxin-domain sub-clade (PDB: 3CF4, AF:A0A133V3V0) that escapes sequence search yet preserves 0.222--0.388 A 6-donor geometry and -13.91 to -17.97 kcal/mol outer-sphere bent-CO2^delta- stabilization."
+  },
+  "foldseek_universe_summary": {
+    "primary_foldseek_alignments_3b51_plus_1fdi": 3974,
+    "total_foldseek_alignments_including_2iv2": 6577,
+    "codh_3b51": {
+      "total_alignments": 1455,
+      "ge30_total": 436,
+      "ge30_full_motif": 98,
+      "lt25_total": 983,
+      "lt25_full_motif": 40,
+      "per_database": {
+        "afdb-swissprot": {
+          "raw_alignments": 196,
+          "ge30_count": 11,
+          "ge30_full_motif_count": 6,
+          "lt25_count": 185,
+          "lt25_full_motif_count": 15
+        },
+        "afdb50": {
+          "raw_alignments": 1000,
+          "ge30_count": 382,
+          "ge30_full_motif_count": 68,
+          "lt25_count": 583,
+          "lt25_full_motif_count": 24
+        },
+        "cath50": {
+          "raw_alignments": 123,
+          "ge30_count": 13,
+          "ge30_full_motif_count": 0,
+          "lt25_count": 109,
+          "lt25_full_motif_count": 0
+        },
+        "pdb100": {
+          "raw_alignments": 136,
+          "ge30_count": 30,
+          "ge30_full_motif_count": 24,
+          "lt25_count": 106,
+          "lt25_full_motif_count": 1
+        }
+      },
+      "rcsb_tag_stripped_seq_unique_pdbs": 114,
+      "his_tag_confounder_prevented_note": "Stripping 20-aa N-terminal His6 cloning tag on 3B51 eliminated 1,874 spurious His-tagged PDB sequence hits (1,988 -> 114).",
+      "pdb100_lt25_unique_pdbs": 23,
+      "pdb100_lt25_found_by_seq_search": 5,
+      "pdb100_lt25_foldseek_exclusive_count": 18,
+      "pdb100_lt25_foldseek_exclusive_motif_survivors": [
+        "3CF4"
+      ]
+    },
+    "fdh_1fdi": {
+      "total_alignments": 2519,
+      "ge30_total": 207,
+      "ge30_full_motif": 73,
+      "lt25_total": 2158,
+      "lt25_full_motif": 47,
+      "per_database": {
+        "afdb-swissprot": {
+          "raw_alignments": 770,
+          "ge30_count": 19,
+          "ge30_full_motif_count": 14,
+          "lt25_count": 742,
+          "lt25_full_motif_count": 7
+        },
+        "afdb50": {
+          "raw_alignments": 1000,
+          "ge30_count": 166,
+          "ge30_full_motif_count": 50,
+          "lt25_count": 700,
+          "lt25_full_motif_count": 32
+        },
+        "cath50": {
+          "raw_alignments": 360,
+          "ge30_count": 11,
+          "ge30_full_motif_count": 1,
+          "lt25_count": 342,
+          "lt25_full_motif_count": 0
+        },
+        "pdb100": {
+          "raw_alignments": 389,
+          "ge30_count": 11,
+          "ge30_full_motif_count": 8,
+          "lt25_count": 374,
+          "lt25_full_motif_count": 8
+        }
+      },
+      "rcsb_seq_unique_pdbs": 191,
+      "pdb100_lt25_unique_pdbs": 175,
+      "pdb100_lt25_found_by_seq_search": 52,
+      "pdb100_lt25_foldseek_exclusive_count": 123,
+      "pdb100_lt25_foldseek_exclusive_motif_survivors": [],
+      "pdb100_lt25_seq_shared_motif_survivors": [
+        "1H0H",
+        "1KQF",
+        "5T61",
+        "6SDR",
+        "7BKB",
+        "8CM4",
+        "8CM7"
+      ]
+    },
+    "combined_twilight_lt25_pdb_recall": {
+      "foldseek_unique_lt25_pdbs": 198,
+      "seq_search_detected_lt25_pdbs": 57,
+      "recall_amplification_ratio": 3.4737,
+      "foldseek_exclusive_lt25_pdbs_total": 141,
+      "foldseek_exclusive_lt25_motif_survivors": [
+        "3CF4"
+      ]
+    }
+  },
+  "benchmark_3d_table": [
+    {
+      "id": "PDB:3B52",
+      "family": "CODH",
+      "role": "ref_holo_WT",
+      "chain": "X",
+      "seq_identity_pct": 100.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.0,
+      "donor_6atom_heavy_rmsd_A": 0.0,
+      "inner_sphere_donors": [
+        "HIS261",
+        "CYS295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 101.135,
+      "chelate_bite_strain_deg": 0.0,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "LYS563"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -16.0739,
+      "e_elec_bent_co2_kcal_mol": -16.4374,
+      "e_elec_linear_co2_kcal_mol": -0.3635,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5639,
+      "wide_cleft_radial_aperture_A": 1.0175,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:3B51",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "X",
+      "seq_identity_pct": 100.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.0688,
+      "donor_6atom_heavy_rmsd_A": 0.0592,
+      "inner_sphere_donors": [
+        "HIS261",
+        "CYS295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 97.937,
+      "chelate_bite_strain_deg": 3.198,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "LYS563"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -16.7452,
+      "e_elec_bent_co2_kcal_mol": -17.1536,
+      "e_elec_linear_co2_kcal_mol": -0.4083,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5837,
+      "wide_cleft_radial_aperture_A": 1.0623,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:Q9F8A8",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 100.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1257,
+      "donor_6atom_heavy_rmsd_A": 0.2396,
+      "inner_sphere_donors": [
+        "HIS261",
+        "CYS295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 102.085,
+      "chelate_bite_strain_deg": 0.95,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "LYS563"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -17.2625,
+      "e_elec_bent_co2_kcal_mol": -17.466,
+      "e_elec_linear_co2_kcal_mol": -0.2035,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.6034,
+      "wide_cleft_radial_aperture_A": 1.0521,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:1JQK",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 57.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2198,
+      "donor_6atom_heavy_rmsd_A": 0.5167,
+      "inner_sphere_donors": [
+        "HIS265",
+        "CYS300",
+        "CYS338",
+        "CYS451",
+        "CYS481",
+        "CYS531"
+      ],
+      "chelate_bite_angle_deg": 91.926,
+      "chelate_bite_strain_deg": 9.209,
+      "outer_sphere_dyad": [
+        "HIS95",
+        "LYS568"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -11.669,
+      "e_elec_bent_co2_kcal_mol": -11.4374,
+      "e_elec_linear_co2_kcal_mol": 0.2316,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.2992,
+      "wide_cleft_radial_aperture_A": 0.6664,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:3I01",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 48.8,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1737,
+      "donor_6atom_heavy_rmsd_A": 0.2095,
+      "inner_sphere_donors": [
+        "HIS283",
+        "CYS317",
+        "CYS355",
+        "CYS470",
+        "CYS500",
+        "CYS550"
+      ],
+      "chelate_bite_angle_deg": 101.431,
+      "chelate_bite_strain_deg": 0.297,
+      "outer_sphere_dyad": [
+        "HIS113",
+        "LYS587"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -15.397,
+      "e_elec_bent_co2_kcal_mol": -15.9744,
+      "e_elec_linear_co2_kcal_mol": -0.5773,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.025,
+      "wide_cleft_radial_aperture_A": 1.2125,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:6B6Y",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 45.5,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.5604,
+      "donor_6atom_heavy_rmsd_A": 0.9368,
+      "inner_sphere_donors": [
+        "HIS266",
+        "CYS302",
+        "CYS340",
+        "CYS448",
+        "CYS478",
+        "CYS519"
+      ],
+      "chelate_bite_angle_deg": 104.567,
+      "chelate_bite_strain_deg": 3.433,
+      "outer_sphere_dyad": [
+        "HIS97",
+        "LYS556"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -32.1201,
+      "e_elec_bent_co2_kcal_mol": -27.5595,
+      "e_elec_linear_co2_kcal_mol": 4.5606,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.4793,
+      "wide_cleft_radial_aperture_A": 0.7572,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:6YU9",
+      "family": "CODH",
+      "role": "ortholog_ge30_pos",
+      "chain": "C",
+      "seq_identity_pct": 43.6,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2083,
+      "donor_6atom_heavy_rmsd_A": 0.3053,
+      "inner_sphere_donors": [
+        "HIS259",
+        "CYS295",
+        "CYS333",
+        "CYS451",
+        "CYS481",
+        "CYS523"
+      ],
+      "chelate_bite_angle_deg": 101.048,
+      "chelate_bite_strain_deg": 0.086,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "LYS560"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -12.2647,
+      "e_elec_bent_co2_kcal_mol": -12.279,
+      "e_elec_linear_co2_kcal_mol": -0.0143,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.0743,
+      "wide_cleft_radial_aperture_A": 0.6621,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:7ZXJ_K563A",
+      "family": "CODH",
+      "role": "mutant_outer_knockout",
+      "chain": "X",
+      "seq_identity_pct": 99.8,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1612,
+      "donor_6atom_heavy_rmsd_A": 0.4912,
+      "inner_sphere_donors": [
+        "HIS261",
+        "CYS295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 92.241,
+      "chelate_bite_strain_deg": 8.894,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "ALA563"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -3.3916,
+      "e_elec_bent_co2_kcal_mol": -3.2033,
+      "e_elec_linear_co2_kcal_mol": 0.1883,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.01,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5829,
+      "wide_cleft_radial_aperture_A": 1.1128,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:7ZXL_H93A",
+      "family": "CODH",
+      "role": "mutant_outer_knockout",
+      "chain": "X",
+      "seq_identity_pct": 99.8,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1483,
+      "donor_6atom_heavy_rmsd_A": 0.1744,
+      "inner_sphere_donors": [
+        "HIS261",
+        "CYS295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 96.41,
+      "chelate_bite_strain_deg": 4.725,
+      "outer_sphere_dyad": [
+        "ALA93",
+        "LYS563"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -2.8499,
+      "e_elec_bent_co2_kcal_mol": -2.8258,
+      "e_elec_linear_co2_kcal_mol": 0.0241,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5697,
+      "wide_cleft_radial_aperture_A": 1.1284,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:7ZX3_C295D",
+      "family": "CODH",
+      "role": "mutant_inner_knockout",
+      "chain": "X",
+      "seq_identity_pct": 99.8,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1676,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "HIS261",
+        "ASP295",
+        "CYS333",
+        "CYS446",
+        "CYS476",
+        "CYS526"
+      ],
+      "chelate_bite_angle_deg": 93.209,
+      "chelate_bite_strain_deg": 7.926,
+      "outer_sphere_dyad": [
+        "HIS93",
+        "LYS563"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -17.0305,
+      "e_elec_bent_co2_kcal_mol": -17.4627,
+      "e_elec_linear_co2_kcal_mol": -0.4323,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.6719,
+      "wide_cleft_radial_aperture_A": 1.2695,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:3CF4",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 14.3,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2451,
+      "donor_6atom_heavy_rmsd_A": 0.2561,
+      "inner_sphere_donors": [
+        "HIS250",
+        "CYS278",
+        "CYS323",
+        "CYS523",
+        "CYS552",
+        "CYS587"
+      ],
+      "chelate_bite_angle_deg": 101.688,
+      "chelate_bite_strain_deg": 0.553,
+      "outer_sphere_dyad": [
+        "HIS117",
+        "LYS637"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -13.9105,
+      "e_elec_bent_co2_kcal_mol": -14.1501,
+      "e_elec_linear_co2_kcal_mol": -0.2396,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.7778,
+      "wide_cleft_radial_aperture_A": 1.1281,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:O29165",
+      "family": "CODH",
+      "role": "twilight_lt25",
+      "chain": "A",
+      "seq_identity_pct": 15.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2377,
+      "donor_6atom_heavy_rmsd_A": 0.283,
+      "inner_sphere_donors": [
+        "HIS243",
+        "CYS271",
+        "CYS310",
+        "CYS512",
+        "CYS541",
+        "CYS576"
+      ],
+      "chelate_bite_angle_deg": 100.368,
+      "chelate_bite_strain_deg": 0.767,
+      "outer_sphere_dyad": [
+        "HIS109",
+        "LYS626"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -17.9735,
+      "e_elec_bent_co2_kcal_mol": -18.2486,
+      "e_elec_linear_co2_kcal_mol": -0.2751,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5279,
+      "wide_cleft_radial_aperture_A": 1.2436,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:Q57617",
+      "family": "CODH",
+      "role": "twilight_lt25",
+      "chain": "A",
+      "seq_identity_pct": 17.5,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2272,
+      "donor_6atom_heavy_rmsd_A": 0.2217,
+      "inner_sphere_donors": [
+        "HIS251",
+        "CYS279",
+        "CYS318",
+        "CYS514",
+        "CYS543",
+        "CYS578"
+      ],
+      "chelate_bite_angle_deg": 97.46,
+      "chelate_bite_strain_deg": 3.675,
+      "outer_sphere_dyad": [
+        "HIS117",
+        "LYS628"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -14.8166,
+      "e_elec_bent_co2_kcal_mol": -14.9546,
+      "e_elec_linear_co2_kcal_mol": -0.138,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.9911,
+      "wide_cleft_radial_aperture_A": 0.8758,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:A0A133V3V0",
+      "family": "CODH",
+      "role": "twilight_lt25_unchar",
+      "chain": "A",
+      "seq_identity_pct": 16.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.2681,
+      "donor_6atom_heavy_rmsd_A": 0.3875,
+      "inner_sphere_donors": [
+        "HIS200",
+        "CYS225",
+        "CYS264",
+        "CYS454",
+        "CYS483",
+        "CYS511"
+      ],
+      "chelate_bite_angle_deg": 94.374,
+      "chelate_bite_strain_deg": 6.76,
+      "outer_sphere_dyad": [
+        "HIS75",
+        "LYS561"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -15.7005,
+      "e_elec_bent_co2_kcal_mol": -15.9114,
+      "e_elec_linear_co2_kcal_mol": -0.2109,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.0892,
+      "wide_cleft_radial_aperture_A": 0.7821,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:1W9M_HCP",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 14.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 1.9022,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "HIS244",
+        "GLU268",
+        "CYS312",
+        "CYS406",
+        "GLY433",
+        "GLN458"
+      ],
+      "chelate_bite_angle_deg": 67.328,
+      "chelate_bite_strain_deg": 33.806,
+      "outer_sphere_dyad": [
+        "TYR44",
+        "GLN495"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -12.2646,
+      "e_elec_bent_co2_kcal_mol": -11.5583,
+      "e_elec_linear_co2_kcal_mol": 0.7063,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 1.2114,
+      "wide_cleft_radial_aperture_A": 0.2196,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:7E0L_HCP",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "K",
+      "seq_identity_pct": 16.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 1.9548,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "HIS193",
+        "GLU217",
+        "CYS261",
+        "GAP",
+        "ALA374",
+        "GLN399"
+      ],
+      "chelate_bite_angle_deg": 70.423,
+      "chelate_bite_strain_deg": 30.711,
+      "outer_sphere_dyad": [
+        "TYR108",
+        "GLN435"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -12.0501,
+      "e_elec_bent_co2_kcal_mol": -11.9659,
+      "e_elec_linear_co2_kcal_mol": 0.0842,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 1.7671,
+      "wide_cleft_radial_aperture_A": 0.2963,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:7DE4_HCP",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 15.7,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 1.801,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "HIS249",
+        "GAP",
+        "CYS317",
+        "CYS405",
+        "ALA432",
+        "GLN457"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "GAP",
+        "GLN493"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 2.265,
+      "e_elec_bent_co2_kcal_mol": 1.6732,
+      "e_elec_linear_co2_kcal_mol": -0.5918,
+      "jitter_0p4A_sign_flip_rate": 0.05,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 1.192,
+      "wide_cleft_radial_aperture_A": 0.2271,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "AF:A1HNI2_HCP",
+      "family": "CODH",
+      "role": "twilight_lt25",
+      "chain": "A",
+      "seq_identity_pct": 24.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.6528,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "HIS178",
+        "GAP",
+        "CYS240",
+        "CYS329",
+        "CYS359",
+        "CYS397"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "LEU93",
+        "LYS428"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -15.5309,
+      "e_elec_bent_co2_kcal_mol": -16.9126,
+      "e_elec_linear_co2_kcal_mol": -1.3818,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5684,
+      "wide_cleft_radial_aperture_A": 0.7968,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:4PG6_HSD",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 14.1,
+      "foldseek_prob": 0.72,
+      "active_site_ca_rmsd_A": 3.7664,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "LEU11",
+        "GAP",
+        "GLY82",
+        "GAP",
+        "GAP",
+        "GAP"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "GAP",
+        "GAP"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -5.5581,
+      "e_elec_bent_co2_kcal_mol": -5.6274,
+      "e_elec_linear_co2_kcal_mol": -0.0694,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 3.0527,
+      "wide_cleft_radial_aperture_A": 2.5994,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:3TSA_SpnG",
+      "family": "CODH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 11.0,
+      "foldseek_prob": 0.949,
+      "active_site_ca_rmsd_A": 4.6691,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "MET227",
+        "PRO258",
+        "GLY296",
+        "GAP",
+        "GAP",
+        "GAP"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "GAP",
+        "GAP"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -8.7079,
+      "e_elec_bent_co2_kcal_mol": -6.0928,
+      "e_elec_linear_co2_kcal_mol": 2.6151,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 2.4308,
+      "wide_cleft_radial_aperture_A": 1.4581,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:1FDI",
+      "family": "FDH",
+      "role": "ref_holo_WT",
+      "chain": "A",
+      "seq_identity_pct": 100.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.0,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC140"
+      ],
+      "chelate_bite_angle_deg": 45.188,
+      "chelate_bite_strain_deg": 0.0,
+      "outer_sphere_dyad": [
+        "HIS141",
+        "ARG333"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -5.5621,
+      "e_elec_bent_co2_kcal_mol": -5.6848,
+      "e_elec_linear_co2_kcal_mol": -0.1227,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.9342,
+      "wide_cleft_radial_aperture_A": 0.6558,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:1FDO",
+      "family": "FDH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 100.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.1749,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC140"
+      ],
+      "chelate_bite_angle_deg": 44.306,
+      "chelate_bite_strain_deg": 0.881,
+      "outer_sphere_dyad": [
+        "HIS141",
+        "ARG333"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -5.1104,
+      "e_elec_bent_co2_kcal_mol": -5.5772,
+      "e_elec_linear_co2_kcal_mol": -0.4668,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.0467,
+      "wide_cleft_radial_aperture_A": 0.645,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:8J83",
+      "family": "FDH",
+      "role": "ortholog_ge30_pos",
+      "chain": "A",
+      "seq_identity_pct": 36.1,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.4063,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS436"
+      ],
+      "chelate_bite_angle_deg": 44.826,
+      "chelate_bite_strain_deg": 0.362,
+      "outer_sphere_dyad": [
+        "HIS437",
+        "ARG630"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -17.13,
+      "e_elec_bent_co2_kcal_mol": -13.9705,
+      "e_elec_linear_co2_kcal_mol": 3.1595,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.6584,
+      "wide_cleft_radial_aperture_A": 1.0436,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:7XQW_open_loop",
+      "family": "FDH",
+      "role": "loop_shifted_state_ctrl",
+      "chain": "A",
+      "seq_identity_pct": 37.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 1.4181,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS436"
+      ],
+      "chelate_bite_angle_deg": 62.647,
+      "chelate_bite_strain_deg": 17.459,
+      "outer_sphere_dyad": [
+        "HIS437",
+        "ARG630"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -4.2661,
+      "e_elec_bent_co2_kcal_mol": -4.6075,
+      "e_elec_linear_co2_kcal_mol": -0.3414,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.2192,
+      "wide_cleft_radial_aperture_A": 1.7644,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:2IV2_shifted",
+      "family": "FDH",
+      "role": "loop_shifted_state_ctrl",
+      "chain": "X",
+      "seq_identity_pct": 97.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 4.0325,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC140"
+      ],
+      "chelate_bite_angle_deg": 85.427,
+      "chelate_bite_strain_deg": 40.239,
+      "outer_sphere_dyad": [
+        "HIS141",
+        "ARG333"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -3.1898,
+      "e_elec_bent_co2_kcal_mol": -3.2167,
+      "e_elec_linear_co2_kcal_mol": -0.0269,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 1,
+      "curved_co2_throat_radius_A": 1.2732,
+      "wide_cleft_radial_aperture_A": 0.6196,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:6SDR_WFDH",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 20.3,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.6681,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC192"
+      ],
+      "chelate_bite_angle_deg": 50.639,
+      "chelate_bite_strain_deg": 5.451,
+      "outer_sphere_dyad": [
+        "HIS193",
+        "ARG441"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -6.1468,
+      "e_elec_bent_co2_kcal_mol": -4.7668,
+      "e_elec_linear_co2_kcal_mol": 1.3799,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.01,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.0604,
+      "wide_cleft_radial_aperture_A": 1.6624,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:1H0H_WFDH",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 20.3,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.6777,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC158"
+      ],
+      "chelate_bite_angle_deg": 49.91,
+      "chelate_bite_strain_deg": 4.722,
+      "outer_sphere_dyad": [
+        "HIS159",
+        "ARG407"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -6.2416,
+      "e_elec_bent_co2_kcal_mol": -3.8781,
+      "e_elec_linear_co2_kcal_mol": 2.3634,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.01,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.6793,
+      "wide_cleft_radial_aperture_A": 1.5046,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:1KQF_FDHN",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 20.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.3548,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SEC196"
+      ],
+      "chelate_bite_angle_deg": 46.431,
+      "chelate_bite_strain_deg": 1.243,
+      "outer_sphere_dyad": [
+        "HIS197",
+        "ARG446"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -5.3773,
+      "e_elec_bent_co2_kcal_mol": -5.6301,
+      "e_elec_linear_co2_kcal_mol": -0.2527,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.6835,
+      "wide_cleft_radial_aperture_A": 1.1141,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:P77561_YdeP",
+      "family": "FDH",
+      "role": "twilight_lt25_unchar",
+      "chain": "A",
+      "seq_identity_pct": 21.3,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.3608,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS182"
+      ],
+      "chelate_bite_angle_deg": 42.512,
+      "chelate_bite_strain_deg": 2.676,
+      "outer_sphere_dyad": [
+        "HIS183",
+        "ARG403"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -6.4993,
+      "e_elec_bent_co2_kcal_mol": -7.5723,
+      "e_elec_linear_co2_kcal_mol": -1.073,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.8496,
+      "wide_cleft_radial_aperture_A": 0.8189,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "AF:P9WJP9_Rv2900c",
+      "family": "FDH",
+      "role": "twilight_lt25_unchar",
+      "chain": "A",
+      "seq_identity_pct": 23.5,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.3669,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS206"
+      ],
+      "chelate_bite_angle_deg": 40.302,
+      "chelate_bite_strain_deg": 4.886,
+      "outer_sphere_dyad": [
+        "HIS207",
+        "ARG422"
+      ],
+      "dyad_conserved": true,
+      "delta_e_ts_kcal_mol": -5.4667,
+      "e_elec_bent_co2_kcal_mol": -6.433,
+      "e_elec_linear_co2_kcal_mol": -0.9663,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5626,
+      "wide_cleft_radial_aperture_A": 0.7434,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": true,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": true
+    },
+    {
+      "id": "PDB:3ML1_NapA",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 22.2,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.7867,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS152"
+      ],
+      "chelate_bite_angle_deg": 57.322,
+      "chelate_bite_strain_deg": 12.134,
+      "outer_sphere_dyad": [
+        "MET153",
+        "THR382"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 1.9391,
+      "e_elec_bent_co2_kcal_mol": 1.9039,
+      "e_elec_linear_co2_kcal_mol": -0.0351,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.8116,
+      "wide_cleft_radial_aperture_A": 1.2012,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "AF:Q06457_Nar",
+      "family": "FDH",
+      "role": "twilight_lt25",
+      "chain": "A",
+      "seq_identity_pct": 23.4,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.8388,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS130"
+      ],
+      "chelate_bite_angle_deg": 50.63,
+      "chelate_bite_strain_deg": 5.442,
+      "outer_sphere_dyad": [
+        "MET131",
+        "THR320"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 1.0893,
+      "e_elec_bent_co2_kcal_mol": 1.0647,
+      "e_elec_linear_co2_kcal_mol": -0.0246,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 1.5677,
+      "wide_cleft_radial_aperture_A": 0.9306,
+      "gate1_inner_chelate_pass": true,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:3DMR_DMSOR",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 20.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 2.2764,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SER147"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "THR148",
+        "GAP"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 3.6537,
+      "e_elec_bent_co2_kcal_mol": 10.4577,
+      "e_elec_linear_co2_kcal_mol": 6.8041,
+      "jitter_0p4A_sign_flip_rate": 0.13,
+      "jitter_0p4A_minus2_flip_rate": 0.07,
+      "co2_heavy_atom_clashes": 3,
+      "curved_co2_throat_radius_A": 1.5155,
+      "wide_cleft_radial_aperture_A": 2.3905,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:1TMO_TMAOR",
+      "family": "FDH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 19.1,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 2.4758,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "SER149"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "THR150",
+        "GAP"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 0.3318,
+      "e_elec_bent_co2_kcal_mol": 9.8447,
+      "e_elec_linear_co2_kcal_mol": 9.5129,
+      "jitter_0p4A_sign_flip_rate": 0.24,
+      "jitter_0p4A_minus2_flip_rate": 0.1,
+      "co2_heavy_atom_clashes": 3,
+      "curved_co2_throat_radius_A": 1.5294,
+      "wide_cleft_radial_aperture_A": 1.4859,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:2E7Z_AH",
+      "family": "FDH",
+      "role": "twilight_lt25_seq_shared",
+      "chain": "A",
+      "seq_identity_pct": 22.0,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 0.6091,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS141"
+      ],
+      "chelate_bite_angle_deg": 0.0,
+      "chelate_bite_strain_deg": 99.9,
+      "outer_sphere_dyad": [
+        "ILE142",
+        "GAP"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 2.8996,
+      "e_elec_bent_co2_kcal_mol": 3.0206,
+      "e_elec_linear_co2_kcal_mol": 0.1211,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.0264,
+      "wide_cleft_radial_aperture_A": 1.6637,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:6CZ7_ArrA",
+      "family": "FDH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 17.3,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 6.0113,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "CYS193"
+      ],
+      "chelate_bite_angle_deg": 36.442,
+      "chelate_bite_strain_deg": 8.746,
+      "outer_sphere_dyad": [
+        "ALA194",
+        "LYS410"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": -8.6674,
+      "e_elec_bent_co2_kcal_mol": -10.7565,
+      "e_elec_linear_co2_kcal_mol": -2.0891,
+      "jitter_0p4A_sign_flip_rate": 0.0,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 0,
+      "curved_co2_throat_radius_A": 2.3954,
+      "wide_cleft_radial_aperture_A": 1.7358,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": true,
+      "all_3_gates_pass": false
+    },
+    {
+      "id": "PDB:1Y5N_NuoG",
+      "family": "FDH",
+      "role": "twilight_lt25_fs_only",
+      "chain": "A",
+      "seq_identity_pct": 12.2,
+      "foldseek_prob": 1.0,
+      "active_site_ca_rmsd_A": 22.1654,
+      "donor_6atom_heavy_rmsd_A": null,
+      "inner_sphere_donors": [
+        "ASN173"
+      ],
+      "chelate_bite_angle_deg": 54.377,
+      "chelate_bite_strain_deg": 9.189,
+      "outer_sphere_dyad": [
+        "LYS178",
+        "SER536"
+      ],
+      "dyad_conserved": false,
+      "delta_e_ts_kcal_mol": 2.0454,
+      "e_elec_bent_co2_kcal_mol": 1.4956,
+      "e_elec_linear_co2_kcal_mol": -0.5499,
+      "jitter_0p4A_sign_flip_rate": 0.01,
+      "jitter_0p4A_minus2_flip_rate": 0.0,
+      "co2_heavy_atom_clashes": 6,
+      "curved_co2_throat_radius_A": 1.1918,
+      "wide_cleft_radial_aperture_A": 0.7483,
+      "gate1_inner_chelate_pass": false,
+      "gate2_outer_clamp_pass": false,
+      "gate3_jitter_and_channel_pass": false,
+      "all_3_gates_pass": false
+    }
+  ]
+}

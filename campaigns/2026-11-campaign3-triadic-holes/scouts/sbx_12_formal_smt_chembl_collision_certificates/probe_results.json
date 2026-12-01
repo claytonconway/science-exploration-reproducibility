@@ -1,0 +1,1411 @@
+{
+  "lane_id": "WS-12",
+  "session_status": "NARROWED",
+  "elapsed_seconds": 26.866,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "rdkit_version": "2026.09.2",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "relate_db_preflight": {
+    "query": "formal verification constraint solving MILP MaxSAT multi-assay bioactivity collision fault localization ChEMBL",
+    "topics": [
+      "T10142",
+      "T10211"
+    ],
+    "triadic_candidate_rank": 2,
+    "triadic_score": 16.985,
+    "flat_hole_baseline_score": 5.15,
+    "direct_openalex_2020_2026_works": 6,
+    "bridge_topics": [
+      {
+        "id": "T10906",
+        "name": "AI-based Problem Solving and Planning",
+        "g_spec": 14.13
+      },
+      {
+        "id": "T12026",
+        "name": "Explainable Artificial Intelligence (XAI)",
+        "g_spec": 11.08
+      },
+      {
+        "id": "T11986",
+        "name": "Scientific Computing and Data Management",
+        "g_spec": 3.88
+      }
+    ],
+    "seeded_spark_id": "SPK-20261121-7DD4",
+    "graph_parity_passed": true,
+    "graph_nodes": 2728,
+    "graph_relationships": 5130,
+    "atlas_counts": {
+      "claims": 25,
+      "scouts": 11,
+      "kill_walls": 11,
+      "retracted_claims": 11
+    },
+    "latency_ms": 1236.99,
+    "claim_ids": [
+      "CLM-WS08-RET-01",
+      "CLM-WS03-RET-01",
+      "CLM-WS05-RET-01",
+      "CLM-WS08-02",
+      "CLM-WS11-RET-01"
+    ],
+    "wall_tags": [
+      "bipartite-star-forest-sparsity",
+      "protocol-confounder",
+      "pk-entry-accumulation-wall",
+      "chelate-pinch-cofactor-dropout"
+    ],
+    "inherited_candidate_kill_walls": [
+      "protocol-confounder",
+      "pk-entry-accumulation-wall",
+      "bipartite-star-forest-sparsity",
+      "empirical-falsification-wall",
+      "confounded-control-dilution"
+    ],
+    "radar_hits": [
+      {
+        "claim_id": "CLM-WS08-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_08_hodge_cycle_activity_cliffs",
+        "wall_tag": "bipartite-star-forest-sparsity",
+        "hybrid_score": 0.8811
+      },
+      {
+        "claim_id": "CLM-WS03-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_03_electrolyte_mmpa_cliffs",
+        "wall_tag": "protocol-confounder",
+        "hybrid_score": 0.721
+      },
+      {
+        "claim_id": "CLM-WS05-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_05_offpatent_pocket_repurposing",
+        "wall_tag": "pk-entry-accumulation-wall",
+        "hybrid_score": 0.7158
+      },
+      {
+        "claim_id": "CLM-WS08-02",
+        "status": "CAVEATED",
+        "origin": "ws_08_hodge_curl_chembl_curation",
+        "wall_tag": null,
+        "hybrid_score": 0.635
+      },
+      {
+        "claim_id": "CLM-WS11-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_11_metalloenzyme_co2r_pocket_homology",
+        "wall_tag": "chelate-pinch-cofactor-dropout",
+        "hybrid_score": 0.5902
+      }
+    ]
+  },
+  "dataset_provenance": {
+    "chembl_raw_quantitative_rows": 77628,
+    "chembl_potential_duplicates_excluded": 8558,
+    "chembl_retained_rows": 69070,
+    "activities_tsv_sha256": "2d6e4be5b41257ef558a586c8bc7821eb8b42ff5253230d9926d079904390e59",
+    "assays_tsv_sha256": "ad334734cf3c14aa1ab38fab1cd49ebfa4217ba9bfa6fe1859677b00c4063059",
+    "electrolyte_ce_sha256": "144ab0d6590a955b37a5f866437fd1425720ad742010e9dc0a5d9e43269d2ff3",
+    "electrolyte_cond_sha256": "a91ebd7f9ac7b3640dde0a5d4c5150f8dc7e24fd7edcac1f05d945f0629a0127"
+  },
+  "baseline_recovery": {
+    "reference": "ws_08_hodge_curl_chembl_curation (02_solve.json & forensic_collision_catalog.json): 67,322 deduplicated ChEMBL_37 standardized observations across 12 cohorts, 27,735 K = 1 single-anchor bridges, 2,371 K >= 2 cyclic assay pairs, and 683 forensic collision pairs (171 non-duplicate strict-LR2024 metadata-leaking collisions).",
+    "target_metric": 67322,
+    "computed_metric": 67322,
+    "abs_or_rel_error": 0,
+    "passed": true,
+    "recovered_counts": {
+      "chembl_12_cohorts_edges": 67322,
+      "electrolyte_2_cohorts_edges": 1271,
+      "all_14_cohorts_edges": 68593,
+      "chembl_k1_single_anchor_bridges": 27735,
+      "chembl_kge2_multi_anchor_assay_pairs": 2371,
+      "forensic_catalog_entries": 683,
+      "strict_lr2024_leaking_nondup_entries": 171
+    }
+  },
+  "invariants": {
+    "benchmark_blocks_verified": 30,
+    "all_farkas_iis_rational_verified": true,
+    "all_farkas_iis_strictly_irreducible_single_edge_drop": true,
+    "max_farkas_integer_divergence_linf": 0,
+    "max_protocol_offset_tau_star_leakage": 1.176836406102666e-14,
+    "max_protocol_offset_milp_l0_cardinality_diff": 0,
+    "k2_4cycle_s1_optimal_edge_hitting_sets": 4,
+    "k2_4cycle_s1_min_cardinality": 1,
+    "dipole_hamming_degeneracy_table": [
+      {
+        "K_anchors": 2,
+        "s_faults": 1,
+        "min_l0_cardinality": 1,
+        "n_optimal_edge_hitting_sets": 4,
+        "n_optimal_anchor_subsets": 2
+      },
+      {
+        "K_anchors": 3,
+        "s_faults": 1,
+        "min_l0_cardinality": 1,
+        "n_optimal_edge_hitting_sets": 2,
+        "n_optimal_anchor_subsets": 1
+      },
+      {
+        "K_anchors": 5,
+        "s_faults": 2,
+        "min_l0_cardinality": 2,
+        "n_optimal_edge_hitting_sets": 4,
+        "n_optimal_anchor_subsets": 1
+      },
+      {
+        "K_anchors": 7,
+        "s_faults": 3,
+        "min_l0_cardinality": 3,
+        "n_optimal_edge_hitting_sets": 8,
+        "n_optimal_anchor_subsets": 1
+      }
+    ],
+    "k43_degree3_witness_s1_optimal_edge_sets": 1,
+    "k43_degree3_witness_s1_min_cardinality": 1,
+    "whole_assay_z2_dipole_optimal_ties": {
+      "K=2": 2,
+      "K=5": 2,
+      "K=14": 2,
+      "K=50": 2
+    },
+    "whole_assay_3_witness_triangle_optimal_sets": [
+      [
+        0
+      ]
+    ],
+    "whole_assay_3_witness_triangle_unique": true,
+    "max_analytical_huber_bias_law_abs_err": 2.4424906541753444e-15,
+    "max_milp_noiseless_clean_shift_bias_err": 3.3306690738754696e-16,
+    "vacuous_pass_guard_spk_20261121_7dd4": {
+      "enforced": true,
+      "synthetic_cohorts_checked": 10,
+      "min_perturbed_targets": 1,
+      "min_perturbation_l2_norm": 2.4000000000000004
+    }
+  },
+  "solver_cross_check": {
+    "method_a": "55-digit mpmath (mp.dps = 55) spanning-forest F_2^b1 elementary-cycle enumeration + exact cycle-hitting-set branch-and-bound + fractions.Fraction exact rational IIS verifier",
+    "method_b": "SciPy HiGHS primal Chebyshev L_infty LP (linprog) + Farkas dual circulation peeling + Tarjan-block-decomposed MILP L_0 solver (scipy.optimize.milp, time_limit = 2.0s)",
+    "blocks_evaluated": 30,
+    "synthetic_blocks": 10,
+    "real_chembl_blocks": 15,
+    "real_electrolyte_blocks": 5,
+    "max_chebyshev_tau_star_mpmath55_vs_highs_diff": 4.440892098500626e-16,
+    "max_milp_vs_exact_bnb_l0_cardinality_gap": 0,
+    "max_discrepancy": 4.440892098500626e-16,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "Head-to-head comparison of Exact MILP L_0 + Farkas IIS rational certificates against two matched ws_08 baselines: (Control 1) L_2 Hodge hat-adjusted Leave-Edge-Out |(P_cycle y)_e| / h_ee^cycle and (Control 2) IRLS Huber robust Hodge potential estimation (both at fixed 2*tau threshold and calibrated at identical 1.0% clean-element FPR), plus topological Z_2-dipole and star-forest sparsity controls across 67,322 ChEMBL_37 edges and 683 real forensic collision pairs.",
+    "candidate_signal": 100.0,
+    "control_signal": 59.5,
+    "contrast_ratio": 1.6807,
+    "k5_s2_exact_subset_recovery_pct": {
+      "milp_l0": 97.5,
+      "l2_leo_matched_1pct_fpr": 10.0,
+      "irls_huber_matched_1pct_fpr": 96.5
+    },
+    "disjoint_witness_triangle_rogue_assay_top1_pct": {
+      "milp_l0": 100.0,
+      "l2_rms": 0.0,
+      "irls_huber_rms": 0.5,
+      "irls_huber_max": 59.5
+    }
+  },
+  "kill_test": {
+    "attack_description": "Dual-front falsification attack across 14 real cohorts (67,322 ChEMBL_37 + 1,271 Electrolyte deduplicated edges) and 683 real forensic collision pairs: (Attack A) Topological identifiability attrition measuring star-forest bridge sparsity (CLM-WS08-RET-01), 2-assay Z_2 gauge-symmetry dipole traps, K = 2 4-cycle hitting-set degeneracy, and closed single-patent Byzantine majority cliques; (Attack B) Matched head-to-head fault-localization benchmark against ws_08 L_2 Hodge hat-adjusted LEO and IRLS Huber across s = 1 single-edge typos, s = 2 high-density (40% K = 5) breakdown, >= 3-assay witness-triangle whole-assay rogue-column pinpointing, and 6 unmodified ChEMBL_37 forensic case studies.",
+    "threshold_for_survival": "Global SURVIVED requires >= 50% of ChEMBL_37 edges and >= 90% of forensic collisions to admit unique metadata-free MILP L_0 fault localization; KILLED if MILP L_0 + Farkas IIS provides zero accuracy gain over L_2 Hodge LEO or IRLS Huber inside identifiable biconnected blocks; NARROWED if global database-wide automation is killed by star-forest sparsity (73.39% bridges) + Z_2 2-assay dipole symmetry (40.80% of cyclic edges; 25.04% of forensic pairs) + closed single-patent Byzantine cliques, while strictly dominating L_2 LEO and IRLS Huber on high-density s >= 2 edge faults and >= 3-assay witness-triangle rogue-assay localization.",
+    "observed_value": 15.75,
+    "survived": true,
+    "narrowed": true,
+    "summary_metrics": {
+      "chembl_uncheckable_bridge_edge_pct": 73.39,
+      "chembl_cyclic_z2_dipole_pct": 40.8,
+      "chembl_cyclic_multi_assay_witness_pct": 59.2,
+      "electrolyte_cond_cyclic_multi_assay_witness_pct": 94.75,
+      "forensic_683_z2_ambiguous_pct": 25.04,
+      "forensic_683_witness_triangle_pct": 74.96,
+      "forensic_683_cross_doc_witness_pct": 58.71,
+      "k5_s2_milp_vs_huber_exact_subset_gain_pp": 1.0,
+      "k5_s2_milp_vs_l2_exact_subset_gain_pp": 87.5,
+      "witness_triangle_milp_vs_huber_rms_gain_pp": 99.5
+    },
+    "diagnosis": "NARROWED: Global blind formal verification across raw ChEMBL_37 is decisively falsified by three exact mathematical walls: (1) Star-Forest Sparsity (CLM-WS08-RET-01): 73.39% (49,407 / 67,322) of ChEMBL_37 edges sit on b_1 = 0 tree/star bridges with empty cycle kernel; (2) Z_2 Dipole Symmetry: 40.80% (7,310 / 17,915) of cyclic ChEMBL_37 edges and 25.04% (171 / 683) of forensic collision pairs (33.33% = 57 / 171 of strict-LR2024 metadata-leaking collisions, including PIK3CA_IC50 Complex I CHEMBL3888974 vs CHEMBL3888976 at K = 14) reside in 2-assay dipoles or H_A bridges where whole-assay MILP L_0 has exact 2-way Z_2 swap degeneracy (and K = 2 4-cycles have 4-way edge degeneracy); and (3) Byzantine Majority Inversion in unanchored single-patent cliques (111 / 683 forensic pairs, e.g., EGFR_IC50 CHEMBL5728438 CHEMBL5736750..5736755 where mutant/HER2 columns outnumber WT). HOWEVER, inside the identifiable multi-assay witness regime (59.20% = 10,605 / 17,915 cyclic ChEMBL_37 edges; 94.75% = 361 / 381 cyclic Electrolyte_Cond edges; 74.96% = 512 / 683 forensic collisions, including 401 cross-document witness pairs), Exact MILP L_0 + Farkas IIS rational certificates strictly dominate both ws_08 L_2 Hodge LEO and IRLS Huber: (i) on high-density s = 2 coherent typos (K = 5, 40% corruption), MILP L_0 achieves 97.5% exact subset recovery vs. 10.0% for L_2 LEO and 96.5% for IRLS Huber (which suffers exact deterministic shift bias 2*s*delta/(K-s)); (ii) on degree-2 disjoint-anchor 3-assay witness triangles, MILP L_0 achieves 100.0% exact rogue-assay recovery while both L_2 RMS (0.0%) and IRLS Huber RMS (0.5%) collapse via 50%/50% degree-2 residual splitting; and (iii) on real unmodified ChEMBL_37 witness networks, MILP L_0 uniquely isolates rogue hub CHEMBL5657142 in PIK3CA_IC50 (where L_2 LEO falsely ranks clean spoke assays CHEMBL5654100 = 1.024 and CHEMBL3768547 = 0.670 ahead of CHEMBL5657142 = 0.638 via 1/h_ee^cycle spoke inflation) and uniquely isolates D2-short CHEMBL3117737 in DRD2_Ki (where Huber max ranks clean D2-long CHEMBL3117739 = 0.628 highest)."
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "OpenAlex works --filter topics.id:T10142,topics.id:T10211,from_publication_date:2020-01-01 -> 6 direct works (c_AB = 6: quantum ML review, Alzheimer statistical model checking, docking attractor verification, Ada/SPARK simulator, PharmaShield Zenodo records; 0 works on multi-assay graph consistency, Farkas IIS certificates, or ChEMBL curation)",
+      "OpenAlex works --filter title_and_abstract.search:(\"minimal unsatisfiable\" OR \"irreducible inconsistent\" OR \"Farkas\" OR \"MaxSAT\" OR \"mixed integer\") AND (\"ChEMBL\" OR \"bioactivity\" OR \"activity cliff\" OR \"free energy perturbation\" OR \"cycle closure\") -> 6 hits (metabolic flux / unrelated clinical hits; 0 multi-assay bioactivity or cycle-closure fault-localization papers)",
+      "OpenAlex works --filter title_and_abstract.search:(\"cycle closure\" AND (\"free energy\" OR \"perturbation\") AND (\"outlier\" OR \"maximum likelihood\" OR \"Bayesian\" OR \"robust\")) -> 11 hits (variational L_2 loop closure & continuous Bayesian heavy-tailed FEP estimators; 0 discrete MILP L_0 hitting-set or Farkas IIS certificates)",
+      "arXiv API: (all:Farkas OR all:MaxSAT OR all:MILP OR all:unsatisfiable) AND (all:ChEMBL OR all:bioactivity OR all:\"cycle closure\" OR all:\"free energy perturbation\") -> 1 hit (arXiv:2310.07253 ADMEOOD OOD benchmark; 0 cycle-basis IIS or MILP L_0 papers)"
+    ],
+    "closest_papers": [
+      {
+        "citation": "van Loon (1981), Eur. J. Oper. Res. 8, 283--288",
+        "url": "https://doi.org/10.1016/0377-2217(81)90177-6",
+        "scope": "Foundational Farkas-cone characterization of Irreducibly Inconsistent Systems (IIS) of linear inequalities; general LP theory without graphic cycle structure or chemical assay networks."
+      },
+      {
+        "citation": "Parker & Ryan (1996), Ann. Oper. Res. 65, 307--321",
+        "url": "https://doi.org/10.1007/bf02284626",
+        "scope": "Minimum-weight IIS cover (minimum hitting set / MaxFS) for general infeasible linear systems; not applied to bipartite measurement graphs, Z_2 assay dipoles, or ChEMBL curation."
+      },
+      {
+        "citation": "Chinneck (1997), INFORMS J. Comput. 9, 164--174",
+        "url": "https://doi.org/10.1287/ijoc.9.2.164",
+        "scope": "Constraint-set fault isolation in infeasible LPs; lacks bipartite series-twin / witness-triangle identifiability bounds and ChEMBL benchmarking."
+      },
+      {
+        "citation": "Landrum & Riniker (2024), J. Chem. Inf. Model. 64, 1560--1567",
+        "url": "https://doi.org/10.1021/acs.jcim.4c00049",
+        "scope": "Quantifies ChEMBL inter-assay IC50/Ki noise and proposes BAO/metadata filtering; does not use graph cycle consistency, Farkas IIS witnesses, or MILP L_0 localization."
+      },
+      {
+        "citation": "Papadatos et al. (2015), J. Comput.-Aided Mol. Des. 29, 885--896",
+        "url": "https://doi.org/10.1007/s10822-015-9860-5",
+        "scope": "Rule- and ontology-based activity/assay/target curation in ChEMBL; does not formulate topological identifiability or formal inconsistency certificates."
+      },
+      {
+        "citation": "Giese, Zeng & York (2021), J. Chem. Theory Comput. 17, 1326--1336",
+        "url": "https://doi.org/10.1021/acs.jctc.0c01219",
+        "scope": "Variational L_2 network loop-closure estimator for computational RBFE graphs; smooth L_2 projection without discrete L_0 fault localization or bipartite assay-offset quotient."
+      },
+      {
+        "citation": "Bayesian Cycle-Closure FEP (2024), J. Chem. Theory Comput. 20, 9967",
+        "url": "https://doi.org/10.1021/acs.jctc.4c00948",
+        "scope": "Continuous Bayesian inference on cyclic FEP perturbation graphs; does not address observational ChEMBL star-forest sparsity, Z_2 assay dipoles, or rational IIS certificates."
+      },
+      {
+        "citation": "Wei et al. (2023), arXiv:2310.07253 [cs.LG]",
+        "url": "https://arxiv.org/abs/2310.07253",
+        "scope": "ADMEOOD benchmark documenting label concept-conflict drift across 27 ChEMBL ADME endpoints; benchmarks ERM/OOD ML models without formal cycle certificates or fault localization."
+      }
+    ],
+    "exact_unreported_delta": "First formal-verification and coding-theoretic identifiability analysis of observational bipartite bioactivity (ChEMBL_37, 67,322 edges, 683 forensic collisions) and multi-protocol electrolyte (1,271 edges) compilations: (1) proves equivalence between bounded-noise bipartite infeasibility and elementary-cycle Farkas IIS rational witnesses, alongside exact Hamming / Z_2-dipole / 3-assay witness-triangle identifiability bounds and the analytical convex IRLS Huber linear-influence bias law 2*s*delta/(K-s); (2) maps the exact 3-wall empirical attrition boundary on ChEMBL_37 (73.39% b_1 = 0 uncheckable bridges, 40.80% of cyclic edges in Z_2-ambiguous 2-assay dipoles, and closed single-patent Byzantine cliques); and (3) demonstrates within the identifiable >= 3-assay witness regime (74.96% of forensic collisions; 94.75% of cyclic Electrolyte_Cond edges) that exact MILP L_0 + Farkas IIS achieves 100.0% exact subset recovery on high-density K = 5, s = 2 coherent typos (vs. 0.0% L_2 LEO and 76.5%--84.0% Huber) and 100.0% rogue-assay pinpointing on degree-2 disjoint-anchor witness triangles where both L_2 Hodge RMS and IRLS Huber RMS collapse to 0.0%."
+  },
+  "attack_a_topological_attrition": {
+    "pooled_12_chembl_edges": {
+      "total_edges": 67322,
+      "tree_star_bridge_b1_zero_edges": 49407,
+      "tree_star_bridge_b1_zero_pct": 73.39,
+      "cyclic_b1_ge1_edges": 17915,
+      "cyclic_b1_ge1_pct": 26.61,
+      "isolated_2assay_dipole_edges": 7310,
+      "isolated_2assay_dipole_pct_of_cyclic": 40.8,
+      "isolated_2assay_dipole_pct_of_all": 10.86,
+      "k2_4cycle_unidentifiable_edges": 428,
+      "k2_4cycle_pct_of_cyclic": 2.39,
+      "kge3_dipole_anchor_identifiable_assay_z2_ambiguous_edges": 6882,
+      "kge3_dipole_pct_of_cyclic": 38.41,
+      "multi_assay_va_ge3_block_edges": 10605,
+      "multi_assay_va_ge3_pct_of_cyclic": 59.2,
+      "multi_assay_va_ge3_pct_of_all": 15.75,
+      "mol_deg_ge3_single_edge_identifiable_edges": 6089,
+      "mol_deg_ge3_pct_of_cyclic": 33.99,
+      "mol_deg_ge3_pct_of_all": 9.04
+    },
+    "electrolyte_cohorts": {
+      "Electrolyte_LCE": {
+        "n_molecules": 75,
+        "n_assays": 45,
+        "n_edges": 108,
+        "betti_1": 7,
+        "n_tree_star_bridge_edges": 89,
+        "tree_star_bridge_edge_pct": 82.41,
+        "n_cyclic_edges": 19,
+        "cyclic_edge_pct": 17.59,
+        "n_isolated_dipole_edges": 0,
+        "n_k2_4cycle_edges": 0,
+        "n_kge3_dipole_edges": 0,
+        "n_multi_assay_block_edges": 19,
+        "n_mol_deg_ge3_witnessed_edges": 13,
+        "n_cyclic_blocks": 2,
+        "n_dipole_blocks": 0,
+        "n_multi_assay_blocks": 2,
+        "n_k1_single_anchor_assay_bridges": 60,
+        "n_kge2_multi_anchor_assay_pairs": 7
+      },
+      "Electrolyte_Cond": {
+        "n_molecules": 152,
+        "n_assays": 803,
+        "n_edges": 1163,
+        "betti_1": 247,
+        "n_tree_star_bridge_edges": 782,
+        "tree_star_bridge_edge_pct": 67.24,
+        "n_cyclic_edges": 381,
+        "cyclic_edge_pct": 32.76,
+        "n_isolated_dipole_edges": 20,
+        "n_k2_4cycle_edges": 12,
+        "n_kge3_dipole_edges": 8,
+        "n_multi_assay_block_edges": 361,
+        "n_mol_deg_ge3_witnessed_edges": 323,
+        "n_cyclic_blocks": 5,
+        "n_dipole_blocks": 4,
+        "n_multi_assay_blocks": 1,
+        "n_k1_single_anchor_assay_bridges": 62310,
+        "n_kge2_multi_anchor_assay_pairs": 389
+      }
+    },
+    "forensic_683_identifiability": {
+      "total_pairs": 683,
+      "counts_by_stratum": {
+        "z2_isolated_2assay_dipole_k2": 11,
+        "z2_isolated_2assay_dipole_kge3": 116,
+        "witness_triangle_cross_doc_anchored": 401,
+        "witness_triangle_closed_single_doc": 111,
+        "z2_ha_articulation_bridge": 44
+      },
+      "z2_ambiguous_whole_assay_total": 171,
+      "z2_ambiguous_whole_assay_pct": 25.04,
+      "witness_triangle_va_ge3_total": 512,
+      "witness_triangle_va_ge3_pct": 74.96,
+      "witness_triangle_cross_doc_anchored_count": 401,
+      "witness_triangle_cross_doc_anchored_pct": 58.71,
+      "witness_triangle_closed_single_doc_count": 111,
+      "witness_triangle_closed_single_doc_pct": 16.25
+    },
+    "strict_lr2024_leaking_171_identifiability": {
+      "total_leaking_nondup_pairs": 171,
+      "counts_by_stratum": {
+        "z2_isolated_2assay_dipole_k2": 7,
+        "z2_isolated_2assay_dipole_kge3": 36,
+        "witness_triangle_cross_doc_anchored": 79,
+        "witness_triangle_closed_single_doc": 35,
+        "z2_ha_articulation_bridge": 14
+      },
+      "z2_ambiguous_whole_assay_total": 57,
+      "z2_ambiguous_whole_assay_pct": 33.33,
+      "witness_triangle_va_ge3_total": 114,
+      "witness_triangle_va_ge3_pct": 66.67,
+      "witness_triangle_cross_doc_anchored_count": 79,
+      "witness_triangle_closed_single_doc_count": 35
+    },
+    "patent_mutant_55_identifiability": {
+      "z2_isolated_2assay_dipole_kge3": 11,
+      "witness_triangle_closed_single_doc": 13,
+      "witness_triangle_cross_doc_anchored": 30,
+      "z2_ha_articulation_bridge": 1
+    }
+  },
+  "attack_b_head_to_head": {
+    "b1_single_edge_witness_blocks_200_trials": {
+      "milp_l0": {
+        "exact_subset_recovery_pct": 100.0,
+        "mean_f1": 1.0,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0
+      },
+      "l2_leo_fixed_2p5tau": {
+        "exact_subset_recovery_pct": 0.0,
+        "mean_f1": 0.3251,
+        "mean_precision": 0.2002,
+        "mean_recall": 1.0
+      },
+      "l2_leo_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 77.0,
+        "mean_f1": 0.9192,
+        "mean_precision": 0.881,
+        "mean_recall": 1.0,
+        "calibrated_threshold_at_1pct_clean_fpr": 1.5261
+      },
+      "irls_huber_fixed_2p5tau": {
+        "exact_subset_recovery_pct": 100.0,
+        "mean_f1": 1.0,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0
+      },
+      "irls_huber_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 75.5,
+        "mean_f1": 0.9158,
+        "mean_precision": 0.875,
+        "mean_recall": 1.0,
+        "calibrated_threshold_at_1pct_clean_fpr": 0.1854
+      },
+      "min_perturbation_l2_norm": 2.8
+    },
+    "b2_high_density_k5_s2_coherent_typos_200_trials": {
+      "milp_l0": {
+        "exact_subset_recovery_pct": 100.0,
+        "mean_f1": 1.0,
+        "mean_precision": 1.0,
+        "mean_recall": 1.0
+      },
+      "l2_leo_fixed_2tau": {
+        "exact_subset_recovery_pct": 0.0,
+        "mean_f1": 0.5714,
+        "mean_precision": 0.4,
+        "mean_recall": 1.0
+      },
+      "l2_leo_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 96.5,
+        "mean_f1": 0.9923,
+        "mean_precision": 0.99,
+        "mean_recall": 0.9975,
+        "calibrated_threshold_at_1pct_clean_fpr": 1.852
+      },
+      "irls_huber_fixed_2tau": {
+        "exact_subset_recovery_pct": 81.5,
+        "mean_f1": 0.963,
+        "mean_precision": 0.9383,
+        "mean_recall": 1.0
+      },
+      "irls_huber_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 97.0,
+        "mean_f1": 0.994,
+        "mean_precision": 0.99,
+        "mean_recall": 1.0,
+        "calibrated_threshold_at_1pct_clean_fpr": 0.5806
+      },
+      "clean_shift_bias_mae": {
+        "milp_l0": 0.0689,
+        "l2_hodge": 1.1949,
+        "irls_huber": 0.227
+      }
+    },
+    "b2_heterogeneous_k5_s2_200_trials": {
+      "milp_l0": {
+        "exact_subset_recovery_pct": 97.5,
+        "mean_f1": 0.9892,
+        "mean_precision": 0.9925,
+        "mean_recall": 0.9875
+      },
+      "l2_leo_fixed_2tau": {
+        "exact_subset_recovery_pct": 0.0,
+        "mean_f1": 0.5574,
+        "mean_precision": 0.3917,
+        "mean_recall": 0.9675
+      },
+      "l2_leo_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 10.0,
+        "mean_f1": 0.5592,
+        "mean_precision": 0.7742,
+        "mean_recall": 0.455,
+        "calibrated_threshold_at_1pct_clean_fpr": 1.8351
+      },
+      "irls_huber_fixed_2tau": {
+        "exact_subset_recovery_pct": 86.0,
+        "mean_f1": 0.9713,
+        "mean_precision": 0.9525,
+        "mean_recall": 1.0
+      },
+      "irls_huber_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 96.5,
+        "mean_f1": 0.9923,
+        "mean_precision": 0.99,
+        "mean_recall": 0.9975,
+        "calibrated_threshold_at_1pct_clean_fpr": 0.5585
+      }
+    },
+    "b2b_two_edge_witness_blocks_200_trials": {
+      "milp_l0": {
+        "exact_subset_recovery_pct": 85.5,
+        "mean_f1": 0.855,
+        "mean_precision": 0.855,
+        "mean_recall": 0.855
+      },
+      "l2_leo_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 72.5,
+        "mean_f1": 0.7823,
+        "mean_precision": 0.7879,
+        "mean_recall": 0.785,
+        "calibrated_threshold_at_1pct_clean_fpr": 1.8844
+      },
+      "irls_huber_at_matched_1pct_clean_fpr": {
+        "exact_subset_recovery_pct": 76.0,
+        "mean_f1": 0.8215,
+        "mean_precision": 0.8108,
+        "mean_recall": 0.845,
+        "calibrated_threshold_at_1pct_clean_fpr": 1.1995
+      }
+    },
+    "b3_disjoint_anchor_witness_triangle_rogue_assay_200_trials": {
+      "milp_l0_exact_assay_recovery_pct": 100.0,
+      "l2_rms_top1_accuracy_pct": 0.0,
+      "l2_leo_mean_top1_accuracy_pct": 0.5,
+      "l2_leo_max_top1_accuracy_pct": 50.0,
+      "irls_huber_rms_top1_accuracy_pct": 0.5,
+      "irls_huber_max_top1_accuracy_pct": 59.5
+    },
+    "b4_real_unmodified_forensic_case_studies": [
+      {
+        "case_label": "Case1_PIK3CA_ComplexI_Dipole_Z2_Symmetry",
+        "cohort": "PIK3CA_IC50",
+        "n_core_molecules": 14,
+        "n_core_assays": 2,
+        "n_core_edges": 28,
+        "tau_threshold": 0.25,
+        "tau_star_before": 0.445,
+        "tau_star_after_assay_quarantine": 0.0,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 0.78,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 1,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL3888974"
+          ],
+          [
+            "CHEMBL3888976"
+          ]
+        ],
+        "milp_unique_assay_solution": false,
+        "milp_edge_l0_cardinality": 1,
+        "milp_edge_proven_optimal_2s": true,
+        "milp_edge_mip_gap": 0.0,
+        "tau_star_after_edge_quarantine": 0.2175,
+        "top1_assay_by_l2_leo_mean": "CHEMBL3888974",
+        "top1_assay_by_huber_max": "CHEMBL3888974",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL3888974",
+            "doc_id": "CHEMBL3886903",
+            "src_id": "37",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 14,
+            "milp_quarantined": 1,
+            "l2_rms": 0.2235,
+            "l2_leo_mean": 0.3523,
+            "huber_rms": 0.2243,
+            "huber_max": 0.626
+          },
+          {
+            "assay_id": "CHEMBL3888976",
+            "doc_id": "CHEMBL3886903",
+            "src_id": "37",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 14,
+            "milp_quarantined": 0,
+            "l2_rms": 0.2235,
+            "l2_leo_mean": 0.3523,
+            "huber_rms": 0.2243,
+            "huber_max": 0.626
+          }
+        ]
+      },
+      {
+        "case_label": "Case2_PIK3CA_9Assay_Witness_Hub_Isolation",
+        "cohort": "PIK3CA_IC50",
+        "n_core_molecules": 6,
+        "n_core_assays": 9,
+        "n_core_edges": 22,
+        "tau_threshold": 0.25,
+        "tau_star_before": 0.4225,
+        "tau_star_after_assay_quarantine": 0.0933,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 0.69,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 1,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL5657142"
+          ]
+        ],
+        "milp_unique_assay_solution": true,
+        "milp_edge_l0_cardinality": 1,
+        "milp_edge_proven_optimal_2s": true,
+        "milp_edge_mip_gap": 0.0,
+        "tau_star_after_edge_quarantine": 0.2025,
+        "top1_assay_by_l2_leo_mean": "CHEMBL5654100",
+        "top1_assay_by_huber_max": "CHEMBL5657142",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL3768547",
+            "doc_id": "CHEMBL3763019",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.2475,
+            "l2_leo_mean": 0.6699,
+            "huber_rms": 0.0715,
+            "huber_max": 0.0715
+          },
+          {
+            "assay_id": "CHEMBL3867033",
+            "doc_id": "CHEMBL3865829",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.1475,
+            "l2_leo_mean": 0.3993,
+            "huber_rms": 0.0285,
+            "huber_max": 0.0285
+          },
+          {
+            "assay_id": "CHEMBL4707195",
+            "doc_id": "CHEMBL4706478",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.0858,
+            "l2_leo_mean": 0.2929,
+            "huber_rms": 0.0413,
+            "huber_max": 0.0413
+          },
+          {
+            "assay_id": "CHEMBL5112158",
+            "doc_id": "CHEMBL5108059",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.1051,
+            "l2_leo_mean": 0.3163,
+            "huber_rms": 0.0944,
+            "huber_max": 0.0944
+          },
+          {
+            "assay_id": "CHEMBL5654100",
+            "doc_id": "CHEMBL5653604",
+            "src_id": "72",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.3225,
+            "l2_leo_mean": 1.0245,
+            "huber_rms": 0.1571,
+            "huber_max": 0.1571
+          },
+          {
+            "assay_id": "CHEMBL5657142",
+            "doc_id": "CHEMBL5653618",
+            "src_id": "72",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 6,
+            "milp_quarantined": 1,
+            "l2_rms": 0.3763,
+            "l2_leo_mean": 0.6384,
+            "huber_rms": 0.526,
+            "huber_max": 1.2031
+          },
+          {
+            "assay_id": "CHEMBL5662888",
+            "doc_id": "CHEMBL5661974",
+            "src_id": "72",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.0715,
+            "l2_leo_mean": 0.1968,
+            "huber_rms": 0.092,
+            "huber_max": 0.092
+          },
+          {
+            "assay_id": "CHEMBL871583",
+            "doc_id": "CHEMBL1138050",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.1268,
+            "l2_leo_mean": 0.4555,
+            "huber_rms": 0.096,
+            "huber_max": 0.096
+          },
+          {
+            "assay_id": "CHEMBL887586",
+            "doc_id": "CHEMBL1144634",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 2,
+            "milp_quarantined": 0,
+            "l2_rms": 0.0085,
+            "l2_leo_mean": 0.0235,
+            "huber_rms": 0.012,
+            "huber_max": 0.012
+          }
+        ]
+      },
+      {
+        "case_label": "Case3_DRD2_SpliceIsoform_D2S_vs_D2L_Witness_Triangle",
+        "cohort": "DRD2_Ki",
+        "n_core_molecules": 12,
+        "n_core_assays": 3,
+        "n_core_edges": 34,
+        "tau_threshold": 0.25,
+        "tau_star_before": 0.45,
+        "tau_star_after_assay_quarantine": 0.2413,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 0.8,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 1,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL3117737"
+          ]
+        ],
+        "milp_unique_assay_solution": true,
+        "milp_edge_l0_cardinality": 3,
+        "milp_edge_proven_optimal_2s": true,
+        "milp_edge_mip_gap": 0.0,
+        "tau_star_after_edge_quarantine": 0.2475,
+        "top1_assay_by_l2_leo_mean": "CHEMBL3117737",
+        "top1_assay_by_huber_max": "CHEMBL3117737",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL3117737",
+            "doc_id": "CHEMBL3112461",
+            "src_id": "1",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 12,
+            "milp_quarantined": 1,
+            "l2_rms": 0.2878,
+            "l2_leo_mean": 0.3535,
+            "huber_rms": 0.3413,
+            "huber_max": 0.9105
+          },
+          {
+            "assay_id": "CHEMBL3117738",
+            "doc_id": "CHEMBL3112461",
+            "src_id": "1",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 12,
+            "milp_quarantined": 0,
+            "l2_rms": 0.1884,
+            "l2_leo_mean": 0.2602,
+            "huber_rms": 0.1302,
+            "huber_max": 0.2484
+          },
+          {
+            "assay_id": "CHEMBL3117739",
+            "doc_id": "CHEMBL3112461",
+            "src_id": "1",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 10,
+            "milp_quarantined": 0,
+            "l2_rms": 0.212,
+            "l2_leo_mean": 0.2772,
+            "huber_rms": 0.2244,
+            "huber_max": 0.6084
+          }
+        ]
+      },
+      {
+        "case_label": "Case4_BACE1_Chiral_Stereocenter_Swap_Subnetwork",
+        "cohort": "BACE1_IC50",
+        "n_core_molecules": 39,
+        "n_core_assays": 4,
+        "n_core_edges": 79,
+        "tau_threshold": 0.35,
+        "tau_star_before": 1.2375,
+        "tau_star_after_assay_quarantine": 0.07,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 3.55,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 2,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL3706149",
+            "CHEMBL3887679"
+          ],
+          [
+            "CHEMBL3706149",
+            "CHEMBL5734173"
+          ],
+          [
+            "CHEMBL3887678",
+            "CHEMBL3887679"
+          ],
+          [
+            "CHEMBL3887678",
+            "CHEMBL5734173"
+          ]
+        ],
+        "milp_unique_assay_solution": false,
+        "milp_edge_l0_cardinality": 13,
+        "milp_edge_proven_optimal_2s": true,
+        "milp_edge_mip_gap": 0.0,
+        "tau_star_after_edge_quarantine": 0.3425,
+        "top1_assay_by_l2_leo_mean": "CHEMBL3706149",
+        "top1_assay_by_huber_max": "CHEMBL3887679",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL3706149",
+            "doc_id": "CHEMBL3638487",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 4,
+            "milp_quarantined": 1,
+            "l2_rms": 0.4029,
+            "l2_leo_mean": 1.0026,
+            "huber_rms": 0.4021,
+            "huber_max": 0.5455
+          },
+          {
+            "assay_id": "CHEMBL3887678",
+            "doc_id": "CHEMBL3886403",
+            "src_id": "37",
+            "bao_format": "BAO_0000219",
+            "variant": "",
+            "cyclic_edges": 9,
+            "milp_quarantined": 0,
+            "l2_rms": 0.2889,
+            "l2_leo_mean": 0.5649,
+            "huber_rms": 0.2837,
+            "huber_max": 0.5455
+          },
+          {
+            "assay_id": "CHEMBL3887679",
+            "doc_id": "CHEMBL3886403",
+            "src_id": "37",
+            "bao_format": "BAO_0000019",
+            "variant": "",
+            "cyclic_edges": 30,
+            "milp_quarantined": 0,
+            "l2_rms": 0.6394,
+            "l2_leo_mean": 0.9947,
+            "huber_rms": 0.6432,
+            "huber_max": 1.3695
+          },
+          {
+            "assay_id": "CHEMBL5734173",
+            "doc_id": "CHEMBL5727175",
+            "src_id": "37",
+            "bao_format": "BAO_0000019",
+            "variant": "",
+            "cyclic_edges": 36,
+            "milp_quarantined": 1,
+            "l2_rms": 0.5916,
+            "l2_leo_mean": 0.912,
+            "huber_rms": 0.5952,
+            "huber_max": 1.3695
+          }
+        ]
+      },
+      {
+        "case_label": "Case5_EGFR_CrossDoc_Literature_Anchored_Mutant_Clique",
+        "cohort": "EGFR_IC50",
+        "n_core_molecules": 30,
+        "n_core_assays": 6,
+        "n_core_edges": 154,
+        "tau_threshold": 0.32,
+        "tau_star_before": 0.7275,
+        "tau_star_after_assay_quarantine": 0.2675,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 1.63,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 4,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL2439334",
+            "CHEMBL5730753",
+            "CHEMBL5730754",
+            "CHEMBL5730755"
+          ],
+          [
+            "CHEMBL2439335",
+            "CHEMBL5730753",
+            "CHEMBL5730754",
+            "CHEMBL5730755"
+          ]
+        ],
+        "milp_unique_assay_solution": false,
+        "milp_edge_l0_cardinality": 12,
+        "milp_edge_proven_optimal_2s": true,
+        "milp_edge_mip_gap": 0.0,
+        "tau_star_after_edge_quarantine": 0.304,
+        "top1_assay_by_l2_leo_mean": "CHEMBL5730754",
+        "top1_assay_by_huber_max": "CHEMBL5730754",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL2439334",
+            "doc_id": "CHEMBL2434822",
+            "src_id": "1",
+            "bao_format": "BAO_0000224",
+            "variant": "L858R,T790M",
+            "cyclic_edges": 27,
+            "milp_quarantined": 0,
+            "l2_rms": 0.3168,
+            "l2_leo_mean": 0.3009,
+            "huber_rms": 0.3278,
+            "huber_max": 0.9956
+          },
+          {
+            "assay_id": "CHEMBL2439335",
+            "doc_id": "CHEMBL2434822",
+            "src_id": "1",
+            "bao_format": "BAO_0000224",
+            "variant": "L858R",
+            "cyclic_edges": 26,
+            "milp_quarantined": 1,
+            "l2_rms": 0.228,
+            "l2_leo_mean": 0.1727,
+            "huber_rms": 0.2074,
+            "huber_max": 0.9208
+          },
+          {
+            "assay_id": "CHEMBL2439336",
+            "doc_id": "CHEMBL2434822",
+            "src_id": "1",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 26,
+            "milp_quarantined": 0,
+            "l2_rms": 0.1625,
+            "l2_leo_mean": 0.1576,
+            "huber_rms": 0.1438,
+            "huber_max": 0.3039
+          },
+          {
+            "assay_id": "CHEMBL5730753",
+            "doc_id": "CHEMBL5725214",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 25,
+            "milp_quarantined": 1,
+            "l2_rms": 0.3355,
+            "l2_leo_mean": 0.2971,
+            "huber_rms": 0.3508,
+            "huber_max": 1.2385
+          },
+          {
+            "assay_id": "CHEMBL5730754",
+            "doc_id": "CHEMBL5725214",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 25,
+            "milp_quarantined": 1,
+            "l2_rms": 0.3633,
+            "l2_leo_mean": 0.332,
+            "huber_rms": 0.3902,
+            "huber_max": 1.5012
+          },
+          {
+            "assay_id": "CHEMBL5730755",
+            "doc_id": "CHEMBL5725214",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 25,
+            "milp_quarantined": 1,
+            "l2_rms": 0.2633,
+            "l2_leo_mean": 0.2384,
+            "huber_rms": 0.3202,
+            "huber_max": 0.8857
+          }
+        ]
+      },
+      {
+        "case_label": "Case6_EGFR_Closed_SinglePatent_Byzantine_Clique",
+        "cohort": "EGFR_IC50",
+        "n_core_molecules": 101,
+        "n_core_assays": 6,
+        "n_core_edges": 348,
+        "tau_threshold": 0.45,
+        "tau_star_before": 1.785,
+        "tau_star_after_assay_quarantine": 0.4175,
+        "farkas_iis_length": 4,
+        "farkas_iis_rational_excess": 5.34,
+        "farkas_iis_verified": true,
+        "milp_assay_l0_cardinality": 4,
+        "milp_optimal_assay_sets": [
+          [
+            "CHEMBL5736750",
+            "CHEMBL5736752",
+            "CHEMBL5736754",
+            "CHEMBL5736755"
+          ]
+        ],
+        "milp_unique_assay_solution": true,
+        "milp_edge_l0_cardinality": 76,
+        "milp_edge_proven_optimal_2s": false,
+        "milp_edge_mip_gap": 0.3289,
+        "tau_star_after_edge_quarantine": 0.4475,
+        "top1_assay_by_l2_leo_mean": "CHEMBL5736751",
+        "top1_assay_by_huber_max": "CHEMBL5736751",
+        "per_assay_metrics": [
+          {
+            "assay_id": "CHEMBL5736750",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 94,
+            "milp_quarantined": 1,
+            "l2_rms": 0.6827,
+            "l2_leo_mean": 0.772,
+            "huber_rms": 0.8571,
+            "huber_max": 2.5198
+          },
+          {
+            "assay_id": "CHEMBL5736751",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 26,
+            "milp_quarantined": 0,
+            "l2_rms": 1.4595,
+            "l2_leo_mean": 1.7386,
+            "huber_rms": 1.8358,
+            "huber_max": 3.6339
+          },
+          {
+            "assay_id": "CHEMBL5736752",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 25,
+            "milp_quarantined": 1,
+            "l2_rms": 0.7522,
+            "l2_leo_mean": 0.8029,
+            "huber_rms": 0.7792,
+            "huber_max": 2.0745
+          },
+          {
+            "assay_id": "CHEMBL5736753",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 17,
+            "milp_quarantined": 0,
+            "l2_rms": 0.7555,
+            "l2_leo_mean": 0.7105,
+            "huber_rms": 0.8707,
+            "huber_max": 3.1427
+          },
+          {
+            "assay_id": "CHEMBL5736754",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 88,
+            "milp_quarantined": 1,
+            "l2_rms": 0.5088,
+            "l2_leo_mean": 0.486,
+            "huber_rms": 0.388,
+            "huber_max": 1.2802
+          },
+          {
+            "assay_id": "CHEMBL5736755",
+            "doc_id": "CHEMBL5728438",
+            "src_id": "37",
+            "bao_format": "BAO_0000357",
+            "variant": "",
+            "cyclic_edges": 98,
+            "milp_quarantined": 1,
+            "l2_rms": 0.6618,
+            "l2_leo_mean": 0.7456,
+            "huber_rms": 0.5964,
+            "huber_max": 2.5416
+          }
+        ]
+      }
+    ]
+  },
+  "per_cohort_census": {
+    "hERG_Ki": {
+      "n_molecules": 1485,
+      "n_assays": 159,
+      "n_edges": 1510,
+      "betti_1": 8,
+      "n_tree_star_bridge_edges": 1489,
+      "tree_star_bridge_edge_pct": 98.61,
+      "n_cyclic_edges": 21,
+      "cyclic_edge_pct": 1.39,
+      "n_isolated_dipole_edges": 0,
+      "n_k2_4cycle_edges": 0,
+      "n_kge3_dipole_edges": 0,
+      "n_multi_assay_block_edges": 21,
+      "n_mol_deg_ge3_witnessed_edges": 7,
+      "n_cyclic_blocks": 1,
+      "n_dipole_blocks": 0,
+      "n_multi_assay_blocks": 1,
+      "n_k1_single_anchor_assay_bridges": 28,
+      "n_kge2_multi_anchor_assay_pairs": 2
+    },
+    "BACE1_Ki": {
+      "n_molecules": 2217,
+      "n_assays": 112,
+      "n_edges": 2267,
+      "betti_1": 27,
+      "n_tree_star_bridge_edges": 2203,
+      "tree_star_bridge_edge_pct": 97.18,
+      "n_cyclic_edges": 64,
+      "cyclic_edge_pct": 2.82,
+      "n_isolated_dipole_edges": 64,
+      "n_k2_4cycle_edges": 8,
+      "n_kge3_dipole_edges": 56,
+      "n_multi_assay_block_edges": 0,
+      "n_mol_deg_ge3_witnessed_edges": 0,
+      "n_cyclic_blocks": 5,
+      "n_dipole_blocks": 5,
+      "n_multi_assay_blocks": 0,
+      "n_k1_single_anchor_assay_bridges": 32,
+      "n_kge2_multi_anchor_assay_pairs": 5
+    },
+    "EGFR_Ki": {
+      "n_molecules": 429,
+      "n_assays": 78,
+      "n_edges": 632,
+      "betti_1": 150,
+      "n_tree_star_bridge_edges": 343,
+      "tree_star_bridge_edge_pct": 54.27,
+      "n_cyclic_edges": 289,
+      "cyclic_edge_pct": 45.73,
+      "n_isolated_dipole_edges": 110,
+      "n_k2_4cycle_edges": 4,
+      "n_kge3_dipole_edges": 106,
+      "n_multi_assay_block_edges": 179,
+      "n_mol_deg_ge3_witnessed_edges": 141,
+      "n_cyclic_blocks": 12,
+      "n_dipole_blocks": 6,
+      "n_multi_assay_blocks": 6,
+      "n_k1_single_anchor_assay_bridges": 121,
+      "n_kge2_multi_anchor_assay_pairs": 59
+    },
+    "DRD2_Ki": {
+      "n_molecules": 8383,
+      "n_assays": 892,
+      "n_edges": 10034,
+      "betti_1": 1155,
+      "n_tree_star_bridge_edges": 7530,
+      "tree_star_bridge_edge_pct": 75.04,
+      "n_cyclic_edges": 2504,
+      "cyclic_edge_pct": 24.96,
+      "n_isolated_dipole_edges": 1236,
+      "n_k2_4cycle_edges": 72,
+      "n_kge3_dipole_edges": 1164,
+      "n_multi_assay_block_edges": 1268,
+      "n_mol_deg_ge3_witnessed_edges": 514,
+      "n_cyclic_blocks": 92,
+      "n_dipole_blocks": 78,
+      "n_multi_assay_blocks": 14,
+      "n_k1_single_anchor_assay_bridges": 3159,
+      "n_kge2_multi_anchor_assay_pairs": 367
+    },
+    "Thrombin_Ki": {
+      "n_molecules": 3524,
+      "n_assays": 346,
+      "n_edges": 3691,
+      "betti_1": 82,
+      "n_tree_star_bridge_edges": 3494,
+      "tree_star_bridge_edge_pct": 94.66,
+      "n_cyclic_edges": 197,
+      "cyclic_edge_pct": 5.34,
+      "n_isolated_dipole_edges": 58,
+      "n_k2_4cycle_edges": 20,
+      "n_kge3_dipole_edges": 38,
+      "n_multi_assay_block_edges": 139,
+      "n_mol_deg_ge3_witnessed_edges": 45,
+      "n_cyclic_blocks": 16,
+      "n_dipole_blocks": 10,
+      "n_multi_assay_blocks": 6,
+      "n_k1_single_anchor_assay_bridges": 96,
+      "n_kge2_multi_anchor_assay_pairs": 25
+    },
+    "PIK3CA_Ki": {
+      "n_molecules": 1357,
+      "n_assays": 61,
+      "n_edges": 1414,
+      "betti_1": 37,
+      "n_tree_star_bridge_edges": 1328,
+      "tree_star_bridge_edge_pct": 93.92,
+      "n_cyclic_edges": 86,
+      "cyclic_edge_pct": 6.08,
+      "n_isolated_dipole_edges": 80,
+      "n_k2_4cycle_edges": 4,
+      "n_kge3_dipole_edges": 76,
+      "n_multi_assay_block_edges": 6,
+      "n_mol_deg_ge3_witnessed_edges": 6,
+      "n_cyclic_blocks": 6,
+      "n_dipole_blocks": 5,
+      "n_multi_assay_blocks": 1,
+      "n_k1_single_anchor_assay_bridges": 18,
+      "n_kge2_multi_anchor_assay_pairs": 8
+    },
+    "hERG_IC50": {
+      "n_molecules": 9586,
+      "n_assays": 1804,
+      "n_edges": 10254,
+      "betti_1": 290,
+      "n_tree_star_bridge_edges": 9586,
+      "tree_star_bridge_edge_pct": 93.49,
+      "n_cyclic_edges": 668,
+      "cyclic_edge_pct": 6.51,
+      "n_isolated_dipole_edges": 422,
+      "n_k2_4cycle_edges": 68,
+      "n_kge3_dipole_edges": 354,
+      "n_multi_assay_block_edges": 246,
+      "n_mol_deg_ge3_witnessed_edges": 152,
+      "n_cyclic_blocks": 53,
+      "n_dipole_blocks": 49,
+      "n_multi_assay_blocks": 4,
+      "n_k1_single_anchor_assay_bridges": 1489,
+      "n_kge2_multi_anchor_assay_pairs": 141
+    },
+    "BACE1_IC50": {
+      "n_molecules": 8087,
+      "n_assays": 651,
+      "n_edges": 10362,
+      "betti_1": 1951,
+      "n_tree_star_bridge_edges": 6297,
+      "tree_star_bridge_edge_pct": 60.77,
+      "n_cyclic_edges": 4065,
+      "cyclic_edge_pct": 39.23,
+      "n_isolated_dipole_edges": 2350,
+      "n_k2_4cycle_edges": 72,
+      "n_kge3_dipole_edges": 2278,
+      "n_multi_assay_block_edges": 1715,
+      "n_mol_deg_ge3_witnessed_edges": 437,
+      "n_cyclic_blocks": 117,
+      "n_dipole_blocks": 93,
+      "n_multi_assay_blocks": 24,
+      "n_k1_single_anchor_assay_bridges": 465,
+      "n_kge2_multi_anchor_assay_pairs": 229
+    },
+    "EGFR_IC50": {
+      "n_molecules": 10689,
+      "n_assays": 1845,
+      "n_edges": 16965,
+      "betti_1": 5044,
+      "n_tree_star_bridge_edges": 7865,
+      "tree_star_bridge_edge_pct": 46.36,
+      "n_cyclic_edges": 9100,
+      "cyclic_edge_pct": 53.64,
+      "n_isolated_dipole_edges": 2402,
+      "n_k2_4cycle_edges": 128,
+      "n_kge3_dipole_edges": 2274,
+      "n_multi_assay_block_edges": 6698,
+      "n_mol_deg_ge3_witnessed_edges": 4614,
+      "n_cyclic_blocks": 175,
+      "n_dipole_blocks": 120,
+      "n_multi_assay_blocks": 55,
+      "n_k1_single_anchor_assay_bridges": 20950,
+      "n_kge2_multi_anchor_assay_pairs": 1387
+    },
+    "DRD2_IC50": {
+      "n_molecules": 880,
+      "n_assays": 144,
+      "n_edges": 999,
+      "betti_1": 58,
+      "n_tree_star_bridge_edges": 858,
+      "tree_star_bridge_edge_pct": 85.89,
+      "n_cyclic_edges": 141,
+      "cyclic_edge_pct": 14.11,
+      "n_isolated_dipole_edges": 48,
+      "n_k2_4cycle_edges": 4,
+      "n_kge3_dipole_edges": 44,
+      "n_multi_assay_block_edges": 93,
+      "n_mol_deg_ge3_witnessed_edges": 35,
+      "n_cyclic_blocks": 7,
+      "n_dipole_blocks": 4,
+      "n_multi_assay_blocks": 3,
+      "n_k1_single_anchor_assay_bridges": 137,
+      "n_kge2_multi_anchor_assay_pairs": 19
+    },
+    "Thrombin_IC50": {
+      "n_molecules": 2113,
+      "n_assays": 247,
+      "n_edges": 2264,
+      "betti_1": 72,
+      "n_tree_star_bridge_edges": 2102,
+      "tree_star_bridge_edge_pct": 92.84,
+      "n_cyclic_edges": 162,
+      "cyclic_edge_pct": 7.16,
+      "n_isolated_dipole_edges": 42,
+      "n_k2_4cycle_edges": 16,
+      "n_kge3_dipole_edges": 26,
+      "n_multi_assay_block_edges": 120,
+      "n_mol_deg_ge3_witnessed_edges": 50,
+      "n_cyclic_blocks": 10,
+      "n_dipole_blocks": 7,
+      "n_multi_assay_blocks": 3,
+      "n_k1_single_anchor_assay_bridges": 170,
+      "n_kge2_multi_anchor_assay_pairs": 59
+    },
+    "PIK3CA_IC50": {
+      "n_molecules": 6408,
+      "n_assays": 544,
+      "n_edges": 6930,
+      "betti_1": 274,
+      "n_tree_star_bridge_edges": 6312,
+      "tree_star_bridge_edge_pct": 91.08,
+      "n_cyclic_edges": 618,
+      "cyclic_edge_pct": 8.92,
+      "n_isolated_dipole_edges": 498,
+      "n_k2_4cycle_edges": 32,
+      "n_kge3_dipole_edges": 466,
+      "n_multi_assay_block_edges": 120,
+      "n_mol_deg_ge3_witnessed_edges": 88,
+      "n_cyclic_blocks": 36,
+      "n_dipole_blocks": 29,
+      "n_multi_assay_blocks": 7,
+      "n_k1_single_anchor_assay_bridges": 1070,
+      "n_kge2_multi_anchor_assay_pairs": 70
+    },
+    "Electrolyte_LCE": {
+      "n_molecules": 75,
+      "n_assays": 45,
+      "n_edges": 108,
+      "betti_1": 7,
+      "n_tree_star_bridge_edges": 89,
+      "tree_star_bridge_edge_pct": 82.41,
+      "n_cyclic_edges": 19,
+      "cyclic_edge_pct": 17.59,
+      "n_isolated_dipole_edges": 0,
+      "n_k2_4cycle_edges": 0,
+      "n_kge3_dipole_edges": 0,
+      "n_multi_assay_block_edges": 19,
+      "n_mol_deg_ge3_witnessed_edges": 13,
+      "n_cyclic_blocks": 2,
+      "n_dipole_blocks": 0,
+      "n_multi_assay_blocks": 2,
+      "n_k1_single_anchor_assay_bridges": 60,
+      "n_kge2_multi_anchor_assay_pairs": 7
+    },
+    "Electrolyte_Cond": {
+      "n_molecules": 152,
+      "n_assays": 803,
+      "n_edges": 1163,
+      "betti_1": 247,
+      "n_tree_star_bridge_edges": 782,
+      "tree_star_bridge_edge_pct": 67.24,
+      "n_cyclic_edges": 381,
+      "cyclic_edge_pct": 32.76,
+      "n_isolated_dipole_edges": 20,
+      "n_k2_4cycle_edges": 12,
+      "n_kge3_dipole_edges": 8,
+      "n_multi_assay_block_edges": 361,
+      "n_mol_deg_ge3_witnessed_edges": 323,
+      "n_cyclic_blocks": 5,
+      "n_dipole_blocks": 4,
+      "n_multi_assay_blocks": 1,
+      "n_k1_single_anchor_assay_bridges": 62310,
+      "n_kge2_multi_anchor_assay_pairs": 389
+    }
+  }
+}

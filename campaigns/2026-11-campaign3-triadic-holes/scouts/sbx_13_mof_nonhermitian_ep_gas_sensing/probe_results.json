@@ -1,0 +1,942 @@
+{
+  "lane_id": "WS-13",
+  "session_status": "KILLED",
+  "kill_wall_tag": "passive-resolvent-and-roughness-null-collapse",
+  "elapsed_seconds": 11.056,
+  "python_env": {
+    "interpreter": ".venv/bin/python",
+    "python_version": "3.12.13",
+    "numpy_version": "2.5.5",
+    "scipy_version": "1.18.1",
+    "sympy_version": "1.14.0",
+    "mpmath_version": "1.3.0",
+    "mpmath_dps": 55
+  },
+  "dataset_provenance": {
+    "hmof_cache_relpath": "sandbox/sbx_09_mof_clarke_pivot_sorbents/hmof_functionalized_isoreticular_cache.tsv",
+    "hmof_cache_sha256": "35ba7bd649e617db5eac28b5190451504157c264d3358bed6aec6b7dcc803334",
+    "coremof_cache_relpath": "streams/ws_09_throat_vcg_mof_prescreening/data/coremof2019_arcmof_experimental_isoreticular_cache.tsv",
+    "coremof_cache_sha256": "b28df4afe52f9e0de0b605cf15d66c1b53ec011be7972ffa3ae4730305f8fb67",
+    "summary_csv_relpath": "sandbox/sbx_13_mof_nonhermitian_ep_gas_sensing/hmof_trace_ep_benchmark_summary.csv"
+  },
+  "relate_db_preflight": {
+    "query": "non-Hermitian exceptional point optical cavity sensing metal-organic framework gas adsorption sum rule throat percolation",
+    "topics": [
+      "T10096",
+      "T11262"
+    ],
+    "triadic_candidate_rank": 3,
+    "triadic_score": 16.634,
+    "flat_hole_baseline_score": 6.384,
+    "direct_openalex_2020_2026_works": 0,
+    "bridge_topics": [
+      {
+        "id": "T11682",
+        "name": "Advanced Condensed Matter Physics",
+        "c_AC": 435,
+        "c_BC": 1236,
+        "g_spec": 16.43
+      },
+      {
+        "id": "T10666",
+        "name": "Photonic Crystals and Applications",
+        "role": "optical multilayer cavity bridge"
+      }
+    ],
+    "seeded_spark_id": "SPK-20261122-6A14",
+    "graph_parity_passed": true,
+    "graph_nodes": 2738,
+    "graph_relationships": 5143,
+    "atlas_counts": {
+      "claims": 26,
+      "scouts": 12,
+      "kill_walls": 12,
+      "retracted_claims": 12,
+      "papers": 7
+    },
+    "latency_ms": 1229.53,
+    "claim_ids": [
+      "CLM-WS02-RET-01",
+      "CLM-WS09-RET-01",
+      "CLM-WS02-02",
+      "CLM-WS09-02",
+      "CLM-WS06-RET-01"
+    ],
+    "wall_tags": [
+      "sum-rule-bandwidth-squeeze",
+      "throat-percolation-congestion"
+    ],
+    "inherited_candidate_kill_walls": [
+      "sum-rule-bandwidth-squeeze",
+      "throat-percolation-congestion",
+      "empirical-falsification-wall",
+      "confounded-control-dilution"
+    ],
+    "radar_hits": [
+      {
+        "claim_id": "CLM-WS02-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_02_ep_radiative_cooling",
+        "wall_tag": "sum-rule-bandwidth-squeeze",
+        "hybrid_score": 0.9172
+      },
+      {
+        "claim_id": "CLM-WS09-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_09_mof_clarke_pivot_sorbents",
+        "wall_tag": "throat-percolation-congestion",
+        "hybrid_score": 0.8092
+      },
+      {
+        "claim_id": "CLM-WS02-02",
+        "status": "CAVEATED",
+        "origin": "ws_02_ep_sum_rule_nogo_and_rectifier",
+        "wall_tag": null,
+        "hybrid_score": 0.6155
+      },
+      {
+        "claim_id": "CLM-WS09-02",
+        "status": "CAVEATED",
+        "origin": "ws_09_throat_vcg_mof_prescreening",
+        "wall_tag": null,
+        "hybrid_score": 0.6003
+      },
+      {
+        "claim_id": "CLM-WS06-RET-01",
+        "status": "RETRACTED",
+        "origin": "sbx_06_rozanov_zak_dimer_emitters",
+        "wall_tag": "sum-rule-bandwidth-squeeze",
+        "hybrid_score": 0.5927
+      }
+    ],
+    "bounded_get_guard_available": true
+  },
+  "baseline_recovery": {
+    "lu_hupp_2010_zif8_fp_baseline": {
+      "reference": "Lu & Hupp, J. Am. Chem. Soc. 132, 7832 (2010), https://doi.org/10.1021/ja101415b",
+      "film_thickness_nm": 1000.0,
+      "n0_empty": 1.34,
+      "fringe_order_m": 4,
+      "lambda_empty_nm": 670.0,
+      "delta_n_guest": 0.04,
+      "predicted_red_shift_nm": 20.0,
+      "matches_experimental_20_to_50nm_regime": true
+    },
+    "ws02_cauchy_parseval_area_recovery": {
+      "cc_fp_area_over_pi_gamma": 1.994907,
+      "zero_ep2_area_over_pi_gamma": 1.0,
+      "exact_ratio_zero_ep2_to_ccfp": 0.5,
+      "quadrature_ratio_abs_err": 0.001276479870868541
+    }
+  },
+  "invariants": {
+    "symbolic_proofs": {
+      "all_symbolic_residuals_zero": true,
+      "lorentz_lorenz_dn_dc_expr": "R_M*(n_0**2 + 2)**2/(6*n_0)",
+      "universal_reciprocal_sensitivity_identity": "dr/deps_j = -i * a_j(Delta)^2",
+      "universal_passive_qfi_ceiling": "I_int(Delta) <= I_QFI(Delta) <= (N_phot / gamma_loss^2) * (1 - R(Delta))^2 <= N_phot / gamma_loss^2",
+      "cc_fp_peak_qfi_over_Nphot": "1 / gamma_loss^2 (exact saturation: 1.000000)",
+      "pole_ep2_discriminant_expr": "eps0*(eps0 + 2*I*(-gamma_loss + gamma_r))",
+      "pole_ep2_qfi_ratio_to_ccfp_expr": "(1 - (x**2 - 6*x + 1)**2/(x + 1)**4)**2",
+      "pole_ep2_max_qfi_ratio_lossless_aux": 1.0,
+      "zero_ep2_sym_quadrature_mode_relation": "a_2(0) = -i * a_1(0) => a_1(0)^2 + a_2(0)^2 = 0 (exact linear cancellation)",
+      "zero_ep2_sym_on_resonance_qfi": 0.0,
+      "zero_ep2_sym_off_resonance_max_qfi_ratio": 0.5925925925925926,
+      "zero_ep2_sym_exact_2bounce_factorization": "R_ZeroEP2_sym(omega_0; eps) == [R_CCFP(omega_0; eps)]^2",
+      "zero_ep2_intercavity_mismatch_im_det_M_minus": "-2*eta*gamma_loss",
+      "cc_fp_max_dimensionless_slope_dR_du": 0.3247595264191645,
+      "zero_ep2_max_dimensionless_slope_dR_du": 0.25,
+      "zero_ep2_to_ccfp_max_slope_ratio": 0.769800358919501
+    },
+    "passive_energy_conservation_min_slack_float64": -2.3314683517128287e-15,
+    "passive_energy_conservation_max_abs_err_55d": 3.772441645561647e-55,
+    "jordan_puiseux_pole_ep2_slope": 0.5000000310088047,
+    "jordan_puiseux_zero_ep2_slope": 0.49999994437682216,
+    "real_omega_smatrix_linear_slope": 0.9999954757806812,
+    "fisher_nonnegativity_and_langmuir_additivity_verified": true
+  },
+  "solver_cross_check": {
+    "polished_params": {
+      "CC-FP": [
+        0.07393714845635985,
+        0.37554242643016
+      ],
+      "Zero-EP2": [
+        0.1381307242210757,
+        0.5924989110370139,
+        0.15287420141037553,
+        0.6301622502220485
+      ],
+      "Pole-EP2": [
+        0.059616530919163566,
+        0.43216735345837715,
+        0.07248296644194799,
+        0.37582225605842284
+      ],
+      "DP-2": [
+        0.13761137941185078,
+        0.5813498262914026,
+        0.16087971620046454,
+        0.6183474036759179
+      ]
+    },
+    "matched_mof_optical_thickness_waves": 1.0,
+    "matched_mof_physical_thickness_over_lam0": 0.7407407407407407,
+    "matched_mof_extinction_kappa": 0.0035,
+    "mpmath55_null_residuals": {
+      "cc_fp_abs_r_at_u1": 9.900921199744093e-55,
+      "zero_ep2_abs_r_at_u1": 8.691051626243092e-56,
+      "pole_ep2_abs_r_at_u1": 9.167396028270774e-55,
+      "dp2_abs_r_at_split_zeros": 3.129940973443117e-51
+    },
+    "mpmath55_abeles_vs_redheffer": {
+      "max_abs_r_diff": 3.0189609403341267e-54,
+      "max_arg_r_diff_rad": 3.2137124504892733e-53,
+      "rel_integrated_qfi_diff": 9.830383616584018e-44,
+      "max_ohmic_passivity_abs_err_55d": 3.772441645561647e-55,
+      "min_one_minus_R_minus_T_minus_A_55d": -3.772441645561647e-55
+    },
+    "float64_passivity": {
+      "max_ohmic_passivity_abs_err": 2.3314683517128287e-15,
+      "min_one_minus_R_minus_T_minus_A": -2.3314683517128287e-15
+    },
+    "mpmath55_tcmt_quadrature_vs_cauchy_residue_max_err": 4.078315292499078e-56,
+    "puiseux_and_resolvent_scaling": {
+      "pole_ep2_complex_pole_splitting_exponent": 0.5000000310088047,
+      "zero_ep2_complex_zero_splitting_exponent": 0.49999994437682216,
+      "real_frequency_smatrix_taylor_exponent": 0.9999954757806812,
+      "pole_splits_for_dn_1e8_1e7_1e6": [
+        7.255635943952216e-06,
+        2.2944335753325722e-05,
+        7.255636980063075e-05
+      ],
+      "smatrix_norms_for_dn_1e8_1e7_1e6": [
+        1.3968485662789518e-06,
+        1.3968459216357739e-05,
+        0.00013968194635217282
+      ]
+    },
+    "full_wave_qfi_comparison": {
+      "CC-FP": {
+        "peak_qfi_times_kmof2_over_Nphot": 0.9996462435120894,
+        "on_resonance_qfi_times_kmof2_over_Nphot": 0.9996462435120894,
+        "integrated_qfi_times_kmof2_over_Nphot": 0.004367181229184865,
+        "peak_intensity_fi_times_kmof2_over_Nphot": 0.9966146638422094
+      },
+      "Zero-EP2": {
+        "peak_qfi_times_kmof2_over_Nphot": 0.5363488174614228,
+        "on_resonance_qfi_times_kmof2_over_Nphot": 0.012336703211828453,
+        "integrated_qfi_times_kmof2_over_Nphot": 0.0016919339200401268,
+        "peak_intensity_fi_times_kmof2_over_Nphot": 0.4132077278087208
+      },
+      "Pole-EP2_lossless_aux": {
+        "peak_qfi_times_kmof2_over_Nphot": 0.9996462433448347,
+        "on_resonance_qfi_times_kmof2_over_Nphot": 0.9996462433448347,
+        "integrated_qfi_times_kmof2_over_Nphot": 0.004642682109550949,
+        "peak_intensity_fi_times_kmof2_over_Nphot": 0.9966676165027455
+      },
+      "Pole-EP2_realistic_aux_k5e4": {
+        "peak_qfi_times_kmof2_over_Nphot": 0.9690546007614035,
+        "on_resonance_qfi_times_kmof2_over_Nphot": 0.9690546007614035,
+        "integrated_qfi_times_kmof2_over_Nphot": 0.004460146517206586,
+        "peak_intensity_fi_times_kmof2_over_Nphot": 0.9334306847654612
+      },
+      "DP-2": {
+        "peak_qfi_times_kmof2_over_Nphot": 0.744059593641051,
+        "on_resonance_qfi_times_kmof2_over_Nphot": 0.27177359292034,
+        "integrated_qfi_times_kmof2_over_Nphot": 0.002642672265387728,
+        "peak_intensity_fi_times_kmof2_over_Nphot": 0.7381091805775711
+      }
+    }
+  },
+  "matched_control": {
+    "control_description": "Head-to-head matched-thickness (D_MOF = lambda_0 / n_0), matched-loss (kappa_loss = 0.0035), and matched-photon-budget (N_phot = 1e10) comparison of Pole-EP2 and Zero-EP2 dimers against Control 1 (single-cavity critically coupled MOF Fabry--Perot CC-FP), Control 2 (non-EP critically split doublet DP-2), Control 3 (non-EP 2-bounce retroreflected single CC-FP), and Control 4 (non-EP balanced 2-cavity CC-FP bridge).",
+    "candidate_signal": 0.969055,
+    "control_signal": 0.999646,
+    "contrast_ratio": 0.969398,
+    "matched_mof_optical_thickness_waves": 1.0,
+    "matched_mof_extinction_kappa": 0.0035,
+    "matched_photon_budget_N_phot": 10000000000.0,
+    "matched_spot_area_um2": 100.0,
+    "peak_qfi_ratio_to_ccfp": {
+      "CC-FP": 1.0,
+      "Pole-EP2_lossless_aux": 1.0,
+      "Pole-EP2_realistic_aux_k5e4": 0.969398,
+      "Zero-EP2_on_resonance": 0.01234107,
+      "Zero-EP2_off_resonance_opt": 0.536539,
+      "DP-2_split_doublet": 0.744323
+    }
+  },
+  "kill_test": {
+    "verdict": "KILLED",
+    "survived": false,
+    "narrowed": false,
+    "attack_description": "Two-arm falsification across (Arm 1) linear Henry trace-gas Cram\u00e9r--Rao sensing (shot noise + grand-canonical Langmuir occupancy fluctuations + WS-09 PLD kinetic sieving) across 3,291 crystallographic hMOFs (CO2, CH4, N2, Xe) and 28 experimental CoRE-MOF 2019 crystals, and (Arm 2) SPK-20261122-6A14 hysteretic step-isotherm breathing/gate-opening switches (ELM-11, ZIF-8, MIL-53(Al)) tested against 1-bounce CC-FP, 2-bounce CC-FP, DP-2, and balanced CC-FP bridges under crystallographic unit-cell (1.28--1.70 nm) and spin-coat (5--10 nm) roughness.",
+    "threshold_for_survival": "SURVIVED or NARROWED requires Pole-EP2 or Zero-EP2 to outperform matched passive non-EP controls (CC-FP, DP-2, or 2-bounce single CC-FP) by >= 2.0x in either trace-gas minimum detectable pressure sigma_P (Arm 1) or realistic polycrystalline MOF breathing-switch contrast/SNR (Arm 2).",
+    "observed_value": 0.4386,
+    "diagnosis": "KILLED across both arms: (1) In Arm 1, an exact Lorentz-reciprocal dissipation--sensitivity bound proves I_int(Delta) <= I_QFI(Delta) <= (N_phot/gamma_loss^2)*(1-R(Delta))^2 <= N_phot/gamma_loss^2 = I_QFI^max(CC-FP), so single-cavity CC-FP already saturates the quantum ceiling; passive MOF loss smears Pole-EP2 dip splitting across 100% (3,291/3,291) of hMOFs at 100 ppm, auxiliary loss pushes Pole-EP2 strictly below CC-FP (0/3,291 wins), and Zero-EP2 quadrature mode locking (a_2 = -i*a_1 => a_1^2 + a_2^2 = 0) kills on-resonance trace QFI (0.537x off-resonance max). (2) In Arm 2, Dual-MOF Zero-EP2's ideal quartic deadband R_ZeroEP2 = [R_CCFP]^2 is algebraically identical to a non-EP 2-bounce reflection off a single CC-FP cavity (0.0 discrepancy, 23.0% lower max digital slope, 1.62x < 2x shot-noise Chernoff gain), while inter-cavity thickness disorder between two separate polycrystalline MOF films injects an un-tunable Im det M_- = -2*eta*gamma_loss != 0 floor that collapses Zero-EP2 contrast on ZIF-8 at 5 nm spin-coat roughness from 278.99x down to 7.33x (633 nm) and 8.21x (1550 nm), losing by 2.0x--2.3x to 1-bounce CC-FP (16.70x) and by 34x--38x to roughness-immune non-EP 2-bounce CC-FP (278.99x).",
+    "arm1_linear_trace_gas_regime": {
+      "hmof_total_structures": 3291,
+      "coremof_experimental_structures": 54,
+      "scaffold_families_with_co2_vs_ch4_pld_sieve_pairs": 66,
+      "pole_ep2_dip_splitting_bifurcation_u_over_gloss": 15.417851,
+      "pole_ep2_dip_splitting_bifurcation_dn_threshold": 0.053962,
+      "gas_benchmarks_hmof": {
+        "CO2": {
+          "d_kin_A": 3.3,
+          "molar_refractivity_cm3_mol": 6.65,
+          "total_crystals": 3291,
+          "choked_crystals_pld_lt_dkin": 548,
+          "choked_fraction_pct": 16.65,
+          "unchoked_open_crystals": 2743,
+          "pole_ep2_real_dip_splits_at_100ppm": 0,
+          "pole_ep2_real_dip_splits_at_1000ppm": 0,
+          "ep2_wins_over_ccfp_lossless_aux": 0,
+          "ep2_wins_over_ccfp_realistic_aux": 0,
+          "median_sigma_P_ccfp_mPa": 125.634,
+          "median_sigma_P_pole_ep2_real_mPa": 127.637,
+          "median_sigma_P_zero_ep2_offres_mPa": 171.4934,
+          "median_sigma_P_dp2_mPa": 145.6109,
+          "p10_best_sigma_P_ccfp_mPa": 13.0237,
+          "p10_best_sigma_P_pole_ep2_real_mPa": 13.2674,
+          "median_langmuir_thermal_variance_share_pct": 0.059
+        },
+        "CH4": {
+          "d_kin_A": 3.8,
+          "molar_refractivity_cm3_mol": 6.58,
+          "total_crystals": 3291,
+          "choked_crystals_pld_lt_dkin": 770,
+          "choked_fraction_pct": 23.4,
+          "unchoked_open_crystals": 2521,
+          "pole_ep2_real_dip_splits_at_100ppm": 0,
+          "pole_ep2_real_dip_splits_at_1000ppm": 0,
+          "ep2_wins_over_ccfp_lossless_aux": 0,
+          "ep2_wins_over_ccfp_realistic_aux": 0,
+          "median_sigma_P_ccfp_mPa": 710.0562,
+          "median_sigma_P_pole_ep2_real_mPa": 721.2101,
+          "median_sigma_P_zero_ep2_offres_mPa": 969.3538,
+          "median_sigma_P_dp2_mPa": 823.0128,
+          "p10_best_sigma_P_ccfp_mPa": 165.9419,
+          "p10_best_sigma_P_pole_ep2_real_mPa": 168.5793,
+          "median_langmuir_thermal_variance_share_pct": 0.01
+        },
+        "N2": {
+          "d_kin_A": 3.64,
+          "molar_refractivity_cm3_mol": 4.46,
+          "total_crystals": 3291,
+          "choked_crystals_pld_lt_dkin": 548,
+          "choked_fraction_pct": 16.65,
+          "unchoked_open_crystals": 2743,
+          "pole_ep2_real_dip_splits_at_100ppm": 0,
+          "pole_ep2_real_dip_splits_at_1000ppm": 0,
+          "ep2_wins_over_ccfp_lossless_aux": 0,
+          "ep2_wins_over_ccfp_realistic_aux": 0,
+          "median_sigma_P_ccfp_mPa": 2435.3561,
+          "median_sigma_P_pole_ep2_real_mPa": 2473.5222,
+          "median_sigma_P_zero_ep2_offres_mPa": 3324.7567,
+          "median_sigma_P_dp2_mPa": 2822.8033,
+          "p10_best_sigma_P_ccfp_mPa": 842.578,
+          "p10_best_sigma_P_pole_ep2_real_mPa": 855.802,
+          "median_langmuir_thermal_variance_share_pct": 0.002
+        },
+        "Xe": {
+          "d_kin_A": 3.96,
+          "molar_refractivity_cm3_mol": 10.16,
+          "total_crystals": 3291,
+          "choked_crystals_pld_lt_dkin": 770,
+          "choked_fraction_pct": 23.4,
+          "unchoked_open_crystals": 2521,
+          "pole_ep2_real_dip_splits_at_100ppm": 0,
+          "pole_ep2_real_dip_splits_at_1000ppm": 0,
+          "ep2_wins_over_ccfp_lossless_aux": 0,
+          "ep2_wins_over_ccfp_realistic_aux": 0,
+          "median_sigma_P_ccfp_mPa": 158.7615,
+          "median_sigma_P_pole_ep2_real_mPa": 161.304,
+          "median_sigma_P_zero_ep2_offres_mPa": 216.7056,
+          "median_sigma_P_dp2_mPa": 184.0024,
+          "p10_best_sigma_P_ccfp_mPa": 48.6392,
+          "p10_best_sigma_P_pole_ep2_real_mPa": 49.589,
+          "median_langmuir_thermal_variance_share_pct": 0.076
+        }
+      },
+      "experimental_coremof2019_co2": {
+        "total_crystals": 54,
+        "choked_crystals_pld_lt_3p30A": 7,
+        "open_crystals": 47,
+        "ep2_wins_over_ccfp": 0,
+        "median_sigma_P_ccfp_mPa": 12.2488,
+        "median_sigma_P_pole_ep2_real_mPa": 12.4406
+      }
+    },
+    "arm2_hysteretic_breathing_switch_and_sieve": {
+      "breathing_mof_benchmarks": {
+        "ELM-11_CO2_gate": {
+          "hysteresis_window_bar": [
+            0.16,
+            0.35
+          ],
+          "cc_fp_1bounce": {
+            "R_bg": 0.058824,
+            "R_on": 0.971451,
+            "delta_R": 0.912628,
+            "contrast_ratio": 16.515
+          },
+          "non_ep_2bounce_cc_fp": {
+            "R_bg": 0.00346,
+            "R_on": 0.943717,
+            "delta_R": 0.940257,
+            "contrast_ratio": 272.734,
+            "exact_match_to_ideal_zero_ep2_diff": 2.0761245674754195e-07
+          },
+          "dp2_split_doublet": {
+            "R_bg": 0.038338,
+            "R_on": 0.951755,
+            "delta_R": 0.913417,
+            "contrast_ratio": 24.825
+          },
+          "pole_ep2_asym": {
+            "R_bg": 0.058824,
+            "R_on": 0.971451,
+            "delta_R": 0.912628,
+            "contrast_ratio": 16.515
+          },
+          "shot_noise_chernoff_exponent_ratio_ideal_zep2_to_ccfp": 1.5084,
+          "zero_ep2_roughness_sweep": {
+            "vis_633nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.943717,
+                "median_delta_R": 0.940257,
+                "median_contrast_ratio": 272.734,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.28,
+                "median_R_min_null_leakage": 0.079622,
+                "median_R_bg": 0.104969,
+                "median_R_on": 0.943627,
+                "median_delta_R": 0.838164,
+                "median_contrast_ratio": 8.986,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.03295
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.108092,
+                "median_R_bg": 0.132281,
+                "median_R_on": 0.944902,
+                "median_delta_R": 0.810887,
+                "median_contrast_ratio": 7.101,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02604
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.110691,
+                "median_R_bg": 0.134765,
+                "median_R_on": 0.944904,
+                "median_delta_R": 0.809916,
+                "median_contrast_ratio": 7.006,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02569
+              }
+            },
+            "telecom_1550nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.943717,
+                "median_delta_R": 0.940257,
+                "median_contrast_ratio": 272.734,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.28,
+                "median_R_min_null_leakage": 0.036676,
+                "median_R_bg": 0.054241,
+                "median_R_on": 0.943681,
+                "median_delta_R": 0.88965,
+                "median_contrast_ratio": 17.395,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 0.06378
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.09533,
+                "median_R_bg": 0.120734,
+                "median_R_on": 0.943571,
+                "median_delta_R": 0.822809,
+                "median_contrast_ratio": 7.815,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02865
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.106584,
+                "median_R_bg": 0.131072,
+                "median_R_on": 0.944877,
+                "median_delta_R": 0.811819,
+                "median_contrast_ratio": 7.186,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02635
+              }
+            },
+            "midIR_4260nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.943717,
+                "median_delta_R": 0.940257,
+                "median_contrast_ratio": 272.734,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.28,
+                "median_R_min_null_leakage": 0.007439,
+                "median_R_bg": 0.015724,
+                "median_R_on": 0.94371,
+                "median_delta_R": 0.928243,
+                "median_contrast_ratio": 60.071,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 0.22025
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.053775,
+                "median_R_bg": 0.075479,
+                "median_R_on": 0.943668,
+                "median_delta_R": 0.867985,
+                "median_contrast_ratio": 12.501,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.04584
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.085451,
+                "median_R_bg": 0.110882,
+                "median_R_on": 0.943607,
+                "median_delta_R": 0.832574,
+                "median_contrast_ratio": 8.509,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.0312
+              }
+            }
+          }
+        },
+        "ZIF-8_gate_vapor": {
+          "hysteresis_window_bar": [
+            0.12,
+            0.22
+          ],
+          "cc_fp_1bounce": {
+            "R_bg": 0.058824,
+            "R_on": 0.982533,
+            "delta_R": 0.923709,
+            "contrast_ratio": 16.703
+          },
+          "non_ep_2bounce_cc_fp": {
+            "R_bg": 0.00346,
+            "R_on": 0.965371,
+            "delta_R": 0.96191,
+            "contrast_ratio": 278.992,
+            "exact_match_to_ideal_zero_ep2_diff": 2.0761245674754195e-07
+          },
+          "dp2_split_doublet": {
+            "R_bg": 0.038338,
+            "R_on": 0.969479,
+            "delta_R": 0.931141,
+            "contrast_ratio": 25.287
+          },
+          "pole_ep2_asym": {
+            "R_bg": 0.058824,
+            "R_on": 0.982533,
+            "delta_R": 0.923709,
+            "contrast_ratio": 16.703
+          },
+          "shot_noise_chernoff_exponent_ratio_ideal_zep2_to_ccfp": 1.5222,
+          "zero_ep2_roughness_sweep": {
+            "vis_633nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.965371,
+                "median_delta_R": 0.96191,
+                "median_contrast_ratio": 278.992,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.7,
+                "median_R_min_null_leakage": 0.086127,
+                "median_R_bg": 0.111643,
+                "median_R_on": 0.965323,
+                "median_delta_R": 0.85359,
+                "median_contrast_ratio": 8.646,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.03099
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.107266,
+                "median_R_bg": 0.131592,
+                "median_R_on": 0.965769,
+                "median_delta_R": 0.833534,
+                "median_contrast_ratio": 7.326,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02626
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.110491,
+                "median_R_bg": 0.134582,
+                "median_R_on": 0.965826,
+                "median_delta_R": 0.830842,
+                "median_contrast_ratio": 7.164,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02568
+              }
+            },
+            "telecom_1550nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.965371,
+                "median_delta_R": 0.96191,
+                "median_contrast_ratio": 278.992,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.7,
+                "median_R_min_null_leakage": 0.044606,
+                "median_R_bg": 0.06426,
+                "median_R_on": 0.965351,
+                "median_delta_R": 0.901117,
+                "median_contrast_ratio": 15.039,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.05391
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.092131,
+                "median_R_bg": 0.117589,
+                "median_R_on": 0.965309,
+                "median_delta_R": 0.84739,
+                "median_contrast_ratio": 8.209,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02942
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.105372,
+                "median_R_bg": 0.129912,
+                "median_R_on": 0.965635,
+                "median_delta_R": 0.835224,
+                "median_contrast_ratio": 7.422,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.0266
+              }
+            },
+            "midIR_4260nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.00346,
+                "median_R_on": 0.965371,
+                "median_delta_R": 0.96191,
+                "median_contrast_ratio": 278.992,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.7,
+                "median_R_min_null_leakage": 0.010059,
+                "median_R_bg": 0.019664,
+                "median_R_on": 0.965367,
+                "median_delta_R": 0.946025,
+                "median_contrast_ratio": 49.088,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 0.17595
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.047951,
+                "median_R_bg": 0.068366,
+                "median_R_on": 0.965349,
+                "median_delta_R": 0.896984,
+                "median_contrast_ratio": 14.121,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.05061
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.080982,
+                "median_R_bg": 0.106374,
+                "median_R_on": 0.965327,
+                "median_delta_R": 0.859032,
+                "median_contrast_ratio": 9.081,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.03255
+              }
+            }
+          }
+        },
+        "MIL-53Al_breathing": {
+          "hysteresis_window_bar": [
+            2.1,
+            5.5
+          ],
+          "cc_fp_1bounce": {
+            "R_bg": 0.062021,
+            "R_on": 0.98406,
+            "delta_R": 0.922038,
+            "contrast_ratio": 15.866
+          },
+          "non_ep_2bounce_cc_fp": {
+            "R_bg": 0.003847,
+            "R_on": 0.968374,
+            "delta_R": 0.964527,
+            "contrast_ratio": 251.744,
+            "exact_match_to_ideal_zero_ep2_diff": 3.4104111311036855e-07
+          },
+          "dp2_split_doublet": {
+            "R_bg": 0.040569,
+            "R_on": 0.971993,
+            "delta_R": 0.931424,
+            "contrast_ratio": 23.959
+          },
+          "pole_ep2_asym": {
+            "R_bg": 0.062021,
+            "R_on": 0.98406,
+            "delta_R": 0.922038,
+            "contrast_ratio": 15.866
+          },
+          "shot_noise_chernoff_exponent_ratio_ideal_zep2_to_ccfp": 1.5402,
+          "zero_ep2_roughness_sweep": {
+            "vis_633nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.003847,
+                "median_R_on": 0.968374,
+                "median_delta_R": 0.964527,
+                "median_contrast_ratio": 251.744,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.67,
+                "median_R_min_null_leakage": 0.085614,
+                "median_R_bg": 0.11247,
+                "median_R_on": 0.968331,
+                "median_delta_R": 0.855841,
+                "median_contrast_ratio": 8.61,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.0342
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.107369,
+                "median_R_bg": 0.13318,
+                "median_R_on": 0.968692,
+                "median_delta_R": 0.834973,
+                "median_contrast_ratio": 7.269,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02887
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.110648,
+                "median_R_bg": 0.13602,
+                "median_R_on": 0.968755,
+                "median_delta_R": 0.832443,
+                "median_contrast_ratio": 7.112,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02825
+              }
+            },
+            "telecom_1550nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.003847,
+                "median_R_on": 0.968374,
+                "median_delta_R": 0.964527,
+                "median_contrast_ratio": 251.744,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.67,
+                "median_R_min_null_leakage": 0.043915,
+                "median_R_bg": 0.064713,
+                "median_R_on": 0.968355,
+                "median_delta_R": 0.903916,
+                "median_contrast_ratio": 14.966,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.05945
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.092238,
+                "median_R_bg": 0.119175,
+                "median_R_on": 0.968321,
+                "median_delta_R": 0.848967,
+                "median_contrast_ratio": 8.125,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.03228
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.105525,
+                "median_R_bg": 0.131512,
+                "median_R_on": 0.968465,
+                "median_delta_R": 0.83675,
+                "median_contrast_ratio": 7.362,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.02924
+              }
+            },
+            "midIR_4260nm": {
+              "ideal_0nm": {
+                "sigma_d_nm": 0.0,
+                "median_R_min_null_leakage": 0.0,
+                "median_R_bg": 0.003847,
+                "median_R_on": 0.968374,
+                "median_delta_R": 0.964527,
+                "median_contrast_ratio": 251.744,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 1.0
+              },
+              "one_unit_cell": {
+                "sigma_d_nm": 1.67,
+                "median_R_min_null_leakage": 0.00981,
+                "median_R_bg": 0.019962,
+                "median_R_on": 0.968367,
+                "median_delta_R": 0.948561,
+                "median_contrast_ratio": 48.545,
+                "beats_1bounce_ccfp_cr": true,
+                "ratio_to_2bounce_ccfp_cr": 0.19284
+              },
+              "spin_coat_5nm": {
+                "sigma_d_nm": 5.0,
+                "median_R_min_null_leakage": 0.048132,
+                "median_R_bg": 0.069739,
+                "median_R_on": 0.968354,
+                "median_delta_R": 0.898594,
+                "median_contrast_ratio": 13.887,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.05516
+              },
+              "solvothermal_10nm": {
+                "sigma_d_nm": 10.0,
+                "median_R_min_null_leakage": 0.081129,
+                "median_R_bg": 0.107867,
+                "median_R_on": 0.968334,
+                "median_delta_R": 0.860453,
+                "median_contrast_ratio": 8.982,
+                "beats_1bounce_ccfp_cr": false,
+                "ratio_to_2bounce_ccfp_cr": 0.03568
+              }
+            }
+          }
+        }
+      },
+      "differential_2mof_pld_sieve_common_mode_test": {
+        "common_mode_interferent_u_cm": 1.5,
+        "sieved_target_u_tgt": 3.0,
+        "zero_ep2_common_mode_leakage_R": 0.1296,
+        "zero_ep2_target_only_R": 0.36,
+        "zero_ep2_target_to_cm_ratio": 2.7778,
+        "non_ep_balanced_ccfp_bridge_common_mode_leakage_R": 0.0,
+        "non_ep_balanced_ccfp_bridge_target_R": 0.173077,
+        "non_ep_2pixel_ccfp_common_mode_diff": 0.0,
+        "non_ep_2pixel_ccfp_target_R": 0.692308
+      }
+    }
+  },
+  "prior_art_delta": {
+    "databases_queried": [
+      "OpenAlex (via literature-search-openalex scripts/openalex_cli.py; terms: https://help.openalex.org/)",
+      "arXiv API (via literature-search-arxiv scripts/search_arxiv.py; terms: https://info.arxiv.org/help/api/index.html)"
+    ],
+    "query_counts": {
+      "openalex_direct_topic_pair_T10096_AND_T11262": 0,
+      "openalex_title_abstract_exceptional_point_AND_MOF_ZIF8_HKUST1": 0,
+      "arxiv_all_exceptional_point_AND_metal_organic_framework_or_ZIF8_or_HKUST1": 0,
+      "openalex_fulltext_note": "32 raw hits on 'MOF' are false-positive acronym collisions with 'magneto-optical filters' (e.g. https://doi.org/10.1364/opticaopen.22191190) or unrelated perovskite gain / graphene biosensing; 0 works study exceptional-point optical gas sensing in porous MOF cavities."
+    },
+    "key_references": [
+      {
+        "citation": "Wiersig, Phys. Rev. Lett. 112, 203901 (2014)",
+        "url": "https://doi.org/10.1103/PhysRevLett.112.203901",
+        "role": "Original EP2 microcavity sqrt(epsilon) eigenvalue-splitting sensor proposal"
+      },
+      {
+        "citation": "Hodaei et al., Nature 548, 187 (2017)",
+        "url": "https://doi.org/10.1038/nature23280",
+        "role": "Active PT-symmetric coupled-microring higher-order EP sensing demonstration"
+      },
+      {
+        "citation": "Chen et al., Nature 548, 192 (2017)",
+        "url": "https://doi.org/10.1038/nature23281",
+        "role": "Whispering-gallery-mode microcavity EP2 nanoparticle sensing"
+      },
+      {
+        "citation": "Lau & Clerk, Nat. Commun. 9, 4320 (2018)",
+        "url": "https://doi.org/10.1038/s41467-018-06477-7",
+        "role": "Fundamental quantum noise & Cram\u00e9r--Rao limits in non-Hermitian sensing"
+      },
+      {
+        "citation": "Langbein, Phys. Rev. A 98, 023805 (2018)",
+        "url": "https://doi.org/10.1103/PhysRevA.98.023805",
+        "role": "Proof of Petermann noise amplification & no exceptional precision at passive/active EPs"
+      },
+      {
+        "citation": "Mortensen et al., Optica 5, 1342 (2018)",
+        "url": "https://doi.org/10.1364/OPTICA.5.001342",
+        "role": "Fluctuations and noise-limited sensing near PT-symmetric resonator EPs"
+      },
+      {
+        "citation": "Wiersig, Nat. Commun. 11, 2454 (2020)",
+        "url": "https://doi.org/10.1038/s41467-020-16373-8",
+        "role": "Review of prospects and fundamental noise limits in EP-based sensing"
+      },
+      {
+        "citation": "Duggan, Mann, Sounas & Alu, ACS Photonics 9, 1554 (2022)",
+        "url": "https://doi.org/10.1021/acsphotonics.1c01535",
+        "role": "Passive linear scattering / resolvent linearity bounds on exceptional-point sensors"
+      },
+      {
+        "citation": "Anderson, Shah & Fan, Phys. Rev. Applied 19, 034059 (2023)",
+        "url": "https://doi.org/10.1103/PhysRevApplied.19.034059",
+        "role": "Quantum Fisher information clarification: gain threshold vs exceptional point"
+      },
+      {
+        "citation": "Lu & Hupp, J. Am. Chem. Soc. 132, 7832 (2010)",
+        "url": "https://doi.org/10.1021/ja101415b",
+        "role": "Canonical single-cavity ZIF-8 Fabry--Perot optical chemical vapor and gas sensor"
+      },
+      {
+        "citation": "Hinterholzinger et al., J. Mater. Chem. 22, 10356 (2012)",
+        "url": "https://doi.org/10.1039/c2jm15685g",
+        "role": "1D MOF/TiO2 Bragg photonic crystals for optical vapor sorption sensing"
+      },
+      {
+        "citation": "Serra-Crespo et al., J. Am. Chem. Soc. 134, 8314 (2012)",
+        "url": "https://doi.org/10.1021/ja300655f",
+        "role": "Flexible breathing NH2-MIL-53(Al) reversible solid-state optical switch"
+      }
+    ],
+    "novel_falsification_delta": "First unified exact passivity + quantum/classical Cram\u00e9r--Rao + crystallographic MOF sorption (3,291 hMOF + 28 CoRE-MOF + step-isotherm breathing ZIF-8/MIL-53/ELM-11) falsification showing (1) a universal Lorentz-reciprocal dissipation--sensitivity ceiling saturated by 1-cavity CC-FP, (2) 100% real-frequency dip-splitting washout across all 3,291 hMOFs at 100 ppm trace gas, and (3) exact algebraic equivalence of Dual-MOF Zero-EP2's quartic deadband to a non-EP 2-bounce single CC-FP plus catastrophic null collapse of monolithic 2-cavity Zero-EP2 under 1-unit-cell (1.3--1.7 nm) and spin-coat (5 nm) MOF film roughness."
+  }
+}

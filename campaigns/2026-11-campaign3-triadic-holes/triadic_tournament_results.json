@@ -1,0 +1,876 @@
+{
+  "schema_version": "1.0",
+  "telemetry": {
+    "store_mode": "directory",
+    "store_path": ".cache/relate/campaign3_triadic_atlas",
+    "build_ms": 800.04,
+    "store_bytes": 2870719,
+    "node_count": 4217,
+    "relationship_count": 8086,
+    "global_sparks_loaded": 33,
+    "external_claims_loaded": 24,
+    "bridge_topics_loaded": 1321
+  },
+  "query_latencies_ms": {
+    "rank_triadic_ms": 80.936,
+    "compare_baseline_ms": 114.414
+  },
+  "baseline_comparison_top10": {
+    "top_k": 10,
+    "flat_baseline": {
+      "oracle_solvable_count": 4,
+      "substantive_bridge_count": 5,
+      "joint_actionable_count": 0,
+      "joint_actionable_rate": 0.0,
+      "kill_wall_inoculated_rate": 0.0,
+      "top_pairs": [
+        {
+          "pair_id": "T10753+T11784",
+          "description": "Microplastics & Plastic Pollution x CO2 Reduction & Catalysts",
+          "flat_hole_score": 9.9988,
+          "direct_works": 2,
+          "oracle_solvable": false,
+          "valid_bridges": 2
+        },
+        {
+          "pair_id": "T11784+T11869",
+          "description": "CO2 Reduction & Catalysts x PFAS Research",
+          "flat_hole_score": 9.7253,
+          "direct_works": 0,
+          "oracle_solvable": false,
+          "valid_bridges": 4
+        },
+        {
+          "pair_id": "T10281+T10753",
+          "description": "Solid Electrolytes & Li-Metal/Li-S x Microplastics & Plastic Pollution",
+          "flat_hole_score": 9.109,
+          "direct_works": 2,
+          "oracle_solvable": false,
+          "valid_bridges": 1
+        },
+        {
+          "pair_id": "T10211+T11784",
+          "description": "Computational Drug Discovery x CO2 Reduction & Catalysts",
+          "flat_hole_score": 8.9088,
+          "direct_works": 0,
+          "oracle_solvable": true,
+          "valid_bridges": 0
+        },
+        {
+          "pair_id": "T10281+T11869",
+          "description": "Solid Electrolytes & Li-Metal/Li-S x PFAS Research",
+          "flat_hole_score": 8.8647,
+          "direct_works": 0,
+          "oracle_solvable": false,
+          "valid_bridges": 1
+        },
+        {
+          "pair_id": "T10753+T12442",
+          "description": "Microplastics & Plastic Pollution x Radiative Cooling & Thermal Radiation",
+          "flat_hole_score": 8.8004,
+          "direct_works": 1,
+          "oracle_solvable": false,
+          "valid_bridges": 0
+        },
+        {
+          "pair_id": "T11869+T12442",
+          "description": "PFAS Research x Radiative Cooling & Thermal Radiation",
+          "flat_hole_score": 8.2332,
+          "direct_works": 0,
+          "oracle_solvable": false,
+          "valid_bridges": 2
+        },
+        {
+          "pair_id": "T10657+T10753",
+          "description": "Topological Materials x Microplastics & Plastic Pollution",
+          "flat_hole_score": 8.0033,
+          "direct_works": 0,
+          "oracle_solvable": true,
+          "valid_bridges": 0
+        },
+        {
+          "pair_id": "T10753+T11520",
+          "description": "Microplastics & Plastic Pollution x Stochastic/Advanced Thermodynamics",
+          "flat_hole_score": 7.9691,
+          "direct_works": 0,
+          "oracle_solvable": true,
+          "valid_bridges": 0
+        },
+        {
+          "pair_id": "T10753+T11262",
+          "description": "Microplastics & Plastic Pollution x Non-Hermitian Physics",
+          "flat_hole_score": 7.8503,
+          "direct_works": 0,
+          "oracle_solvable": true,
+          "valid_bridges": 0
+        }
+      ]
+    },
+    "relate_triadic_engine": {
+      "oracle_solvable_count": 10,
+      "substantive_bridge_count": 10,
+      "joint_actionable_count": 10,
+      "joint_actionable_rate": 1.0,
+      "beyond_campaign1_20_count": 8,
+      "beyond_campaign1_20_rate": 0.8,
+      "kill_wall_inoculated_count": 10,
+      "kill_wall_inoculated_rate": 1.0,
+      "top_pairs": [
+        {
+          "pair_id": "T10044+T11784",
+          "description": "Protein Structure & Dynamics x CO2 Reduction & Catalysts",
+          "triadic_score": 17.9581,
+          "flat_hole_score": 6.7012,
+          "direct_works": 2,
+          "primary_bridge": "Metal-Catalyzed Oxygenation Mechanisms",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "steric-cradle-anticorrelation",
+            "pk-entry-accumulation-wall",
+            "discretization-patch-instability"
+          ]
+        },
+        {
+          "pair_id": "T10142+T10211",
+          "description": "Formal Methods in Verification x Computational Drug Discovery",
+          "triadic_score": 16.9852,
+          "flat_hole_score": 5.1496,
+          "direct_works": 6,
+          "primary_bridge": "AI-based Problem Solving and Planning",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "protocol-confounder",
+            "pk-entry-accumulation-wall",
+            "bipartite-star-forest-sparsity"
+          ]
+        },
+        {
+          "pair_id": "T10096+T11262",
+          "description": "Metal-Organic Frameworks (MOFs) x Non-Hermitian Physics",
+          "triadic_score": 16.6345,
+          "flat_hole_score": 6.3844,
+          "direct_works": 0,
+          "primary_bridge": "Advanced Condensed Matter Physics",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "sum-rule-bandwidth-squeeze",
+            "throat-percolation-congestion"
+          ]
+        },
+        {
+          "pair_id": "T10211+T10753",
+          "description": "Computational Drug Discovery x Microplastics & Plastic Pollution",
+          "triadic_score": 16.2759,
+          "flat_hole_score": 5.4715,
+          "direct_works": 48,
+          "primary_bridge": "Environmental Toxicology and Ecotoxicology",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "protocol-confounder",
+            "pk-entry-accumulation-wall",
+            "bipartite-star-forest-sparsity",
+            "discretization-patch-instability"
+          ]
+        },
+        {
+          "pair_id": "T10211+T11520",
+          "description": "Computational Drug Discovery x Stochastic/Advanced Thermodynamics",
+          "triadic_score": 14.9589,
+          "flat_hole_score": 6.1066,
+          "direct_works": 2,
+          "primary_bridge": "Gene Regulatory Network Analysis",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "protocol-confounder",
+            "pk-entry-accumulation-wall",
+            "grain-boundary-bottleneck",
+            "rank1-schur-collapse",
+            "bipartite-star-forest-sparsity"
+          ]
+        },
+        {
+          "pair_id": "T10657+T11520",
+          "description": "Topological Materials x Stochastic/Advanced Thermodynamics",
+          "triadic_score": 14.2012,
+          "flat_hole_score": 2.4408,
+          "direct_works": 162,
+          "primary_bridge": "Quantum many-body systems",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "grain-boundary-bottleneck",
+            "sum-rule-bandwidth-squeeze",
+            "rank1-schur-collapse"
+          ]
+        },
+        {
+          "pair_id": "T10096+T10657",
+          "description": "Metal-Organic Frameworks (MOFs) x Topological Materials",
+          "triadic_score": 13.4648,
+          "flat_hole_score": 3.6023,
+          "direct_works": 54,
+          "primary_bridge": "Advanced Condensed Matter Physics",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "sum-rule-bandwidth-squeeze",
+            "throat-percolation-congestion"
+          ]
+        },
+        {
+          "pair_id": "T11262+T11520",
+          "description": "Non-Hermitian Physics x Stochastic Thermodynamics (EP thermodynamic cost & sensing limits)",
+          "triadic_score": 12.697,
+          "flat_hole_score": 2.1098,
+          "direct_works": 330,
+          "primary_bridge": "Quantum Mechanics and Applications",
+          "in_campaign1_20": true,
+          "inherited_wall_tags": [
+            "sum-rule-bandwidth-squeeze",
+            "grain-boundary-bottleneck",
+            "rank1-schur-collapse"
+          ]
+        },
+        {
+          "pair_id": "T10211+T11869",
+          "description": "PFAS x Comp Drug Discovery (QSAR / docking for PFAS-binding proteins & sorbents)",
+          "triadic_score": 12.425,
+          "flat_hole_score": 3.479,
+          "direct_works": 308,
+          "primary_bridge": "Toxic Organic Pollutants Impact",
+          "in_campaign1_20": true,
+          "inherited_wall_tags": [
+            "protocol-confounder",
+            "steric-cradle-anticorrelation",
+            "pk-entry-accumulation-wall",
+            "bipartite-star-forest-sparsity",
+            "throat-percolation-congestion"
+          ]
+        },
+        {
+          "pair_id": "T10142+T10753",
+          "description": "Formal Methods in Verification x Microplastics & Plastic Pollution",
+          "triadic_score": 12.3803,
+          "flat_hole_score": 7.5015,
+          "direct_works": 0,
+          "primary_bridge": "Advanced Neural Network Applications",
+          "in_campaign1_20": false,
+          "inherited_wall_tags": [
+            "discretization-patch-instability"
+          ]
+        }
+      ]
+    }
+  },
+  "top_candidates": [
+    {
+      "pair_id": "T10044+T11784",
+      "description": "Protein Structure & Dynamics x CO2 Reduction & Catalysts",
+      "topic_a": {
+        "id": "T10044",
+        "name": "Protein Structure & Dynamics",
+        "role": "method_formalism"
+      },
+      "topic_b": {
+        "id": "T11784",
+        "name": "CO2 Reduction & Catalysts",
+        "role": "target_system"
+      },
+      "in_campaign1_20": false,
+      "direct_works_2020_2026": 2,
+      "flat_hole_score": 6.7012,
+      "emptiness_score": 5.3485,
+      "top3_bridge_conductance": 19.5071,
+      "best_spark_similarity": 0.5575,
+      "triadic_score": 17.9581,
+      "qualifying_bridge_count": 2,
+      "top_bridges": [
+        {
+          "bridge_id": "T11747",
+          "bridge_name": "Metal-Catalyzed Oxygenation Mechanisms",
+          "seed_degree": 4,
+          "c_ac": 1340,
+          "c_bc": 1250,
+          "g_spec": 12.4689
+        },
+        {
+          "bridge_id": "T11626",
+          "bridge_name": "Metalloenzymes and iron-sulfur proteins",
+          "seed_degree": 4,
+          "c_ac": 849,
+          "c_bc": 734,
+          "g_spec": 7.0382
+        }
+      ],
+      "matched_sparks": [
+        {
+          "spark_id": "SPK-20261129-5954",
+          "status": "banked",
+          "move": "C",
+          "source_field": "coordination stereochemistry and protocol-stratified matched-pair informatics",
+          "similarity": 0.5575,
+          "mechanism": "Strict protocol stratification eliminates 100% of illusory inter-laboratory single-cut cliffs while isolating genuine composition-invariant regioisomeric cliffs governed by a non-monotonic 5-to-6-membered bidentate chelate ring expansion: adding one linkage spacer widens bite angle and injects calibrated pinch strain that weakens primary ligand over-binding just enough to admit passivating counter-ions before >= 7-membered rings turn over."
+        },
+        {
+          "spark_id": "SPK-20261125-6699",
+          "status": "banked",
+          "move": "A",
+          "source_field": "nonlocal differential equations & symplectic perturbation theory",
+          "similarity": 0.5511,
+          "mechanism": "When reducing a higher-order differential operator inside a dispersive nonlocal convolution kernel on a time-varying background via lower-order equation-of-motion substitution, the substituted time-dependent operator ceases to commute with the purely real dispersive kernel ([Re(K), B_0(t)] != 0), injecting spurious non-conservative energy drift of O(beta*kappa) and O(kappa^2); extracting rates via centered (+eps/-eps) finite differences (or retaining the unreduced constant-coefficient operator where stabilized) cancels this commutator defect identically."
+        }
+      ],
+      "inherited_kill_walls": [
+        {
+          "claim_id": "CLM-WS04-RET-01",
+          "summary": "Falsified across 4,525 Foldseek alignments (pdb100, afdb-swissprot, cath50, afdb50, mgnify_esm30): despite an 18.55x <25% twilight-zone recall gain over sequence search, 0/4,525 hits below 30% sequence identity simultaneously conserve the Asp-Asp-His triad + 3-donor His-Trp-Tyr halide cradle + cationic Arg111-Arg114 carboxylate clamp while relieving C6--C8 perfluoroalkyl cap steric occlusion. All 3 <30% cradle-conserving fungal/metagenomic hits (AF:A0A1Y2E827 25.7%, AF:A0A1V8V2V6 25.9%) co-inherit closed helical caps (77.9--115.9 A^3) inflicting 4--15 heavy-atom clashes and 9.78--11.70 kcal/mol strain on PFHxA/6:2 FTCA/PFOA, whereas all wide-tunnel <25% folds (e.g., PDB: 5NG7, 4HAI) lose both the 3rd halide donor and the cationic carboxylate clamp.",
+          "wall_tag": "steric-cradle-anticorrelation"
+        },
+        {
+          "claim_id": "CLM-WS05-RET-01",
+          "summary": "Falsified across 6 conserved non-human housekeeping bacterial enzymes (IspF, IspD, DapE, MurI, CoaD, RibH; 3,697 Foldseek alignments, 1,951 UniProt-expanded PDBs): despite 14.36x <25% twilight-zone recall over sequence search, 0 off-patent US FDA Phase-4 drugs survive the joint 3-gate funnel (Gate 1 aligned active-site sterics/PLIF, Gate 2 human free-plasma/urinary PK & toxicity margin, Gate 3 bacterial accumulation eNTRy). Six of seven US Phase-4 bridges fail on multi-chain ribosomal bystander or non-catalytic lid/intradimer locus mismatches, while Furosemide -> CoaD (8STE -> 1QJC) retains 0/4 aligned PLIF contacts and fails eNTRy (matching empirical E. coli non-inhibition in PMID: 40855113).",
+          "wall_tag": "pk-entry-accumulation-wall"
+        },
+        {
+          "claim_id": "CLM-WS10-RET-01",
+          "summary": "Falsified on both adversarial arms across 42 non-redundant crystal Ser-His-Asp hydrolases (23 verified active PET/polyester depolymerases across 7 clades vs 19 < 25% sequence-twilight non-PETases conserving the 6-atom triad within 0.098--0.521 A) and 2,485 Foldseek alignments of PDB: 6EQE: (1) Scale & Jitter Instability: varying patch radius across 8, 10, and 12 A flips sgn(K) in 20/42 (47.62%) of crystal structures, and 0.4 A Gaussian coordinate jitter flips sgn(K) with mean probability 0.220 (17/42 enzymes > 20% flip rate, up to 0.82) due to second-derivative amplification near kappa_2 ~ 0; (2) Confounder & Sequence-Twilight Collapse: holding [TM-score + SASA_1.4A + SASA_3.0A + H] fixed eliminates continuous K (LRT p = 0.8615, LOOCV ROC-AUC 0.8192 -> 0.8009, lift -0.0183), binary sgn(K) < 0 (LRT p = 0.4183), and log(1 + alpha_FvK) (LRT p = 0.5347; fold-blind openness LRT p = 0.9964), while in the sequence-twilight cohort (n = 25) K < 0 occurs in 3/6 (50.0%) active vs 10/19 (52.6%) inactive enzymes (Fisher exact p = 1.0000, AUC(-K) = 0.5526) because globular backing walls violate thin-shell scaling (median h/W = 0.520 = O(1)) and hinged-lid PETases (PDB: 7QJM K = +0.01125 A^-2, PDB: 8B4U) vent 2D isometric tension via 1D polypeptide hinges.",
+          "wall_tag": "discretization-patch-instability"
+        }
+      ],
+      "cross_repo_method_guards": [
+        {
+          "claim_id": "poincare-sphere:CLM-RET-01",
+          "wall_tag": "empirical-falsification-wall",
+          "summary": "P0 cold-audit catch: S^1-pinched L(p,1) (p>=3) and S^3/D_m* (m>=3) Casimir stress tensors carry O(100%) Hopf-fiber shear (p_par - p_perp ~ 4 u_Cas), invalidating isotropic FLRW; full anisotropic Berger-sphere backreaction (T3-A) proved universal runaway Hopf-fiber collapse a_3 -> 0."
+        },
+        {
+          "claim_id": "poincare-sphere:CLM-RET-02",
+          "wall_tag": "confounded-control-dilution",
+          "summary": "P1 cold-audit catch: confounded control (raw 2 -> 8 shift was static S_3(0) dilution). Under (u, S_3, T^3_3)-matched decoupled U(1)_A x U(1)_B controls across 900 trials, SU(2)_L is indistinguishable from Abelian radiation (19/900 vs 18/900)."
+        }
+      ],
+      "anchor_works": {
+        "primary_bridge_id": "T11747",
+        "wing_a": [
+          {
+            "openalex_id": "https://openalex.org/W4200074081",
+            "doi": "https://doi.org/10.1038/s41570-021-00339-5",
+            "title": "De novo metalloprotein design",
+            "year": 2021,
+            "cited_by": 161
+          },
+          {
+            "openalex_id": "https://openalex.org/W3013674006",
+            "doi": "https://doi.org/10.1126/science.aba6794",
+            "title": "Structure of a trapped radical transfer pathway within a ribonucleotide reductase holocomplex",
+            "year": 2020,
+            "cited_by": 144
+          }
+        ],
+        "wing_b": [
+          {
+            "openalex_id": "https://openalex.org/W3034716826",
+            "doi": "https://doi.org/10.1021/jacs.0c04867",
+            "title": "Mechanism of Oxygen Evolution Catalyzed by Cobalt Oxyhydroxide: Cobalt Superoxide Species as a Key Intermediate and Dioxygen Release as a Rate-Determining Step",
+            "year": 2020,
+            "cited_by": 1042
+          },
+          {
+            "openalex_id": "https://openalex.org/W3092926896",
+            "doi": "https://doi.org/10.1038/s41467-020-18969-6",
+            "title": "A pyridinic Fe-N4 macrocycle models the active sites in Fe/N-doped carbon electrocatalysts",
+            "year": 2020,
+            "cited_by": 606
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": "T10142+T10211",
+      "description": "Formal Methods in Verification x Computational Drug Discovery",
+      "topic_a": {
+        "id": "T10142",
+        "name": "Formal Methods in Verification",
+        "role": "method_formalism"
+      },
+      "topic_b": {
+        "id": "T10211",
+        "name": "Computational Drug Discovery",
+        "role": "method_formalism"
+      },
+      "in_campaign1_20": false,
+      "direct_works_2020_2026": 6,
+      "flat_hole_score": 5.1496,
+      "emptiness_score": 4.4762,
+      "top3_bridge_conductance": 29.091,
+      "best_spark_similarity": 0.5733,
+      "triadic_score": 16.9852,
+      "qualifying_bridge_count": 4,
+      "top_bridges": [
+        {
+          "bridge_id": "T10906",
+          "bridge_name": "AI-based Problem Solving and Planning",
+          "seed_degree": 2,
+          "c_ac": 844,
+          "c_bc": 398,
+          "g_spec": 14.1254
+        },
+        {
+          "bridge_id": "T12026",
+          "bridge_name": "Explainable Artificial Intelligence (XAI)",
+          "seed_degree": 2,
+          "c_ac": 425,
+          "c_bc": 476,
+          "g_spec": 11.0817
+        },
+        {
+          "bridge_id": "T11986",
+          "bridge_name": "Scientific Computing and Data Management",
+          "seed_degree": 3,
+          "c_ac": 112,
+          "c_bc": 894,
+          "g_spec": 3.884
+        }
+      ],
+      "matched_sparks": [
+        {
+          "spark_id": "SPK-20261121-7DD4",
+          "status": "banked",
+          "move": "A",
+          "source_field": "Fault-injection verification & silent-masking test theory",
+          "similarity": 0.5733,
+          "mechanism": "When a capped-index scan iterates over a heterogeneous buffer whose prefix is occupied by non-target elements, downstream A/B non-harm tests pass vacuously because zero target elements are perturbed; removing the cap later unmasks dormant sign or stability defects in the downstream stage. Requiring enabled-branch tests to assert strictly positive target coverage and non-zero perturbation norm prevents silent vacuous passes."
+        },
+        {
+          "spark_id": "SPK-20261129-5954",
+          "status": "banked",
+          "move": "C",
+          "source_field": "coordination stereochemistry and protocol-stratified matched-pair informatics",
+          "similarity": 0.5452,
+          "mechanism": "Strict protocol stratification eliminates 100% of illusory inter-laboratory single-cut cliffs while isolating genuine composition-invariant regioisomeric cliffs governed by a non-monotonic 5-to-6-membered bidentate chelate ring expansion: adding one linkage spacer widens bite angle and injects calibrated pinch strain that weakens primary ligand over-binding just enough to admit passivating counter-ions before >= 7-membered rings turn over."
+        }
+      ],
+      "inherited_kill_walls": [
+        {
+          "claim_id": "CLM-WS03-RET-01",
+          "summary": "Falsified on heterogeneous multi-paper electrolyte compilations (Kim et al. PNAS 2023 EDB-2 Li||Cu): unstratified single-solvent MMPA produces spurious cliffs up to |Delta LCE| = 1.197 (e.g., PC 0.750 vs FEC 1.947), but 100% of cliffs >= 0.25 LCE vanish (max |Delta LCE| = 0.158, 0 cliffs >= 0.50) once strictly stratified by identical (salt, molarity, cell protocol, current density J).",
+          "wall_tag": "protocol-confounder"
+        },
+        {
+          "claim_id": "CLM-WS05-RET-01",
+          "summary": "Falsified across 6 conserved non-human housekeeping bacterial enzymes (IspF, IspD, DapE, MurI, CoaD, RibH; 3,697 Foldseek alignments, 1,951 UniProt-expanded PDBs): despite 14.36x <25% twilight-zone recall over sequence search, 0 off-patent US FDA Phase-4 drugs survive the joint 3-gate funnel (Gate 1 aligned active-site sterics/PLIF, Gate 2 human free-plasma/urinary PK & toxicity margin, Gate 3 bacterial accumulation eNTRy). Six of seven US Phase-4 bridges fail on multi-chain ribosomal bystander or non-catalytic lid/intradimer locus mismatches, while Furosemide -> CoaD (8STE -> 1QJC) retains 0/4 aligned PLIF contacts and fails eNTRy (matching empirical E. coli non-inhibition in PMID: 40855113).",
+          "wall_tag": "pk-entry-accumulation-wall"
+        },
+        {
+          "claim_id": "CLM-WS08-RET-01",
+          "summary": "Falsified for broad (>= 2.0x) cross-assay MMP corpus expansion and unfiltered P_cut pooling across 8 real ChEMBL_37 (hERG, BACE1, EGFR Ki/IC50; 42,929 deduplicated quantitative rows) and multi-protocol electrolyte cohorts: (1) Across 138,220,400 cross-assay ChEMBL molecular pairs, 95.20%--99.96% lie outside cyclic biconnected blocks (only 2.23% pooled sit on biconnected assays; 78.74%--99.67% are disconnected private-series star components and 0.22%--16.46% are b_1 = 0 tree bridges where P_cycle == 0), while 70.38%--96.84% of Hussain--Rea MMPs are already intra-assay by synthesis locality, limiting curl-verified cross-scaffold MMP expansion to 1.0575x (+5.75% < 10% pooled ChEMBL; max 1.3571x across all 8 cohorts, failing >= 2.0x); (2) Unfiltered P_cut without P_cycle curl gating strips only 76.72% (< 90% ChEMBL; 50.00% Electrolyte_Cond) of inter-assay false cliffs due to rank-inverting secondary counterscreens.",
+          "wall_tag": "bipartite-star-forest-sparsity"
+        }
+      ],
+      "cross_repo_method_guards": [
+        {
+          "claim_id": "poincare-sphere:CLM-RET-01",
+          "wall_tag": "empirical-falsification-wall",
+          "summary": "P0 cold-audit catch: S^1-pinched L(p,1) (p>=3) and S^3/D_m* (m>=3) Casimir stress tensors carry O(100%) Hopf-fiber shear (p_par - p_perp ~ 4 u_Cas), invalidating isotropic FLRW; full anisotropic Berger-sphere backreaction (T3-A) proved universal runaway Hopf-fiber collapse a_3 -> 0."
+        },
+        {
+          "claim_id": "poincare-sphere:CLM-RET-02",
+          "wall_tag": "confounded-control-dilution",
+          "summary": "P1 cold-audit catch: confounded control (raw 2 -> 8 shift was static S_3(0) dilution). Under (u, S_3, T^3_3)-matched decoupled U(1)_A x U(1)_B controls across 900 trials, SU(2)_L is indistinguishable from Abelian radiation (19/900 vs 18/900)."
+        }
+      ],
+      "anchor_works": {
+        "primary_bridge_id": "T10906",
+        "wing_a": [
+          {
+            "openalex_id": "https://openalex.org/W4401415471",
+            "doi": "https://doi.org/10.1109/icra57147.2024.10611447",
+            "title": "Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents",
+            "year": 2024,
+            "cited_by": 171
+          },
+          {
+            "openalex_id": "https://openalex.org/W4210600503",
+            "doi": "https://doi.org/10.1109/lra.2022.3146951",
+            "title": "Multi-Agent Motion Planning From Signal Temporal Logic Specifications",
+            "year": 2022,
+            "cited_by": 169
+          }
+        ],
+        "wing_b": [
+          {
+            "openalex_id": "https://openalex.org/W3101155908",
+            "doi": "https://doi.org/10.1186/s13321-020-00472-1",
+            "title": "AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning",
+            "year": 2020,
+            "cited_by": 572
+          },
+          {
+            "openalex_id": "https://openalex.org/W3091789543",
+            "doi": "https://doi.org/10.1038/s41586-020-2855-y",
+            "title": "Computational planning of the synthesis of complex natural products",
+            "year": 2020,
+            "cited_by": 320
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": "T10096+T11262",
+      "description": "Metal-Organic Frameworks (MOFs) x Non-Hermitian Physics",
+      "topic_a": {
+        "id": "T10096",
+        "name": "Metal-Organic Frameworks (MOFs)",
+        "role": "target_system"
+      },
+      "topic_b": {
+        "id": "T11262",
+        "name": "Non-Hermitian Physics",
+        "role": "method_formalism"
+      },
+      "in_campaign1_20": false,
+      "direct_works_2020_2026": 0,
+      "flat_hole_score": 6.3844,
+      "emptiness_score": 5.2138,
+      "top3_bridge_conductance": 16.4253,
+      "best_spark_similarity": 0.5818,
+      "triadic_score": 16.6345,
+      "qualifying_bridge_count": 1,
+      "top_bridges": [
+        {
+          "bridge_id": "T11682",
+          "bridge_name": "Advanced Condensed Matter Physics",
+          "seed_degree": 4,
+          "c_ac": 435,
+          "c_bc": 1236,
+          "g_spec": 16.4253
+        }
+      ],
+      "matched_sparks": [
+        {
+          "spark_id": "SPK-20261122-6A14",
+          "status": "shipped",
+          "move": "A",
+          "source_field": "Glass Tempering, Shot-Peening & Martensitic Phase Memory",
+          "similarity": 0.5818,
+          "mechanism": "Athermal Phase-Front Switch with Hysteretic Wake-Lock: keep >95% of quiescent bulk in a cheap coarse linear carrier, switch only cells crossing forward threshold tau_Ms into a conservative fine two-phase sub-solver, lock them in a hysteretic trailing wake down to tau_Af < tau_Ms to stop refinement chattering, and render the persisted wake phase-fraction directly as volumetric optical density."
+        }
+      ],
+      "inherited_kill_walls": [
+        {
+          "claim_id": "CLM-WS02-RET-01",
+          "summary": "Falsified by exact Cauchy--Parseval coupled-mode spectral sum rule I(kappa, gamma_r; 0, gamma_2) = (4*pi*gamma_r*gamma_2/(gamma_r+gamma_2)) * kappa^2/(gamma_r*gamma_2+kappa^2) (strictly monotone in kappa^2): Zero-EP2 (gamma_r=kappa=gamma_2) halves integrated bandwidth (pi*gamma_2 vs 2*pi*gamma_2 single cavity and < 4*pi*gamma_2 over-coupled Chebyshev split-doublet), losing by 25.8x (+0.105 vs +2.707 W/m^2) to non-EP Split-Doublet NR and 26.5x (+2.782 W/m^2) to 4-layer Single-Cavity NR in 8--13 um hot-ground vertical radiative cooling, while Pole-EP2 loses by 25.4% and increasing Drude damping triggers the damping--bandwidth--gyrotropy tri-wall.",
+          "wall_tag": "sum-rule-bandwidth-squeeze"
+        },
+        {
+          "claim_id": "CLM-WS09-RET-01",
+          "summary": "Falsified for conserved bulk free-volume VCG convexity and intra-scaffold superiority across 3,291 crystallographic MOFs (72 clean MOFid-v1 isoreticular families, 1,383 functionalized crystals across Zn4O, Zn2, Cu2, VO, and Zr6 SBUs): (1) 90.40%--94.07% of open-parent functionalized crystals remain unchoked (PLD >= d_kin), and crystals crossing PLD < 3.80 A choke at a median bulk pore-volume occupancy of only 16.57% (3.13%--91.00%) due to 1D window-throat (PLD_0/LCD_0)^3 geometric decoupling, causing bulk-volume S_VCG,bulk to lose to 1-parameter unnormalized linear regression on Xe/Kr PSA (+0.3412 vs +0.4132 pooled; -0.1158 vs +0.4471 near-wall); (2) Inside fixed parent scaffolds, 1-parameter throat-normalized linear scoring (Delta ln K_H - lambda_norm * Delta V_vdW / W_max,throat) outperforms piecewise-convex S_VCG,throat across all 4 near-wall intra-family Spearman benchmarks (CO2 PSA +0.4727 vs +0.2615, CO2 VSA +0.4826 vs +0.4071, CH4 PSA +0.5067 vs +0.3910, Xe/Kr PSA +0.5503 vs +0.1626) and lowers Top-1 choked false positives (4--5 vs 6--12) because VCG assigns T_Clarke = 0 across slack pores (94.24%--94.72%), missing continuous gravimetric/packing dilution and small-group (-F, -OH) Langmuir desorption over-binding.",
+          "wall_tag": "throat-percolation-congestion"
+        }
+      ],
+      "cross_repo_method_guards": [
+        {
+          "claim_id": "poincare-sphere:CLM-RET-01",
+          "wall_tag": "empirical-falsification-wall",
+          "summary": "P0 cold-audit catch: S^1-pinched L(p,1) (p>=3) and S^3/D_m* (m>=3) Casimir stress tensors carry O(100%) Hopf-fiber shear (p_par - p_perp ~ 4 u_Cas), invalidating isotropic FLRW; full anisotropic Berger-sphere backreaction (T3-A) proved universal runaway Hopf-fiber collapse a_3 -> 0."
+        },
+        {
+          "claim_id": "poincare-sphere:CLM-RET-02",
+          "wall_tag": "confounded-control-dilution",
+          "summary": "P1 cold-audit catch: confounded control (raw 2 -> 8 shift was static S_3(0) dilution). Under (u, S_3, T^3_3)-matched decoupled U(1)_A x U(1)_B controls across 900 trials, SU(2)_L is indistinguishable from Abelian radiation (19/900 vs 18/900)."
+        }
+      ],
+      "anchor_works": {
+        "primary_bridge_id": "T11682",
+        "wing_a": [
+          {
+            "openalex_id": "https://openalex.org/W3094877800",
+            "doi": "https://doi.org/10.1126/science.abb3861",
+            "title": "Metal-organic magnets with large coercivity and ordering temperatures up to 242\u00b0C",
+            "year": 2020,
+            "cited_by": 219
+          },
+          {
+            "openalex_id": "https://openalex.org/W3017169014",
+            "doi": "https://doi.org/10.1002/cjoc.202000090",
+            "title": "Development of Single\u2010Molecule Magnets \u2020",
+            "year": 2020,
+            "cited_by": 172
+          }
+        ],
+        "wing_b": [
+          {
+            "openalex_id": "https://openalex.org/W3092181927",
+            "doi": "https://doi.org/10.1038/s42254-021-00323-4",
+            "title": "Higher-order band topology",
+            "year": 2021,
+            "cited_by": 629
+          },
+          {
+            "openalex_id": "https://openalex.org/W3125218820",
+            "doi": "https://doi.org/10.1038/s41586-020-03125-3",
+            "title": "Bulk\u2013disclination correspondence in topological crystalline insulators",
+            "year": 2021,
+            "cited_by": 343
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": "T10211+T10753",
+      "description": "Computational Drug Discovery x Microplastics & Plastic Pollution",
+      "topic_a": {
+        "id": "T10211",
+        "name": "Computational Drug Discovery",
+        "role": "method_formalism"
+      },
+      "topic_b": {
+        "id": "T10753",
+        "name": "Microplastics & Plastic Pollution",
+        "role": "target_system"
+      },
+      "in_campaign1_20": false,
+      "direct_works_2020_2026": 48,
+      "flat_hole_score": 5.4715,
+      "emptiness_score": 3.6257,
+      "top3_bridge_conductance": 88.032,
+      "best_spark_similarity": 0.0,
+      "triadic_score": 16.2759,
+      "qualifying_bridge_count": 6,
+      "top_bridges": [
+        {
+          "bridge_id": "T10447",
+          "bridge_name": "Environmental Toxicology and Ecotoxicology",
+          "seed_degree": 4,
+          "c_ac": 1383,
+          "c_bc": 18755,
+          "g_spec": 48.5459
+        },
+        {
+          "bridge_id": "T10686",
+          "bridge_name": "Effects and risks of endocrine disrupting chemicals",
+          "seed_degree": 3,
+          "c_ac": 1041,
+          "c_bc": 4055,
+          "g_spec": 27.8973
+        },
+        {
+          "bridge_id": "T10122",
+          "bridge_name": "Toxic Organic Pollutants Impact",
+          "seed_degree": 3,
+          "c_ac": 416,
+          "c_bc": 2323,
+          "g_spec": 11.5888
+        }
+      ],
+      "matched_sparks": [],
+      "inherited_kill_walls": [
+        {
+          "claim_id": "CLM-WS03-RET-01",
+          "summary": "Falsified on heterogeneous multi-paper electrolyte compilations (Kim et al. PNAS 2023 EDB-2 Li||Cu): unstratified single-solvent MMPA produces spurious cliffs up to |Delta LCE| = 1.197 (e.g., PC 0.750 vs FEC 1.947), but 100% of cliffs >= 0.25 LCE vanish (max |Delta LCE| = 0.158, 0 cliffs >= 0.50) once strictly stratified by identical (salt, molarity, cell protocol, current density J).",
+          "wall_tag": "protocol-confounder"
+        },
+        {
+          "claim_id": "CLM-WS05-RET-01",
+          "summary": "Falsified across 6 conserved non-human housekeeping bacterial enzymes (IspF, IspD, DapE, MurI, CoaD, RibH; 3,697 Foldseek alignments, 1,951 UniProt-expanded PDBs): despite 14.36x <25% twilight-zone recall over sequence search, 0 off-patent US FDA Phase-4 drugs survive the joint 3-gate funnel (Gate 1 aligned active-site sterics/PLIF, Gate 2 human free-plasma/urinary PK & toxicity margin, Gate 3 bacterial accumulation eNTRy). Six of seven US Phase-4 bridges fail on multi-chain ribosomal bystander or non-catalytic lid/intradimer locus mismatches, while Furosemide -> CoaD (8STE -> 1QJC) retains 0/4 aligned PLIF contacts and fails eNTRy (matching empirical E. coli non-inhibition in PMID: 40855113).",
+          "wall_tag": "pk-entry-accumulation-wall"
+        },
+        {
+          "claim_id": "CLM-WS08-RET-01",
+          "summary": "Falsified for broad (>= 2.0x) cross-assay MMP corpus expansion and unfiltered P_cut pooling across 8 real ChEMBL_37 (hERG, BACE1, EGFR Ki/IC50; 42,929 deduplicated quantitative rows) and multi-protocol electrolyte cohorts: (1) Across 138,220,400 cross-assay ChEMBL molecular pairs, 95.20%--99.96% lie outside cyclic biconnected blocks (only 2.23% pooled sit on biconnected assays; 78.74%--99.67% are disconnected private-series star components and 0.22%--16.46% are b_1 = 0 tree bridges where P_cycle == 0), while 70.38%--96.84% of Hussain--Rea MMPs are already intra-assay by synthesis locality, limiting curl-verified cross-scaffold MMP expansion to 1.0575x (+5.75% < 10% pooled ChEMBL; max 1.3571x across all 8 cohorts, failing >= 2.0x); (2) Unfiltered P_cut without P_cycle curl gating strips only 76.72% (< 90% ChEMBL; 50.00% Electrolyte_Cond) of inter-assay false cliffs due to rank-inverting secondary counterscreens.",
+          "wall_tag": "bipartite-star-forest-sparsity"
+        },
+        {
+          "claim_id": "CLM-WS10-RET-01",
+          "summary": "Falsified on both adversarial arms across 42 non-redundant crystal Ser-His-Asp hydrolases (23 verified active PET/polyester depolymerases across 7 clades vs 19 < 25% sequence-twilight non-PETases conserving the 6-atom triad within 0.098--0.521 A) and 2,485 Foldseek alignments of PDB: 6EQE: (1) Scale & Jitter Instability: varying patch radius across 8, 10, and 12 A flips sgn(K) in 20/42 (47.62%) of crystal structures, and 0.4 A Gaussian coordinate jitter flips sgn(K) with mean probability 0.220 (17/42 enzymes > 20% flip rate, up to 0.82) due to second-derivative amplification near kappa_2 ~ 0; (2) Confounder & Sequence-Twilight Collapse: holding [TM-score + SASA_1.4A + SASA_3.0A + H] fixed eliminates continuous K (LRT p = 0.8615, LOOCV ROC-AUC 0.8192 -> 0.8009, lift -0.0183), binary sgn(K) < 0 (LRT p = 0.4183), and log(1 + alpha_FvK) (LRT p = 0.5347; fold-blind openness LRT p = 0.9964), while in the sequence-twilight cohort (n = 25) K < 0 occurs in 3/6 (50.0%) active vs 10/19 (52.6%) inactive enzymes (Fisher exact p = 1.0000, AUC(-K) = 0.5526) because globular backing walls violate thin-shell scaling (median h/W = 0.520 = O(1)) and hinged-lid PETases (PDB: 7QJM K = +0.01125 A^-2, PDB: 8B4U) vent 2D isometric tension via 1D polypeptide hinges.",
+          "wall_tag": "discretization-patch-instability"
+        }
+      ],
+      "cross_repo_method_guards": [
+        {
+          "claim_id": "poincare-sphere:CLM-RET-01",
+          "wall_tag": "empirical-falsification-wall",
+          "summary": "P0 cold-audit catch: S^1-pinched L(p,1) (p>=3) and S^3/D_m* (m>=3) Casimir stress tensors carry O(100%) Hopf-fiber shear (p_par - p_perp ~ 4 u_Cas), invalidating isotropic FLRW; full anisotropic Berger-sphere backreaction (T3-A) proved universal runaway Hopf-fiber collapse a_3 -> 0."
+        },
+        {
+          "claim_id": "poincare-sphere:CLM-RET-02",
+          "wall_tag": "confounded-control-dilution",
+          "summary": "P1 cold-audit catch: confounded control (raw 2 -> 8 shift was static S_3(0) dilution). Under (u, S_3, T^3_3)-matched decoupled U(1)_A x U(1)_B controls across 900 trials, SU(2)_L is indistinguishable from Abelian radiation (19/900 vs 18/900)."
+        }
+      ],
+      "anchor_works": {
+        "primary_bridge_id": "T10447",
+        "wing_a": [
+          {
+            "openalex_id": "https://openalex.org/W4395010444",
+            "doi": "https://doi.org/10.1093/nar/gkae303",
+            "title": "ProTox 3.0: a webserver for the prediction of toxicity of chemicals",
+            "year": 2024,
+            "cited_by": 2138
+          },
+          {
+            "openalex_id": "https://openalex.org/W3097280976",
+            "doi": "https://doi.org/10.1021/acs.chemrestox.0c00264",
+            "title": "The Tox21 10K Compound Library: Collaborative Chemistry Advancing Toxicology",
+            "year": 2020,
+            "cited_by": 376
+          }
+        ],
+        "wing_b": [
+          {
+            "openalex_id": "https://openalex.org/W4402625926",
+            "doi": "https://doi.org/10.1126/science.adl2746",
+            "title": "Twenty years of microplastic pollution research-what have we learned?",
+            "year": 2024,
+            "cited_by": 1815
+          },
+          {
+            "openalex_id": "https://openalex.org/W3041084130",
+            "doi": "https://doi.org/10.1038/s41893-020-0567-9",
+            "title": "Effective uptake of submicrometre plastics by crop plants via a crack-entry mode",
+            "year": 2020,
+            "cited_by": 1592
+          }
+        ]
+      }
+    },
+    {
+      "pair_id": "T10211+T11520",
+      "description": "Computational Drug Discovery x Stochastic/Advanced Thermodynamics",
+      "topic_a": {
+        "id": "T10211",
+        "name": "Computational Drug Discovery",
+        "role": "method_formalism"
+      },
+      "topic_b": {
+        "id": "T11520",
+        "name": "Stochastic/Advanced Thermodynamics",
+        "role": "method_formalism"
+      },
+      "in_campaign1_20": false,
+      "direct_works_2020_2026": 2,
+      "flat_hole_score": 6.1066,
+      "emptiness_score": 5.061,
+      "top3_bridge_conductance": 12.9122,
+      "best_spark_similarity": 0.6134,
+      "triadic_score": 14.9589,
+      "qualifying_bridge_count": 3,
+      "top_bridges": [
+        {
+          "bridge_id": "T10621",
+          "bridge_name": "Gene Regulatory Network Analysis",
+          "seed_degree": 5,
+          "c_ac": 861,
+          "c_bc": 499,
+          "g_spec": 5.6919
+        },
+        {
+          "bridge_id": "T13539",
+          "bridge_name": "thermodynamics and calorimetric analyses",
+          "seed_degree": 4,
+          "c_ac": 425,
+          "c_bc": 383,
+          "g_spec": 4.8558
+        },
+        {
+          "bridge_id": "T10521",
+          "bridge_name": "RNA and protein synthesis mechanisms",
+          "seed_degree": 5,
+          "c_ac": 1002,
+          "c_bc": 123,
+          "g_spec": 2.3645
+        }
+      ],
+      "matched_sparks": [
+        {
+          "spark_id": "SPK-20261127-01EA",
+          "status": "banked",
+          "move": "A",
+          "source_field": "Variational Geometric Optics / Perturbative Transport",
+          "similarity": 0.6134,
+          "mechanism": "Evaluating second-order travel-time or action perturbations along a frozen unperturbed trajectory omits both the positive-definite Schur-complement transverse-coupling excess (from matrix inversion of coupled longitudinal-transverse blocks) and variational transverse path relaxation, which strictly shorten optical/variational path length and can reverse the sign of subleading fluctuation corrections."
+        },
+        {
+          "spark_id": "SPK-20261129-262D",
+          "status": "banked",
+          "move": "C",
+          "source_field": "driven stochastic lattice transport and Floquet fluctuation spectroscopy",
+          "similarity": 0.5999,
+          "mechanism": "Zero-mean square-wave drive above a series bottleneck's RC relaxation rate prevents macroscopic boundary carrier pile-up while preserving intra-half-cycle forward/backward jump asymmetry, restoring suppressed high-frequency multi-carrier shot-noise multiplicity (+800%) across channels whose linear AC impedance spectra are indistinguishable."
+        }
+      ],
+      "inherited_kill_walls": [
+        {
+          "claim_id": "CLM-WS03-RET-01",
+          "summary": "Falsified on heterogeneous multi-paper electrolyte compilations (Kim et al. PNAS 2023 EDB-2 Li||Cu): unstratified single-solvent MMPA produces spurious cliffs up to |Delta LCE| = 1.197 (e.g., PC 0.750 vs FEC 1.947), but 100% of cliffs >= 0.25 LCE vanish (max |Delta LCE| = 0.158, 0 cliffs >= 0.50) once strictly stratified by identical (salt, molarity, cell protocol, current density J).",
+          "wall_tag": "protocol-confounder"
+        },
+        {
+          "claim_id": "CLM-WS05-RET-01",
+          "summary": "Falsified across 6 conserved non-human housekeeping bacterial enzymes (IspF, IspD, DapE, MurI, CoaD, RibH; 3,697 Foldseek alignments, 1,951 UniProt-expanded PDBs): despite 14.36x <25% twilight-zone recall over sequence search, 0 off-patent US FDA Phase-4 drugs survive the joint 3-gate funnel (Gate 1 aligned active-site sterics/PLIF, Gate 2 human free-plasma/urinary PK & toxicity margin, Gate 3 bacterial accumulation eNTRy). Six of seven US Phase-4 bridges fail on multi-chain ribosomal bystander or non-catalytic lid/intradimer locus mismatches, while Furosemide -> CoaD (8STE -> 1QJC) retains 0/4 aligned PLIF contacts and fails eNTRy (matching empirical E. coli non-inhibition in PMID: 40855113).",
+          "wall_tag": "pk-entry-accumulation-wall"
+        },
+        {
+          "claim_id": "CLM-WS01-RET-01",
+          "summary": "Falsified for macroscopic polycrystalline pellets: (1) single-ion grain-boundary bottlenecks (85% of R_tot) collapse terminal DC Fano noise to sub-Poissonian values (0.568 for m=3 vs 0.730 for m=1) and cause DC space-charge cation pile-up (max |rho_x - 1| = 0.5747) that starves upstream 1^m 0 strings of vacancies (-44.7% quenching below 300 K Nyquist); (2) because shot noise scales with per-hop affinity A_elem = q*E*a/(k_B*T) (E* = 51.70 MV/m at 300 K, a = 0.5 nm), micron-scale grains (L = 1000 hops = 0.5 um) dilute A_elem to 0.0135 at 0.35 V (0.020% excess noise even with 100% capacitive GB bypass).",
+          "wall_tag": "grain-boundary-bottleneck"
+        },
+        {
+          "claim_id": "CLM-WS07-RET-01",
+          "summary": "Falsified at eps <= 0.20 across single-molecule / microfluidic observation windows (N_turnovers <= 10^4--10^5, eta_det = 0.60, B_bg = 0.10*v_0): (1) Symbolic rank-1 Dyson factorization proves chi_2(2*omega) = -(1/2)*P_E^(0)*H_E(i*omega)*G_P(2*i*omega) is identically degenerate at omega -> 0 ((1/4)*S_0^2*v_ss''(S_0)) and attenuated by eps^2 <= 0.04 at finite omega, capping two-sample lock-in SNR_2w <= 0.770 (ideal) and <= 0.546 (realistic fluorogenic) at 10^5 turnovers across all 18 grid models (requiring 1.98e7 turnovers on the primary benchmark for SNR_2w = 5), while periodic Floquet Fano shifts |F_Floquet(omega) - F_DC| <= 1.12e-3 lie > 20x below finite-window variance; (2) Two-sided Schur-complement adiabatic pole collapse reduces both reversible fast chemistry (K_chem ~ 1, lumping ES + EP into one Michaelis pool) and downhill fast chemistry (K_chem >> 1, forcing rapid pre-equilibrium unbinding k_-1 >> k_2 so (E, EP) acts as an effective 2-state MM enzyme with k_10,eff = lambda_slow/(K_M + S_0)) onto effective 2-state Michaelis--Menten generators, capping SNR_1w <= 1.461 < 5.0 across unpinned k_10 (and <= 4.759 < 5.0 even with externally pinned k_10 in [2, 15] for k_2/k_cat >= 10).",
+          "wall_tag": "rank1-schur-collapse"
+        },
+        {
+          "claim_id": "CLM-WS08-RET-01",
+          "summary": "Falsified for broad (>= 2.0x) cross-assay MMP corpus expansion and unfiltered P_cut pooling across 8 real ChEMBL_37 (hERG, BACE1, EGFR Ki/IC50; 42,929 deduplicated quantitative rows) and multi-protocol electrolyte cohorts: (1) Across 138,220,400 cross-assay ChEMBL molecular pairs, 95.20%--99.96% lie outside cyclic biconnected blocks (only 2.23% pooled sit on biconnected assays; 78.74%--99.67% are disconnected private-series star components and 0.22%--16.46% are b_1 = 0 tree bridges where P_cycle == 0), while 70.38%--96.84% of Hussain--Rea MMPs are already intra-assay by synthesis locality, limiting curl-verified cross-scaffold MMP expansion to 1.0575x (+5.75% < 10% pooled ChEMBL; max 1.3571x across all 8 cohorts, failing >= 2.0x); (2) Unfiltered P_cut without P_cycle curl gating strips only 76.72% (< 90% ChEMBL; 50.00% Electrolyte_Cond) of inter-assay false cliffs due to rank-inverting secondary counterscreens.",
+          "wall_tag": "bipartite-star-forest-sparsity"
+        }
+      ],
+      "cross_repo_method_guards": [
+        {
+          "claim_id": "poincare-sphere:CLM-RET-01",
+          "wall_tag": "empirical-falsification-wall",
+          "summary": "P0 cold-audit catch: S^1-pinched L(p,1) (p>=3) and S^3/D_m* (m>=3) Casimir stress tensors carry O(100%) Hopf-fiber shear (p_par - p_perp ~ 4 u_Cas), invalidating isotropic FLRW; full anisotropic Berger-sphere backreaction (T3-A) proved universal runaway Hopf-fiber collapse a_3 -> 0."
+        },
+        {
+          "claim_id": "poincare-sphere:CLM-RET-02",
+          "wall_tag": "confounded-control-dilution",
+          "summary": "P1 cold-audit catch: confounded control (raw 2 -> 8 shift was static S_3(0) dilution). Under (u, S_3, T^3_3)-matched decoupled U(1)_A x U(1)_B controls across 900 trials, SU(2)_L is indistinguishable from Abelian radiation (19/900 vs 18/900)."
+        }
+      ],
+      "anchor_works": {
+        "primary_bridge_id": "T10621",
+        "wing_a": [
+          {
+            "openalex_id": "https://openalex.org/W4214876469",
+            "doi": "https://doi.org/10.1093/bioadv/vbac016",
+            "title": "decoupleR: ensemble of computational methods to infer biological activities from omics data",
+            "year": 2022,
+            "cited_by": 1414
+          },
+          {
+            "openalex_id": "https://openalex.org/W4403405969",
+            "doi": "https://doi.org/10.1016/j.cell.2024.11.015",
+            "title": "How to build the virtual cell with artificial intelligence: Priorities and opportunities",
+            "year": 2024,
+            "cited_by": 669
+          }
+        ],
+        "wing_b": [
+          {
+            "openalex_id": "https://openalex.org/W3169541150",
+            "doi": "https://doi.org/10.1073/pnas.2026786118",
+            "title": "Physical bioenergetics: Energy fluxes, budgets, and constraints in cells",
+            "year": 2021,
+            "cited_by": 161
+          },
+          {
+            "openalex_id": "https://openalex.org/W3161087229",
+            "doi": "https://doi.org/10.1103/physrevlett.127.198101",
+            "title": "Estimating Entropy Production from Waiting Time Distributions",
+            "year": 2021,
+            "cited_by": 153
+          }
+        ]
+      }
+    }
+  ]
+}

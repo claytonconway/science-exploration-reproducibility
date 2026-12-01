@@ -517,6 +517,111 @@
       "audited_by": "referee-critic (4 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
       "updated_at": "2026-11-30",
       "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS11-RET-01",
+      "stream": "sbx_11_metalloenzyme_co2r_pocket_homology",
+      "status": "RETRACTED",
+      "statement": "Remote (< 25% sequence-identity) cross-fold CATH50 domains and Foldseek-exclusive [Mo/W]-formate dehydrogenase 3D backbone homologs broadly conserve both inner-sphere Cys/Sec metal chelation and outer-sphere bifunctional push-pull CO2^delta- transition-state stabilization.",
+      "evidence_paths": [
+        "sandbox/sbx_11_metalloenzyme_co2r_pocket_homology/probe_results.json",
+        "sandbox/sbx_11_metalloenzyme_co2r_pocket_homology/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 3 Wave 1 Scout WS-11 (3,974-Alignment Metalloenzyme CO2R Attrition & Chelate-Pinch Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Sequence-invisible archaeal Class IV [NiFe4S4] CdhA / 4Fe-4S ferredoxin-domain homologs (PDB: 3CF4 at 14.3% seq id, missed by RCSB sequence search at E <= 10, 6-donor RMSD = 0.2561 A, bite strain 0.55 deg, Delta E_TS = -13.91 kcal/mol; plus unannotated AF:A0A133V3V0 at 16.0% seq id, RMSD = 0.3875 A, Delta E_TS = -15.70 kcal/mol) DO clear all 3 gates via 1.53--2.09 A curved hydrophobic CO2 tunnels with 0.0% 0.4 A jitter sign flip."
+      ],
+      "retraction_reason": "Falsified across cross-fold CATH50 domains (0/451 <25% survivors) and Foldseek-exclusive <25% [Mo/W]-FDH PDBs (0/123 survivors): cofactor-less Rossmann/Complex-I folds (1Y5N 12.2%, 4PG6, 3TSA) drop inner-sphere Cys/Sec ligands, divergent bis-MGD reductases (NapA 3ML1, NarG, DMSOR, TMAOR, ArrA) lose the His+Arg outer clamp (Delta E_TS = +1.09 to +3.65 kcal/mol), and 17/18 Foldseek-exclusive <25% CODH PDBs fail via a 30.7--33.8 deg chelate pinch + Cys295->Glu swap into Ni-free [4Fe-2S-2O] prismane hybrid-cluster proteins (1W9M, 7E0L).",
+      "audited_by": "Control Tower Campaign 3 Wave 1 Gate (55-digit mpmath vs BioPython/SciPy SO(3) Kabsch 1.75e-14 A + tag-stripped sequence baseline + 3/3 Ruickoldt knockout check)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS12-RET-01",
+      "stream": "sbx_12_formal_smt_chembl_collision_certificates",
+      "status": "RETRACTED",
+      "statement": "Exact formal verification via Mixed-Integer Linear Programming (MILP L_0) and Farkas Irreducible-Inconsistent-Subsystem (IIS) cycle certificates uniquely quarantines corrupted assays and measurements across arbitrary multi-assay ChEMBL bioactivity compilations without metadata or multi-document witness constraints.",
+      "evidence_paths": [
+        "sandbox/sbx_12_formal_smt_chembl_collision_certificates/probe_results.json",
+        "sandbox/sbx_12_formal_smt_chembl_collision_certificates/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 3 Wave 1 Scout WS-12 (68,593-Edge Formal Farkas IIS & MILP L_0 Identifiability Audit)",
+      "depends_on": [],
+      "caveats": [
+        "Inside >= 3-assay cross-document witness blocks (58.71% = 401/683 of forensic pairs; 94.75% of cyclic Electrolyte_Cond edges), exact MILP L_0 + rational Farkas IIS certificates strictly outperform L_2 Hodge LEO and IRLS Huber: achieving 97.5%--100.0% exact subset recovery under 40% heterogeneous multi-typo breakdown (vs 10.0% L_2 LEO at 1% FPR), 100.0% rogue-assay pinpointing on disjoint-anchor 3-assay witness triangles where both L_2 RMS (0.0%) and Huber RMS (0.5%) collapse via 50/50 degree-2 splitting, and unique rogue-assay isolation on unmodified ChEMBL_37 PIK3CA_IC50 (CHEMBL5657142) and DRD2_Ki (CHEMBL3117737) witness networks."
+      ],
+      "retraction_reason": "Falsified for global blind formal-verification quarantine across raw ChEMBL_37 by three exact topological/algebraic walls: (1) 73.39% (49,407/67,322) of ChEMBL_37 edges sit on b_1 = 0 star-forest bridges with ker(B) = {0}; (2) 40.80% (7,310/17,915) of cyclic edges and 25.04% (171/683; 33.33% of strict LR2024-leaking pairs, e.g., PIK3CA CHEMBL3888974 vs CHEMBL3888976 at K=14) sit in 2-assay dipoles or H_A bridges possessing exact 2-way Z_2 assay-blame degeneracy (plus 4-way edge degeneracy on K=2 4-cycles); and (3) 16.25% (111/683) of forensic pairs form closed single-document cliques (e.g., EGFR CHEMBL5736750..5736755) vulnerable to mutant-column Byzantine majority inversion without external wild-type literature witnesses.",
+      "audited_by": "Control Tower Campaign 3 Wave 1 Gate (HiGHS LP/MILP vs 55-digit mpmath cycle-mean 4.44e-16 + exact Fraction Farkas IIS check + 67,322-edge ChEMBL_37 census)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS13-RET-01",
+      "stream": "sbx_13_mof_nonhermitian_ep_gas_sensing",
+      "status": "RETRACTED",
+      "statement": "Coupling porous Metal-Organic Framework (MOF) gas-sorption thin films into passive non-Hermitian 2nd-order Exceptional Point (Pole-EP2 or Zero-EP2) optical dimers enhances trace-gas Cram\u00e9r--Rao detection sensitivity or hysteretic breathing-switch contrast relative to matched single-cavity critically coupled Fabry--Perot (CC-FP) sensors.",
+      "evidence_paths": [
+        "sandbox/sbx_13_mof_nonhermitian_ep_gas_sensing/probe_results.json",
+        "sandbox/sbx_13_mof_nonhermitian_ep_gas_sensing/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 3 Wave 1 Scout WS-13 (Passive Reciprocal Resolvent Ceiling & Roughness-Null Collapse No-Go)",
+      "depends_on": [],
+      "caveats": [
+        "Non-EP single-cavity critically coupled MOF Fabry--Perot (CC-FP) saturates the universal passive quantum Fisher ceiling (1.000000) in 1-bounce trace sensing and achieves 251.7x--279.0x roughness-immune quartic contrast in 2-bounce retroreflection on ZIF-8, ELM-11, and MIL-53(Al) breathing switches (plus exact R_cm = 0.0000 common-mode rejection on differential PLD-sieved 2-MOF bridges)."
+      ],
+      "retraction_reason": "Falsified on both linear trace-gas and hysteretic breathing-switch arms: (1) Lorentz-reciprocal passive N-cavity scattering obeys the exact Cauchy--Schwarz Quantum Fisher ceiling I_int <= I_QFI <= (N_phot / gamma_loss^2)*(1 - R)^2 <= I_QFI^max(CC-FP), so 0/2,743 unchoked hMOFs (CO2/N2), 0/2,521 (CH4/Xe), and 0/47 CoRE-MOFs beat 1-cavity CC-FP with Pole-EP2 (0.9694x) or Zero-EP2 (0.5365x off-res, 0.0 on-res via pi/2 quadrature cancellation), and 0/3,291 hMOFs exhibit real-frequency dip splitting at 100--1,000 ppm (|Delta n_bif| = 15.418*kappa_loss = 0.0540); (2) on breathing MOF switches (ZIF-8, ELM-11, MIL-53), ideal Dual-MOF Zero-EP2 factors identically as [R_CC-FP]^2 (matching non-EP 2-Bounce CC-FP with 23.0% lower slope), while 1 unit-cell (1.70 nm) or 5 nm spin-coat inter-film roughness locks Im det M_- = -2*eta*gamma_loss != 0, collapsing ZIF-8 Zero-EP2 contrast from 278.99x to 7.33x--14.12x (losing by 19.8x--38.1x to roughness-immune 2-Bounce CC-FP).",
+      "audited_by": "Control Tower Campaign 3 Wave 1 Gate (SymPy symbolic QFI ceiling + 55-digit mpmath Abeles TMM vs Redheffer S-matrix 3.02e-54 + 3,291-hMOF & 250-trial roughness MC audit)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS12-01",
+      "stream": "ws_12_formal_iis_chembl_certificates",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "On any simple deduplicated bipartite molecule-assay graph G_bip = (V_M |_| V_A, E_obs) with signed incidence B and tolerance tau >= 0: (1) bounded-noise offset feasibility |y_e - (theta_{i(e)} - beta_{alpha(e)})| <= tau holds iff tau >= tau*(G_bip, y) = max_{gamma in C_elem} |gamma^T y| / ||gamma||_1 (with max empty := 0), obeys deterministic primal domination tau*(G_bip, B^T phi* + eps) <= ||eps||_inf and exact protocol-offset invariance, makes every violating simple cycle gamma in {-1, 0, +1}^m (^) ker(B) a strictly minimal Irreducible Inconsistent Subsystem (IIS) verifiable in O(|gamma|) exact rational arithmetic (with 1-edge-drop tree tau* == 0), and decouples edge L_0 additively across Tarjan blocks and whole-assay L_0 across connected components of the union of tau-inconsistent blocks; (2) on K_{K,2} at tau = 0, s-anchor L_0 localization is unique iff K >= 2s + 1 with 2^s series-twin edge ties resolved at molecule degree >= 3, whole-assay L_0 has k* = 0 on K_{1,2} and exact 2-way Z_2 optimal ties {{alpha_1}, {alpha_2}} iff K >= 2 and tau*(K_{K,2}, y) > tau, and on the K >= 2 overlap graph H_A^(K>=2) clean-witness expansion |N_{H_A}(S') \\ S| > |S'| (for all non-empty S' <= S) is sufficient for unique s-assay quarantine under global clean consistency and pairwise rogue-clean conflict (and necessary and sufficient when S is jointly tau-consistent and all cyclic conflicts factor through H_A^(K>=2)); and (3) even convex edge-separable M-estimators (L_2 and symmetric-initialized IRLS Huber) split degree-2 anchor residuals 50/50 (inverting clean-spoke vs rogue-hub RMS on disjoint-anchor witness triangles iff K_02 > K_12 and M_01 / M_02 > K_02*(K_01 + K_12) / [K_01*(K_02 - K_12)] at M_12 = 0, M_02 > 0), while on K_{K,2} (K >= 2s + 1) coherent gross outliers induce exact Huber shift bias 2*s*delta / (K - s) and K = 5, s = 2 Gaussian L_1 LAD order-statistic bias (3 / sqrt(2*pi))*sigma_rep vs asymptotically zero conditional bias for post-quarantine MILP L_0 on clean-feasible realizations.",
+      "evidence_paths": [
+        "streams/ws_12_formal_iis_chembl_certificates/01_derive.py",
+        "streams/ws_12_formal_iis_chembl_certificates/01_derive.json",
+        "streams/ws_12_formal_iis_chembl_certificates/results.json",
+        "streams/ws_12_formal_iis_chembl_certificates/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VIII (cs.LG / JCIM) Theorems 2.1, 2.2 & 2.3",
+      "depends_on": [],
+      "caveats": [],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (6 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
+    },
+    {
+      "id": "CLM-WS12-02",
+      "stream": "ws_12_formal_iis_chembl_certificates",
+      "status": "CAVEATED",
+      "statement": "Across 14 real experimental cohorts (12 ChEMBL_37 Ki/IC50 cohorts with 67,322 edges plus 2 battery-electrolyte cohorts with 1,271 edges; 68,593 total edges and 537 cyclic Tarjan blocks), hybrid L_2-Hodge-screened Chebyshev LP + articulation-union Parker--Ryan / diameter-safe MILP L_0 verifies 100.0% of inconsistent blocks in exact rational fractions.Fraction arithmetic across all three tolerance regimes (26/26 at uniform m_ref = 30 Sidak tau_bench, 26/26 at per-block Sidak tau_cal, and 237/237 at diagnostic tau_fix, 0 integer divergence, 0.0 single-edge-drop tau*) and matches unscreened MILP L_0 with 0 whole-assay objective gap across all 13 exact-converged cohorts (51,628 edges) at 37.79x speedup (0.5124 s vs 19.3646 s; 4.3201 s across all 68,593 edges with 23/24 union components proven optimal). Sub-exponential sqrt(2) Sidak calibration caps clean-block false quarantine at <= 1.33% across Gaussian, Laplace, and Student-t_4 noise up to m_cyc = 420 (vs 96.67% under fixed 2*sigma_rep) at 100.0% gross-fault power (KT1). At matched empirical clean-edge FPR, MILP L_0 achieves 99.5% exact subset recovery on heterogeneous K = 5, s = 2 outliers (vs 14.0% L_2 LEO), 85.0% on 2-edge real witness blocks (vs 63.5% L_1 LAD, 77.0% Huber, 64.5% L_2 LEO), unbiased clean shift (-0.0051 vs +0.1153 L_1 LAD and +0.1995 Huber), and 100.0% rogue-assay recovery on disjoint-anchor witness triangles where L_2 RMS (0.0%), Huber RMS (0.0%), and midpoint L_1 RMS (0.5%) collapse (KT2). Under strict zero-leakage LOMO across 5 ChEMBL witness networks (N = 84 multi-witness clean targets), MILP L_0 + P_cut lowers MAE to 0.2168 (vs 0.5091 Raw, 0.3078 Blind P_cut, and 0.2861 L_2-LEO Top-k, which mis-prunes 2 clean spoke assays), and under zero-leakage 5-fold GroupKFold QSAR (N = 142, strict single-variable Empirical-Bayes parity) achieves the lowest RMSE across all 4 split/model pairs: Scaffold RidgeCV 0.6764 (100-perm Y-scramble p = 0.0099), Scaffold HistGBDT 0.7132 (Wilcoxon p = 0.0411 vs L_2-LEO, p = 0.0177 vs Single-Assay), Butina RidgeCV 1.0237 (95% CI [-0.4485, -0.0055] vs L_2-LEO), and Butina HistGBDT 0.9194 (KT3).",
+      "evidence_paths": [
+        "streams/ws_12_formal_iis_chembl_certificates/02_solve.json",
+        "streams/ws_12_formal_iis_chembl_certificates/iis_certificate_catalog.csv",
+        "streams/ws_12_formal_iis_chembl_certificates/03_kill_tests.json",
+        "streams/ws_12_formal_iis_chembl_certificates/results.json",
+        "streams/ws_12_formal_iis_chembl_certificates/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track VIII (cs.LG / JCIM) Sections 3--5",
+      "depends_on": [
+        "CLM-WS12-01"
+      ],
+      "caveats": [
+        "Restricted to cyclic quantitative subgraphs (b_1 >= 1, standard_relation = '='): 73.39% (49,407/67,322) of ChEMBL_37 edges lie on b_1 = 0 star-forest bridges where tau* == 0 (CLM-WS12-RET-01); 25.04% (171/683) of forensic collision pairs sit in 2-assay dipoles or H_A^(K>=2) cut-bridges with exact 2-way Z_2 whole-assay blame symmetry requiring metadata/human review unless bridged by a third witness assay; 16.25% (111/683) reside in closed single-document cliques vulnerable to f_A >= 1/2 Byzantine rogue-majority inversion unless pinned to >= 1 external wild-type reference assay (KT4); moderate dynamic-range compression (0.50 <= gamma <= 0.75) passes sqrt(2) Sidak constant-shift screening and requires affine slope-intercept modeling; censored qualifiers ('>', '<') require one-sided interval constraints; and the single giant EGFR_IC50 union component terminates at a 14.29% MIP gap under the 2.0 s solver cap (quarantining 26 assays vs 36 unscreened)."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (6 cold stream rounds + 2 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
+      "updated_at": "2026-11-30",
+      "created_at": "2026-11-30"
     }
   ]
 }

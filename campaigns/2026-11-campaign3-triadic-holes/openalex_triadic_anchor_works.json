@@ -1,0 +1,365 @@
+{
+  "fetched_at": "2026-11-30",
+  "anchors": {
+    "T10211+T10753": {
+      "pair": "T10211+T10753",
+      "primary_bridge_id": "T10447",
+      "primary_bridge_name": "Environmental Toxicology and Ecotoxicology",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W4395010444",
+          "doi": "https://doi.org/10.1093/nar/gkae303",
+          "title": "ProTox 3.0: a webserver for the prediction of toxicity of chemicals",
+          "year": 2024,
+          "cited_by_count": 2138,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10447"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3097280976",
+          "doi": "https://doi.org/10.1021/acs.chemrestox.0c00264",
+          "title": "The Tox21 10K Compound Library: Collaborative Chemistry Advancing Toxicology",
+          "year": 2020,
+          "cited_by_count": 376,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10447"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W4402625926",
+          "doi": "https://doi.org/10.1126/science.adl2746",
+          "title": "Twenty years of microplastic pollution research-what have we learned?",
+          "year": 2024,
+          "cited_by_count": 1815,
+          "seed_topic_id": "T10753",
+          "bridge_topic_id": "T10447"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3041084130",
+          "doi": "https://doi.org/10.1038/s41893-020-0567-9",
+          "title": "Effective uptake of submicrometre plastics by crop plants via a crack-entry mode",
+          "year": 2020,
+          "cited_by_count": 1592,
+          "seed_topic_id": "T10753",
+          "bridge_topic_id": "T10447"
+        }
+      ]
+    },
+    "T10044+T11784": {
+      "pair": "T10044+T11784",
+      "primary_bridge_id": "T11747",
+      "primary_bridge_name": "Metal-Catalyzed Oxygenation Mechanisms",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W4200074081",
+          "doi": "https://doi.org/10.1038/s41570-021-00339-5",
+          "title": "De novo metalloprotein design",
+          "year": 2021,
+          "cited_by_count": 161,
+          "seed_topic_id": "T10044",
+          "bridge_topic_id": "T11747"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3013674006",
+          "doi": "https://doi.org/10.1126/science.aba6794",
+          "title": "Structure of a trapped radical transfer pathway within a ribonucleotide reductase holocomplex",
+          "year": 2020,
+          "cited_by_count": 144,
+          "seed_topic_id": "T10044",
+          "bridge_topic_id": "T11747"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3034716826",
+          "doi": "https://doi.org/10.1021/jacs.0c04867",
+          "title": "Mechanism of Oxygen Evolution Catalyzed by Cobalt Oxyhydroxide: Cobalt Superoxide Species as a Key Intermediate and Dioxygen Release as a Rate-Determining Step",
+          "year": 2020,
+          "cited_by_count": 1042,
+          "seed_topic_id": "T11784",
+          "bridge_topic_id": "T11747"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3092926896",
+          "doi": "https://doi.org/10.1038/s41467-020-18969-6",
+          "title": "A pyridinic Fe-N4 macrocycle models the active sites in Fe/N-doped carbon electrocatalysts",
+          "year": 2020,
+          "cited_by_count": 606,
+          "seed_topic_id": "T11784",
+          "bridge_topic_id": "T11747"
+        }
+      ]
+    },
+    "T10142+T10211": {
+      "pair": "T10142+T10211",
+      "primary_bridge_id": "T10906",
+      "primary_bridge_name": "AI-based Problem Solving and Planning",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W4401415471",
+          "doi": "https://doi.org/10.1109/icra57147.2024.10611447",
+          "title": "Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents",
+          "year": 2024,
+          "cited_by_count": 171,
+          "seed_topic_id": "T10142",
+          "bridge_topic_id": "T10906"
+        },
+        {
+          "openalex_id": "https://openalex.org/W4210600503",
+          "doi": "https://doi.org/10.1109/lra.2022.3146951",
+          "title": "Multi-Agent Motion Planning From Signal Temporal Logic Specifications",
+          "year": 2022,
+          "cited_by_count": 169,
+          "seed_topic_id": "T10142",
+          "bridge_topic_id": "T10906"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3101155908",
+          "doi": "https://doi.org/10.1186/s13321-020-00472-1",
+          "title": "AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning",
+          "year": 2020,
+          "cited_by_count": 572,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10906"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3091789543",
+          "doi": "https://doi.org/10.1038/s41586-020-2855-y",
+          "title": "Computational planning of the synthesis of complex natural products",
+          "year": 2020,
+          "cited_by_count": 320,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10906"
+        }
+      ]
+    },
+    "T10096+T11262": {
+      "pair": "T10096+T11262",
+      "primary_bridge_id": "T11682",
+      "primary_bridge_name": "Advanced Condensed Matter Physics",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W3094877800",
+          "doi": "https://doi.org/10.1126/science.abb3861",
+          "title": "Metal-organic magnets with large coercivity and ordering temperatures up to 242\u00b0C",
+          "year": 2020,
+          "cited_by_count": 219,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T11682"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3017169014",
+          "doi": "https://doi.org/10.1002/cjoc.202000090",
+          "title": "Development of Single\u2010Molecule Magnets \u2020",
+          "year": 2020,
+          "cited_by_count": 172,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T11682"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3092181927",
+          "doi": "https://doi.org/10.1038/s42254-021-00323-4",
+          "title": "Higher-order band topology",
+          "year": 2021,
+          "cited_by_count": 629,
+          "seed_topic_id": "T11262",
+          "bridge_topic_id": "T11682"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3125218820",
+          "doi": "https://doi.org/10.1038/s41586-020-03125-3",
+          "title": "Bulk\u2013disclination correspondence in topological crystalline insulators",
+          "year": 2021,
+          "cited_by_count": 343,
+          "seed_topic_id": "T11262",
+          "bridge_topic_id": "T11682"
+        }
+      ]
+    },
+    "T10211+T11520": {
+      "pair": "T10211+T11520",
+      "primary_bridge_id": "T10621",
+      "primary_bridge_name": "Gene Regulatory Network Analysis",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W4214876469",
+          "doi": "https://doi.org/10.1093/bioadv/vbac016",
+          "title": "decoupleR: ensemble of computational methods to infer biological activities from omics data",
+          "year": 2022,
+          "cited_by_count": 1414,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10621"
+        },
+        {
+          "openalex_id": "https://openalex.org/W4403405969",
+          "doi": "https://doi.org/10.1016/j.cell.2024.11.015",
+          "title": "How to build the virtual cell with artificial intelligence: Priorities and opportunities",
+          "year": 2024,
+          "cited_by_count": 669,
+          "seed_topic_id": "T10211",
+          "bridge_topic_id": "T10621"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3169541150",
+          "doi": "https://doi.org/10.1073/pnas.2026786118",
+          "title": "Physical bioenergetics: Energy fluxes, budgets, and constraints in cells",
+          "year": 2021,
+          "cited_by_count": 161,
+          "seed_topic_id": "T11520",
+          "bridge_topic_id": "T10621"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3161087229",
+          "doi": "https://doi.org/10.1103/physrevlett.127.198101",
+          "title": "Estimating Entropy Production from Waiting Time Distributions",
+          "year": 2021,
+          "cited_by_count": 153,
+          "seed_topic_id": "T11520",
+          "bridge_topic_id": "T10621"
+        }
+      ]
+    },
+    "T10657+T11520": {
+      "pair": "T10657+T11520",
+      "primary_bridge_id": "T11804",
+      "primary_bridge_name": "Quantum many-body systems",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W3023102073",
+          "doi": "https://doi.org/10.1038/s42254-020-0170-z",
+          "title": "Band structure engineering and non-equilibrium dynamics in Floquet topological insulators",
+          "year": 2020,
+          "cited_by_count": 899,
+          "seed_topic_id": "T10657",
+          "bridge_topic_id": "T11804"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3109286531",
+          "doi": "https://doi.org/10.1038/s41567-020-01154-3",
+          "title": "Moir\u00e9 heterostructures as a condensed-matter quantum simulator",
+          "year": 2021,
+          "cited_by_count": 796,
+          "seed_topic_id": "T10657",
+          "bridge_topic_id": "T11804"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3108944598",
+          "doi": "https://doi.org/10.1103/physrevlett.125.236402",
+          "title": "Quantum Advantage in the Charging Process of Sachdev-Ye-Kitaev Batteries",
+          "year": 2020,
+          "cited_by_count": 388,
+          "seed_topic_id": "T11520",
+          "bridge_topic_id": "T11804"
+        },
+        {
+          "openalex_id": "https://openalex.org/W2219446778",
+          "doi": "https://doi.org/10.1142/9789811279461_0007",
+          "title": "Diagram technique for nonequilibrium processes",
+          "year": 2023,
+          "cited_by_count": 319,
+          "seed_topic_id": "T11520",
+          "bridge_topic_id": "T11804"
+        }
+      ]
+    },
+    "T10096+T10657": {
+      "pair": "T10096+T10657",
+      "primary_bridge_id": "T11682",
+      "primary_bridge_name": "Advanced Condensed Matter Physics",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W3094877800",
+          "doi": "https://doi.org/10.1126/science.abb3861",
+          "title": "Metal-organic magnets with large coercivity and ordering temperatures up to 242\u00b0C",
+          "year": 2020,
+          "cited_by_count": 219,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T11682"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3017169014",
+          "doi": "https://doi.org/10.1002/cjoc.202000090",
+          "title": "Development of Single\u2010Molecule Magnets \u2020",
+          "year": 2020,
+          "cited_by_count": 172,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T11682"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W4311892900",
+          "doi": "https://doi.org/10.1103/physrevx.12.040501",
+          "title": "Emerging Research Landscape of Altermagnetism",
+          "year": 2022,
+          "cited_by_count": 2047,
+          "seed_topic_id": "T10657",
+          "bridge_topic_id": "T11682"
+        },
+        {
+          "openalex_id": "https://openalex.org/W3000852548",
+          "doi": "https://doi.org/10.1126/science.aax8156",
+          "title": "Quantum anomalous Hall effect in intrinsic magnetic topological insulator MnBi 2 Te 4",
+          "year": 2020,
+          "cited_by_count": 1881,
+          "seed_topic_id": "T10657",
+          "bridge_topic_id": "T11682"
+        }
+      ]
+    },
+    "T10044+T10096": {
+      "pair": "T10044+T10096",
+      "primary_bridge_id": "T10798",
+      "primary_bridge_name": "Crystallography and molecular interactions",
+      "wing_a_works": [
+        {
+          "openalex_id": "https://openalex.org/W4280535719",
+          "doi": "https://doi.org/10.1039/d2cs00133k",
+          "title": "Noncovalent interactions in proteins and nucleic acids: beyond hydrogen bonding and \u03c0-stacking",
+          "year": 2022,
+          "cited_by_count": 316,
+          "seed_topic_id": "T10044",
+          "bridge_topic_id": "T10798"
+        },
+        {
+          "openalex_id": "https://openalex.org/W4380629020",
+          "doi": "https://doi.org/10.1021/acsomega.3c00205",
+          "title": "The Realm of Unconventional Noncovalent Interactions in Proteins: Their Significance in Structure and Function",
+          "year": 2023,
+          "cited_by_count": 222,
+          "seed_topic_id": "T10044",
+          "bridge_topic_id": "T10798"
+        }
+      ],
+      "wing_b_works": [
+        {
+          "openalex_id": "https://openalex.org/W3046254670",
+          "doi": "https://doi.org/10.1021/jacs.0c06473",
+          "title": "Hydrogen-Bonded Organic Frameworks as a Tunable Platform for Functional Materials",
+          "year": 2020,
+          "cited_by_count": 882,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T10798"
+        },
+        {
+          "openalex_id": "https://openalex.org/W4286254649",
+          "doi": "https://doi.org/10.1016/j.chempr.2022.06.015",
+          "title": "Hydrogen-bonded organic frameworks: Chemistry and functions",
+          "year": 2022,
+          "cited_by_count": 529,
+          "seed_topic_id": "T10096",
+          "bridge_topic_id": "T10798"
+        }
+      ]
+    }
+  }
+}
