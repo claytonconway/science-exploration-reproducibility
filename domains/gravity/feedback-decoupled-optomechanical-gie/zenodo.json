@@ -1,0 +1,49 @@
+{
+  "study_slug": "feedback-decoupled-optomechanical-gie",
+  "domain": "gravity",
+  "pdf_filename": "feedback-decoupled-optomechanical-gie.pdf",
+  "metadata": {
+    "title": "Zero-Bias Feedback-Decoupled Wiener Reconstruction, Impedance-Matched Spectral Cancellation, and Classical-Quantum Margin Bounds for Finite-Time Optomechanical Gravitational Entanglement",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> Proposed space-based laser interferometers aim to test whether gravity is quantum by hanging two gram-scale gold mirrors side by side in ultra-cold vacuum and checking whether their mutual gravitational attraction generates quantum entanglement. Recent simulations uncovered a baffling paradox: raising laser power from 60 to 500 nanowatts increases theoretical entanglement more than fourfold, yet the probability of detecting it in a month-long (3-million-second) measurement plunges below 10 percent, with over half of reconstructed data violating quantum uncertainty limits. Three intuitive remedies fail under testing: raising feedback damping while keeping a naive time-reversed data filter injects a phantom backward force that drives detection to zero; warming the cryostat from 1 to 4 kelvin inflates unmargined detection to 87 percent but reverses to 24 percent once a strict statistical guardrail against classical-gravity noise is enforced (with the true certified peak at 2 kelvin); and short-segment spectral mean subtraction or 1-percent low-frequency force drift collapses detection. What worked is an exact mathematical restructuring of both filter and feedback loop: dividing out the electronically known feedback response cancels the bare mechanical resonance identically and eliminates feedback bias below one part in a trillion. Tuning feedback damping to half the estimator bandwidth then locks finite-time fluctuations of the position variance and position-momentum cross-covariance together (correlation above +0.96), canceling determinant scatter by more than 18-fold, beating an omniscient cross-covariance oracle by 24 percent, and lifting month-long 500-nanowatt detection more than sevenfold (above 61 percent) while lifting moderate-power regimes above 92 to 99 percent.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves three exact theorems for continuously monitored two-mirror optomechanical gravity-induced entanglement: exact closed-loop record identity D_cl I_cl == D_open I_open and pole-cancelled zero-bias Wiener filters (&lt;= 4.90e-13 bias across g_fb in [0.005, 5.0]), closed-form Bartlett 3x3 covariance tensor with distribution-free Jensen bias Sigma_01 - Sigma_22 and impedance-matched spectral cancellation at g_fb* = 0.9034 collapsing sigma(det V_hat^-) by 18.43x (23.71 to 1.286, 24.2% below the 1.698 exact-V_qp oracle floor, lifting O500 3 Ms detection from 8.5% to 62.65%, confirmed to 1.18% across 64 Parseval-verified Van Loan SDE trajectories), and Bartlett-calibrated classical-quantum margin bounds cutting momentum-conserving false positives from 51.7% to 0.45% while mapping gain calibration (+/-2%), optical loss (eta_kill = 0.9454 at 1 K), cryogenic (T_kill = 7.28 K), Casimir/patch-potential, and 1/f drift walls. Attached files include the 27-page standalone PDF technical report and MIT-licensed executable verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/SciPy/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "gravity-induced entanglement",
+      "cavity optomechanics",
+      "Wiener filtering",
+      "feedback control",
+      "Bartlett covariance",
+      "classical-quantum gravity",
+      "stochastic differential equations",
+      "Casimir and patch potentials",
+      "quantum gravity",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/feedback-decoupled-optomechanical-gie",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24899051,
+  "doi": "10.5281/zenodo.24899051",
+  "conceptdoi": "10.5281/zenodo.24899050",
+  "zenodo_url": "https://zenodo.org/record/24899051"
+}

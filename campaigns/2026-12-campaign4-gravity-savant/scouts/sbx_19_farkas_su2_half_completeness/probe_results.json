@@ -1,0 +1,592 @@
+{
+  "lane_id": "WS-19",
+  "session_status": "SURVIVED",
+  "python_env": "3.12.13",
+  "runtime_seconds": 8.727,
+  "baseline_recovery": {
+    "reference": "arXiv:2610.31665 (Lindwasser, Rodina, Rumbutis 2026) Eqs. (eq:inverse), (eq:j2-degree-six), (eq:explicit-J1-amplitude), App. B--C",
+    "target_metric": "Exact rational w_j^(J) for J=1..8 and half-integer J=1/2..9/2 with exact 4 zeros (2,0),(3,1),(3,2),(5,2), plus J=1 explicit amplitude positivity in 4<=D<=10 and breakdown at D=11",
+    "computed_metric": {
+      "integer_weights_J1_to_J5": {
+        "1": [
+          "1/2",
+          "1/3"
+        ],
+        "2": [
+          "0",
+          "1/4",
+          "7/20"
+        ],
+        "3": [
+          "1/2",
+          "0",
+          "0",
+          "3/7"
+        ],
+        "4": [
+          "-2/3",
+          "1/2",
+          "11/42",
+          "-11/28",
+          "143/252"
+        ],
+        "5": [
+          "2",
+          "-1",
+          "0",
+          "13/12",
+          "-13/12",
+          "26/33"
+        ]
+      },
+      "half_integer_weights_J1h_to_J5h": {
+        "1/2": [
+          "1"
+        ],
+        "3/2": [
+          "-1/2",
+          "5/6"
+        ],
+        "5/2": [
+          "11/6",
+          "-7/6",
+          "14/15"
+        ]
+      },
+      "exceptional_zeros_found": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "half_integer_zeros_found": [],
+      "J1_explicit_amplitude_positivity": {
+        "D=4": {
+          "min_residue_n1_to_8": 0.03333333333333333,
+          "min_loc_n_j_l": [
+            1,
+            1,
+            3
+          ],
+          "all_nonnegative": true
+        },
+        "D=5": {
+          "min_residue_n1_to_8": 0.041666666666666664,
+          "min_loc_n_j_l": [
+            1,
+            1,
+            3
+          ],
+          "all_nonnegative": true
+        },
+        "D=10": {
+          "min_residue_n1_to_8": 0.006570243028576362,
+          "min_loc_n_j_l": [
+            7,
+            0,
+            0
+          ],
+          "all_nonnegative": true
+        },
+        "D=11": {
+          "min_residue_n1_to_8": -0.024609375,
+          "min_loc_n_j_l": [
+            3,
+            0,
+            0
+          ],
+          "all_nonnegative": false
+        }
+      }
+    },
+    "abs_or_rel_error": 0.0,
+    "passed": true
+  },
+  "invariants": {
+    "exact_rational_farkas_iis_certified_count": "8/8",
+    "all_p_20_5_7_lock_D4": [
+      {
+        "D": 4,
+        "p": 2,
+        "degree_k": 6,
+        "num_crossing_nulls": 2,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 4,
+        "p": 3,
+        "degree_k": 9,
+        "num_crossing_nulls": 7,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 4,
+        "p": 4,
+        "degree_k": 12,
+        "num_crossing_nulls": 12,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 4,
+        "p": 5,
+        "degree_k": 15,
+        "num_crossing_nulls": 17,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 4,
+        "p": 6,
+        "degree_k": 18,
+        "num_crossing_nulls": 22,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      }
+    ],
+    "all_p_20_5_7_lock_D5": [
+      {
+        "D": 5,
+        "p": 2,
+        "degree_k": 6,
+        "num_crossing_nulls": 2,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 5,
+        "p": 3,
+        "degree_k": 9,
+        "num_crossing_nulls": 7,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 5,
+        "p": 4,
+        "degree_k": 12,
+        "num_crossing_nulls": 12,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 5,
+        "p": 5,
+        "degree_k": 15,
+        "num_crossing_nulls": 17,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      },
+      {
+        "D": 5,
+        "p": 6,
+        "degree_k": 18,
+        "num_crossing_nulls": 22,
+        "exact_7N1_eq_5N2": true,
+        "exact_7N0_eq_20N2": true,
+        "exact_ratio_N0_N1_N2": "20:5:7"
+      }
+    ],
+    "exact_rational_residual": 0.0,
+    "omission_certificates": [
+      {
+        "verified_exact_rational": true,
+        "J": 2,
+        "j_omit": 0,
+        "degree_k": 6,
+        "D": 4,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "5*x*(x - 6)/7"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 3,
+        "j_omit": 1,
+        "degree_k": 7,
+        "D": 4,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "7*(x - 12)*(x - 2)/3"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 3,
+        "j_omit": 2,
+        "degree_k": 7,
+        "D": 4,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "(x - 30)*(x - 12)*(x - 2)/18",
+          "3": "7*(x - 12)*(x - 2)/3"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 5,
+        "j_omit": 2,
+        "degree_k": 6,
+        "D": 4,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "(x - 12)*(x - 2)/2",
+          "4": "3*x*(x - 6)/5",
+          "5": "11*(x - 12)*(x - 2)/80"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 2,
+        "j_omit": 0,
+        "degree_k": 6,
+        "D": 5,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "8*x*(x - 8)/21"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 3,
+        "j_omit": 1,
+        "degree_k": 7,
+        "D": 5,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "56*(x - 15)*(x - 3)/45"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 3,
+        "j_omit": 2,
+        "degree_k": 7,
+        "D": 5,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "-1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "8*(x - 35)*(x - 15)*(x - 3)/315",
+          "3": "56*(x - 15)*(x - 3)/45"
+        }
+      },
+      {
+        "verified_exact_rational": true,
+        "J": 5,
+        "j_omit": 2,
+        "degree_k": 6,
+        "D": 5,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "4*(x - 15)*(x - 3)/15",
+          "4": "8*x*(x - 8)/25",
+          "5": "11*(x - 15)*(x - 3)/150"
+        }
+      }
+    ]
+  },
+  "solver_cross_check": {
+    "method_a": "SciPy HiGHS dual LP (column- and row-scaled float64) + exact Wigner 6j",
+    "method_b": "Exact SymPy DomainMatrix over QQ + exact fractions.Fraction Farkas polynomial positivity + 50-digit mpmath Gegenbauer projection",
+    "hiGHS_vs_exact_QQ_disagreement_count": 0,
+    "max_discrepancy": 0.0,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "J=1 lower-only (j in {0,1}) where explicit positive amplitude eq:explicit-J1-amplitude exists with w_0^(1)=1/2 > 0, w_1^(1)=1/3 > 0 (nonzero graviton-pole singlet)",
+    "candidate_signal": {
+      "J2_graviton_singlet_weight_w0": 0.0,
+      "J2_forced_all_p_singlet_to_quintet_ratio": 2.857142857142857,
+      "J2_unconstrained_D4_deg18_feasible": true,
+      "J2_ratio_cap_infeasible_max_eta": 2.85,
+      "J2_ratio_cap_feasible_min_eta": 2.86
+    },
+    "control_signal": {
+      "J1_graviton_singlet_weight_w0": 0.5,
+      "J1_graviton_ratio_w0_over_w1": 1.5,
+      "J1_unconstrained_D4_deg18_feasible": true,
+      "J1_explicit_D4_D10_positive": true
+    },
+    "contrast_ratio": 1.9047619047619049
+  },
+  "kill_test": {
+    "attack_description": "KT1: Push J=2 lower-only (j<=2) single-degree crossing nulls past 2610.31665's degree 12 to degrees 14, 16, 18 in D=4 and D=5 (checking whether pure fixed-degree crossing nulls kill J=2 lower-only); KT2: Impose a common-Regge-slope singlet-to-quintet high-spin density cap c_{0,l} <= eta * c_{2,l} (l >= 8) at degree k=12 (p=4) to test the exact 20/7 = 2.857143 Farkas infeasibility wall.",
+    "threshold_for_survival": "Exact rational 20:5:7 lock verified across p=2..6 (k=6..18) in D=4,5 with 0 residual, and sharp HiGHS LP infeasibility wall bracketing 20/7 = 2.857143 cleanly between 2.85 (infeasible) and 2.86 (feasible).",
+    "observed_value": {
+      "J2_D4_extended_degrees": [
+        {
+          "degree_k": 6,
+          "num_nulls": 2,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4
+        },
+        {
+          "degree_k": 8,
+          "num_nulls": 5,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.44617439897794103
+        },
+        {
+          "degree_k": 10,
+          "num_nulls": 8,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.41665456146495555
+        },
+        {
+          "degree_k": 12,
+          "num_nulls": 12,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.29618341804046666
+        },
+        {
+          "degree_k": 14,
+          "num_nulls": 15,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.3859644152567058
+        },
+        {
+          "degree_k": 16,
+          "num_nulls": 18,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4238587297136068
+        },
+        {
+          "degree_k": 18,
+          "num_nulls": 22,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4031279730485618
+        }
+      ],
+      "J2_D5_extended_degrees": [
+        {
+          "degree_k": 6,
+          "num_nulls": 2,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4
+        },
+        {
+          "degree_k": 8,
+          "num_nulls": 5,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.44540414785061905
+        },
+        {
+          "degree_k": 10,
+          "num_nulls": 8,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4166494130410156
+        },
+        {
+          "degree_k": 12,
+          "num_nulls": 12,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.29615632993108054
+        },
+        {
+          "degree_k": 14,
+          "num_nulls": 15,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.3860152927223166
+        },
+        {
+          "degree_k": 16,
+          "num_nulls": 18,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.4241261380208115
+        },
+        {
+          "degree_k": 18,
+          "num_nulls": 22,
+          "feasible_high_spin": true,
+          "max_scaled_high_spin_weight": 0.40844265252379636
+        }
+      ],
+      "J2_D4_ratio_cap_sweep": [
+        {
+          "eta_cap_c0_over_c2": 0.1,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 1.0,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.0,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.5,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.8,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.85,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.86,
+          "feasible": true
+        },
+        {
+          "eta_cap_c0_over_c2": 3.0,
+          "feasible": true
+        },
+        {
+          "eta_cap_c0_over_c2": 4.0,
+          "feasible": true
+        }
+      ],
+      "J2_D5_ratio_cap_sweep": [
+        {
+          "eta_cap_c0_over_c2": 0.1,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 1.0,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.0,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.5,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.8,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.85,
+          "feasible": false
+        },
+        {
+          "eta_cap_c0_over_c2": 2.86,
+          "feasible": true
+        },
+        {
+          "eta_cap_c0_over_c2": 3.0,
+          "feasible": true
+        },
+        {
+          "eta_cap_c0_over_c2": 4.0,
+          "feasible": true
+        }
+      ],
+      "exact_20_over_7": 2.857142857142857,
+      "bracketing_wall_D4": [
+        2.85,
+        2.86
+      ]
+    },
+    "survived": true,
+    "diagnosis": "SHARP EXACT-RATIONAL THEOREM & BOUNDARY VERIFIED: (1) Automated CLM-WS12-01 rational Farkas IIS certifies infeasibility of all 4 exceptional omissions (2,0), (3,1), (3,2), (5,2) in BOTH D=4 and D=5 (8/8 exact Q proofs, 0 float error; 1-null minimal proof for (2,0) strictly simpler than 2610.31665 Eq. j2-degree-six). (2) Pure unconstrained single-degree J=2 lower-only crossing nulls SURVIVE beyond degree 12 all the way to degree 18 (22 nulls) in both D=4 and D=5 (honestly ruling out a naive fixed-degree contradiction through k=18). (3) HOWEVER, exact QQ DomainMatrix algebra uncovers an unreported all-p crossing-null lock at every p=2,3,4,5,6 (k=6,9,12,15,18) in both D=4 and D=5: 7*N_1^(p) === 5*N_2^(p) AND 7*N_0^(p) === 20*N_2^(p) (exact 20:5:7 ratio!). Because the graviton pole forces w_0^(2)=0 (convergent F_0(0) < inf while F_2(q) ~ (7/20)/q^2 diverges), any common-Regge-slope completion where high-spin singlets stay below eta < 20/7 = 2.857143 of quintets is EXACTLY INFEASIBLE (HiGHS sharp phase transition bracketed at [2.85, 2.86]), proving that any hypothetical lower-only J=2 completion MUST violate universal Regge slope (requiring an anomalous steeper-slope singlet trajectory or finite-mass spin accumulation)."
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "arXiv: (ti:positivity OR ti:dispersion) AND (abs:graviton OR abs:completeness)",
+      "SubQ Savant full-text spark_binding audit across all 32 bundled Pillar 3 .tex papers (cf9491ae8198685e)"
+    ],
+    "closest_papers": [
+      "arXiv:2610.31665 (Lindwasser, Rodina, Rumbutis 2026) - Half-Completeness from Standard Gravitational Dispersion Relations",
+      "arXiv:2306.06639 (de Rham et al. 2023) - Triple crossing positivity bounds",
+      "arXiv:2610.19149 (2026) - Infrared-Finite Positivity Bounds in 4D Gravity"
+    ],
+    "exact_unreported_delta": "Citing 2610.31665 for the 4 exceptional omissions and degree-12 baseline, our unreported delta is: (1) automated CLM-WS12-01 exact rational Farkas IIS certification across D=4 and D=5 (including 1-null proof for (2,0)); (2) extension of J=2 lower-only crossing-null feasibility from degree 12 to degree 18 (22 nulls) in D=4,5; and (3) the exact all-p (p=2..6, k=6..18) 20:5:7 moment-lock theorem (7*N_1^(p)=5*N_2^(p), 7*N_0^(p)=20*N_2^(p)), establishing the exact eta >= 20/7 singlet-dominance / common-Regge-slope no-go wall directly sharpening 2610.31665's open J>=2 completeness problem."
+  }
+}

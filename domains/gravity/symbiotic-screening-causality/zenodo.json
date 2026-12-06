@@ -1,0 +1,49 @@
+{
+  "study_slug": "symbiotic-screening-causality",
+  "domain": "gravity",
+  "pdf_filename": "symbiotic-screening-causality.pdf",
+  "metadata": {
+    "title": "Acoustic Trace Sum Rules, Exact Ghost Ceilings, Triple-Crossing Positivity Collapse, Quadrupole Anisotropy, and Two-Field Canonical Unfolding in Symbiotic Vainshtein-Chameleon Screening",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> General relativity passes every solar-system test to extraordinary precision, so any extra gravitational force driven by a dark-energy scalar field must hide itself near dense stars and galaxies through screening. Pure higher-derivative Vainshtein (Galileon) fields suffer a breakdown inside cosmic voids where real static solutions disappear altogether, prompting a recent proposal to combine Chameleon and Vainshtein screening into a single symbiotic field that appears to widen the void parameter space roughly tenfold. Four stringent tests reveal sharp physical walls in that single-field hybrid while identifying a clean alternative. First, factoring out a known fourfold kinetic rescaling and locating where negative-energy ghosts strike along a void's inner wall shrinks genuine ghost-free widening to 1.76-fold, and an exact mathematical sum rule proves that 100 percent of those surviving void solutions carry faster-than-light scalar ripples, even on smooth mass-compensated cosmological voids. Second, adding the quartic self-interaction mandated by standard high-energy scattering consistency (triple-crossing positivity bounds) backfires on dense galaxy halos, collapsing static halo solutions at an ultra-low cutoff near two inverse halo radii with zero slower-than-light halo solutions across all seven halo regimes tested. Third, non-spherical quadrupole tides expose strong directional anisotropy, suppressing quadrupole forces at halo edges while amplifying them and eroding ghost margins along void inner walls. Unfolding the higher-derivative coupling into a two-field theory with a strictly positive, smooth kinetic metric guarantees exact light-speed propagation and zero ghosts everywhere with an eightfold halo-core kinetic stiffening, trading superluminality for an explicit, computable low-frequency tachyonic mixing ceiling and flux-balance limits.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves the potential-independent Universal Acoustic Trace Sum Rule c_r^2 + 2 c_theta^2 == 2 + (eps*alpha_tilde - 3*kappa_4*y'^2)/G^tt, elliptic maximum-principle unconditional void superluminality for all kappa_4 &gt;= 0, exact central 8/9 ghost-to-discriminant ceiling (preempted at x = 0.911 to 70.70% / 1.756x dynamical widening; 81.44%-85.86% across compensated HSW voids), static-fold to Tricomi equivalence dF/dy' == x^2 N_r, and Xu-Zhou triple-crossing positivity collapse (C_pos = 0.144701 driving angular instability at Lambda_UV*R = 1.866 and Tricomi fold collapse at 2.036, zero subluminal points across 7 halos). Cross-checks axisymmetric l=2 Monge-Ampere quadrupole BVPs against a conservative finite-volume solver and analyzes two-field f(psi) = cosh(gamma*psi) canonical unfolding (exact c_r^2 == c_theta^2 == 1, 8.40x core kinetic boost, explicit Schur tachyonic threshold). Attached files include the 27-page standalone PDF technical report and MIT-licensed executable verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/SciPy/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "modified gravity",
+      "Vainshtein screening",
+      "Chameleon screening",
+      "positivity bounds",
+      "Horndeski theory",
+      "superluminality",
+      "Tricomi collapse",
+      "multi-field scalar-tensor gravity",
+      "cosmological voids",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/symbiotic-screening-causality",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24899053,
+  "doi": "10.5281/zenodo.24899053",
+  "conceptdoi": "10.5281/zenodo.24899052",
+  "zenodo_url": "https://zenodo.org/record/24899053"
+}

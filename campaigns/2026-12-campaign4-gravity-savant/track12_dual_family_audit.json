@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track12_grqc_symbiotic_screening_causality",
+  "stream_id": "ws_18_symbiotic_screening_causality",
+  "timestamp_utc": "2026-12-06T14:23:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 3 P0 + 4 P1 + 3 P2 catches from Gemini R1, all 2 P0 + 2 P1 + 6 P2 catches from Gemini R2, all 3 text P2 polishes from Gemini R3 PASS (fig2 inset spacing retained for byte-identical stream figure parity), and both genuine full-text citation P2 catches from SubQ Savant Q2 were applied, synced (386 macros, 0 drift), and recompiled cleanly with 0 errors, 0 warnings, and 0 Overfull hboxes."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 26,
+    "pdf_bytes": 1890363,
+    "synced_macros": 386,
+    "bibtex_references": 50,
+    "arxiv_bundle_files": 8,
+    "arxiv_bundle_bytes": 1662524,
+    "expanded_abstract_chars": 1857,
+    "expanded_abstract_chars_limit": 1920,
+    "max_overfull_hbox_pt": 0.0
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "d1858673-080b-4ef7-bb74-15747e8b4d26",
+        "verdict": "FAIL",
+        "counts": {"P0": 3, "P1": 4, "P2": 3},
+        "key_catches": [
+          "P0-1: Factor-of-2 algebra errors in Proof of Proposition 1 Part 2 (9/2 + 6*lam -> 9/2 + 3*lam, 1369/(1920*lam) -> 1369/(960*lam), lam_* = (-90 + 7*sqrt(305))/120, and vertex x_* = 37/(240*lam_*) = 0.574 < 1 instead of erroneous 0.783).",
+          "P0-2: Invalid c21_bar_max(0) = 3 (C_pos = 0.25) reference contradicted Xu & Zhou (2306.06639) Eqs. (3.7)-(3.11) unitary spin->=2 stu-pole lower limit (2 ln 2 - 1)/(1 - (4/3) ln 2) = 5.095979; removed invalid cbar=3 column/macros and replaced with exact unitary stu-pole lower bracket (within 0.85% of 3-null LP).",
+          "P0-3: Replaced 9 raw LaTeX label strings from 2306.06639 (galcons, gallag, cbra, npq19, c21up) with TeX-verified compiled equation numbers (Eqs. 4.21, 4.20, 2.12, 2.16, 2.31) and fixed 3 wrong 2610.36166 citations (Eq. 10/App. C, Eq. 12/App. D, Appendix F).",
+          "P1-1: Restored dimensional consistency via m_hat_bg = m_bg*R in Robin BCs and exp(+m_hat_bg x), and stated dimensionless m_psi in units of R^-1.",
+          "P1-2: Completed Proof of Proposition 1 Part 1 with explicit lambda_3 x g_3 cross-diagram pole-plus-constant identity and Einstein-frame Weyl-rescaling conformal quartic shift derivation.",
+          "P1-3: Scoped Theorem 2 Part 2 cubic fold non-existence strictly to the continuous physical elliptic (N_r > 0) branch (y'_-, y'_+).",
+          "P1-4: Fixed non-monotonic benchmark halo max_x c_r^2 inequality (stays > 1.33, dipping to 1.3336 at Lambda_UV*R = 1.94 before rebounding to 1.3431 at fold).",
+          "P2-1..3: Proof precision for Theorem 1/2/3, exterior 0.013% (x=1.5) / <0.02% (x in [1.5, 3.0]), halo L_inf shooting errors, w=0.05 halo caveat, 12 distinct smooth voids, and {Halo} BibTeX protection."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "9522ac7c-e5d8-4766-92c7-c7fbbb99056f",
+        "verdict": "FAIL",
+        "counts": {"P0": 2, "P1": 2, "P2": 6},
+        "key_catches": [
+          "P0-1: Sign error on constant term in logarithmic derivative numerator inside Proof of Proposition 1 Part 2 ((-10 J_2 + 24) -> (-10 J_2 - 24)).",
+          "P0-2: Sign label error in Table 5 Benchmark Halo equatorial row (P_2 = -1/2, eps_2 = -0.1 gives eps_2*P_2 = +0.05 > 0, so positive shift on halo rather than negative shift).",
+          "P1-1: Abstract HSW ghost-ratio range [0.8217, 0.8586] omitted HSW(3,9) at 0.8144; widened to [0.8144, 0.8586].",
+          "P1-2: Completed Theorem 1 Part 2 concave-N_r MVT & negative-part w_- contraction proof for y_0 = y_in, and Proposition 1 Part 2 lam <= 0 infeasibility & monotonic x_*(l) < 1 proof.",
+          "P2-1..6: Volumetric source peak x = 0.715 (not 0.72), finite-domain vs asymptotic S_Schur(inf) = 1.503e-4, Einstein-frame companion cross-exchange factor 1/(2*atilde) = 1/4 + quartic lambda_4 vertex note, Theorem 3 3D angular gradient decoupling, 2610.36166 App. C wording, and Esposito-Farese accent in refs.bib."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "b5c27497-88c3-4228-954a-4628e1f365ca",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 4},
+        "key_catches": [
+          "P2-1: Updated Introduction HSW ghost-ceiling lower bound from 0.8217 to 0.8144 matching Abstract and Table 4.",
+          "P2-2: Aligned Table 5 row labels (argmin G^tt and fractional-first Void formatting matching Halo column).",
+          "P2-3: Clarified Table 6 gamma = 0.06 status cell as 'Stable (f > sqrt(2) onset)'.",
+          "P2-4: Noted tight y-label pad in fig2 panel (b) inset (kept byte-identical with verified stream figure)."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "46430e538438dc9c",
+    "bundle_file_count": 14,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2610.36166 (Sirera, Baker, Burrage, Hallam & Naidoo 2026)",
+        "2306.06639 (Xu & Zhou 2023)",
+        "2603.13986 (Brax, van de Bruck, Davis & Smith 2026)",
+        "2605.04154 (Sirera, Baker, Hallam & Naidoo 2026)",
+        "2403.13096 (de Boe et al. 2024)",
+        "2601.02074 (de Boe, Pantiri, Ye & Silvestri 2026)",
+        "2610.28592 (Kiselev & Volkova 2026)"
+      ]
+    },
+    "prompt_tokens_q1": 342179,
+    "prompt_tokens_q2": 342147,
+    "batch_cache_hit_pct": 0.0,
+    "runs": [
+      {
+        "label": "Q1_equation_code_json_parity",
+        "bundle_id": "46430e538438dc9c",
+        "status": "completed_stop",
+        "prompt_tokens": 342179,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 22771,
+        "reasoning_tokens": 21787,
+        "visible_tokens": 984,
+        "cost_usd": 0.045603,
+        "latency_s": 269.13,
+        "reported_counts": {"P0": 0, "P1": 0, "P2": 0},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 0},
+        "verified_false_positives": []
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "bundle_id": "46430e538438dc9c",
+        "status": "completed_stop",
+        "prompt_tokens": 342147,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 8804,
+        "reasoning_tokens": 7662,
+        "visible_tokens": 1142,
+        "cost_usd": 0.038617,
+        "latency_s": 75.626,
+        "reported_counts": {"P0": 0, "P1": 0, "P2": 3},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 2},
+        "verified_unverifiable_from_raw_tex_note": [
+          "Savant P2-1 honestly noted compiled equation numerals in 2306.06639 and 2610.36166 cannot be verified from raw .tex without .aux; all compiled equation numbers were independently verified by pdflatex -draftmode .aux extraction."
+        ],
+        "verified_false_positives": [],
+        "prior_art_overlap_verdict": "Zero prior-art overlap on Theorems 1--3, Proposition 1, void superluminality & 8/9 ghost ceiling, halo positivity Tricomi collapse, axisymmetric l=2 quadrupole response, or two-field canonical unfolding/Schur wall across all 7 full-text cited LaTeX papers; 2 genuine P2 citation-precision refinements applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.08422,
+    "total_cost_usd_all_runs": 0.08422
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [],
+    "unique_gemini_catches": [
+      "Factor-of-2 lambda algebra & x_* arithmetic in Proof of Proposition 1 Part 2 (R1 P0-1).",
+      "Invalid c21_bar_max(0) = 3 reference contradicting Xu & Zhou Eqs. (3.7)-(3.11) unitary stu-pole limit 5.095979 (R1 P0-2).",
+      "9 raw LaTeX label strings from 2306.06639 and 3 wrong 2610.36166 equation/appendix citations (R1 P0-3).",
+      "Logarithmic derivative sign error (-10 J_2 + 24 -> -10 J_2 - 24) in Proof of Proposition 1 Part 2 (R2 P0-1).",
+      "Table 5 Benchmark Halo equatorial shift sign label (neg. shift -> pos. shift for P_2=-1/2, eps_2=-0.1) (R2 P0-2).",
+      "Dimensional consistency m_hat_bg = m_bg*R, Proposition 1 Part 1 cross-diagram & Weyl-rescaling proofs, Theorem 2 Part 2 elliptic-branch fold qualification, non-monotonic max_x c_r^2 dip (1.3336 at 1.94), Abstract/Intro HSW(3,9) range 0.8144, and Theorem 1/Prop 1 proof completeness (R1 P1-1..4, R2 P1-1..2)."
+    ],
+    "unique_savant_catches": [
+      "Full-text citation grouping precision in Section 1: Kiselev & Volkova (2610.28592) analyzes monopole stability in general Horndeski theory rather than only the luminal subclass (Q2 P2-3; fixed to 'both luminal and general Horndeski gravity').",
+      "Full-text attribution wording in Section 1: disambiguated Sirera et al. (2610.36166) Appendix B (acoustic metric & ghost contours) vs Appendix F (compensated HSW void check) into separate clauses (Q2 P2-2)."
+    ]
+  }
+}

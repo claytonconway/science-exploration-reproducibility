@@ -1,0 +1,128 @@
+{
+  "pillar": "C4-P3",
+  "title": "Modified / Geometric / Topological Gravity, EFT Positivity & Causality Bounds, Screening Breakdowns & Cosmological Backreaction",
+  "bundle_id": "cf9491ae8198685e",
+  "bundle_sha256": "cf9491ae8198685ee979fa791dc6ecfefe7a3a996eb40e982b4543fa06eb1f7c",
+  "model": "subq-savant-1.4",
+  "reasoning_effort": "low",
+  "corpus_paper_count": 33,
+  "bundle_arxiv_paper_count": 32,
+  "corpus_clean_bytes": 3506020,
+  "bundle_total_files": 41,
+  "cold_tokens": 1119891,
+  "cold_cost_usd": 0.114733,
+  "cold_latency_s": 45.328,
+  "total_savant_runs": 5,
+  "total_savant_usd": 0.584483,
+  "total_prompt_tokens": 5599299,
+  "total_cached_tokens": 0,
+  "overall_cache_hit_pct": 0.0,
+  "peak_cache_hit_pct": 0.0,
+  "warm_queries": [
+    {
+      "label": "Q1: Cross-subfield contradiction matrix (CLI)",
+      "prompt_tokens": 1119692,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.119932,
+      "latency_s": 97.215,
+      "finish_reason": "stop",
+      "notes": "Mapped 8 open contradictions (O1-O8) and pruned 4 already-resolved debates (R1-R4) across the bundled corpus."
+    },
+    {
+      "label": "Q2: Cross-program tool transfer (CLI)",
+      "prompt_tokens": 1119760,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.117716,
+      "latency_s": 88.016,
+      "finish_reason": "stop",
+      "notes": "Mapped CLM-WS12-01 (Farkas IIS + Gallier Prop. 47.3), CLM-WS08-01 (Hodge cut/cycle), CLM-WS09-01 (VCG), CLM-WS02-01 (Cauchy-Jensen), and CLM-WS07-01 (Schur collapse) onto Pillar 3 equations."
+    },
+    {
+      "label": "Q3: Falsifiability & local-oracle triage (CLI)",
+      "prompt_tokens": 1119769,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.118333,
+      "latency_s": 91.74,
+      "finish_reason": "stop",
+      "notes": "Ranked 2610.36166 (Symbiosis of Vainshtein & Chameleon), 2611.31041 (DESI Buchert closure), and 2605.00089 (4D asymptotic causal structure) with exact baselines and kill-tests."
+    },
+    {
+      "label": "audit:spark_binding (Full-text novelty gate, CLI)",
+      "prompt_tokens": 1120187,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.113769,
+      "latency_s": 39.66,
+      "finish_reason": "stop",
+      "notes": "Verified 0 exact full-text overlaps for all 4 WS-18 sub-claims and locked exact prior-art boundaries for WS-19 (2610.31665 4 exceptions + degree-12 baseline)."
+    }
+  ],
+  "unique_savant_findings": [
+    "Isolated the 2610.36166 symbiotic Vainshtein-Chameleon void-widening normalization split (atilde^2=4) vs. dynamical charge reduction and flagged the ghost-unstable band inside the Delta-real region, catalyzing WS-18's exact acoustic trace sum rule, 8/9 center ghost bound, inner-wall ghost preemption, and 2306.06639 UV-positivity Tricomi collapse ceiling.",
+    "Bridged CLM-WS12-01 exact rational Farkas IIS and Gallier Ch. 47 Prop. 47.3 directly onto 2610.31665 SU(2) gravitational half-completeness crossing moments, catalyzing WS-19's 8/8 exact rational omission proofs and the unreported all-p 20:5:7 common-Regge-slope no-go wall.",
+    "Mapped 8 genuinely open cross-subfield contradictions (O1-O8) including the 4-way post-DESI likelihood collision (2610.16496, 2611.12792, 2611.31041, 2612.05125) while pruning 4 already-resolved debates (R1-R4).",
+    "Performed full-text spark_binding novelty audit across all bundled Pillar 3 .tex sources, certifying 0 full-text overlap for WS-18 and exact prior-art attribution boundaries for WS-19."
+  ],
+  "serendipity_convergence": {
+    "scan_lenses": [
+      "Mechanical Watchmaking & Horological Escapements (Move C, cand_1, grounded, VS 0.7765)",
+      "Network Congestion Control & Distributed Backpressure (Move B, cand_2, grounded, VS 0.6956)",
+      "Shear-Thickening Fluids, Foams & Capillary Bridges (Move D, cand_0, partial, VS 0.1737)",
+      "Cellular Allosteric Signaling & Negative-Selection Immunology (Move A, cand_3, partial, VS 0.1401)"
+    ],
+    "blindness_audit": "4/4 verified_clean (0 forbidden tool calls); 4/4 serendipity-band",
+    "mechanical_convergence": "grounded_convergence_detected=true: cand_1 (precision_kinematics_horology) and cand_2 (protocols_and_markets) independently converged on [self_energizing_flip AND spatial_preload_precompute] and passed Step 3.5 on-disk symbol verification across 2610.36166.tex, 2306.06639.tex, and 2603.13986.tex.",
+    "ambient_spark_banked": "SPK-20261206-5228 (Move A Anomaly, VS 0.845: Disjoint-Peak Boundary-Layer Saddle-Node Preemption Squeezing Higher-Order Gradient Counter-Cancellation Windows to Exact Zero)"
+  },
+  "prior_art_caught_prebuild": [
+    "Savant Q1 pruned 4 already-resolved debates (R1-R4: standard dispersion vs. SU(2) completeness in 2610.31665, single-scalar w=-1 no-crossing in 2611.12792, Larena Prescription I failure in 2612.05125, Newtonian 3-torus Q_Sigma=0 in 2611.06787).",
+    "Direct check of 2611.31041 Sec. 9 caught that Rasanen light propagation on the DESI Buchert closure (including the 2.06% theta_* shift) was already computed by the authors, avoiding duplicate effort.",
+    "Savant spark_binding locked 2610.31665's 4 exceptional zeros (2,0),(3,1),(3,2),(5,2) and degree-12 LP tests as explicit prior art, keeping WS-19 sharply focused on automated CLM-WS12-01 rational Farkas IIS proofs, degree 14-18 extension, and the new all-p 20:5:7 common-Regge-slope no-go wall."
+  ],
+  "scout_verdicts": [
+    {
+      "lane_id": "WS-18",
+      "sandbox_dir": "sandbox/sbx_18_symbiotic_screening_causality",
+      "verdict": "SURVIVED",
+      "headline_metrics": {
+        "G0_50dps_diff": 7.671e-20,
+        "bvp_vs_dop853_radau_max_diff": 3.171e-10,
+        "sympy_trace_sum_rule_res": 0,
+        "void_mid_max_trace_res": 1.776e-15,
+        "void_widening_shift_vs_norm_vs_ghostfree": [9.928, 2.482, 1.756],
+        "void_wall_ghost_locus_x": 0.9122,
+        "void_wall_ghost_over_beta_delta": 0.707368,
+        "void_center_exact_ghost_over_delta": "8/9",
+        "void_beta0p025_cr2_origin_and_max": [1.136856, 1.644616],
+        "void_compensated_max_cr2": 1.468724,
+        "halo_k4_0_max_cr2_and_min_cth2": [1.500006, 0.4038],
+        "kt1_halo_tricomi_ceiling_Lambda_R": 1.549533,
+        "kt1_halo_subluminal_window_count": 0,
+        "kt2_halo_l2_over_l0_x1p0_x1p5": [0.4865, 0.7237],
+        "kt3_twofield_uv_c2": 1.0,
+        "kt3_twofield_min_kinetic_eig": 0.2034,
+        "kt3_twofield_schur_g_tach_crit": 1.7471
+      },
+      "recommend_wave2": true
+    },
+    {
+      "lane_id": "WS-19",
+      "sandbox_dir": "sandbox/sbx_19_farkas_su2_half_completeness",
+      "verdict": "SURVIVED",
+      "headline_metrics": {
+        "exact_rational_discrepancy": 0.0,
+        "exceptional_zeros_recovered": [[2, 0], [3, 1], [3, 2], [5, 2]],
+        "J1_explicit_D4_D10_positive_D11_neg": [true, true, -0.0246],
+        "farkas_iis_omissions_certified_D4_D5": "8/8",
+        "all_p_20_5_7_lock_p2_to_p6_D4_D5": [true, true],
+        "unconstrained_J2_deg18_feasible_D4_D5": [true, true],
+        "kt2_common_slope_wall_bracket_D4": [2.85, 2.86],
+        "kt2_exact_20_over_7": 2.857143
+      },
+      "recommend_wave2": true
+    }
+  ]
+}

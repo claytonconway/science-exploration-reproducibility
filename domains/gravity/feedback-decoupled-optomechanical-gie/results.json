@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_16_feedback_gie_detectability",
+  "title": "Zero-Bias Feedback-Decoupled Wiener Reconstruction, Impedance-Matched Spectral Cancellation, and Classical-Quantum Margin Bounds for Finite-Time Optomechanical Gravitational Entanglement",
+  "status": "verified",
+  "updated_at": "2026-12-06",
+  "conventions": {
+    "units": "SI 2019 / CODATA 2022 constants (hbar=1.054571817e-34 J*s, k_B=1.380649e-23 J/K, G=6.67430e-11 m^3 kg^-1 s^-2, c=299792458 m/s, eps_0=8.8541878128e-12 F/m) with dimensionless normal-mode mechanical quadratures [q_pm, p_pm] = 2i (unit vacuum variance, physicality bound det V^pm >= 1).",
+    "fourier_and_feedback": "Fourier convention f(omega) = int dt exp(+i*omega*t) f(t), so causal impulse responses are analytic in Im(omega) >= 0, stable poles lie in Im(omega) < 0, and positive loop delay tau > 0 multiplies G_fb(omega) by exp(+i*omega*tau). High-pass feedback filter G_fb(omega) = -i*omega*g_fb*omega_fb / (omega_fb - i*omega) with omega_fb = 10*Omega.",
+    "baseline_model": "Hatakeyama (arXiv:2612.06073) coaxial gold cylinders (m=1 g, rho=2e4 kg/m^3, h=3.993 mm, L=1.1*h, d_gap=399.3 um, Lambda=1.034 fixed in gap sweep, Omega=2*pi*0.4 mHz, Gamma=2*pi*1.1e-19 s^-1, T_env=1 K, omega_c=2*pi*2.818e14 s^-1, ell=0.10 m); exact Eq. (9) homodyne angles theta_opt^+ for O60 (2.547704 rad) and O500 (2.987781 rad).",
+    "residual_integrity": "All CARE Frobenius residuals, symplectic eigenvalues, unphysical fractions det(V_hat^pm) < 1, and false-positive rates are logged exact and un-clamped as finite RFC-8259 floats."
+  },
+  "parameters": {
+    "measurement_time_baseline_s": 3000000.0,
+    "settings_evaluated": [
+      "P30",
+      "P60",
+      "Q60",
+      "O60",
+      "O500"
+    ],
+    "mpmath_precision_dps": 55,
+    "whittle_mc_trials_stage2": 4000,
+    "whittle_mc_trials_kt4_controls": 4000,
+    "whittle_mc_trials_kt1_kt2_1d": 2000,
+    "van_loan_sde_trials": 64,
+    "van_loan_sde_dt_s": 2.0,
+    "van_loan_sde_t_burn_s": 100000.0,
+    "g_fb_sweep_range": [
+      0.005,
+      5.0
+    ],
+    "o500_g_fb_opt": 0.9033897280644057,
+    "o60_g_fb_opt": 0.3045912943461195,
+    "kt1_gain_error_range": [
+      -0.1,
+      0.1
+    ],
+    "kt1_delay_range_s": [
+      0.0,
+      10.0
+    ],
+    "kt2_eta_det_range": [
+      0.85,
+      1.0
+    ],
+    "kt2_T_bath_range_K": [
+      1.0,
+      12.0
+    ],
+    "kt3_gap_range_um": [
+      20.0,
+      500.0
+    ],
+    "kt3_patch_corr_length_um": 10.0,
+    "kt3_patch_n_surfaces": 2,
+    "kt3_faraday_shield_thickness_um": 10.0
+  },
+  "quantities": {
+    "baseline_eps_G": {
+      "value": 0.5157608297921192,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless gravitational spring softening 4*G*m*Lambda/(L^3*Omega^2) for coaxial gold cylinders",
+      "precision_digits": 15
+    },
+    "baseline_O500_E_N": {
+      "value": 1.2104350560174093,
+      "uncertainty_or_tol": 1e-13,
+      "units": "ebits (stationary causal logarithmic negativity at P_in=500 nW, exact theta_opt^+=2.987781 rad)",
+      "precision_digits": 12
+    },
+    "baseline_O500_beta": {
+      "value": 8.617433551315186,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless entanglement witness beta = Sigma - det(V) for O500 (2612.06073 Table I: 8.62)",
+      "precision_digits": 12
+    },
+    "baseline_O500_det_V_minus": {
+      "value": 1.3913632523434956,
+      "uncertainty_or_tol": 1e-13,
+      "units": "dimensionless stationary causal determinant det(V^-) for O500 (2612.06073 Table II: 1.3912)",
+      "precision_digits": 12
+    },
+    "th1_exact_decoupled_max_bias_across_gfb": {
+      "value": 4.902744876744691e-13,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless max absolute reconstruction bias of operational pole-cancelled filter across g_fb in [0.005, 5.0] (exact 0 at Gamma=0)",
+      "precision_digits": 4
+    },
+    "th1_O500_operational_Gamma0_bias_Vqq": {
+      "value": 1.3070215532895873e-15,
+      "uncertainty_or_tol": 1e-14,
+      "units": "dimensionless 55-digit V_qq bias of operational Gamma=0 filter evaluated at physical Gamma_0=2*pi*1.1e-19 s^-1",
+      "precision_digits": 4
+    },
+    "th1_naive_O500_det_hat_g_opt": {
+      "value": 11.991932250115262,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless naive conjugated det(V_hat^-) at g_fb*=0.9034 (vs true 1.3914; gives 0.0% GIE)",
+      "precision_digits": 6
+    },
+    "th2_O500_g_fb_opt": {
+      "value": 0.9033897280644057,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless impedance-matched optimal feedback gain g_fb* minimizing sigma(det V^-) on O500",
+      "precision_digits": 4
+    },
+    "th2_O500_sig_det_base_g0p005": {
+      "value": 23.711588059333636,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless Gaussian Bartlett+Isserlis std sigma(det V^-) on O500 at g_fb=0.005 (exact non-Gaussian Whittle cumulant std: 26.261, MC: 26.189)",
+      "precision_digits": 5
+    },
+    "th2_O500_sig_det_opt": {
+      "value": 1.2864089604289977,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless Bartlett+Isserlis std sigma(det V^-) on O500 at g_fb*=0.9034 (MC: 1.295, rel diff 0.70%; SDE boxcar: 1.271)",
+      "precision_digits": 4
+    },
+    "th2_O500_sig_det_oracle_floor": {
+      "value": 1.6978240241492848,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless irreducible oracle Exact-V_qp std floor sigma_oracle(det V^-) on O500",
+      "precision_digits": 4
+    },
+    "th2_O500_sig_det_collapse_factor": {
+      "value": 18.43238720245402,
+      "uncertainty_or_tol": 0.05,
+      "units": "dimensionless Gaussian Bartlett+Isserlis std reduction factor sigma_det(g=0.005) / sigma_det(g*=0.9034)",
+      "precision_digits": 4
+    },
+    "th2_O500_beats_oracle_ratio": {
+      "value": 0.7576809740771387,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless ratio sigma_det(g*) / sigma_oracle (24.23% below oracle floor)",
+      "precision_digits": 4
+    },
+    "th2_O500_opt_rho_qq_qp": {
+      "value": 0.9618722685966564,
+      "uncertainty_or_tol": 0.002,
+      "units": "dimensionless Bartlett correlation rho(V_qq^-, V_qp^-) at g_fb*=0.9034 (peaks +0.973 at g=1.00; flips -0.734 at g=5.0)",
+      "precision_digits": 4
+    },
+    "th2_O500_overdamped_g5_rho_qq_qp": {
+      "value": -0.7342615107790954,
+      "uncertainty_or_tol": 0.002,
+      "units": "dimensionless over-damped anti-correlation rho(V_qq^-, V_qp^-) at g_fb=5.0 re-inflating sigma_det to 2.573",
+      "precision_digits": 4
+    },
+    "th2_O500_sig_qp_collapse_factor": {
+      "value": 22.294979933915215,
+      "uncertainty_or_tol": 0.05,
+      "units": "dimensionless collapse factor in sigma(V_qp^-) from g=0.005 (1.7948) to g*=0.9034 (0.0805)",
+      "precision_digits": 4
+    },
+    "th2_O500_jensen_bias_base_g0p005": {
+      "value": -3.212912754698112,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless exact finite-T Jensen determinant bias Sigma_01 - Sigma_22 at g_fb=0.005 (MC: -3.215)",
+      "precision_digits": 4
+    },
+    "th2_O500_jensen_bias_opt": {
+      "value": 0.0019094601517793,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless exact finite-T Jensen determinant bias Sigma_01 - Sigma_22 at g_fb*=0.9034 (MC: +0.0270)",
+      "precision_digits": 4
+    },
+    "solve_O500_gie_pct_naive_g0p005": {
+      "value": 8.5,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent (N=4000 Whittle MC O500 GIE detection at baseline naive g_fb=0.005, T=3e6 s)",
+      "precision_digits": 3
+    },
+    "solve_O500_gie_pct_exact_opt": {
+      "value": 62.64999999999999,
+      "uncertainty_or_tol": 0.8,
+      "units": "percent (N=4000 Whittle MC O500 GIE detection at exact g_fb*=0.9034, T=3e6 s; beats unbiased oracle 58.7%)",
+      "precision_digits": 3
+    },
+    "solve_P60_gie_pct_exact_opt": {
+      "value": 92.95,
+      "uncertainty_or_tol": 0.5,
+      "units": "percent (N=4000 Whittle MC P60 GIE detection at g*=0.369, vs 37.6% naive and 88.1% unbiased oracle)",
+      "precision_digits": 3
+    },
+    "solve_P30_gie_pct_exact_opt": {
+      "value": 99.65,
+      "uncertainty_or_tol": 0.2,
+      "units": "percent (N=4000 Whittle MC P30 GIE detection at g*=0.122, vs 72.0% naive and 99.2% unbiased oracle)",
+      "precision_digits": 3
+    },
+    "solve_O60_gie_pct_exact_opt": {
+      "value": 99.9,
+      "uncertainty_or_tol": 0.2,
+      "units": "percent (N=4000 Whittle MC O60 GIE detection at g*=0.305, vs 78.6% naive)",
+      "precision_digits": 3
+    },
+    "sde_N64_opt_boxcar_std_det": {
+      "value": 1.2712253307158818,
+      "uncertainty_or_tol": 0.12,
+      "units": "dimensionless Van Loan SDE (N=64) Parseval-verified full-record boxcar std(det V^-) at g*=0.9034 (vs Bartlett 1.286, 1.18% diff)",
+      "precision_digits": 4
+    },
+    "sde_N64_opt_short_welch_dc_bias_Vpp": {
+      "value": -0.34543404548194534,
+      "uncertainty_or_tol": 0.03,
+      "units": "dimensionless DC-notch bias in V_pp^- under short Welch (nperseg=16384, detrend='constant'), driving phys=7.8%",
+      "precision_digits": 4
+    },
+    "kt1_nyquist_tau_crit_s": {
+      "value": 365.95788061608937,
+      "uncertainty_or_tol": 0.1,
+      "units": "s (exact two-channel limiting Nyquist instability delay ceiling on plus mode at g_fb*=0.9034; minus mode is 541.57 s)",
+      "precision_digits": 4
+    },
+    "kt1_nyquist_phase_margin_deg": {
+      "value": 81.23654723797166,
+      "uncertainty_or_tol": 0.05,
+      "units": "degrees (two-channel limiting Nyquist phase margin on plus mode at g_fb*=0.9034; minus mode is 83.86 deg)",
+      "precision_digits": 4
+    },
+    "kt1_gain_p2pct_gie_pct": {
+      "value": 57.95,
+      "uncertainty_or_tol": 1.1,
+      "units": "percent (O500 GIE detection at +2% unmodeled gain error; det_hat=1.264)",
+      "precision_digits": 3
+    },
+    "kt1_gain_m2pct_gie_pct": {
+      "value": 64.45,
+      "uncertainty_or_tol": 1.1,
+      "units": "percent (O500 GIE detection at -2% unmodeled gain error; biased det_hat=1.520)",
+      "precision_digits": 3
+    },
+    "kt1_delay_2s_gie_pct": {
+      "value": 57.65,
+      "uncertainty_or_tol": 1.1,
+      "units": "percent (O500 GIE detection at tau_fb=2.0 s unmodeled delay; 10 s gives 45.1%)",
+      "precision_digits": 3
+    },
+    "kt2_O500_eta_kill_1K": {
+      "value": 0.9454206267013059,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless exact optical detection efficiency kill floor for O500 at T=1 K (E_N -> 0)",
+      "precision_digits": 4
+    },
+    "kt2_O60_eta_kill_1K": {
+      "value": 0.8755934757192546,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless exact optical detection efficiency kill floor for O60 at T=1 K",
+      "precision_digits": 4
+    },
+    "kt2_O500_T_kill_K": {
+      "value": 7.276279241668484,
+      "uncertainty_or_tol": 0.001,
+      "units": "K (exact thermal bath kill temperature for O500 at eta=1.0)",
+      "precision_digits": 4
+    },
+    "kt2_O500_peak_cryo_gie_pct": {
+      "value": 87.0,
+      "uncertainty_or_tol": 1.0,
+      "units": "percent (unmargined Hatakeyama-window O500 peak at T_bath=4 K via 4x wider det V^- physicality margin; reverses under z_0.01 CQ margin)",
+      "precision_digits": 3
+    },
+    "kt2_O500_peak_cryo_margined0p01_gie_pct": {
+      "value": 64.64999999999999,
+      "uncertainty_or_tol": 1.0,
+      "units": "percent (Theorem 3 z_0.01 momentum-conserving CQ-margined certified O500 peak at T_bath=2 K)",
+      "precision_digits": 3
+    },
+    "kt3_baseline_cp_over_grav": {
+      "value": 3.938740447191911e-06,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless exact finite-T Brown--Maclay Matsubara Casimir stiffness ratio to gravity at d_gap=399.3 um, T=1 K",
+      "precision_digits": 4
+    },
+    "kt3_unshielded_cp_10pct_um": {
+      "value": 49.97702413116263,
+      "uncertainty_or_tol": 0.1,
+      "units": "um (unshielded face-to-face gap for 10% exact finite-T Casimir contamination of gravity gradient)",
+      "precision_digits": 4
+    },
+    "kt3_unshielded_patch50mV_10pct_um": {
+      "value": 256.29324263777346,
+      "uncertainty_or_tol": 0.5,
+      "units": "um (unshielded two-plate gap for 10% electrostatic 50 mV patch-potential contamination, ell_p=10 um, n_surf=2)",
+      "precision_digits": 4
+    },
+    "kt4_sigma_beta_null_bartlett": {
+      "value": 1.5848726905545916,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless exact Theorem 3 Bartlett std sigma_beta on momentum-conserving Oppenheim CQ beta=1 boundary at g*=0.9034 (MC: 1.606)",
+      "precision_digits": 4
+    },
+    "kt4_local_ktm_sigma_beta_null_bartlett": {
+      "value": 4.453727225478069,
+      "uncertainty_or_tol": 0.02,
+      "units": "dimensionless Bartlett std sigma_beta on canonical local equal-mirror KTM/Oppenheim beta=1 boundary (dS_FF^A=dS_FF^B, det V+=det V-=3.848; MC: 4.516)",
+      "precision_digits": 4
+    },
+    "kt4_unrestricted_two_channel_sigma_beta_sup": {
+      "value": 22.168872230683125,
+      "uncertainty_or_tol": 0.05,
+      "units": "dimensionless supremum sup_{beta=1} sigma_beta across nonnegative two-channel diffusion boundary (attained at common-mode-only diffusion phi=90 deg)",
+      "precision_digits": 4
+    },
+    "kt4_cq_boundary_unmargined_fp_pct": {
+      "value": 51.725,
+      "uncertainty_or_tol": 0.8,
+      "units": "percent (Type-I false-positive rate on adaptive beta=1 CQ boundary without margin, confirming Theorem 3 ~50% limit)",
+      "precision_digits": 3
+    },
+    "kt4_cq_boundary_margined0p01_fp_pct": {
+      "value": 0.44999999999999996,
+      "uncertainty_or_tol": 0.2,
+      "units": "percent (Type-I FP on adaptive beta=1 CQ boundary with z_0.01=2.326 margin; +2% gain error gives 0.45%)",
+      "precision_digits": 3
+    },
+    "kt4_O500_power_margined0p01_pct": {
+      "value": 61.5,
+      "uncertainty_or_tol": 0.8,
+      "units": "percent (O500 true GIE detection power retained under z_0.01=2.326 CQ boundary margin)",
+      "precision_digits": 3
+    },
+    "kt4_flicker_1f_r1e2_gie_pct": {
+      "value": 1.15,
+      "uncertainty_or_tol": 0.8,
+      "units": "percent (O500 GIE detection under 1% 1/f flicker differential force noise at Omega_-; margined z_0.01 gives 0.0%)",
+      "precision_digits": 3
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_record_identity_symbolic_residual": 0.0,
+      "th1_care_feedback_cancel_symbolic_residual": 0.0,
+      "th1_lemma_vqp_proper_highpass_symbolic_residual": 0.0,
+      "th1_spectral_factorization_symbolic_residual": 0.0,
+      "th1_hq_pole_cancellation_symbolic_residual": 0.0,
+      "th1_hp_pole_cancellation_symbolic_residual": 0.0,
+      "th1_operational_Gamma0_bias_symbolic_residual": 0.0,
+      "th1_kalman_noise_sensitivity_symbolic_residual": 0.0,
+      "th2_jensen_det_bias_symbolic_residual": 0.0,
+      "th2_isserlis_det_var_symbolic_residual": 0.0,
+      "th2_oracle_beating_symbolic_residual": 0.0,
+      "th2_K2_general_identity_symbolic_residual": 0.0,
+      "th2_I2_alignment_signflip_symbolic_residual": 0.0,
+      "th2_improper_viscous_deficit_symbolic_residual": 0.0,
+      "th2_hf_tail_asymptotic_limit_symbolic_residual": 0.0,
+      "th2_hf_tail_general_Gamma_limit_symbolic_residual": 0.0,
+      "th2_hf_tail_mass_and_var_symbolic_residual": 0.0,
+      "th3_symplectic_factorization_symbolic_residual": 0.0,
+      "th3_grad_beta_symbolic_residual": 0.0,
+      "max_55d_mpmath_riccati_frob_residual": 3.47206332419922e-58,
+      "max_55d_symplectic_factorization_residual": 8.156630584998156e-56,
+      "max_scipy_care_frob_residual": 5.368344709950161e-16,
+      "max_exact_decoupled_bias_across_gfb": 4.902744876744691e-13,
+      "o500_operational_Gamma0_bias_Vqq_55d": 1.3070215532895873e-15,
+      "o500_operational_Gamma0_bias_Vpp_55d": 3.895132952632484e-15,
+      "finite_Gamma0p2_causal_Vqp_bias_55d": 3.0587364693743084e-56,
+      "bartlett_diag_closed_form_vs_55d_quad_rel_diff": 1.9271864109968711e-56,
+      "oppenheim_cq_boundary_55d_beta_residual": 1.8433985122095832e-53
+    },
+    "solver_cross_checks": {
+      "analytic_vs_scipy_care_max_diff": 1.4344081478157023e-13,
+      "analytic_vs_mpmath55_max_diff": 9.103828801926284e-15,
+      "bartlett_diag_closed_form_vs_55d_quad_rel_diff": 1.9271864109968711e-56,
+      "exact_decoupled_max_bias_quad_vs_exact": 4.902744876744691e-13,
+      "whittle_grid_uv_tail_det_abs_err_opt": 1.2789769243681803e-13,
+      "whittle_grid_uv_tail_det_abs_err_worst_g0p005": 3.026879269896199e-06,
+      "van_loan_sde_parseval_max_rel_err_all64": 4.746278909022985e-16,
+      "stochastic_mc_and_sde_parity": {
+        "whittle_mc_N4000_opt_sig_det_rel_diff": 0.007017955969984406,
+        "whittle_mc_N4000_g0p005_nongaussian_cumulant_rel_diff": 0.002713976053204261,
+        "whittle_mc_N4000_expected_1sigma_sampling_se": 0.011180339887498949,
+        "van_loan_sde_N64_opt_boxcar_sig_det_rel_diff": 0.011803112525003179,
+        "van_loan_sde_N64_expected_1sigma_sampling_se": 0.08838834764831843,
+        "van_loan_sde_N64_opt_boxcar_rho_abs_diff": 0.0005512553344865223,
+        "theorem3_sigma_beta_null_bartlett_vs_mc_N4000_rel_diff": 0.013489880042505292
+      }
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_zero_gravity_and_interior_oppenheim_cq",
+        "matched_components": "Identical O500 laser power (500 nW), exact homodyne angle (2.987781 rad), impedance-matched feedback (g_fb*=0.9034), and operational pole-cancelled filter at T=3e6 s (N=4000 trials).",
+        "treatment_result": "True quantum gravity O500 (beta=8.617, E_N=1.210): paired seed-810 detection 61.8% unmargined -> 61.5% under z_0.01=2.326 momentum-conserving CQ margin (Stage 2 seed-101 unmargined: 62.6%).",
+        "control_result": "Zero-gravity (eps_G=0): 0.025% unmargined FP (0.000% margined). Interior 2x Oppenheim CQ (true beta=-7.41, identical Omega_-): 0.00% adaptive FP and 0.00% blind FP.",
+        "conclusion": "Operational feedback-decoupled filtering does not manufacture false entanglement on uncoupled or strictly classical interior Oppenheim CQ channels."
+      },
+      {
+        "control_id": "MC2_oppenheim_cq_exact_boundary_adaptive_vs_blind",
+        "matched_components": "Extremal Oppenheim CQ classical mediator injecting exact minimum excess differential force diffusion Delta S_ww^CQ = 5.3081e-03 (23.35% of baseline S_ww) so true Omega_- matches gravity while true beta = 1.000000 (E_N = 0), evaluated under adaptive CQ filters (including +-2% gain mismatch) and blind nominal quantum filters (N=4000).",
+        "treatment_result": "Unmargined beta > 1 on adaptive beta=1 CQ boundary suffers 51.73% Type-I FP (confirming Theorem 3 asymptotic 50% limit); applying Theorem 3 one-sided margin beta > 1 + 2.326*sigma_beta_null (threshold 4.687) suppresses Type-I FP to 0.45% (and 0.05% at z=3.0; under +2% unmodeled gain error: 0.45% at z=2.33 and 0.00% at z=3.0) while retaining 61.5% O500 true detection power.",
+        "control_result": "Blind observer applying nominal quantum O500 filters (at g_fb*=0.9034) to the momentum-conserving beta=1 CQ boundary obtains mean beta_hat = -16.77 and 0.00% FP; on the canonical local equal-mirror KTM/Oppenheim boundary (dS_FF^A=dS_FF^B), blind nominal filtering gives mean beta_hat = -12.87 and 12.35% FP, while adaptive local-KTM has sigma_beta = 4.454 (beta > 11.361 at z=2.326, giving 0.15% FP).",
+        "conclusion": "Confirms Theorem 3 rigorously: adaptive boundary observers require the Bartlett-calibrated z_alpha margin calibrated to the declared classical-gravity null family (momentum-conserving vs canonical local equal-mirror KTM/Oppenheim vs unrestricted two-channel supremum). Blind nominal O500 filters give 0.00% unmargined FP on the momentum-conserving boundary, whereas on the canonical local equal-mirror KTM/Oppenheim boundary inflated two-channel variance still produces 12.35% unmargined blind FP despite negative mean beta_hat = -12.87."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Feedback Calibration, Phase-Delay & Stability Wall): Two-sided multiplicative gain error dg/g in [-10%, +10%], unmodeled loop delay tau_fb in [0, 10 s], and Routh--Hurwitz / Nyquist closed-loop stability margins at O500 g_fb*=0.9034.",
+        "passed": true,
+        "metric": 365.95788061608937,
+        "notes": "BOUNDARY CHARACTERIZED: Routh--Hurwitz Delta_2 > 0 confirms unconditional stability at tau=0 on both + and - channels for all g_fb > 0. Two-channel Nyquist analysis yields limiting common-mode (+) phase margin 81.24 deg with instability ceiling tau_crit,+ = 365.96 s (w_gc,+ = 3.8743e-03 rad/s), tighter than differential-mode (-) phase margin 83.86 deg and tau_crit,- = 541.57 s (w_gc,- = 2.7027e-03 rad/s). Unmodeled gain mismatch is asymmetric: +2% gives 58.0% (+10% collapses to 28.0% via negative det_hat bias -0.63), whereas -2% biases det_hat up to 1.520 (64.5%). Unmodeled delay gives 57.6% at 2 s and 45.1% at 10 s. Requires |dg/g| <= 2% two-sided gain calibration."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (2D Optical Loss & Thermal Bath Phase Diagram): Full 90-point 2D Whittle MC sweep of optical detection efficiency eta_det in [0.85, 1.00] x bath temperature T_bath in [1 K, 12 K] on both O500 (g*=0.9034) and O60 (g*=0.3046).",
+        "passed": true,
+        "metric": 0.9454206267013059,
+        "notes": "2D PHASE BOUNDARY MAPPED: O500 hits exact entanglement death (E_N -> 0) at eta_kill = 0.9454 at T=1 K (5.46% optical loss kills O500), whereas O60 survives to eta_kill = 0.8756. Along eta=1.0, warming O500 from 1 K to 4 K widens det(V^-)-1 by 4x and lifts unmargined Hatakeyama-window 3-Ms GIE detection to 87.0% before thermal death at T_kill = 7.28 K (O60 T_kill = 3.12 K); however, warming also inflates det(V^+) and sigma_beta_null(T), so under Theorem 3's z_0.01 momentum-conserving CQ margin certified power peaks at 64.6% at T=2 K and reverses at 4 K."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Exact Finite-T Casimir & Two-Plate Patch-Potential Force Masking): Separation sweep d_gap in [20, 500] um comparing gravitational gradient k_G (fixed Lambda=1.034) against exact finite-T Brown--Maclay Matsubara Casimir stiffness and exact two-plate Speake--Trenkel electrostatic patch-potential stiffness (n_surf=2, V_rms = 10, 50, 100 mV, ell_p = 10 um), with vs without a 10 um grounded gold-coated Faraday shield.",
+        "passed": true,
+        "metric": 49.97702413116263,
+        "notes": "SAFE SEPARATION FRONTIER MAPPED: At d_gap = 399.3 um (T=1 K, lambda_T=364.4 um), exact Matsubara Casimir stiffness is 3.94e-06 of gravity (10% at 50.0 um, 100% at 31.4 um). Unshielded two-plate 50 mV gold patch potentials give 1.21e-02 at 399.3 um, hitting 10% contamination at 256.3 um and 100% masking at 159.2 um (10 mV: 10% at 131.9 um, 100% at 82.2 um). A grounded 10 um Faraday shield suppresses direct inter-mirror EM coupling to ~0 while keeping local single-mirror trap softening <= 10% of m*Omega^2 for d_gap >= 90.1 um (Casimir only) and >= 408.5 um (with two-surface 50 mV patches)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Adversarial Classical-Gravity Controls, Two-Channel CQ Boundary Scan, Margin ROC, Gain-Error CQ Audit & 1/f Noise Wall): Zero-gravity, 2x interior Oppenheim CQ, full nonnegative two-channel beta=1 CQ boundary scan (momentum-conserving, canonical local equal-mirror KTM/Oppenheim, and unrestricted supremum), gain-error audit, and low-frequency 1/f and 1/f^2 differential force noise on O500 at g_fb*=0.9034.",
+        "passed": true,
+        "metric": 0.44999999999999996,
+        "notes": "CONTROLS & NON-MARKOVIAN WALL VERIFIED: Zero-gravity FP = 0.025%, 2x interior CQ FP = 0.00%. On the momentum-conserving (dS_+=0) beta=1 adaptive CQ boundary, unmargined FP = 51.73%, cut to 0.45% by z_0.01=2.326 margin (beta > 4.687; under +2% gain error: 0.45% at z=2.33, 0.00% at z=3.0) while keeping 61.5% O500 power (blind filter: 0.00% FP). Scanning the full nonnegative two-channel boundary reveals sigma_beta increases from 1.585 (momentum-conserving) to 4.454 on canonical local equal-mirror KTM/Oppenheim (dS_FF^A=dS_FF^B, beta_thr=11.361 at 3 Ms, adaptive FP=0.15%, blind FP=12.35%, requiring T=10 Ms for 70.2% O500 power at beta_thr=6.675) and 22.17 at the unrestricted common-mode supremum. Low-frequency 1/f flicker force noise biases V_pp^- upward (at r=3e-3, exp_beta=4.29 < 4.69 so z_0.01-margined GIE drops to 42.3% even while unmargined peaks at 95.3%) before killing O500 at r=1e-2 (1.1% unmargined, 0.0% margined); 1/f^2 random-walk drift already collapses GIE to 0.7% at r=1e-4."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Linearized adiabatic high-Q Gaussian optomechanics (kappa >> omega_theta, omega_fb, Omega; Gamma << gamma_theta) with stationary ergodic measurement window T >> tau_corr (Gaussian Isserlis regime T*g_fb*Omega >> 1) and Hurwitz-stabilizing PROPER linear causal feedback G_fb(omega) = O(1) as omega -> inf.",
+      "caveats": [
+        "High-Q Limit, Properness & Finite-Gamma No-Go (Theorem 1): The operational pole-cancelled diagonal filter H_j^dec is exact at Gamma=0 (O500 residual bias 1.31e-15 at physical Gamma_0) and preserves exact Kalman noise sensitivity; full 3-entry unbiasedness (Lemma 1.2 V_qp) strictly requires PROPER feedback G_fb(omega) = O(1) so Hp_cl is in L^2(R). On finite-Q oscillators (Gamma = 0.2*Omega), unadjusted open-loop conjugation incurs 10.90% bias while prefactor rescaling reduces noise sensitivity by (1 - Gamma/gamma_theta) and violates the Kalman variance lower bound under excess force noise.",
+        "Optical Detection Efficiency Wall (KT2): High-squeezing O500 (theta = 2.9878 rad) hits entanglement death at eta_kill = 0.9454 (5.46% loss at 1 K), requiring eta_det >= 0.98, whereas O60 survives down to eta_kill = 0.8756.",
+        "Feedback Gain Calibration & Two-Channel Stability Envelope (KT1/KT4): Keeping O500 unbiased and momentum-conserving CQ boundary Type-I error controlled requires two-sided gain calibration |dg/g| <= 2% (at +2% gain error, CQ boundary z=2.33 FP is 0.45%, z=3.0 FP is 0.00%) and unmodeled loop delay tau_fb <= 2 s (well below two-channel limiting Nyquist ceiling tau_crit,+ = 366.0 s; minus mode 541.6 s).",
+        "Classical-Gravity Null Family Dependence (KT4): While a single-statistic z_0.01 margin (beta > 4.687) certifies momentum-conserving CQ rejection at 3 Ms (61.5% power, 0.45% FP), canonical local equal-mirror KTM/Oppenheim diffusion inflates sigma_beta_null to 4.454 (beta > 11.361 at 3 Ms, requiring T >= 10 Ms or a joint det(V^+) consistency test), and unrestricted two-channel common-mode diffusion reaches sigma_beta_sup = 22.17.",
+        "Low-Frequency 1/f Technical Noise & Welch DC-Notch Bias (Stage 2 SDE & KT4): Because |H_p^dec(omega -> 0)|^2 > 0, short-segment constant-mean Welch detrending (nperseg=16384) biases V_pp^- by -0.345 (7.8% physicality), and unmodeled differential 1/f noise kills O500 at r = 1% (1.1%) while 1/f^2 random-walk drift kills it at r = 0.01% (0.7%).",
+        "Short-Range Electrostatic Patch Screening (KT3): While exact finite-T Matsubara Casimir stiffness is 3.94e-06 of gravity at d_gap = 399.3 um, unshielded two-plate 50 mV gold patch potentials reach 10% contamination at 256.3 um (100% at 159.2 um), making a grounded Faraday shield essential below ~260 um."
+      ]
+    }
+  }
+}

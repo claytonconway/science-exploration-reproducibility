@@ -1,0 +1,49 @@
+{
+  "study_slug": "bromwich-qnm-causal-asymmetry",
+  "domain": "gravity",
+  "pdf_filename": "bromwich-qnm-causal-asymmetry.pdf",
+  "metadata": {
+    "title": "Bromwich Complex-Frequency Spectroscopy, Causal Reflective-vs-Transmissive Asymmetry, Exceptional-Point Cancellation, and Cayley-Darboux Resolvent Bounds in Black Hole Ringdown",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.0.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> When two black holes collide and merge, the newly formed remnant rings like a struck bell before settling down, radiating gravitational waves whose pitch and fade-out rate encode its mass and spin. Recent theoretical work revealed that tiny distant matter bumps or near-horizon modifications shatter the mathematically defined ringing frequencies across the complex frequency plane. A natural hope was that weighting the recorded gravitational wave with a smooth, exponentially decaying time filter (Bromwich complex-frequency spectroscopy) would wash out all distant disturbances equally while leaving only local strong-gravity physics near the light ring. That blanket expectation failed on three decisive fronts: an exterior shell of matter between the black hole and Earth imprints an unavoidable zero-delay timing shift as the main wave passes straight through it; abrupt ringdown start-time cuts create edge jumps that spoil strain-to-curvature equivalence by over 50 percent; and at Advanced LIGO ringdown signal-to-noise ratios near 30, detector noise swamps this passive timing diagnostic across all modeled observatories. What worked is a sharp causal separation: because an exotic reflective surface deep inside the light ring stays causally hidden until a round-trip echo returns, increasing exponential time damping collapses a deep thirty-gravitational-time cavity benchmark by over 800-fold (dropping 100-fold below an equal-energy local shift), with strong exponential decoupling persisting down to cavity depths of 12 gravitational times for moderate-to-strong reflectors. We also proved that complex-frequency group delay remains smooth even when colliding ringing modes blow up individually, and established exact operator bounds separating genuine energy-norm stability from arbitrary ten-thousandfold coordinate reshuffling artifacts. For third-generation observatories (Einstein Telescope, Cosmic Explorer) and space-based LISA, passive Bromwich timing provides a model-agnostic discriminator between deep echo cavities and prompt light-ring or exterior-shell phase shifts.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves three exact theorems in linear Schwarzschild perturbation theory (l &gt;= 2): right-regularized Causal Cayley-Darboux resolvent bounds on the continuum energy space (product 1.663 for l=2 and 2.192 for l=3 at N=100 vs. 10,048.6x interior similarity blowup leaving Bromwich group delay invariant to 1.59e-10 M), exact Kato holomorphic cancellation of +/- delta^(-1/2) second-order exceptional-point residue blowups to O(delta) (55-digit mpmath verified down to delta = 1e-10 M^(-2)), and causal reflective-vs-transmissive asymmetry separating interior cavities (866.7x Bromwich collapse, prompt flux rho_c = 2.44e-14, 100.2x below local shifts) from exterior shells (zero-delay WKB-DWBA Born shift, rho_c = 0.826). Backed by colored-noise PSD thresholds across aLIGO O4, ET-D, CE 40 km, and LISA, 1+1D RK4/FD evolutions, and the 25-page standalone PDF technical report plus MIT-licensed verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/SciPy/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "black hole spectroscopy",
+      "quasinormal modes",
+      "pseudospectrum",
+      "hyperboloidal foliation",
+      "Darboux transformation",
+      "Bromwich contour",
+      "exotic compact objects",
+      "gravitational-wave ringdown",
+      "exceptional points",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/bromwich-qnm-causal-asymmetry",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24899047,
+  "doi": "10.5281/zenodo.24899047",
+  "conceptdoi": "10.5281/zenodo.24899046",
+  "zenodo_url": "https://zenodo.org/record/24899047"
+}

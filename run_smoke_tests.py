@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Self-contained, domain-modular smoke test suite for science-exploration-reproducibility (v2.0.0).
+"""Self-contained, domain-modular smoke test suite for science-exploration-reproducibility (v3.0.0).
 
 Validates:
-1. Campaign baselines & scouts (SHA-256 OpenAlex + Serendipity JSONs + 10 Wave-1 scout capsules).
-2. Claim Ledger integrity (24 claims incl. 10 permanently preserved RETRACTED claims) & zero em-dashes / path leaks.
+1. Campaign baselines & scouts (Campaign 1--4 baselines + 19 Wave-1 scout capsules).
+2. Claim Ledger integrity (43 claims incl. 19 permanently preserved RETRACTED claims) & zero em-dashes / path leaks.
 3. Python syntax compilation across all scripts in the selected domain(s) and shared runtime helpers.
-4. Domain capsule completeness (7 capsules across 6 realms: results.json kill-tests, standalone report.pdf)
+4. Domain capsule completeness (12 capsules across 7 realms: results.json kill-tests, standalone report.pdf)
    & live algebraic/numerical invariant checks.
 
 Usage:
-    python3 -B run_smoke_tests.py                                 # Verify entire archive (all 6 realms / 7 capsules)
-    python3 -B run_smoke_tests.py --domain biophysics             # Verify a single scientific realm
+    python3 -B run_smoke_tests.py                                 # Verify entire archive (all 7 realms / 12 capsules)
+    python3 -B run_smoke_tests.py --domain gravity                # Verify a single scientific realm
 """
 
 from __future__ import annotations
@@ -51,6 +51,12 @@ EXPECTED_RETRACTED_CLAIMS = {
     "CLM-WS11-RET-01",
     "CLM-WS12-RET-01",
     "CLM-WS13-RET-01",
+    "CLM-WS14-RET-01",
+    "CLM-WS15-RET-01",
+    "CLM-WS16-RET-01",
+    "CLM-WS17-RET-01",
+    "CLM-WS18-RET-01",
+    "CLM-WS19-RET-01",
 }
 
 DOMAIN_CAPSULES: dict[str, list[Path]] = {
@@ -74,6 +80,11 @@ DOMAIN_CAPSULES: dict[str, list[Path]] = {
     "structural-biology": [
         ARCHIVE_ROOT / "domains" / "structural-biology" / "foldseek-twilight-attrition-benchmark",
         ARCHIVE_ROOT / "domains" / "structural-biology" / "archaeal-nife4s4-co2r-twilight-boundary",
+    ],
+    "gravity": [
+        ARCHIVE_ROOT / "domains" / "gravity" / "bromwich-qnm-causal-asymmetry",
+        ARCHIVE_ROOT / "domains" / "gravity" / "feedback-decoupled-optomechanical-gie",
+        ARCHIVE_ROOT / "domains" / "gravity" / "symbiotic-screening-causality",
     ],
 }
 
@@ -137,7 +148,27 @@ def check_campaigns_and_ledger() -> str:
     if len(probes_c3) != 3:
         raise AssertionError(f"Expected 3 Campaign-3 Wave-1 scout files, found {len(probes_c3)}")
 
-    for p in [*probes_c1, *probes_c2, *probes_c3]:
+    c4_dir = ARCHIVE_ROOT / "campaigns" / "2026-12-campaign4-gravity-savant"
+    for req_c4 in (
+        "CAMPAIGN4_PROTOCOL.md",
+        "SAVANT_EVAL.md",
+        "pillar1_savant_telemetry.json",
+        "pillar2_savant_telemetry.json",
+        "pillar3_savant_telemetry.json",
+        "track10_dual_family_audit.json",
+        "track11_dual_family_audit.json",
+        "track12_dual_family_audit.json",
+    ):
+        c4_p = c4_dir / req_c4
+        if not c4_p.is_file():
+            raise AssertionError(f"Missing Campaign-4 file: {c4_p}")
+        if c4_p.suffix == ".json":
+            _assert_finite_json(json.loads(c4_p.read_text("utf-8")), str(c4_p.relative_to(ARCHIVE_ROOT)))
+    probes_c4 = sorted((c4_dir / "scouts").glob("sbx_*/probe_results.json"))
+    if len(probes_c4) != 6:
+        raise AssertionError(f"Expected 6 Campaign-4 Wave-1 scout files, found {len(probes_c4)}")
+
+    for p in [*probes_c1, *probes_c2, *probes_c3, *probes_c4]:
         _assert_finite_json(json.loads(p.read_text("utf-8")), str(p.relative_to(ARCHIVE_ROOT)))
 
     ledger = json.loads((ARCHIVE_ROOT / "ledger" / "claims.json").read_text("utf-8"))
@@ -148,7 +179,7 @@ def check_campaigns_and_ledger() -> str:
         raise AssertionError(f"Missing preserved RETRACTED claims: {EXPECTED_RETRACTED_CLAIMS - retracted_ids}")
 
     return (
-        f"PASS (4 SHA-256 campaign baselines + Campaign 3 triadic baseline, 13/13 scouts, {len(claims)} claims incl. "
+        f"PASS (4 campaigns verified, 19/19 scouts, {len(claims)} claims incl. "
         f"{len(retracted_ids)} RETRACTED; {time.perf_counter() - t0:.2f}s)"
     )
 
@@ -429,6 +460,107 @@ def _check_structural_biology() -> None:
     assert r11["quantities"]["kt3_dereplicated_crystal_3gate_roc_auc"]["value"] == 1.0
 
 
+def _check_gravity() -> None:
+    # Study 1: bromwich-qnm-causal-asymmetry (Track X / WS-14)
+    cdir_14 = DOMAIN_CAPSULES["gravity"][0]
+    r14 = _verify_capsule_common(cdir_14)
+    # Exact Chandrasekhar--Darboux V_RW / V_Z superpotential identity for l = 2, 3 (M = 1)
+    for ell in (2, 3):
+        lam = 0.5 * (ell - 1) * (ell + 2)
+        beta = lam * (lam + 1.0) / 3.0
+        for r_val in (2.5, 3.0, 5.0, 12.0):
+            f_r = 1.0 - 2.0 / r_val
+            v_rw = f_r * ((2.0 * lam + 2.0) / r_val**2 - 6.0 / r_val**3)
+            v_z = (
+                f_r
+                * (2.0 * lam**2 * (lam + 1.0) * r_val**3 + 6.0 * lam**2 * r_val**2 + 18.0 * lam * r_val + 18.0)
+                / (r_val**3 * (lam * r_val + 3.0) ** 2)
+            )
+            denom = r_val**2 * (lam * r_val + 3.0)
+            delta_w = 3.0 * (r_val - 2.0) / denom
+            w2_minus_b2 = delta_w * (2.0 * beta + delta_w)
+            dw_dr = 3.0 * (denom - (r_val - 2.0) * (3.0 * lam * r_val**2 + 6.0 * r_val)) / (denom**2)
+            dw_drstar = f_r * dw_dr
+            assert abs((w2_minus_b2 - dw_drstar) - v_rw) < 1e-14
+            assert abs((w2_minus_b2 + dw_drstar) - v_z) < 1e-14
+    # Exact EP2 +/- delta^(-1/2) residue cancellation on Bromwich Im z = Gamma > 0
+    z_br = 0.3736716844180418 + 0.05j
+    z0_ep = 0.3736716844180418 - 0.0889623156889357j
+    delta_ep = 1e-10
+    sqrt_d = math.sqrt(delta_ep)
+    r_plus, r_minus = 0.5 / sqrt_d, -0.5 / sqrt_d
+    assert abs(abs(r_plus) - 50000.0) < 1e-9
+    z_p, z_m = z0_ep + sqrt_d, z0_ep - sqrt_d
+    y_ep = r_plus / (z_br - z_p) + r_minus / (z_br - z_m)
+    dy_ep = -(r_plus / (z_br - z_p) ** 2 + r_minus / (z_br - z_m) ** 2)
+    d_ep = -1j * dy_ep / y_ep
+    d_ep0 = 2j / (z_br - z0_ep)
+    d_slope_exact = 2j / (z_br - z0_ep) ** 3
+    assert abs((d_ep - d_ep0) / delta_ep - d_slope_exact) / abs(d_slope_exact) < 1e-5
+    assert r14["quantities"]["th3_eco_a30_bromwich_collapse_g015_to_g10"]["value"] > 800.0
+    assert r14["quantities"]["th3_contrast_local_vs_eco_g10"]["value"] > 100.0
+    assert r14["quantities"]["th3_prompt_flux_rho_c_eco"]["value"] < 1e-12
+    assert r14["quantities"]["th3_prompt_flux_rho_c_ext"]["value"] > 0.8
+    assert r14["quantities"]["th1_similarity_kappa1e4_bromwich_diff"]["value"] < 1e-9
+
+    # Study 2: feedback-decoupled-optomechanical-gie (Track XI / WS-16)
+    cdir_16 = DOMAIN_CAPSULES["gravity"][1]
+    r16 = _verify_capsule_common(cdir_16)
+    # Exact closed-loop record identity D_cl(w) I_cl(w) == D_open(w) I_open(w)
+    om_m, gamma_m, c_gain, w_fb = 2.51327412287e-3, 1.0e-18, 0.42, 10.0 * 2.51327412287e-3
+    w_noise, v_shot = 1.3 - 0.7j, -0.5 + 0.9j
+    for g_fb in (0.005, 0.903389728, 5.0):
+        for w_freq in (0.5 * om_m, om_m, 3.0 * om_m):
+            d_open = om_m**2 - w_freq**2 - 1j * gamma_m * w_freq
+            g_filt = (-1j * w_freq * g_fb * w_fb) / (w_fb - 1j * w_freq)
+            d_cl = d_open + om_m * g_filt
+            i_open = (c_gain * om_m * w_noise) / d_open + v_shot
+            i_cl = (c_gain * om_m * w_noise + d_open * v_shot) / d_cl
+            assert abs(d_cl * i_cl - d_open * i_open) < 1e-14 * abs(d_open * i_open)
+    # Bartlett determinant variance collapse beating the exact-V_qp oracle floor
+    sig_base = r16["quantities"]["th2_O500_sig_det_base_g0p005"]["value"]
+    sig_opt = r16["quantities"]["th2_O500_sig_det_opt"]["value"]
+    sig_oracle = r16["quantities"]["th2_O500_sig_det_oracle_floor"]["value"]
+    assert abs(sig_base / sig_opt - r16["quantities"]["th2_O500_sig_det_collapse_factor"]["value"]) < 1e-10
+    assert sig_opt < sig_oracle and abs(sig_opt / sig_oracle - r16["quantities"]["th2_O500_beats_oracle_ratio"]["value"]) < 1e-12
+    assert r16["quantities"]["th1_exact_decoupled_max_bias_across_gfb"]["value"] < 1e-12
+    assert r16["quantities"]["th2_O500_opt_rho_qq_qp"]["value"] > 0.96
+    assert r16["quantities"]["solve_O500_gie_pct_exact_opt"]["value"] > 60.0
+
+    # Study 3: symbiotic-screening-causality (Track XII / WS-18)
+    cdir_18 = DOMAIN_CAPSULES["gravity"][2]
+    r18 = _verify_capsule_common(cdir_18)
+    # Exact G_0 = Gamma(1/6)*Gamma(1/3) / (4*sqrt(pi))
+    g0_exact = math.gamma(1.0 / 6.0) * math.gamma(1.0 / 3.0) / (4.0 * math.sqrt(math.pi))
+    assert abs(g0_exact - r18["quantities"]["baseline_G0_55d"]["value"]) < 1e-14
+    # Universal Acoustic Trace Sum Rule: c_r^2 + 2 c_theta^2 == 2 + (eps*atilde - 3*k4*yp^2) / G^tt
+    rng_g = np.random.default_rng(20261206)
+    for _ in range(12):
+        ea = float(rng_g.uniform(0.5, 3.0))
+        bt = float(rng_g.uniform(0.01, 1.0))
+        k4 = float(rng_g.uniform(0.0, 0.2))
+        xv = float(rng_g.uniform(0.3, 2.5))
+        yp = float(rng_g.uniform(-0.4, 0.4))
+        ypp = float(rng_g.uniform(-0.3, 0.8))
+        g_tt = ea + 2.0 * bt * (ypp + 2.0 * yp / xv) - k4 * yp**2
+        if abs(g_tt) < 0.2:
+            continue
+        n_r = ea + 4.0 * bt * yp / xv - 3.0 * k4 * yp**2
+        n_th = ea + 2.0 * bt * (ypp + yp / xv) - k4 * yp**2
+        lhs = n_r / g_tt + 2.0 * (n_th / g_tt)
+        rhs = 2.0 + (ea - 3.0 * k4 * yp**2) / g_tt
+        assert abs(lhs - rhs) < 1e-14
+    # Exact 8/9 void-center ghost ratio
+    ea0, s0_void = 2.0, 0.65
+    beta_delta_0 = 3.0 * ea0**2 / (8.0 * s0_void)
+    beta_ghost_0 = ea0**2 / (3.0 * s0_void)
+    assert abs(beta_ghost_0 / beta_delta_0 - 8.0 / 9.0) < 1e-15
+    assert abs(r18["quantities"]["th2_exact_central_ghost_ratio"]["value"] - 8.0 / 9.0) < 1e-15
+    assert r18["quantities"]["void_dynamical_ghost_free_widening"]["value"] < 1.8
+    assert r18["quantities"]["kt1_halo_Lambda_R_fold_3null"]["value"] < 2.1
+    assert r18["quantities"]["kt4_twofield_halo_max_f_psi"]["value"] > 8.0
+
+
 DOMAIN_CHECKERS = {
     "condensed-matter": _check_condensed_matter,
     "cheminformatics": _check_cheminformatics,
@@ -436,6 +568,7 @@ DOMAIN_CHECKERS = {
     "biophysics": _check_biophysics,
     "photonics": _check_photonics,
     "structural-biology": _check_structural_biology,
+    "gravity": _check_gravity,
 }
 
 

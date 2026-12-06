@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_18_symbiotic_screening_causality",
+  "title": "Universal Acoustic Trace Sum Rule, Exact 8/9 Ghost Ceiling, Triple-Crossing UV Positivity Tricomi Collapse, Non-Spherical Quadrupole Anisotropy, and Two-Field Canonical Unfolding in Symbiotic Vainshtein--Chameleon Screening",
+  "status": "verified",
+  "updated_at": "2026-12-06",
+  "conventions": {
+    "metric_and_units": "Signature (-,+,+,+); reduced Planck mass M_Pl; present-day scale factor a = 1; dimensionless radius x = r/R, scalar y = phi/phi_*, density rho_hat = rho_m/rho_*, conformal factor atilde = 1 + 6*alpha^2 (fiducial alpha = 1/sqrt(6) => atilde = 2) following Sirera et al. (2610.36166).",
+    "effective_lagrangian": "L_eff = -(1/2)*eps*atilde*(d y)^2 + (k4/4)*(d y)^4 - (beta/2)*(d y)^2*Box(y) - (rho_hat*y + 1/y), yielding spherical first integral F(x, y') = eps*atilde*x^2*y' + 2*beta*x*(y')^2 - k4*x^2*(y')^3 = I(x).",
+    "acoustic_metric": "Quadratic perturbation Lagrangian L^(2) = (1/2)*G^{mu nu}*d_mu(pi)*d_nu(pi) - (1/2)*V''(y)*pi^2 with G^tt = eps*atilde - k4*(y')^2 + 2*beta*Box(y), Nr = -G^rr = eps*atilde - 3*k4*(y')^2 + 4*beta*y'/x, Nth = -x^2*G^{th th} = eps*atilde - k4*(y')^2 + 2*beta*(y'' + y'/x), c_r^2 = Nr/G^tt, c_th^2 = Nth/G^tt.",
+    "positivity_mapping": "Retaining the physical action-density scale A0 = Lambda_2^5 * c_2 / phi_*, canonical normalization phih = sqrt(A0*eps*atilde)*R*y maps k4 and beta to Xu & Zhou (2306.06639) Eq. (galcons) (g4 = 0, m << Lambda_UV) with g_k = k4*Lambda_UV^4 / (A0*(eps*atilde)^2) and g_3 = 2*beta*R*Lambda_UV^3 / (sqrt(A0)*(eps*atilde)^(3/2)). A0 cancels identically in the ratio bound k4 >= C_pos * (beta^2 / (eps*atilde)) * (Lambda_UV*R)^2 with C_pos = 3 / (4 * c21_bar_max(0)), evaluated directly via exact-fraction LP from 2306.06639 Eqs. (cbra) & (npq19) (1-null analytic c21_bar_max = 5.306244 => C_pos = 0.141343; 3-null LP certified out to l=400 & asymptotic lambda_15 > 0: c21_bar_max = 5.183094 => C_pos = 0.144701)."
+  },
+  "parameters": {
+    "atilde": 2.0,
+    "void_benchmark": {
+      "eps": 0.1,
+      "rho_bg": 1.0,
+      "delta": -0.7,
+      "w": 0.05,
+      "beta_mid": 0.025
+    },
+    "halo_benchmark": {
+      "eps": 1.5,
+      "rho_in": 300.0,
+      "rho_bg": 0.0003,
+      "w": 0.05,
+      "beta": 0.5
+    },
+    "hsw_canonical": {
+      "alpha_v": 2.0,
+      "beta_v": 8.0,
+      "s_v_exact": 1.0
+    },
+    "twofield_halo": {
+      "gamma": 0.18,
+      "m_psi": 4.0,
+      "g_int": 0.004,
+      "alpha_psi": 1.0
+    },
+    "twofield_void": {
+      "gamma": 8.0,
+      "m_psi": 2.0,
+      "g_int_stable": 0.35
+    },
+    "mpmath_dps": 55
+  },
+  "quantities": {
+    "baseline_G0_55d": {
+      "value": 2.1032731579881814,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (exact Gamma(1/6)*Gamma(1/3)/(4*sqrt(pi)) = 2.1032731579881814, matching 2610.36166 ~2.10; 55-digit quadrature diff 0.0)",
+      "precision_digits": 16
+    },
+    "baseline_eps_crit_exact": {
+      "value": 1.3003384441207788,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (2610.36166 Eq. app_eps_crit exact 1.300338; approx 1.299038; paper quotes ~1.3)",
+      "precision_digits": 15
+    },
+    "positivity_c21_bar_max_3null": {
+      "value": 5.183094129299755,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless (Xu & Zhou 2306.06639 3-null LP upper bound on c21_bar(0), verified positive at l=400; 1-null analytic = 5.306244)",
+      "precision_digits": 6
+    },
+    "positivity_C_pos_3null": {
+      "value": 0.14470121153314386,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless (exact 3/(4*c21_bar_max(0)) prefactor in k4 >= C_pos*(beta^2/(eps*atilde))*(Lambda_UV*R)^2)",
+      "precision_digits": 6
+    },
+    "th2_exact_central_ghost_ratio": {
+      "value": 0.8888888888888888,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 8/9 = beta_ghost(0) / beta_Delta(0)",
+      "precision_digits": 16
+    },
+    "void_beta_delta_max_real": {
+      "value": 0.053212890625,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless (delta=-0.7, eps=0.1, atilde=2 top-hat void real-branch ceiling)",
+      "precision_digits": 5
+    },
+    "void_beta_ghost_wall": {
+      "value": 0.03762310096994041,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless (inner-wall ghost onset min_x G^tt = 0 at x = 0.9110)",
+      "precision_digits": 5
+    },
+    "void_ghost_wall_locus_x": {
+      "value": 0.910978835978836,
+      "uncertainty_or_tol": 0.001,
+      "units": "x = r/R (inner-wall ghost preemption radius)",
+      "precision_digits": 4
+    },
+    "void_ghost_wall_over_delta_max": {
+      "value": 0.7070298292020367,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless (0.7070, strictly preempting the exact 8/9 = 0.8889 central ceiling)",
+      "precision_digits": 4
+    },
+    "void_total_widening_vs_shift": {
+      "value": 9.933072916666664,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless (9.933x total real-branch widening vs shift-symmetric Galileon; matches 2610.36166 factor ~10)",
+      "precision_digits": 4
+    },
+    "void_dynamical_real_widening": {
+      "value": 2.483268229166666,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless (2.483x dynamical real-branch widening after removing trivial atilde^2 = 4 normalization)",
+      "precision_digits": 4
+    },
+    "void_dynamical_ghost_free_widening": {
+      "value": 1.755744711930552,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless (1.756x genuine dynamical ghost-free widening, 100% of which is superluminal)",
+      "precision_digits": 4
+    },
+    "void_beta0p025_cr2_origin": {
+      "value": 1.1368558890868434,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless (void-center radial=angular sound speed squared; independent spline ypp_indep[0] matches Theorem 2 to 5.54e-12)",
+      "precision_digits": 11
+    },
+    "void_beta0p025_max_cr2": {
+      "value": 1.644617408360565,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless (peak radial sound speed squared inside top-hat void at beta=0.025)",
+      "precision_digits": 8
+    },
+    "void_beta0p025_max_cth2": {
+      "value": 1.348769538093027,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless (peak angular sound speed squared inside top-hat void at beta=0.025)",
+      "precision_digits": 8
+    },
+    "halo_beta0p5_k4_0_max_cr2": {
+      "value": 1.5000067935057904,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless (outer-shell halo radial superluminality at beta=0.5, k4=0)",
+      "precision_digits": 8
+    },
+    "halo_beta0p5_k4_0_min_cth2": {
+      "value": 0.4037995430457422,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless (minimum halo angular sound speed squared at beta=0.5, k4=0)",
+      "precision_digits": 8
+    },
+    "kt1_halo_k4_fold_invariant": {
+      "value": 0.049992301011655436,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless convention-independent quartic k-essence fold ceiling on benchmark halo",
+      "precision_digits": 4
+    },
+    "kt1_halo_Lambda_R_ang_3null": {
+      "value": 1.8662680387496948,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless Lambda_UV*R threshold where angular gradient instability min_x c_theta^2 = 0 strikes (3-null 2306.06639 bound)",
+      "precision_digits": 4
+    },
+    "kt1_halo_Lambda_R_fold_3null": {
+      "value": 2.0361328125,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless Lambda_UV*R radial Tricomi saddle-node fold ceiling (3-null 2306.06639 bound; 1-null analytic = 2.0602, cbar3 ref = 1.5491; x_max=20 vs 60 rel diff = 0.00e+00)",
+      "precision_digits": 4
+    },
+    "kt1_halo_Lambda_R_fold_1null": {
+      "value": 2.060179905784197,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless Lambda_UV*R radial Tricomi fold ceiling using exact 1-null analytical bound c21_bar_max = 5.306244",
+      "precision_digits": 4
+    },
+    "kt1_halo_m_bg_over_Lambda_sq": {
+      "value": 8.355614938713053e-07,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless (m_bg / Lambda_UV)^2 at fold ceiling proving negligible mass relaxation in 2306.06639 Eq. galcons",
+      "precision_digits": 4
+    },
+    "kt2_hsw_delta_neg0p7_ghost_ratio": {
+      "value": 0.850313273912362,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless beta_ghost_wall / beta_Delta_max on exact mass-compensated HSW(2,8) void at delta_c = -0.7",
+      "precision_digits": 4
+    },
+    "kt2_hsw_delta_neg0p7_max_cr2": {
+      "value": 1.3649437418038055,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless peak c_r^2 on exact mass-compensated HSW(2,8) void at delta_c = -0.7, beta = 0.025",
+      "precision_digits": 6
+    },
+    "kt3_halo_l2_over_l0_x1p0": {
+      "value": 0.48663126658124817,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless S_2(1.0)/S_0(1.0) quadrupole-to-monopole screening ratio at halo edge",
+      "precision_digits": 4
+    },
+    "kt3_halo_l2_over_l0_x1p5": {
+      "value": 0.7236761830743514,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless S_2(1.5)/S_0(1.5) quadrupole-to-monopole screening ratio in halo outer shell",
+      "precision_digits": 4
+    },
+    "kt3_halo_max_Nr_over_Nth": {
+      "value": 3.608087555724676,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless peak radial-to-angular stiffness anisotropy Nr/Nth on benchmark halo",
+      "precision_digits": 5
+    },
+    "kt3_void_l2_over_l0_x1p0": {
+      "value": 1.071464673574597,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless S_2(1.0)/S_0(1.0) quadrupole anti-screening ratio on benchmark void",
+      "precision_digits": 4
+    },
+    "kt3_void_10pct_tidal_ghost_erosion": {
+      "value": 0.05148884412385521,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless fractional reduction of inner-wall min G^tt at the poles (P_2=+1, eps_2=+0.1) under the smooth volumetric quadrupole source delta_rho_2 = eps_2*(rho_in-rho_bg)*x^2*exp(-(x/0.85)^4)*P_2(cos theta) (equatorial P_2=-1/2 erosion for eps_2=-0.1 is 2.57%)",
+      "precision_digits": 4
+    },
+    "kt4_twofield_halo_max_f_psi": {
+      "value": 8.403210532266131,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless peak core kinetic normalization weight f(psi)=cosh(gamma*psi) on strictly Schur-stable halo (edge y'(1.0) cut 17.2%; exterior x>=1.5 matches pure Chameleon within 0.013%)",
+      "precision_digits": 6
+    },
+    "kt4_twofield_halo_min_full_schur": {
+      "value": 0.0001650616117771253,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless minimum completed-square Schur complement S_Schur(x) > 0 across entire stable halo",
+      "precision_digits": 5
+    },
+    "kt4_twofield_void_min_kinetic_eig": {
+      "value": 0.2,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless minimum principal kinetic eigenvalue min(eps*atilde*f(psi), 1) on stable 2-field void",
+      "precision_digits": 6
+    },
+    "kt4_twofield_void_g_tach_bg_analytic": {
+      "value": 2.8284271247461903,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless asymptotic background tachyonic ceiling m_psi*sqrt(2/y_bg^3) = 2*sqrt(2) on void",
+      "precision_digits": 12
+    },
+    "kt4_twofield_void_g_tach_core_selfconsistent": {
+      "value": 1.6301016315817838,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless exact self-consistent void-core Schur zero-crossing S_Schur(g_tach^core)=0 (matches m_psi*sqrt(2/phi_0^3)=1.63010; frozen g=0.35 est = 1.74320)",
+      "precision_digits": 5
+    },
+    "kt4_twofield_void_min_full_schur": {
+      "value": 2.9162358673884428,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless minimum completed-square Schur complement S_Schur(x) > 0 at g_int = 0.35",
+      "precision_digits": 6
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_eom_first_integral_sympy_residual": 0.0,
+      "th1_quadratic_metric_ibp_sympy_residual": 0.0,
+      "th1_trace_sum_rule_sympy_residual": 0.0,
+      "th2_fold_tricomi_sympy_residual": 0.0,
+      "th2_multipole_pde_sympy_residual": 0.0,
+      "th3_luminal_char_poly_sympy_residual": 0.0,
+      "th3_completed_square_schur_sympy_residual": 0.0,
+      "kt1_positivity_map_sympy_residual": 0.0,
+      "kt1_positivity_A0_cancellation_sympy_residual": 0.0,
+      "void_beta0p025_trace_algebraic_grid_check": 1.7763568394002505e-15,
+      "void_beta0p025_first_integral_indep_quad_residual": 1.1001726673773304e-09,
+      "void_beta0p025_ode2_indep_spline_residual": 2.5657168334358715e-09,
+      "void_beta0p025_origin_Gtt_indep_spline_err": 6.914468997365475e-13,
+      "void_beta0p025_origin_cr2_indep_spline_err": 5.544009695768182e-12,
+      "halo_beta0p5_k4_0_trace_algebraic_grid_check": 8.881784197001252e-16,
+      "halo_beta0p5_k4_0_first_integral_indep_quad_residual": 4.215180279351986e-07,
+      "halo_near_fold_trace_algebraic_grid_check": 1.3322676295501878e-15,
+      "hsw_mass_compensation_integral_residual": 6.938893903907228e-18
+    },
+    "solver_cross_checks": {
+      "mpmath_55d_G0_analytic_vs_quad_diff": 0.0,
+      "void_tophat_bvp_vs_dop853_y0_diff": 1.970823504393593e-11,
+      "void_tophat_dop853_vs_radau_y0_diff": 4.282796339794004e-12,
+      "void_tophat_profile_linf_bvp_vs_dop853": 3.081424004847122e-11,
+      "void_hsw_bvp_vs_dop853_y0_diff": 4.6320502988805856e-11,
+      "void_hsw_dop853_vs_radau_y0_diff": 1.2527756609870266e-11,
+      "halo_bvp_vs_dop853_y0_diff": 6.836131660747924e-11,
+      "halo_dop853_vs_radau_y0_diff": 6.613021241719252e-11,
+      "kt1_halo_bench_xmax20_vs_60_fold_rel_diff": 0.0,
+      "kt1_halo_strong_beta2_xmax20_vs_60_fold_rel_diff": 0.0,
+      "kt3_halo_quadrupole_bvp_vs_fv_sparse_rel_diff": 2.744573329043464e-06,
+      "kt3_void_quadrupole_bvp_vs_fv_sparse_rel_diff": 6.333689481973984e-06,
+      "kt4_twofield_void_phi_linf_bvp_vs_dop853": 1.4263790371060736e-08,
+      "kt4_twofield_void_phi_linf_dop853_vs_radau": 1.431331497769861e-09,
+      "kt4_twofield_halo_phi_linf_bvp_vs_dop853": 1.2434497875801753e-12,
+      "kt4_twofield_halo_phi_linf_dop853_vs_radau": 7.887024366937112e-13,
+      "kt4_twofield_halo_bvp_tol_refinement_phi_linf": 1.4766754929951276e-07
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_pure_chameleon_beta0_void_and_halo",
+        "matched_components": "Identical density profiles (top-hat void delta=-0.7, exact mass-compensated HSW(2,8) void delta=-0.7, and top-hat halo rho_in=300, rho_bg=3e-4), identical Chameleon potential V(y)=rho*y+1/y, identical eps and atilde=2, setting beta=0, k4=0.",
+        "treatment_result": "Symbiotic Vainshtein--Chameleon (beta>0): top-hat void (beta=0.025) c_r^2(0)=1.136856, max c_r^2=1.644617, max c_th^2=1.348770; HSW(2,8) void max c_r^2=1.364944; halo (beta=0.5) max c_r^2=1.500007, min c_th^2=0.403800.",
+        "control_result": "Pure Chameleon control (beta=0): exact c_r^2 === c_th^2 === 1.000000000000000 and G^tt === eps*atilde identically across top-hat void, HSW void, and halo (max trace residual 0.0).",
+        "conclusion": "Proves that 100% of the superluminality and acoustic ghost instability originates from the cubic Galileon operator beta*(d y)^2*Box(y) governed by Theorem 1's universal trace sum rule."
+      },
+      {
+        "control_id": "MC2_twofield_canonical_unfolding_vs_singlefield_symbiosis",
+        "matched_components": "Matched top-hat void (delta=-0.7, eps=0.1, atilde=2, alpha_psi=0.0) and halo (rho_in=300, rho_bg=3e-4, eps=1.5, atilde=2, with auxiliary conformal matter coupling alpha_psi=1.0, range R/m_psi=0.25*R in the two-field halo model) solved with canonical kinetic metric f(psi)=cosh(gamma*psi)>0 vs single-field cubic Galileon symbiosis.",
+        "treatment_result": "Two-field canonical unfolding: exact UV c_r^2 === c_th^2 === 1.0 identically, positive kinetic eigenvalues (void min_K=0.2000, halo min_K=1.0000, halo core kinetic boost f(psi_0)=8.4032, edge y'(1.0) reduced 17.2% while exterior x>=1.5 matches pure Chameleon within 0.01%), and strictly positive completed-square Schur complement S_Schur > 0 globally.",
+        "control_result": "Single-field cubic Galileon symbiosis: unconditional void superluminality (max c_r^2=1.6446), inner-wall ghost wall at 70.70% of beta_Delta_max, and halo Tricomi collapse at Lambda_UV*R = 2.0361 under UV positivity.",
+        "conclusion": "Confirms Theorem 3: replacing higher-derivative braiding with a positive-definite two-field kinetic weight f(psi)>0 eliminates derivative superluminality, ghosts, and Tricomi folds, trading them for a sharp low-frequency Schur tachyonic wall and (in the localized-psi halo regime) flux-balance exterior screening limits echoing Brax et al. (2603.13986)."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Triple-Crossing UV Positivity Collapse, Xu & Zhou 2306.06639 Eq. galcons): Enforce k4 >= C_pos*(beta^2/(eps*atilde))*(Lambda_UV*R)^2 (with exact 3-null LP C_pos=0.144701 and 1-null analytic C_pos=0.141343) across benchmark halo, 7-point (beta, eps, rho_in) robustness grid, and void.",
+        "passed": true,
+        "metric": 2.0361328125,
+        "notes": "SHARP UV OBSTRUCTION CHARACTERIZED: On the benchmark halo (rho_in=300, eps=1.5, beta=0.5), angular gradient instability (min c_theta^2 = 0) strikes first at Lambda_UV*R = 1.8663, followed by exact radial Tricomi saddle-node fold collapse (k4_fold = 0.04999) at Lambda_UV*R = 2.0361 (3-null LP; 1-null analytic = 2.0602; cbar3 ref = 1.5491), with (m_bg/Lambda_UV)^2 = 8.36e-07 (negligible mass relaxation) and ZERO subluminal rescue points (0/7 across the entire (beta, eps, rho_in) grid; max fold ceiling across all 7 halos = 3.708) because -3*k4*(y')^2 peaks at the x~1 boundary layer and collapses it while outer-shell c_r^2 > 1.33 persists (on the 3 weaker-Vainshtein/lower-density halos weak_beta_0p1, long_range_eps_3p0, lower_density_rho100, min G^tt also approaches or crosses zero right near the fold, amplifying c_r^2 > 700; outer-boundary check x_max=20 vs 60 shifts Lambda_UV*R_fold by 0.000% on benchmark and 0.000% on strong_beta_2p0). On the void, y'(0)=0 leaves void-center superluminality unchanged (c_r^2(0) = 1.1355 at Lambda_UV*R = 5.0)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Compensated HSW Voids & Smooth Profile Sensitivity): Test whether void superluminality and inner-wall ghost preemption are top-hat discontinuity artifacts by sweeping exact mass-compensated Hamaus--Sutter--Wandelt (2014) profiles across delta_c in [-0.9, -0.3], wall slopes (alpha_v, beta_v), and top-hat widths w in [0.03, 0.25].",
+        "passed": true,
+        "metric": 0.8586221241122379,
+        "notes": "ROBUSTNESS CONFIRMED ON SMOOTH COMPENSATED VOIDS: Across all 5 HSW(2,8) depths delta_c in [-0.9, -0.3] (exact mass-compensation integral residual 6.94e-18), 100% of ghost-free voids remain strictly superluminal (at delta_c=-0.7, beta=0.025: HSW(2,8) c_r^2(0)=1.3649, max c_r^2=1.3649) and global ghost onset strictly beats the fixed-y_0 8/9=0.8889 central ceiling on every depth (beta_ghost/beta_Delta_max in [0.8217, 0.8586]). On parabolic-core HSW(2,beta_v) voids the ghost strikes at the void center x=0 (with global ratio lowered below 8/9 by nonlinear y_0(beta) drift), whereas steeper-core HSW(3,9) (x_ghost=0.3354, ratio 0.8144) and smooth top-hat voids w in [0.03, 0.25] (x_ghost in [0.6674, 0.9406], ratio in [0.6891, 0.7876]) shift the ghost locus outward to the inner wall."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Axisymmetric l=2 Monge--Ampere Quadrupole Perturbation): Solve the exact linearized l=2 multipole ODE (cross-checked via solve_bvp vs sparse 2nd-order finite-volume solver) on benchmark halo and void, mapping S_2(x)/S_0(x) and inner-wall tidal ghost-margin erosion.",
+        "passed": true,
+        "metric": 0.48663126658124817,
+        "notes": "ANISOTROPIC MULTIPOLE & TIDAL SHIFT VERIFIED (S_l(x) = |delta_y_l^sym(x)| / |delta_y_l^iso(x)| at fixed V''(y_bar) under smooth volumetric test source delta_rho_l = eps_l*(rho_in-rho_bg)*x^2*exp(-(x/0.85)^4); BVP vs sparse FV rel diff: halo=2.74e-06, void=6.33e-06): On the dense halo (peak stiffness anisotropy Nr/Nth = 3.608), interior N_theta > eps*atilde suppresses l=2 more strongly than l=0 near the edge (S_2/S_0 = 0.4866 at x=1.0, rising to 0.7237 at x=1.5 and 1.1295 at x=2.5 as N_theta softens outside). On the void, softened N_r, N_theta < eps*atilde produces quadrupole anti-screening (S_2/S_0 = 1.0715 at x=1.0), and a 10% (|eps_2|=0.1) smooth volumetric quadrupole erodes inner-wall min G^tt by 5.15% at the poles (eps_2=+0.1, P_2=+1) and 2.57% at the equator (eps_2=-0.1, P_2=-1/2)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Two-Field Canonical Unfolding f(psi)=cosh(gamma*psi)>0 & Completed-Square Schur Wall): Solve coupled 4-component BVP on matched halo and void (cross-checked against DOP853 & Radau IVPs), testing exact luminality, kinetic positivity, halo screening, and Theorem 3's completed-square Schur tachyonic boundary.",
+        "passed": true,
+        "metric": 1.6301016315817838,
+        "notes": "CANONICAL UNFOLDING & EXACT SCHUR BOUNDARY VERIFIED (BVP vs DOP853/Radau L_inf: void=1.43e-08, halo exterior shell [1.0, 2.2]=1.24e-12, halo independent tol=1e-7 vs 1e-9 L_inf=1.48e-07): Exact UV c_r^2 === c_theta^2 === 1 and positive kinetic eigenvalues hold globally. On the halo (alpha_psi=1.0, m_psi=4.0, gamma=0.18, g_int=0.004 < g_tach_bg=0.01289), core kinetic weight f(psi) reaches 8.403x (cutting edge gradient yp(1.0) by 17.2% from 31.70 to 26.26, while exterior x>=1.5 matches pure Chameleon within 0.01% due to R/m_psi=0.25*R localization and flux balance) while maintaining strictly positive completed-square M_ss_eff >= 6.182 and S_Schur(x) >= 1.651e-04 everywhere (whereas alpha_psi=2.0, gamma=0.25 crosses Theorem 3's gradient-curvature wall with min M_ss_eff = -4.400 < 0). On the void (gamma=8.0, m_psi=2.0; asymptotic g_tach^bg = 2.8284), g_int=0.35 stays strictly stable (S_Schur >= 2.9162), and sweeping g_int crosses S_Schur=0 at the self-consistent void-core threshold g_tach^core = 1.6301 (matching m_psi*sqrt(2/phi_0^3) = 1.6301; reaching -2.8003 at g_int=2.25)."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Quasi-static, weak-field, sub-horizon cubic Galileon + Chameleon EFT (Sirera et al. 2610.36166) with quartic k-essence operator +k4*X^2 constrained by flat-space tree-level triple-crossing positivity bounds (Xu & Zhou 2306.06639, g4=0, m_bg << Lambda_UV), plus canonical two-field sigma-model unfolding.",
+      "caveats": [
+        "Quasi-Static Cosmological Background Approximation: Background time derivatives dot(phi_bar) ~ H * phi_bg are neglected following 2610.36166. On cosmological Hubble times, nonzero dot(phi_bar) shifts G^tt by O(H^2 / Lambda_3^2); while subdominant inside deep nonlinear structures where |Box y| >> H^2 R^2, a full time-dependent cosmological evolution would be needed near the linear turnaround scale.",
+        "Flat-Space Tree-Level Positivity & Higher Horndeski Operators: KT1 applies flat-space tree-level triple-crossing positivity bounds (2306.06639 Eq. galcons) around the asymptotic cosmological vacuum with g4 = 0. Including a quartic Galileon g4 != 0 or DHOST operators alters Eq. (galcons) and introduces higher radial derivatives, while Planck-suppressed gravitational negativity O(Lambda_UV^2 / M_Pl^2) is negligible for Lambda_UV << M_Pl. Non-standard UV completions (violating locality/polynomial boundedness or introducing new light fields below R^-1, as explicitly constructed in Theorem 3 / KT4) are not excluded.",
+        "Linear High-Frequency Sound Speeds & Linearized Multipoles: Local sound speeds c_r^2, c_theta^2 govern high-frequency WKB perturbations (k*R >> 1) on static spherical backgrounds; KT3 computes linear axisymmetric l=2 perturbations rather than fully nonlinear 3D triaxial PDEs.",
+        "Two-Field Unfolding Trade-Off (Theorem 3): Replacing higher-derivative braiding by a positive-definite canonical metric f(psi) > 0 eliminates derivative superluminality and Tricomi folds completely, but introduces two sharp low-frequency constraints: the asymptotic background mixing wall g_int < m_psi * sqrt(2 / y_bg^3) and the gradient-curvature bound m_psi^2 > (1/2)*eps*atilde*f^2*(1/f)''*(phi')^2 + g_int^2/V_phiphi once f(psi) crosses the inflection point of 1/f (f > sqrt(2) for cosh)."
+      ]
+    }
+  }
+}

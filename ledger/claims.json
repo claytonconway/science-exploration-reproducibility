@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "program_name": "White-Space Structural-Hole Research Program (science-exploration)",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-06",
   "claims": [
     {
       "id": "CLM-WS02-RET-01",
@@ -668,6 +668,252 @@
       "audited_by": "referee-critic (8 cold stream rounds + 3 cold manuscript rounds: 0 P0, 0 P1, 0 P2)",
       "updated_at": "2026-12-01",
       "created_at": "2026-12-01"
+    },
+    {
+      "id": "CLM-WS14-RET-01",
+      "stream": "sbx_14_bromwich_qnm_stability",
+      "status": "RETRACTED",
+      "statement": "Bromwich complex-frequency damping uniformly exponentially decouples BOTH exterior environmental perturbations (a = +30M) and near-horizon ECO cavities (a = -30M) from local light-ring EFT shifts at aLIGO O4 ringdown SNRs (~30) under hard mid-ringdown t_0 truncation.",
+      "evidence_paths": [
+        "sandbox/sbx_14_bromwich_qnm_stability/probe_results.json",
+        "sandbox/sbx_14_bromwich_qnm_stability/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-14 (Bromwich Complex-Frequency Scale-Shift & Causal Reflective-vs-Transmissive Asymmetry)",
+      "depends_on": [],
+      "caveats": [
+        "Near-horizon ECO cavity bumps (a = -30M, behind the light ring) ARE causally shielded (prompt_max = 3.86e-11), collapse 866.7x across Gamma*M in [0.015, 0.10] (93.5x contrast vs energy-matched local light-ring shift), track 2|a| down to |a| >= 12M, and survive at Cosmic Explorer / LISA SNRs (sep_z = 6.46 at SNR=300) using a 6M cosine pre-taper (0.92% h <-> Psi_4 parity)."
+      ],
+      "retraction_reason": "Falsified on three arms: (1) exterior Cheung-et-al. environmental shells (a = +30M, between the light ring and scri+) do NOT exponentially decouple under Bromwich complex-frequency damping because outgoing prompt waves transmit directly through the shell with an unavoidable zero-delay Born forward-scattering group delay +(int dV dr_*)/(2*(omega+i*Gamma)^2) (prompt_max = 9.85e-2, neg_slope = 18.29M vs local 18.00M, Lens B rho_c = 0.8264); (2) hard mid-ringdown t_0 = t_peak + 10M truncation breaks h <-> Psi_4 invariance to 57.6%; (3) colored aLIGO O4 PSD noise degrades ECO-vs-local discrimination to sep_z = 0.36 at SNR=30 (1.32 at SNR=100).",
+      "audited_by": "Control Tower Wave 1 Gate (55d mpmath Leaver vs N=40 Chebyshev hyperboloidal 4.43e-13 + 1+1D RK4 PDE grid refinement 3.41e-4 + SubQ Savant 30-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS15-RET-01",
+      "stream": "sbx_15_weyl_limit_circle_lensing",
+      "status": "RETRACTED",
+      "statement": "Purely repulsive smooth Cored Isothermal Sphere halos with positive non-minimal curvature coupling (0 < sigma_v^2 * xi < 3/16) retain an O(1) non-Friedrichs wave-optics gravitational-lensing phase ambiguity in the singular core limit r_c -> 0.",
+      "evidence_paths": [
+        "sandbox/sbx_15_weyl_limit_circle_lensing/probe_results.json",
+        "sandbox/sbx_15_weyl_limit_circle_lensing/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-15 (Weyl Limit-Circle Self-Adjoint Extensions in Curvature-Coupled Wave-Optics GW Lensing)",
+      "depends_on": [],
+      "caveats": [
+        "The positive repulsive Weyl limit-circle window 0 < sigma_v^2 * xi < 3/16 DOES support exact non-Friedrichs self-adjoint scattering extensions (S_0 scale dispersion 1.954 at kappa=1 vs 0.0 at Friedrichs kappa=0; 305.8% static G_0 shift; exact bound state q_b = 1.1209 at kappa=-0.5), finite astrophysical cores (r_c/R_E = 0.10) yield 0.0126 rad fractional-power phase shifts (1.66x matched limit-point control), and central attractive/scalarized resonances activate 2.487 rad non-Friedrichs shifts even at r_c/R_E = 1e-3."
+      ],
+      "retraction_reason": "Falsified for purely repulsive smooth Cored Isothermal Sphere (CIS) halos in the singular core limit r_c -> 0: exact asymptotic matching yields kappa_eff = c_CIS * r_c^{sqrt(1 + 16*sigma_v^2*xi)} with c_CIS = 0.75388096 constant to 5.09e-10 across 3.4 decades of r_c (1e-4 to 0.25), uniquely forcing Friedrichs selection kappa -> 0 (delta = 1.02e-5 rad at r_c/R_E = 1e-3) rather than leaving an arbitrary UV self-adjoint extension parameter.",
+      "audited_by": "Control Tower Wave 1 Gate (50d mpmath exact Bessel/Hankel vs SciPy DOP853 9.74e-8 + SymPy exact x_crit = 3/16 + SubQ Savant 30-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS16-RET-01",
+      "stream": "sbx_16_feedback_gie_detectability",
+      "status": "RETRACTED",
+      "statement": "Naive closed-loop Wiener conjugation under active feedback, or feedback-stabilized optomechanical GIE estimation with optical loss > 5% (eta <= 0.90) and unmargined beta > 1 thresholding, robustly certifies gravitational entanglement in Hatakeyama's O500 protocol.",
+      "evidence_paths": [
+        "sandbox/sbx_16_feedback_gie_detectability/probe_results.json",
+        "sandbox/sbx_16_feedback_gie_detectability/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-16 (Feedback-Decoupled Wiener Reconstruction for Finite-Time Optomechanical GIE)",
+      "depends_on": [],
+      "caveats": [
+        "Replacing naive conjugation with the exact feedback-decoupled relative Wiener filter H_j^exact = H_{j,open}(D_cl/D_open) eliminates bias identically (9.52e-13) and tuning state-invariant feedback to g_fb* = 1.00 slashes sigma(det V^-) 18.58x (24.15 -> 1.300, 23.5% below the oracle Exact V_qp floor 1.699 via +97.3% impedance-matched correlation cancellation), raising O500 detectability 8.0x (8.2% -> 65.5%), O60 to 99.9%, and P30 to 98.5% at high optical efficiency (eta >= 0.99) and gain calibration < 2%, with 0.0% FP against interior 2x Oppenheim CQ classical gravity."
+      ],
+      "retraction_reason": "Falsified on three arms: (1) naive closed-loop conjugation (Hatakeyama eq:anticausal) under active feedback blows up det V_hat^- from -0.53 to +11.45 (0.0% GIE detection); (2) optical detection loss > 5% destroys entanglement detectability even with the exact feedback-decoupled filter (eta = 0.95 drops O500 to 18.5%, eta <= 0.90 collapses to 0.0%); (3) unmargined beta > 1 thresholding incurs 46.8% false positives right at the exact beta=1 Oppenheim classical-gravity boundary, requiring statistical margin beta > 1 + z_alpha*sigma_beta and < 2% feedback gain calibration.",
+      "audited_by": "Control Tower Wave 1 Gate (50d mpmath CARE parity 2.22e-15 + SymPy exact zero-bias identity + Whittle MC N=2000 + Van Loan SDE cross-check + SubQ Savant 31-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS17-RET-01",
+      "stream": "sbx_17_coreshell_csl_dp_inversion",
+      "status": "RETRACTED",
+      "statement": "The core-shell CSL-to-DP diffusion amplification ratio A_{f,eta}(s, a) always attains its extremum on the dense-core or thin-shell boundary across all 2D (f, eta) profiles (Davila-Milburn Conjecture), and excess-kurtosis unravelling discrimination remains practical at D_bg / D_CSL >> 10.",
+      "evidence_paths": [
+        "sandbox/sbx_17_coreshell_csl_dp_inversion/probe_results.json",
+        "sandbox/sbx_17_coreshell_csl_dp_inversion/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-17 (Rayleigh-Quotient Refutation of Core-Shell CSL/DP Inversion Conjecture & Kurtosis Unravelling Bounds)",
+      "depends_on": [],
+      "caveats": [
+        "Exact 50-digit constructive refutation of the Davila-Milburn boundary-extremality conjecture at 17/32 (s, a) grid points survives cleanly (CE1 s=2, a=0.2: interior A* = 1.06081360 vs extremes 1.0000/1.0001; CE2 s=3, a=0.2: A* = 1.16690765, +8.0% above extremes; realistic 200 nm Al2O3/SiO2 reaches A = 1.0607, +27.5% above Au/SiO2), and excess kurtosis gamma_2 = 3/mu cleanly separates Poisson kicks from Gaussian diffusion (Z = 123.7 at mu=1) when background thermal diffusion obeys D_bg/D_CSL <= 10."
+      ],
+      "retraction_reason": "Falsified on two arms: (1) Conjecture [Core-shell inversion] of Davila & Milburn (arXiv:2608.05972) is strictly FALSE over the 2D (f, eta) domain at 17/32 tested (s, a) points because A_{f,eta}(s, a) is a 2x2 positive-definite generalized Rayleigh quotient whose interior maximum strictly exceeds both dense-core and thin-shell extremes by up to +8.0% (50-digit mpmath verified); (2) Open Problem 2 excess-kurtosis discrimination between Poisson random-unitary and Gaussian CSL unravellings is killed by background thermal diffusion above D_bg / D_CSL ~ 10 (already requiring ~9.76e5 shots for 5-sigma at 10x background).",
+      "audited_by": "Control Tower Wave 1 Gate (50d mpmath vs SciPy 4.44e-16 + SymPy degree-2 generalized Rayleigh quotient proof + SubQ Savant 31-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS18-RET-01",
+      "stream": "sbx_18_symbiotic_screening_causality",
+      "status": "RETRACTED",
+      "statement": "Single-field symbiotic Vainshtein-Chameleon screening (arXiv:2610.36166) achieves a ~10x ghost-free, causal, UV-positivity-consistent (Lambda_UV*R >> 1) cosmological void-widening regime.",
+      "evidence_paths": [
+        "sandbox/sbx_18_symbiotic_screening_causality/probe_results.json",
+        "sandbox/sbx_18_symbiotic_screening_causality/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-18 (Symbiotic Vainshtein-Chameleon Screening Causality, Ghost & UV Positivity Obstruction)",
+      "depends_on": [],
+      "caveats": [
+        "Exact analytical obstruction theorems survive cleanly (Universal Acoustic Trace Sum Rule c_r^2 + 2 c_theta^2 = 2 + (eps*atilde - 3*k4*y'^2)/G^tt, exact 8/9 void-center ghost bound preempted at 70.74% by inner wall x=0.911, UV positivity Tricomi ceiling (Lambda_UV*R)_max = 1.5495 with 0 subluminal window, l=2 quadrupole ratio 0.4865x), and serendipity-convergent 2-field canonical unfolding f(psi)>0 restores exact c_r^2 = c_theta^2 = 1 with min kinetic eigenvalue 0.2034 up to Schur tachyonic wall g_int < 1.7471."
+      ],
+      "retraction_reason": "Falsified on three arms: (1) single-field symbiotic Vainshtein-Chameleon screening (arXiv:2610.36166) is 100% superluminal inside voids for every beta > 0 (c_r^2 up to 1.6446; 1.4687 on compensated HSW ridges) by the exact acoustic trace sum rule; (2) the quoted 10x void widening shrinks to 2.482x after removing the trivial atilde^2=4 normalization and 1.756x genuine ghost-free dynamical widening due to exact 8/9 center ghost wall and earlier inner-wall ghost preemption at 70.74%; (3) imposing triple-crossing UV positivity (arXiv:2306.06639) k4 >= (beta^2/(4*eps*atilde))*(Lambda_UV*R)^2 triggers exact halo Tricomi radial fold collapse at (Lambda_UV*R)_max = 1.5495 (contradicting Lambda_UV*R >> 1 by ~16 decades on Mpc halos) with 0 subluminal rescue window.",
+      "audited_by": "Control Tower Wave 1 Gate (SymPy exact trace/fold identities 0 + BVP vs DOP853/Radau 3.17e-10 + 50d mpmath quadrature 7.67e-20 + SubQ Savant 32-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS19-RET-01",
+      "stream": "sbx_19_farkas_su2_half_completeness",
+      "status": "RETRACTED",
+      "statement": "Unconstrained J=2 lower-only crossing nulls disappear at degree 14--18 in D=4,5, or common-Regge-slope SU(2) gravitational half-completions can realize singlet-to-quintet ratios eta < 20/7 without violating crossing positivity.",
+      "evidence_paths": [
+        "sandbox/sbx_19_farkas_su2_half_completeness/probe_results.json",
+        "sandbox/sbx_19_farkas_su2_half_completeness/NOTES.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Campaign 4 Wave 1 Scout WS-19 (Exact Rational Farkas IIS Certificates & All-p 20:5:7 Common-Regge-Slope Wall in SU(2) Gravitational Half-Completeness)",
+      "depends_on": [],
+      "caveats": [
+        "Automated rational Farkas IIS certifies 8/8 exceptional omissions in D=4,5 in exact Q (0 float error), unconstrained J=2 lower-only crossing nulls survive through degree 18 (22 nulls), and exact Q algebra proves the unreported all-p 20:5:7 common-Regge-slope lock (7 N_1^(p) = 5 N_2^(p), 7 N_0^(p) = 20 N_2^(p)) yielding an exact Farkas infeasibility wall for singlet/quintet ratio eta < 20/7 = 2.857143."
+      ],
+      "retraction_reason": "Falsified on two arms: (1) pure unconstrained single-degree J=2 lower-only crossing constraints do NOT become infeasible at degree 14--18 (22 exact feasible crossing nulls survive in D=4,5 through degree 18); (2) conversely, any common-Regge-slope completion whose high-spin singlet-to-quintet ratio satisfies eta < 20/7 = 2.857143 is strictly infeasible in D=4,5 by exact rational Farkas duality arising from the all-p 20:5:7 crossing-moment lock (7 N_1^(p) = 5 N_2^(p), 7 N_0^(p) = 20 N_2^(p)) combined with w_0^(2) = 0.",
+      "audited_by": "Control Tower Wave 1 Gate (SymPy DomainMatrix(QQ) exact rational parity 0.0 vs SciPy HiGHS + 50d mpmath D=4..11 J=1 check + SubQ Savant 32-paper novelty gate)",
+      "updated_at": "2026-12-05",
+      "created_at": "2026-12-05"
+    },
+    {
+      "id": "CLM-WS14-01",
+      "stream": "ws_14_bromwich_qnm_stability",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact analytical theorems establish: (1) right-regularized Causal Cayley--Darboux intertwining operators T_+^R, T_-^R are continuum H_E-bounded (||T_+^R||_{G_E}||T_-^R||_{G_E} = 1.663 for l=2, 2.192 for l=3 across N=40..100, vs O(N^2) discrete G_{L^2} growth), bounding RW/Z resolvents while arbitrary interior similarity transformations (kappa=1e4 -> 10,048.6x G_E blowup) leave asymptotic Bromwich D_Gamma invariant to 1.59e-10 M; (2) coalescing EP2 +-delta^(-1/2) residue blowups cancel identically to O(delta) smoothness on every upper-half-plane Bromwich contour Im(z) = Gamma > 0 (55-digit verified to delta = 1e-10 M^-2); and (3) causal Green-function decomposition separates near-horizon reflective cavities (a < 0, exponential e^(-2*Gamma*|a|) suppression, prompt rho_c = 2.44e-14) from transmissive exterior environmental shells (a > 0, unavoidable zero-delay prompt Born complex group delay +I_V/(2z^2) and curved-space WKB-eikonal DWBA refinement).",
+      "evidence_paths": [
+        "streams/ws_14_bromwich_qnm_stability/01_derive.json",
+        "streams/ws_14_bromwich_qnm_stability/02_solve.json",
+        "streams/ws_14_bromwich_qnm_stability/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track X (gr-qc) Theorems 1--3 (Cayley--Darboux Intertwining Bound, Upper-Half-Plane EP2 Cancellation, Causal Reflective-vs-Transmissive Asymmetry)",
+      "depends_on": [],
+      "caveats": [
+        "Theorems 1--3 are exact in linear Schwarzschild perturbation theory (general multipole l >= 2, RW/Z parity sectors) and Kato 2x2/Jordan spectral perturbation theory; Kerr spin-2 Teukolsky coupling and nonlinear early ringdown require separate extension."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (5 cold rounds: 0 P0, 0 P1, 4 P2) + physics_audit_results PASS (4/4 KTs)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS14-02",
+      "stream": "ws_14_bromwich_qnm_stability",
+      "status": "CAVEATED",
+      "statement": "Across dual-solver 55-digit Leaver / Chebyshev hyperboloidal (err <= 2.92e-13) and 4th-order RK4 1+1D PDE evolutions (Richardson order 3.99), near-horizon ECO cavities with |a| >= 12M (R_ECO in [0.05, 1.0]) collapse 866.7x across Gamma*M in [0.015, 0.10] (100.2x suppressed vs matched-L^2 local light-ring EFT shifts), matched-observable 6M/10M cosine pre-tapers reduce Laplace IBP boundary error from 57.39% to 0.96%/0.84%, weak-Born WKB-eikonal DWBA matches exterior sech^2/Gaussian/Lorentzian/dark-matter-spike shells to RMS ratio [1.0003, 1.0029] (l=2, 3), and an 8th-order causal Butterworth bandpass rescues LISA (SNR_5sigma: >500 -> 79.5) and aLIGO O4 (122.4 -> 97.0) to align all four observatories (CE/ET-D/aLIGO O4/LISA) at SNR_5sigma = 79.5--97.0 (raw CE 35.8, ET-D 45.1) for benchmark R_ECO = 0.726.",
+      "evidence_paths": [
+        "streams/ws_14_bromwich_qnm_stability/03_kill_tests.json",
+        "streams/ws_14_bromwich_qnm_stability/results.json",
+        "streams/ws_14_bromwich_qnm_stability/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track X (gr-qc) Section 4 (KT1--KT4 Quantitative Regimes & Detector SNR Frontier)",
+      "depends_on": [],
+      "caveats": [
+        "Preserves CLM-WS14-RET-01 permanently: all 4 observatories fail 5-sigma at SNR=30, exterior shells do not exponentially decouple (rho_c >= 0.8446), cavities shallower than |a| < 12M fail echo-prompt separation, and cross-observable windowing (w*Psi_4 vs w*h) retains a 19.52% commutator bias."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (5 cold rounds: 0 P0, 0 P1, 4 P2) + physics_audit_results PASS (4/4 KTs)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS16-01",
+      "stream": "ws_16_feedback_gie_detectability",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact symbolic (19/19 SymPy zero residuals) and 55-digit mpmath proofs establish: (1) proper causal state-invariant feedback obeys D_cl*I_cl = D_open*I_open identically, yielding pole-free operational decoupled filters H_q^dec, H_p^dec with exact zero diagonal bias at Gamma=0 (vs O(g_fb) naive conjugation blowup and exact V_qq*g_fb/2 mass drop for improper derivative feedback) and exact Kalman-optimal noise sensitivity; (2) exact closed-form 3x3 Bartlett spectral covariance, distribution-free Jensen determinant bias Sigma_01 - Sigma_22, and discrete Whittle non-Gaussian cumulant variance prove impedance-matched feedback drives rho(V_qq^-, V_qp^-) -> +0.962..+0.973 to beat the irreducible oracle V_qp variance floor before flipping sign in the over-damped limit; and (3) one-sided Bartlett margin beta_hat > 1 + z_alpha*sigma_beta^null bounds Type-I error at the exact beta=1 Oppenheim classical-quantum boundary.",
+      "evidence_paths": [
+        "streams/ws_16_feedback_gie_detectability/01_derive.json",
+        "streams/ws_16_feedback_gie_detectability/02_solve.json",
+        "streams/ws_16_feedback_gie_detectability/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XI (quant-ph) Theorems 1--3 (Feedback-Decoupled Zero-Bias Wiener Filter, Bartlett 3x3 Covariance & Impedance-Matched Cancellation, Classical-Quantum Margin)",
+      "depends_on": [],
+      "caveats": [
+        "Theorems 1--3 hold exactly for linearized stationary Gaussian continuous-measurement optomechanics with proper causal state-invariant feedback G_fb = O(1) at negligible mechanical damping Gamma -> 0 (finite Gamma introduces exact O(Gamma/gamma_theta) no-go bias; improper derivative feedback drops exact mass V_qq*g_fb/2 to omega=infinity)."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (7 cold rounds: 0 P0, 0 P1, 5 P2 applied) + physics_audit_results PASS (4/4 KTs)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS16-02",
+      "stream": "ws_16_feedback_gie_detectability",
+      "status": "CAVEATED",
+      "statement": "Across 55-digit mpmath CARE (9.10e-15), N=4,000 Whittle MC, and N=64 Van Loan exact-exponential SDE trajectories (max Parseval err 4.75e-16, std_det 1.271 vs Bartlett 1.286 = 1.18%), impedance-matched feedback (g_fb* = 0.9034) collapses O500 sigma(det V_hat^-) by 18.43x (23.712 -> 1.286, 24.23% below the 1.698 oracle floor), lifting 3 Ms GIE detection from 8.5%--8.8% to 61.5%--62.6% (P60 37.6% -> 93.0%, O60 78.6% -> 99.9%, P30 72.0% -> 99.7%, Q60 70.6% -> 96.8%), achieving 0.00% FP on 2x interior Oppenheim CQ and 0.45% adaptive FP on the momentum-conserving beta=1 boundary under z_0.01 margin (while reconciling Hatakeyama Table III via Hann-Welch leakage and quantifying exact two-channel Nyquist tau_crit,+ = 365.96 s and Faraday-shielded Casimir/patch clearances).",
+      "evidence_paths": [
+        "streams/ws_16_feedback_gie_detectability/03_kill_tests.json",
+        "streams/ws_16_feedback_gie_detectability/results.json",
+        "streams/ws_16_feedback_gie_detectability/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XI (quant-ph) Section 4 (O500/O60/P30/P60/Q60 Rescue, Van Loan SDE Parity & KT1--KT4 Experimental Boundaries)",
+      "depends_on": [],
+      "caveats": [
+        "Preserves CLM-WS16-RET-01 permanently: optical detection loss kills O500 at eta_kill=0.9454 (1 K), thermal bath kills O500 at T_kill=7.28 K (shifting the 99%-certified CQ-margined cryogenic peak from 4 K down to 2 K at 64.6%), differential 1/f noise kills at r=1% (1/f^2 at 0.01%), gain calibration requires |delta g/g| <= 2%, unshielded 50 mV gold patches hit 10% gravity stiffness at 256.3 um, and local equal-mirror KTM/Oppenheim null requires T=10 Ms for 0.80% FP and 70.2% power."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (7 cold rounds: 0 P0, 0 P1, 5 P2 applied) + physics_audit_results PASS (4/4 KTs)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS18-01",
+      "stream": "ws_18_symbiotic_screening_causality",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact symbolic proofs (15/15 zero SymPy residuals) establish: (1) Universal Acoustic Trace Sum Rule c_r^2 + 2 c_theta^2 = 2 + (eps*atilde - 3*k4*(y')^2)/G^tt, which with the unified elliptic maximum principle proves unconditional void superluminality for all beta > 0 at k4 = 0 and void-center superluminality (y'(0) = 0) for arbitrary k4 >= 0; (2) exact local central ghost ceiling beta_ghost(0; y_0)/beta_Delta(0; y_0) = 8/9 (with c_r^2(0) = c_theta^2(0) -> +infty and nonlinear drift <= 8/9), exact static-fold-to-Tricomi equivalence dF/dy' = x^2 N_r(x), and exact 3D linearized axisymmetric l-multipole Monge--Ampere ODE; and (3) exact luminality c_r^2 = c_theta^2 = 1 for 2-field canonical kinetic unfolding f(psi) > 0 with completed-square effective mass M_{psi psi,eff}^2 = V_{psi psi} - (1/2)*eps*atilde*f^2*(1/f)''*(phi')^2 and local Schur stability criterion S_Schur(x) = V_{phi phi}*M_{psi psi,eff}^2 - V_{phi psi}^2 > 0.",
+      "evidence_paths": [
+        "streams/ws_18_symbiotic_screening_causality/01_derive.json",
+        "streams/ws_18_symbiotic_screening_causality/02_solve.json",
+        "streams/ws_18_symbiotic_screening_causality/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XII (gr-qc) Theorems 1--3 (Universal Acoustic Trace Sum Rule, Exact Local 8/9 Ghost Ceiling & Fold-Tricomi Equivalence, Two-Field Canonical Unfolding & Completed-Square Schur Stability)",
+      "depends_on": [],
+      "caveats": [
+        "Theorems 1--3 hold in quasi-static non-relativistic cubic Galileon + Chameleon + quartic k-essence EFT (g_4 = 0, weak gravitational potential) and 2-field canonical kinetic metric f(psi) > 0; full relativistic time-dependent cosmology and quartic/quintic Horndeski operators lie outside this exact theorem scope."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (3 cold rounds: 0 P0, 0 P1, 5 P2) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS18-02",
+      "stream": "ws_18_symbiotic_screening_causality",
+      "status": "CAVEATED",
+      "statement": "Across 55-digit mpmath (G_0 = 2.1032731579881814, diff 0.0), solve_bvp vs DOP853/Radau shooting (<= 6.84e-11), and finite-volume quadrupole cross-checks (<= 6.33e-6): (1) Xu & Zhou (2306.06639) 3-null LP positivity bound C_pos = 0.144701 (1-null 0.141343) triggers angular instability at Lambda_UV*R = 1.8663 and radial Tricomi fold collapse at 2.0361 on the benchmark halo (range [1.282, 3.708] across 7 halos, 0 subluminal points); (2) exact mass-compensated HSW(2,8) voids remain 100% superluminal (max c_r^2 = 1.3649) with ghost ratios 0.8217--0.8586 < 8/9; (3) axisymmetric l=2 quadrupole screening transitions from S_2/S_0 = 0.4866 (x=1.0) to outer de-screening 1.1295 (x=2.5) on halos and 1.0715 anti-screening on voids (eroding inner-wall G^tt by 5.15% at poles for |eps_2|=0.1); and (4) 2-field canonical unfolding f(psi)=cosh(gamma*psi) achieves exact c_r^2 = c_theta^2 = 1 with 8.403x core boost on halos (17.2% edge y' cut) and exact self-consistent void-core Schur crossing g_tach^core = 1.6301.",
+      "evidence_paths": [
+        "streams/ws_18_symbiotic_screening_causality/03_kill_tests.json",
+        "streams/ws_18_symbiotic_screening_causality/results.json",
+        "streams/ws_18_symbiotic_screening_causality/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XII (gr-qc) Section 4 (KT1--KT4 UV Positivity Collapse, HSW Smooth Voids, Axisymmetric Quadrupole, and Two-Field Canonical Unfolding)",
+      "depends_on": [],
+      "caveats": [
+        "Preserves CLM-WS18-RET-01 permanently (correcting 2306.06639 attribution to Xu & Zhou 2023 and 2603.13986 to Brax, van de Bruck, Davis & Smith 2026): single-field symbiotic screening suffers 100% void superluminality, inner-wall ghost preemption (70.70% of beta_Delta^max on top-hat void, leaving 1.756x dynamical widening), and angular c_theta^2=0 / radial Tricomi fold collapse under triple-crossing UV positivity at (Lambda_UV*R)_fold in [1.282, 3.708] across all 7 halos (violating Lambda_UV*R >> 20 by ~16 decades on Mpc halos) with 0 subluminal rescue points."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (3 cold rounds: 0 P0, 0 P1, 5 P2) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
     }
   ]
 }

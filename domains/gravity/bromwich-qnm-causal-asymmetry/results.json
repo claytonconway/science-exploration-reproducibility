@@ -1,0 +1,422 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_14_bromwich_qnm_stability",
+  "title": "Bromwich Complex-Frequency Scale-Shift, Causal Reflective-vs-Transmissive Asymmetry, EP2 Cancellation, and Cayley--Darboux Intertwining Bounds in Black Hole Ringdown",
+  "status": "verified",
+  "updated_at": "2026-12-06",
+  "conventions": {
+    "units": "Geometric units G = c = 1 with Schwarzschild mass M = 1 across analytical derivations, spectral matrices, and 1+1D PDE evolutions; SI detector benchmarks in KT2 restore t_M = G*M/c^3 = 4.92549094831e-6 * (M/M_sun) s for M_f = 62 M_sun (aLIGO O4, ET-D, CE 40 km) and M_MBH = 10^6 M_sun (LISA).",
+    "metric_and_tortoise": "Signature (-,+,+,+); Schwarzschild metric f(r) = 1 - 2M/r; tortoise coordinate r_* = r + 2M ln(r/(2M) - 1) inverted via u = ln(r/(2M) - 1) so r = 2M(1 + e^u) and f = e^u/(1 + e^u) eliminate near-horizon cancellation.",
+    "harmonic_and_bromwich": "Harmonic time convention psi(t, r_*) ~ exp(-i*omega*t) so damped QNMs lie in Im(omega) < 0. Causal one-sided Bromwich transform Y_Gamma(omega) = int_0^oo y(t_0 + tau) exp(i*(omega + i*Gamma)*tau) dtau (Gamma > 0), with branch-free complex group delay D_Gamma(omega) = -i d/d(omega) ln Y_Gamma(omega) = (int tau y e^{i z tau} dtau)/(int y e^{i z tau} dtau) shifting by +Delta_tau under a pure positive delay.",
+    "hyperboloidal_minimal_gauge": "Compactified coordinate sigma = 2M/r in [0, 1] (sigma=0 at scri+, sigma=1 at H+), Chebyshev--Lobatto collocation (N=40, 60), Clenshaw--Curtis energy Gram matrix G_E and L^2 Gram matrix G_L2 following Jaramillo, Panosso Macedo & Al Sheikh (2004.06434)."
+  },
+  "parameters": {
+    "multipoles_tested": [
+      2,
+      3
+    ],
+    "spectral_N_grid": [
+      40,
+      60,
+      80,
+      100
+    ],
+    "mpmath_precision_dps": 55,
+    "pde_rstar_domain_M": [
+      -240.0,
+      320.0
+    ],
+    "pde_drstar_refinement_M": [
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "pde_cfl": 0.4,
+    "pde_rs_obs_M": 95.0,
+    "pde_rs_init_M": 6.0,
+    "pde_sigma_init_M": 2.0,
+    "bromwich_gamma_grid_M_inv": [
+      0.015,
+      0.025,
+      0.04,
+      0.055,
+      0.07,
+      0.085,
+      0.1
+    ],
+    "bromwich_l2_passband_omega_M": [
+      0.22,
+      0.52
+    ],
+    "bromwich_l3_passband_omega_M": [
+      0.42,
+      0.78
+    ],
+    "kt2_fft_n_pad_ground": 32768,
+    "kt2_fft_n_pad_lisa": 131072,
+    "kt2_window_start_offset_M": -6.0,
+    "kt2_causal_butterworth_prototype_order": 4,
+    "kt2_causal_butterworth_bandpass_order": 8,
+    "kt2_monte_carlo_realizations_per_snr": 500,
+    "kt2_rng_seed": 20261206
+  },
+  "quantities": {
+    "leaver_l2_n0_re_M": {
+      "value": 0.3736716844180418,
+      "uncertainty_or_tol": 1e-15,
+      "units": "M^-1 (55-digit mpmath Leaver Schwarzschild l=2, n=0 QNM real part)",
+      "precision_digits": 16
+    },
+    "leaver_l2_n0_im_M": {
+      "value": -0.0889623156889357,
+      "uncertainty_or_tol": 1e-15,
+      "units": "M^-1 (55-digit mpmath Leaver Schwarzschild l=2, n=0 QNM imaginary part)",
+      "precision_digits": 16
+    },
+    "leaver_l3_n0_re_M": {
+      "value": 0.5994432884374901,
+      "uncertainty_or_tol": 1e-15,
+      "units": "M^-1 (55-digit mpmath Leaver Schwarzschild l=3, n=0 QNM real part)",
+      "precision_digits": 16
+    },
+    "leaver_l3_n0_im_M": {
+      "value": -0.0927030479449476,
+      "uncertainty_or_tol": 1e-15,
+      "units": "M^-1 (55-digit mpmath Leaver Schwarzschild l=3, n=0 QNM imaginary part)",
+      "precision_digits": 16
+    },
+    "th1_l2_cayley_product_GE_N40": {
+      "value": 1.699914478355391,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless O(1) right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=2, N=40 (N=60: 1.665, N=100: 1.663; vs bare kappa_GE = 203.94)",
+      "precision_digits": 6
+    },
+    "th1_l2_cayley_product_GE_N60": {
+      "value": 1.6654942115628069,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=2, N=60 (vs left-regularized U*D = 5.559, bare kappa_GE = 456.20)",
+      "precision_digits": 6
+    },
+    "th1_l2_cayley_product_GE_N100": {
+      "value": 1.6626891594190223,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless saturated continuum-limit right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=2, N=100 (N=40..100: 1.700 -> 1.663)",
+      "precision_digits": 6
+    },
+    "th1_l2_cayley_product_GL2_N40": {
+      "value": 1440.810293964672,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless discrete G_L2 right-regularized Cayley--Darboux product for l=2, N=40 (N=60: 3768.6; grows with N because G_L2 lacks the H^1 derivative weight)",
+      "precision_digits": 5
+    },
+    "th1_l3_cayley_product_GE_N40": {
+      "value": 2.63850954506965,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless O(1) right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=3, N=40 (N=60: 2.458, N=100: 2.192; vs bare kappa_GE = 41.46)",
+      "precision_digits": 6
+    },
+    "th1_l3_cayley_product_GE_N60": {
+      "value": 2.4583897643987678,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=3, N=60 (vs left-regularized U*D = 2.942, bare kappa_GE = 92.37)",
+      "precision_digits": 6
+    },
+    "th1_l3_cayley_product_GE_N100": {
+      "value": 2.1915567834134406,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless saturated continuum-limit right-regularized Causal Cayley--Darboux norm product ||D_+ U_RW||_GE * ||D_- U_Z||_GE for l=3, N=100 (N=40..100: 2.639 -> 2.192)",
+      "precision_digits": 6
+    },
+    "th1_l2_resolvent_ratio_Z_over_RW_GE_max": {
+      "value": 1.3772550018724448,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless max ||R_Z||_GE / ||R_RW||_GE across 8 complex probes (l=2, N=40; range [1.0026, 1.3773])",
+      "precision_digits": 5
+    },
+    "th1_l3_resolvent_ratio_Z_over_RW_GE_max": {
+      "value": 1.0685139095592822,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless max ||R_Z||_GE / ||R_RW||_GE across 8 complex probes (l=3, N=40; range [1.0020, 1.0685])",
+      "precision_digits": 5
+    },
+    "th1_similarity_kappa1e4_resolvent_blowup_GE": {
+      "value": 10048.564263413364,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless G_E resolvent norm inflation under strictly-interior kappa=10^4 similarity transform (Euclidean: 920.2x; asymptotic Bromwich D_Gamma diff: 1.59e-10 M)",
+      "precision_digits": 5
+    },
+    "th1_similarity_kappa1e4_bromwich_diff": {
+      "value": 1.5867834763226816e-10,
+      "uncertainty_or_tol": 1e-10,
+      "units": "M (max |D_sim - D_orig| on Bromwich contour under strictly-interior kappa=10^4 similarity transform)",
+      "precision_digits": 4
+    },
+    "th2_ep2_delta1e10_sym_residue_blowup": {
+      "value": 50000.0,
+      "uncertainty_or_tol": 1e-08,
+      "units": "M (individual eigenmode residue divergence 1/(2*sqrt(delta)) at delta = 1e-10 M^-2 for Y_delta(z) = [(z - omega_EP)^2 - delta]^-1, corresponding to dimensionless upper-right Jordan coupling)",
+      "precision_digits": 8
+    },
+    "th2_ep2_delta1e10_sym_dD_over_delta": {
+      "value": 745.3132901394596,
+      "uncertainty_or_tol": 1e-05,
+      "units": "M^3 (|Delta_D_Gamma| / delta at delta = 1e-10 M^-2 converging to exact |c1| = |2i/zeta^3| = 745.313294 M^3 to 5.18e-09)",
+      "precision_digits": 8
+    },
+    "th2_ep2_delta1e10_gen2x2_slope_rel_err": {
+      "value": 7.256127994517384e-09,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless relative error of |Delta_D_Gamma|/delta vs exact symbolic c1 for general asymmetric 2x2 Jordan block at delta=1e-10",
+      "precision_digits": 4
+    },
+    "th3_eco_a30_bromwich_collapse_g015_to_g10": {
+      "value": 866.7227914211923,
+      "uncertainty_or_tol": 0.5,
+      "units": "dimensionless Bromwich collapse ratio Delta_D(0.015)/Delta_D(0.10) for near-horizon ECO cavity a=-30M",
+      "precision_digits": 4
+    },
+    "th3_eco_a30_neg_slope_M": {
+      "value": 79.57824501027396,
+      "uncertainty_or_tol": 0.05,
+      "units": "M (exponential Bromwich decay slope -d(ln Delta_D)/dGamma for ECO a=-30M; fine dr_*=0.125M gives 79.58M)",
+      "precision_digits": 4
+    },
+    "th3_ext_a30_neg_slope_M": {
+      "value": 18.261678877973054,
+      "uncertainty_or_tol": 0.05,
+      "units": "M (apparent Bromwich decay slope for energy-matched exterior shell a=+30M, mimicking local light-ring shift 17.72M)",
+      "precision_digits": 4
+    },
+    "th3_loc_a0_neg_slope_M": {
+      "value": 17.715275150530044,
+      "uncertainty_or_tol": 0.05,
+      "units": "M (apparent Bromwich decay slope for energy-matched local light-ring EFT shift a=0M)",
+      "precision_digits": 4
+    },
+    "th3_contrast_local_vs_eco_g10": {
+      "value": 100.23423788273357,
+      "uncertainty_or_tol": 0.5,
+      "units": "dimensionless contrast Delta_D_loc / Delta_D_eco at Gamma*M = 0.10 (matched L2 residual ratio 0.9832)",
+      "precision_digits": 4
+    },
+    "th3_contrast_ext_vs_eco_g10": {
+      "value": 84.38049849483129,
+      "uncertainty_or_tol": 0.5,
+      "units": "dimensionless contrast Delta_D_ext / Delta_D_eco at Gamma*M = 0.10 (matched L2 residual ratio 0.9999)",
+      "precision_digits": 4
+    },
+    "th3_prompt_flux_rho_c_eco": {
+      "value": 2.439961786891157e-14,
+      "uncertainty_or_tol": 1e-13,
+      "units": "dimensionless causal boundary-flux partition prompt fraction rho_c = E_1/(E_1+E_2) for interior ECO a=-30M (causally shielded, t_split = t_peak + 45M)",
+      "precision_digits": 3
+    },
+    "th3_prompt_flux_rho_c_ext": {
+      "value": 0.8260654875858469,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless causal boundary-flux partition prompt fraction rho_c = E_1/(E_1+E_2) for exterior shell a=+30M (Born transmission)",
+      "precision_digits": 4
+    },
+    "th3_prompt_flux_rho_c_loc": {
+      "value": 0.9878757824157098,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless causal boundary-flux partition prompt fraction rho_c = E_1/(E_1+E_2) for local light-ring shift a=0M",
+      "precision_digits": 4
+    },
+    "pde_richardson_convergence_order": {
+      "value": 3.9918266698433342,
+      "uncertainty_or_tol": 0.05,
+      "units": "dimensionless observed Richardson order across dr_* = 0.25M, 0.125M, 0.0625M (target 4.00)",
+      "precision_digits": 3
+    },
+    "kt1_hard_trunc_plus10M_h_vs_psi4_err": {
+      "value": 0.5739033112838621,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless relative h <-> Psi_4 mismatch under hard cut at t_0 = t_peak + 10M",
+      "precision_digits": 4
+    },
+    "kt1_taper10M_plus10M_ibp_err": {
+      "value": 0.008360231665877498,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless Laplace IBP boundary-jump residual between w*h and d^2(w*h)/dt^2 at t_0 = t_peak + 10M with 10M cosine pre-taper (6M: 0.96%)",
+      "precision_digits": 4
+    },
+    "kt1_taper10M_plus10M_direct_psi4_commutator_err": {
+      "value": 0.19519239278198353,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless true h <-> Psi_4 taper non-commutativity residual [d^2/dt^2, w] between w*h and w*Psi_4 at t_0 = t_peak + 10M with 10M cosine taper (6M: 22.85%)",
+      "precision_digits": 4
+    },
+    "kt2_noiseless_raw_contrast_g085": {
+      "value": 38.00385768077763,
+      "uncertainty_or_tol": 0.1,
+      "units": "dimensionless matched-Gamma (Gamma*M=0.085) noiseless KT2-window (t_peak - 6M) local/ECO contrast for raw signal (R_loc=0.2927, R_eco=0.00390, R_gap=0.2888)",
+      "precision_digits": 4
+    },
+    "kt2_noiseless_causal_bp_contrast_g085": {
+      "value": 37.81622682948532,
+      "uncertainty_or_tol": 0.1,
+      "units": "dimensionless matched-Gamma (Gamma*M=0.085) noiseless KT2-window (t_peak - 6M) local/ECO contrast for 8th-order causal Butterworth BP (4th-order prototype, 4 SOS sections; R_loc=0.3034, R_eco=0.00414, R_gap=0.2993, causal group-delay shift=8.9M, exp(0.085*dt_gd)=2.13x)",
+      "precision_digits": 4
+    },
+    "kt2_aligo_o4_snr30_sep_z": {
+      "value": 0.22004922142705885,
+      "uncertainty_or_tol": 0.1,
+      "units": "sigma (N=500 MC ECO-vs-local separation Z-score at aLIGO O4 full-band SNR=30, n_pad=32768; 8th-order causal Butterworth BP control at fixed full-band SNR=30: 1.03)",
+      "precision_digits": 3
+    },
+    "kt2_aligo_o4_snr_5sigma_threshold": {
+      "value": 122.38906718527633,
+      "uncertainty_or_tol": 15.0,
+      "units": "dimensionless full-band [15, 2048] Hz ringdown SNR for sep_z = 5.0 in aLIGO O4 (62 M_sun; 8th-order causal Butterworth BP [0.45 f_220, 2.0 f_220] applied jointly to data & template at fixed full-band SNR: 97.0)",
+      "precision_digits": 3
+    },
+    "kt2_et_d_snr_5sigma_threshold": {
+      "value": 45.070558827254196,
+      "uncertainty_or_tol": 15.0,
+      "units": "dimensionless full-band [10, 2048] Hz ringdown SNR for sep_z = 5.0 in official Hild 2011 ET-D xylophone (62 M_sun; 8th-order causal Butterworth BP control at fixed full-band SNR: 82.5)",
+      "precision_digits": 3
+    },
+    "kt2_ce_40km_snr_5sigma_threshold": {
+      "value": 35.84111674374286,
+      "uncertainty_or_tol": 15.0,
+      "units": "dimensionless full-band [10, 2048] Hz ringdown SNR for sep_z = 5.0 in Cosmic Explorer 40 km (62 M_sun; 8th-order causal Butterworth BP control at fixed full-band SNR: 80.8)",
+      "precision_digits": 3
+    },
+    "kt2_lisa_raw_snr_5sigma_lower_bound": {
+      "value": 500.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless censored lower bound (> 500; 5-sigma threshold NOT reached in raw unwhitened [2e-4, 0.10] Hz LISA band at SNR <= 500, Z(SNR=500) = 2.59 < 5.0)",
+      "precision_digits": 3
+    },
+    "kt2_lisa_causal_bp_snr_5sigma_threshold": {
+      "value": 79.45951170494979,
+      "uncertainty_or_tol": 10.0,
+      "units": "dimensionless full-band [2e-4, 0.10] Hz ringdown SNR for sep_z = 5.0 in LISA (10^6 M_sun) after genuine 8th-order causal Butterworth BP (4th-order prototype) [0.45 f_220, 2.0 f_220] applied jointly to h+n and h0 (SNR=30 Z=1.27, SNR=100 Z=6.74)",
+      "precision_digits": 3
+    },
+    "kt3_depth_breakdown_R050_M": {
+      "value": 12.0,
+      "uncertainty_or_tol": 2.0,
+      "units": "M (minimum cavity depth |a| achieving slope ratio >= 2.5x vs local floor at R_ECO = 0.50)",
+      "precision_digits": 3
+    },
+    "kt3_dirichlet_R100_a30_collapse": {
+      "value": 747.7244287352975,
+      "uncertainty_or_tol": 1.0,
+      "units": "dimensionless Bromwich collapse ratio for exact R_ECO = 1.0 Dirichlet wall at a = -30M",
+      "precision_digits": 4
+    },
+    "kt4_weak_wkb_dwba_max_complex_rel_err": {
+      "value": 0.019893789778525753,
+      "uncertainty_or_tol": 0.005,
+      "units": "dimensionless max complex-vector relative error vs WKB-eikonal forward-scattering DWBA approximation across 4 profiles x l=2,3 at I_V = 5e-3 M^-1, a=30M",
+      "precision_digits": 4
+    },
+    "kt4_finite_ext_min_rho_c": {
+      "value": 0.8446409713808531,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless minimum causal boundary-flux partition prompt fraction rho_c across all 4 finite-amplitude exterior shell profiles (sigma=2M, proving universal prompt contamination)",
+      "precision_digits": 4
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "th1_general_lambda_darboux_rw_symbolic_residual": 0.0,
+      "th1_general_lambda_darboux_z_symbolic_residual": 0.0,
+      "th1_tilde_phi_prime_continuum_bound_symbolic_residual": 0.0,
+      "th1_cayley_resolvent_identity_symbolic_residual": 0.0,
+      "th1_bromwich_scale_and_psi4_symbolic_residual": 0.0,
+      "th2_general_2x2_ep2_residue_cancel_symbolic_residual": 0.0,
+      "th3_born_forward_phase_cancel_symbolic_residual": 0.0,
+      "greybody_unclamped_max_unitarity_residual_l2_l3": 2.8421709430404007e-13,
+      "greybody_unclamped_max_wronskian_residual_l2_l3": 3.097227205261991e-11,
+      "greybody_isospectral_rw_vs_z_max_diff_l2_l3": 2.9124526679247253e-09,
+      "darboux_hyperboloidal_l2_n0_N40_defect": 5.88301208159865e-11,
+      "darboux_hyperboloidal_l3_n0_N40_defect": 1.632769414569769e-11,
+      "cayley_identity_l2_qnm_uhp_rel_err": 9.602320062262361e-14,
+      "cayley_identity_l3_qnm_uhp_rel_err": 2.6639904527512264e-14,
+      "bromwich_scale_phase_invariance_err": 1.7946163671050204e-14,
+      "bromwich_h_vs_psi4_quiet_baseline_rel_err": 2.4008985640856775e-07,
+      "pre_arrival_quiet_baseline_max": 2.5439100260804637e-24,
+      "interior_eco_prompt_causal_shielding_max": 3.863399183900995e-11
+    },
+    "solver_cross_checks": {
+      "leaver_55d_vs_hyp_N40_l2_n0_diff": 4.4257739673523796e-13,
+      "leaver_55d_vs_hyp_N60_l2_n0_diff": 1.4944577758207409e-12,
+      "leaver_55d_vs_hyp_N40_l3_n0_diff": 8.068714468453795e-14,
+      "leaver_55d_vs_hyp_N60_l3_n0_diff": 3.330549170521769e-13,
+      "leaver_55d_vs_hyp_N40_l2_n1_diff": 9.210338221303771e-10,
+      "leaver_55d_vs_hyp_N40_l3_n1_diff": 1.1711492917589315e-10,
+      "greybody_dop853_vs_radau_rw_and_z_max_diff": 1.7341683644644945e-13,
+      "poschl_teller_55d_closed_form_agreement": 8.156630584998156e-56,
+      "pde_waveform_010_vs_005_rel_l2": 8.777651911649706e-06,
+      "pde_eco_slope_025_vs_0125_rel_diff": 4.004738042419139e-06,
+      "pde_3level_convergence_ladder": {
+        "grids_drstar_M": [
+          0.25,
+          0.125,
+          0.0625
+        ],
+        "rel_l2_025_vs_0125": 0.0003407029323433037,
+        "rel_l2_0125_vs_00625": 2.141491260333301e-05,
+        "observed_richardson_order": 3.9918266698433342
+      }
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_matched_L2_eco_vs_exterior_vs_local_lightring",
+        "matched_components": "Identical Schwarzschild l=2 Regge--Wheeler background, identical Gaussian initial data (rs_init=6M, sigma=2M), identical observer (rs_obs=95M), and iteratively matched waveform L2 perturbation norms ||y - y_GR||_2 (Exterior/ECO ratio = 0.9999; Local/ECO ratio = 0.9832).",
+        "treatment_result": "Near-horizon interior ECO cavity (a=-30M): causally shielded prompt residual 3.86e-11, Bromwich collapse 866.7x across Gamma*M in [0.015, 0.10], exponential slope -79.58M, causal boundary-flux partition prompt fraction rho_c = 2.44e-14.",
+        "control_result": "Matched local light-ring EFT shift (a=0M): Bromwich slope -17.72M, contrast Local/ECO = 100.2x at Gamma*M=0.10, rho_c = 0.9879. Matched exterior shell (a=+30M): prompt Born transmission 0.095, slope -18.26M, contrast Ext/ECO = 84.4x, rho_c = 0.8261.",
+        "conclusion": "Verifies Theorem 3 (Causal Reflective-vs-Transmissive Asymmetry): Bromwich complex-frequency damping exponentially decouples interior near-horizon ECO cavities by 100.2x while exterior environmental shells incur an unavoidable zero-delay prompt Born group delay mimicking a local shift."
+      },
+      {
+        "control_id": "MC2_isospectral_darboux_vs_interior_similarity_control",
+        "matched_components": "Exact isospectral Schwarzschild l=2 and l=3 RW vs Zerilli hyperboloidal operators (isospectrality 5.54e-13 for l=2, 7.78e-14 for l=3) contrasted against a strictly-interior kappa=10^4 similarity transformation S_int L_RW S_int^(-1) (unity on all scri+ and H+ boundary nodes) leaving asymptotic scri+ scattering strictly invariant.",
+        "treatment_result": "Right-regularized Causal Cayley--Darboux bounds (T_+^R = D_+ U_RW, T_-^R = D_- U_Z) are satisfied on 100% of probes in G_E and G_L2 for l=2,3 and saturate to N-independent continuum O(1) operator-norm products in G_E across N=40..100 (l=2: 1.700 -> 1.663; l=3: 2.639 -> 2.192; whereas discrete G_L2 grows with N: l=2 1440.8 -> 3768.6).",
+        "control_result": "Strictly-interior similarity transform (kappa=10^4) inflates the G_E resolvent norm by 10048.6x (Euclidean: 920.2x) while leaving asymptotic Bromwich complex group delay D_Gamma invariant to 1.59e-10 M.",
+        "conclusion": "Proves Theorem 1: hyperboloidal G_E resolvent asymmetry between isospectral sectors is controlled by N-independent O(1) right-regularized Causal Cayley--Darboux bounds away from omega_AS = -i*beta_l, whereas asymptotic Bromwich group delay eliminates interior norm/representation artifacts completely."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Start-Time & Windowing Wall): Sweep delayed ringdown start time t_0 - t_peak in [-5M, +15M] comparing hard truncation vs smooth 6M and 10M cosine pre-tapers on Laplace IBP boundary-jump elimination and true h <-> Psi_4 taper non-commutativity.",
+        "passed": true,
+        "metric": 0.19519239278198353,
+        "notes": "BOUNDARY CHARACTERIZED: Hard mid-ringdown truncation at t_0 = t_peak + 10M breaks h <-> Psi_4 parity to 57.39% relative error due to the non-zero boundary discontinuity y(t_0), y'(t_0). Smooth 6M and 10M cosine pre-tapers eliminate initial boundary jumps, reducing the Laplace IBP residual between w*h and d^2(w*h)/dt^2 (4th-order d2_4th) to 0.96% (6M) and 0.84% (10M) while retaining local/ECO contrast (20.0x at 6M, 17.4x at 10M). However, true h <-> Psi_4 cross-observable tapering (w*Psi_4 vs w*h) fails at 22.8% (6M) and 19.5% (10M) due to the [d^2/dt^2, w] commutator, proving that identical windowing must be applied to the same asymptotic observable (h or Psi_4) in both data and template."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Colored Detector PSD & SNR Frontier, converged n_pad = 32768 ground / 131072 LISA): 500-realization Monte Carlo noise attack across SNR = 15..500 using analytical aLIGO O4, official Hild 2011 ET-D xylophone, CE 40 km (62 M_sun), and Robson--Cornish--Liu 2019 LISA (10^6 M_sun) PSDs, plus genuine 8th-order causal Butterworth bandpass (4th-order prototype, 4 SOS sections) [0.45 f_220, 2.0 f_220] applied jointly to data and template at fixed full-band SNR.",
+        "passed": true,
+        "metric": 45.070558827254196,
+        "notes": "CONVERGED DETECTABILITY FRONTIER MAPPED (N=500 MC/SNR, n_pad=32768 ground / 131072 LISA, window start t_peak - 6M, benchmark R_ECO=0.726, echo rel L2=29.5%, 2x padding check rel diff ET-D raw=4.71% / LISA causal BP=0.76%, matched-Gamma=0.085 noiseless contrast raw=38.0x vs causal BP=37.8x, noiseless R_gap raw=0.2888 vs causal BP=0.2993): At full-band ringdown SNR=30, ALL 4 observatories fail 5-sigma in raw unwhitened transforms (aLIGO O4 0.22, ET-D 2.95, CE 3.93, LISA 0.10), with raw SNR_5sig = 35.8 (CE), 45.1 (ET-D), 122.4 (aLIGO O4), and censored >500 (LISA, threshold_reached=False, Z(SNR=500)=2.59 due to f^-4 acceleration noise down to 0.2 mHz). Applying a genuine 8th-order causal Butterworth bandpass (4th-order prototype, 4 SOS sections) [0.45 f_220, 2.0 f_220] jointly to BOTH h+n and h0 at fixed full-band SNR rescues LISA and aLIGO O4 and aligns all four detectors onto SNR_5sig in [79.5, 97.0] (SNR=30 causal BP Z: aLIGO O4 1.03, ET-D 1.00, CE 1.08, LISA 1.27; SNR=100 causal BP Z >= 5.0 across all four)."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Cavity-Depth & Partial-Reflectivity Phase Diagram): 2D sweep of interior cavity depth |a| in [3M, 40M] (with adaptive t_max up to 240M capturing the full first echo) and calibrated reflectivity R_ECO in [0.05, 1.0] (including exact Dirichlet wall R_ECO=1.0).",
+        "passed": true,
+        "metric": 12.0,
+        "notes": "EXACT 2D PHASE BOUNDARY MAPPED (adaptive t_max up to 240M; strictly single-echo window for |a| >= 30M, with leading edge of the 2nd echo near ~206M at |a| = 25M and multiple echoes entering for |a| <= 20M): Across all reflectivities R_ECO in [0.05, 1.0], echo-prompt overlap degrades exponential Bromwich decoupling below the 2.5x slope-ratio threshold once cavity depth shrinks to |a| < 12M (tested grid |a| <= 9M, where round-trip delay compresses toward tau_220 = 11.24M), setting the >=2.5x survival boundary at |a| >= 12M (R_ECO=0.50) and |a| >= 12M (Dirichlet R_ECO=1.0). At |a|=30M, the exact R_ECO=1.0 Dirichlet wall achieves 747.7x collapse (slope -77.77M), while weak partial reflectors down to R_ECO=0.05 retain clean exponential slope -78.38M in the noiseless limit (echo L2 amplitude 1.76% of GR, raising the required detector SNR proportionally)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Exterior Shell Profile Universality): Verify Theorem 3 flat-space Born and WKB-eikonal forward-scattering DWBA prompt group-delay approximation across sech^2, Gaussian, Lorentzian, and astrophysical power-law spike exterior shells, a in [15M, 40M], sigma in [1M, 6M], and l=2, 3.",
+        "passed": true,
+        "metric": 0.019893789778525753,
+        "notes": "BORN & WKB-EIKONAL DWBA DELAY UNIVERSALITY VERIFIED ACROSS ALL PROFILES, WIDTHS, LOCATIONS & l=2,3: In the weak-Born regime (I_V = 5e-3 M^-1, a = +30M), flat-space Born +I_V/(2 z^2) captures the delay within [1.0881, 1.0978], and accounting for the Schwarzschild centrifugal barrier V_0(r_*) via the WKB-eikonal forward-scattering DWBA approximation int z*dV/(2*(z^2-V_0)^(3/2)) dr_* sharpens the RMS ratios to [1.0003, 1.0029] with max complex-vector error 1.99% across all 4 profiles and both l=2, 3 (location sweep a=15..40M DWBA ratios [0.9995, 1.0993]; width sweep sigma=1..6M DWBA ratios [0.9994, 1.0035]). At finite amplitude (I_V = 0.1812 M^-1, sigma = 2M), every exterior profile exhibits O(1) prompt flux leakage (min rho_c = 0.8446) and limited total drop (max collapse 5.13x, driven by exponential damping of the secondary BH-shell cavity reflection 1 - rho_c onto the nearly Gamma-flat prompt Born floor), confirming universal failure of naive exponential decoupling for exterior shells."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Linear Schwarzschild black hole perturbation theory (odd Regge--Wheeler and even Zerilli sectors, l=2 and l=3, a_Kerr = 0), weak-to-moderate localized interior/exterior potential perturbations, and passive asymptotic wave observation at future null infinity scri+.",
+      "caveats": [
+        "Schwarzschild vs. Rotating Kerr Spacetimes: Theorems 1 and 3 are proved for non-rotating Schwarzschild black holes where odd/even parity sectors decouple and intertwine via the 1st-order Chandrasekhar--Darboux pair. In rotating Kerr spacetimes (a_Kerr != 0), spherical-spheroidal mode mixing and the 4th-order Teukolsky--Starobinsky identities replace the 1st-order Darboux map (2610.06954), so quantitative Kerr bounds remain future work.",
+        "Nonlinear Early Ringdown, Waveform Model & Windowing Commutator: Quadratic QNM couplings such as (2,2,0)x(2,2,0) -> (4,4) (2405.10270) and merger transients perturb times near t_peak in binary mergers. KT2 anchors its ringdown window at t_peak - 6M on a 1+1D time-symmetric Gaussian burst (which splits 50/50 ingoing/outgoing, enhancing relative echo amplitude compared to a realistic NR BBH merger waveform). KT1 demonstrates that starting at delayed t_0 = t_peak + 10M with hard truncation breaks h <-> Psi_4 parity to 57.4%, while smooth 6M--10M cosine pre-tapers suppress IBP boundary jumps below 1% (0.84% at 10M) yet retain a 19.5% [d^2/dt^2, w] commutator if applied across distinct observables, requiring matched windowing on the same observable (h or Psi_4).",
+        "Weak-to-Moderate Exterior Barriers & WKB-Eikonal DWBA Envelope: Theorem 3's flat-space Born prompt group delay +I_V/(2*(omega+i*Gamma)^2) is asymptotically exact for |I_V/(2z)| << 1 and a >> M (verified to 3.06e-8 at eps=1e-8 against exact Poschl--Teller); at a=+30M the leading Schwarzschild background barrier V_0(r_*) already introduces a ~9.6% flat-Born RMS shift that the WKB-eikonal forward-scattering DWBA refinement eliminates down to <=1.99% complex-vector error across all 4 weak-Born profiles (I_V = 5e-3 M^-1; 0.44% at a=+40M). Close shells (a <= 15M, where WKB amplitude gradients and BH-shell reflections O(R_BH exp(2*i*z*a)) enter: 18.21% WKB-DWBA error) or finite-amplitude barriers (I_V = 0.1812 M^-1, sigma = 2M) incur genuine nonlinear-Born and multiple-scattering corrections (WKB-DWBA RMS ratios [1.0109, 1.0530], complex-vector errors [16.95%, 20.16%]).",
+        "Detector SNR & Cavity Depth Ceilings: At the KT2 benchmark reflectivity R_ECO=0.726 (echo rel L2=29.5%), passive raw full-band Bromwich Gamma-ladder ECO-vs-local discrimination fails at aLIGO O4 ringdown SNRs (SNR=30: aLIGO O4 Z=0.22, ET-D Z=2.95, CE Z=3.93, LISA Z=0.10) with raw SNR_5sig = 35.8 (CE), 45.1 (ET-D), 122.4 (aLIGO O4), and censored >500 (LISA unwhitened due to f^-4 acceleration wall down to 0.2 mHz). A genuine 8th-order causal Butterworth bandpass (4th-order prototype, 4 SOS sections) [0.45 f_220, 2.0 f_220] applied jointly to data and template at fixed full-band SNR rescues LISA and aLIGO O4 and aligns all four detectors onto SNR_5sig in [79.5, 97.0] (still failing at SNR=30 across all four observatories and scaling inversely with R_ECO for weaker reflectors), while cavity depth must satisfy |a| >= 12M (where tau_echo exceeds tau_220 = 11.24M)."
+      ]
+    }
+  }
+}

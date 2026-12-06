@@ -1,0 +1,257 @@
+{
+  "stream_id": "ws_16_feedback_gie_detectability",
+  "stage": "01_derive",
+  "elapsed_s": 24.7991354590049,
+  "theorem_1_symbolic": {
+    "record_identity_residual": "0",
+    "record_identity_exact_zero": true,
+    "care_feedback_cancel_residual": "[0, 0]",
+    "care_feedback_cancel_exact_zero": true,
+    "care_error_diff_wrt_dF_zero": true,
+    "lemma_vqp_proper_highpass_symbolic_residual": "0",
+    "lemma_vqp_proper_highpass_exact_zero": true,
+    "spectral_factorization_residual": "0",
+    "spectral_factorization_exact_zero": true,
+    "hq_pole_cancellation_at_Gamma0_residual": "0",
+    "hq_pole_cancellation_exact_zero": true,
+    "hp_pole_cancellation_at_Gamma0_residual": "0",
+    "hp_pole_cancellation_exact_zero": true,
+    "hp_dec_exact_sign": "negative: -sqrt(2)*g_th*w_th^2*D_cl/(c*Om*|F'|^2)",
+    "contour_J0_exact": "1/(2*g_th*w_th**2)",
+    "contour_J2_exact": "1/(2*g_th)",
+    "operational_Gamma0_bias_qq_residual": "0",
+    "operational_Gamma0_bias_pp_residual": "0",
+    "operational_Gamma0_exact_zero_bias": true,
+    "kalman_noise_sensitivity_qq_residual": "0",
+    "kalman_noise_sensitivity_pp_residual": "0",
+    "kalman_noise_sensitivity_exact_match_Gamma0": true,
+    "finite_Gamma_rescaled_sensitivity_ratio": "(-Gam + g_th)/g_th",
+    "naive_im_numerator_identity_exact_zero": true,
+    "naive_Vqq_bias_closed_form_viscous": "Om*gfb*(Om**4 + Om**3*g_th*gfb - 3*Om**2*g_th**2 + Om**2*gfb**2*w_th**2 - 2*Om**2*w_th**2 - 3*Om*g_th*gfb*w_th**2 + w_th**4)/(c**2*(Om**4 + Om**3*g_th*gfb + Om**2*g_th**2 + Om**2*gfb**2*w_th**2 - 2*Om**2*w_th**2 + Om*g_th*gfb*w_th**2 + w_th**4))",
+    "naive_Vqq_bias_O_gfb1_coeff": "Om*(Om**4 - 3*Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4)/(c**2*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4))",
+    "naive_Vqq_bias_O_gfb2_coeff": "Om**2*g_th*(-(-Om**2 + 3*w_th**2)*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4) - (Om**2 + w_th**2)*(Om**4 - 3*Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4))/(c**2*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4)**2)",
+    "naive_Vqq_bias_high_gain_viscous_slope": "Om/c**2",
+    "naive_Vqq_bias_series_to_gfb2": "Om*gfb*(-Om*g_th*gfb*(Om**4*(Om**2 + w_th**2) - 3*Om**2*g_th**2*(Om**2 + w_th**2) - 2*Om**2*w_th**2*(Om**2 + w_th**2) + w_th**4*(Om**2 + w_th**2) + (-Om**2 + 3*w_th**2)*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4)) + (Om**4 - 3*Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4)*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4))/(c**2*(Om**4 + Om**2*g_th**2 - 2*Om**2*w_th**2 + w_th**4)**2)"
+  },
+  "theorem_2_symbolic": {
+    "K0_exact": "(g_th**2 + w_th**2)/(4*g_th**3*w_th**6)",
+    "K2_exact": "1/(4*g_th**3*w_th**2)",
+    "K4_exact": "1/(4*g_th**3)",
+    "Sigma00_over_Vqq2": "2/(T*g_th)",
+    "Sigma11_over_Vpp2": "2*g_th/(T*w_th**2) + 2/(T*g_th)",
+    "Sigma01_over_VqqVpp": "2/(T*g_th)",
+    "rho_qq_pp_exact": "w_th/sqrt(g_th**2 + w_th**2)",
+    "jensen_det_bias_formula": "Sigma_01 - Sigma_22",
+    "jensen_det_bias_symbolic_residual": "0",
+    "jensen_det_bias_exact_zero": true,
+    "isserlis_det_var_formula": "g^T Sigma g + Sigma_00*Sigma_11 + Sigma_01^2 + 2*Sigma_22^2 - 4*Sigma_02*Sigma_12",
+    "isserlis_det_var_symbolic_residual": "0",
+    "isserlis_det_var_exact_zero": true,
+    "oracle_beating_diff_formula": "4*Vqp_s*(-C02*Vpp_s - C12*Vqq_s + C22*Vqp_s)",
+    "oracle_beating_symbolic_residual": "0",
+    "oracle_beating_exact_zero": true,
+    "K2_general_identity_exact_zero": true,
+    "I2_viscous_matched_formula": "g_th*gfb_s*w_s**2*(-Om*gfb_s + g_th)/(c**2*(Om**2*gfb_s**2*w_s**2 + (Om**2 - w_s**2)**2))",
+    "I2_viscous_alignment_signflip_exact_zero": true,
+    "I2_over_I0_spectral_alignment_limit_freq_indep": "g_th/(2*Om)",
+    "I2_over_I0_limit_is_freq_independent": true,
+    "improper_viscous_Vqp_deficit_formula": "g_th*gfb_s/(2*c**2)",
+    "improper_viscous_Vqp_deficit_exact_zero": true,
+    "hf_tail_asymptotic_limit_formula": "g_th*gfb_s/(c**2*(u_s**2 + 1))",
+    "hf_tail_asymptotic_limit_exact_zero": true,
+    "hf_tail_general_Gamma_limit_formula": "gfb_s*(-Gam + g_th)/(c**2*(u_s**2 + 1))",
+    "hf_tail_general_Gamma_limit_exact_zero": true,
+    "hf_tail_mass_restore_exact_zero": true,
+    "hf_tail_Sigma22_formula": "g_th**2*gfb_s**2/(2*T*c**4*wfb_s)",
+    "hf_tail_variance_exact_zero": true
+  },
+  "theorem_3_symbolic": {
+    "symplectic_beta_minus_1_residual": "0",
+    "symplectic_beta_minus_1_exact_zero": true,
+    "grad_beta_plus": [
+      "(omm*pm + omp*pp*(cm**2 - pm*qm))/omp",
+      "(omm*qp*(cm**2 - pm*qm) + omp*qm)/omm",
+      "-2*cm - 2*cp*(cm**2 - pm*qm)"
+    ],
+    "grad_beta_minus": [
+      "(omm*pm*(cp**2 - pp*qp) + omp*pp)/omm",
+      "(omm*qp + omp*qm*(cp**2 - pp*qp))/omp",
+      "-2*cm*(cp**2 - pp*qp) - 2*cp"
+    ],
+    "grad_beta_identities_exact_zero": true
+  },
+  "mpmath_55digit_verification": {
+    "dps": 55,
+    "eps_G_55d": 0.5157608297921192,
+    "Omega_plus_rad_s": 0.0025132741228718345,
+    "Omega_minus_rad_s": 0.0017489194918853977,
+    "d_gap_um": 399.294542465508,
+    "theta_opt_O60_exact_rad": 2.5477036844997487,
+    "theta_opt_O500_exact_rad": 2.987781134276708,
+    "o500_dimensionless_filter_ratios": {
+      "w_th_over_Om_minus": 1.007453061057672,
+      "g_th_over_Om_minus": 1.982522647546651,
+      "half_g_th_over_Om_minus": 0.9912613237733255,
+      "sigma_qp_hf_floor_g2p0_T3Ms": 0.03377012060802609
+    },
+    "settings_exact_theta": {
+      "P30": {
+        "P_in_nW": 30.0,
+        "theta_exact_rad": 1.5707963267948966,
+        "V_plus": [
+          1.0535453827584593,
+          1.1354468542408869,
+          0.20771003480987052,
+          1.1531013320923862
+        ],
+        "V_minus": [
+          1.001445813110134,
+          1.3014273268978391,
+          0.38756627239295294,
+          1.1531013320923862
+        ],
+        "w_th_minus_rad_s": 0.0019937286569988418,
+        "g_th_minus_rad_s": 0.0013536872376156367,
+        "E_N": 0.1298635950102986,
+        "beta": 1.0975209057551698,
+        "nu_minus": 0.9139178559208427,
+        "riccati_residual_max": 1.685506875908093e-58
+      },
+      "P60": {
+        "P_in_nW": 60.0,
+        "theta_exact_rad": 1.5707963267948966,
+        "V_plus": [
+          0.9747331535755239,
+          1.2341804595445,
+          0.3555923865423822,
+          1.076550666046193
+        ],
+        "V_minus": [
+          0.8631327105584924,
+          1.6313867367455217,
+          0.5758060350588058,
+          1.076550666046193
+        ],
+        "w_th_minus_rad_s": 0.0024044153607144536,
+        "g_th_minus_rad_s": 0.002333449737081533,
+        "E_N": 0.13635721547600857,
+        "beta": 1.0689158057315613,
+        "nu_minus": 0.9098135237225627,
+        "riccati_residual_max": 2.4515837028023624e-58
+      },
+      "Q60": {
+        "P_in_nW": 60.0,
+        "theta_exact_rad": 0.7853981633974483,
+        "V_plus": [
+          0.9065622599801049,
+          1.2980406595179839,
+          0.15379642956292364,
+          1.153101332092386
+        ],
+        "V_minus": [
+          0.7862643569107535,
+          1.5391486463488557,
+          0.23890665231247546,
+          1.1531013320923857
+        ],
+        "w_th_minus_rad_s": 0.002446954005175044,
+        "g_th_minus_rad_s": 0.0010628193871385237,
+        "E_N": 0.05859735577689979,
+        "beta": 1.0344980707599434,
+        "nu_minus": 0.960197206724911,
+        "riccati_residual_max": 2.590688421918709e-58
+      },
+      "O60": {
+        "P_in_nW": 60.0,
+        "theta_exact_rad": 2.5477036844997487,
+        "V_plus": [
+          1.354741453909151,
+          0.9527487434969814,
+          0.21509538130722547,
+          1.2444621949155166
+        ],
+        "V_minus": [
+          1.6696588039815372,
+          1.0179856754137961,
+          0.6747047875672879,
+          1.2444621949155168
+        ],
+        "w_th_minus_rad_s": 0.0013656103057046187,
+        "g_th_minus_rad_s": 0.0014134676515117222,
+        "E_N": 0.2772706908459253,
+        "beta": 1.406745259091451,
+        "nu_minus": 0.8251505721433646,
+        "riccati_residual_max": 7.776528489132342e-59
+      },
+      "O500": {
+        "P_in_nW": 500.0,
+        "theta_exact_rad": 2.987781134276708,
+        "V_plus": [
+          3.4261663243551213,
+          0.6216377971442179,
+          0.8593434902169897,
+          1.391363252343502
+        ],
+        "V_minus": [
+          6.556894124267468,
+          6.65499621191711,
+          6.499595549462909,
+          1.3913632523435018
+        ],
+        "w_th_minus_rad_s": 0.001761954295643372,
+        "g_th_minus_rad_s": 0.0034672725013985824,
+        "E_N": 1.2104350560174044,
+        "beta": 8.617433551315207,
+        "nu_minus": 0.4321382813114339,
+        "riccati_residual_max": 3.47206332419922e-58
+      }
+    },
+    "O500_rounded_table_angle_2p988_check": {
+      "E_N": 1.2106488886096498,
+      "beta": 8.633881380723546,
+      "V_minus": [
+        6.566227278672395,
+        6.645954356317054,
+        6.499721239422583,
+        1.3924705970596334
+      ]
+    },
+    "max_55d_riccati_residual": 3.47206332419922e-58,
+    "max_55d_symplectic_factorization_residual": 8.156630584998156e-56,
+    "o500_operational_Gamma0_filter_bias_at_physical_Gamma0": {
+      "Gamma0_over_g_th_minus": 1.99335467146285e-16,
+      "bias_Vqq": 1.3070215532895873e-15,
+      "bias_Vpp": 3.895132952632484e-15
+    },
+    "finite_Gamma_0p2_diagnostic": {
+      "Gamma_over_Omega": 0.2,
+      "g_fb": 1.0,
+      "causal_filter_bias_Vqp": 3.0587364693743084e-56,
+      "operational_Gamma0_filter_conservative_excess_Vqq": 0.4,
+      "unadjusted_open_loop_conj_bias_Vqq": -0.2065002499974286,
+      "unadjusted_open_loop_conj_rel_bias_pct": 10.897446042004471,
+      "rescaled_filter_kalman_violation_under_excess_Sww": -0.0016087897355196586,
+      "rescaled_filter_violates_kalman_lower_bound": true
+    },
+    "bartlett_diagonal_closed_form_vs_55d_quad_O500": {
+      "Sigma00_cf": 0.008266413160875275,
+      "Sigma11_cf": 0.041492008744453544,
+      "Sigma01_cf": 0.008390092508610199,
+      "rho_qq_pp_cf": 0.45302895977002394,
+      "sigma_lin_oracle_cf": 1.6977022805071056,
+      "max_rel_diff_vs_55d_quad": 1.9271864109968711e-56
+    },
+    "oppenheim_cq_boundary_O500_55d": {
+      "delta_S_ww_CQ": 0.005308108639982487,
+      "ratio_to_baseline_S_ww": 0.23346883838021973,
+      "det_V_plus_CQ": 1.391363252343502,
+      "det_V_minus_CQ": 11.429428140071675,
+      "V_minus_CQ": [
+        7.163875279662454,
+        9.998225400879045,
+        7.758647539989103
+      ],
+      "beta_minus_1_residual": 1.8433985122095832e-53
+    }
+  }
+}

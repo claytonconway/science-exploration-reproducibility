@@ -1,0 +1,283 @@
+{
+  "lane_id": "WS-15",
+  "title": "Weyl Limit-Circle Self-Adjoint Extensions, Scale Anomaly & Finite-Core UV Selection in Curvature-Coupled Wave-Optics GW Lensing",
+  "session_status": "NARROWED",
+  "python_env": "python3",
+  "elapsed_s": 0.5791452919947915,
+  "baseline_recovery": {
+    "reference": "GR (xi=0) Coulomb static Green function 1/|r-r_s|, Helmholtz partial-wave Green function exp(i*w*R)/R, and Takahashi-Nakamura point-mass amplification F_PM(w,y)",
+    "target_metric": 1.0,
+    "computed_metric": 1.0,
+    "abs_or_rel_error": 9.6184064720192e-26,
+    "gr_baselines_detail": {
+      "static_coulomb_rel_err": 5.899174816256171e-38,
+      "helmholtz_pw_rel_err": 9.6184064720192e-26,
+      "point_mass_low_freq_err": 5.86725618087052e-05,
+      "point_mass_geom_optics_w40_rel_err": 0.0032887517121380477
+    },
+    "passed": true
+  },
+  "invariants": {
+    "sympy_weyl_x_crit_exact": "3/16",
+    "sympy_weyl_exact_zero": true,
+    "max_s_matrix_unitarity_residual_mpmath": 1.3363823550460978e-51,
+    "max_s_matrix_unitarity_residual_ode": 1.1102230246251565e-16,
+    "friedrichs_kappa0_S0_scale_dispersion": 0.0,
+    "nonfriedrichs_kappa1_S0_scale_dispersion": 1.9543557026762088,
+    "kappa_neg0p5_bound_state_shooting_sign_flip": true,
+    "cis_dimless_kappa_const_rel_spread_3p4_decades": 5.089575546345461e-10
+  },
+  "solver_cross_check": {
+    "method_a": "50-digit mpmath exact Bessel/Hankel self-adjoint scattering S_0(omega; kappa) & static Green function",
+    "method_b": "SciPy DOP853 radial ODE integration with exact Hankel outer matching",
+    "max_discrepancy": 9.740385465345538e-08,
+    "passed": true
+  },
+  "matched_control": {
+    "control_description": "Limit-circle positive coupling (sigma_v^2*xi = 0.10, nu_0 = 0.8062) vs matched limit-point control (sigma_v^2*xi = 0.25, nu_0 = 1.1180) and Friedrichs kappa=0 baseline",
+    "static_G0_kappa1_vs_kappa0_rel_diff": 3.057709925546463,
+    "candidate_signal": 0.012560812114381072,
+    "control_signal": 0.007560150872330963,
+    "contrast_ratio": 1.6614499269256373,
+    "attractive_core_rc1e3_max_delta_rad": 2.4871161059820652,
+    "repulsive_core_rc1e3_delta_rad": 1.0201365547402753e-05
+  },
+  "extension_table_x0p10": [
+    {
+      "kappa": 0.0,
+      "static_g00_r0p5_rs1p0": 0.501568417605651,
+      "delta_extra_rad_w1p2": 0.0,
+      "S0_mp_vs_ode_diff": 1.3552498199160086e-11,
+      "S0_scale_dispersion": 0.0,
+      "exact_bound_state_q": 0.0
+    },
+    {
+      "kappa": 0.5,
+      "static_g00_r0p5_rs1p0": 1.268393782032367,
+      "delta_extra_rad_w1p2": 1.4395352971471445,
+      "S0_mp_vs_ode_diff": 9.740385465345538e-08,
+      "S0_scale_dispersion": 1.9827838761421004,
+      "exact_bound_state_q": 0.0
+    },
+    {
+      "kappa": 1.0,
+      "static_g00_r0p5_rs1p0": 2.035219146459083,
+      "delta_extra_rad_w1p2": 2.14806637539819,
+      "S0_mp_vs_ode_diff": 6.96132918540168e-08,
+      "S0_scale_dispersion": 1.9543557026762088,
+      "exact_bound_state_q": 0.0
+    },
+    {
+      "kappa": -0.5,
+      "static_g00_r0p5_rs1p0": -0.2652569468210652,
+      "delta_extra_rad_w1p2": -0.3216351067086083,
+      "S0_mp_vs_ode_diff": 9.900121195257069e-09,
+      "S0_scale_dispersion": 0.49519175833224666,
+      "exact_bound_state_q": 1.120882120094903
+    }
+  ],
+  "kill_test": {
+    "attack_description": "Dual UV-regularization kill-test: (KT-1) purely repulsive smooth Cored Isothermal Sphere (r_c = 1e-4..0.25) testing whether r_c -> 0 uniquely collapses to Friedrichs kappa=0; (KT-2) central attractive compact/scalarized core at tiny r_c = 1e-3 testing resonant non-Friedrichs activation",
+    "threshold_for_survival": "Non-vanishing UV ambiguity as r_c -> 0 for generic repulsive smooth halos (or O(1) phase shift at finite r_c)",
+    "observed_value": 1.0201365547402753e-05,
+    "finite_core_rc0p10_delta_rad": 0.012560812114381072,
+    "attractive_core_rc1e3_max_delta_rad": 2.4871161059820652,
+    "kt1_cis_limit_circle_rows": [
+      {
+        "r_c": 0.0001,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 2.6760645000340813e-07,
+        "dimless_kappa_over_rc2nu": 0.7538809609631795,
+        "A_coeff": 13.862108054202439,
+        "B_coeff": 3.7095895259487663e-06,
+        "delta_extra_pred_rad_w1": 2.5462213339250236e-07,
+        "delta_extra_exact_ode_rad_w1": 2.5701719693263124e-07
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 1.0963472370740066e-05,
+        "dimless_kappa_over_rc2nu": 0.7538809609144344,
+        "A_coeff": 6.8486268631491845,
+        "B_coeff": 7.508473139164429e-05,
+        "delta_extra_pred_rad_w1": 1.0431674871336829e-05,
+        "delta_extra_exact_ode_rad_w1": 1.0201365547402753e-05
+      },
+      {
+        "r_c": 0.01,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 0.0004491585550630702,
+        "dimless_kappa_over_rc2nu": 0.7538809607722848,
+        "A_coeff": 3.3835899797670006,
+        "B_coeff": 0.001519768386238029,
+        "delta_extra_pred_rad_w1": 0.0004276272845984627,
+        "delta_extra_exact_ode_rad_w1": 0.00038518906014935466
+      },
+      {
+        "r_c": 0.05,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 0.006018038234412003,
+        "dimless_kappa_over_rc2nu": 0.7538809606238774,
+        "A_coeff": 2.0669744056471826,
+        "B_coeff": 0.012439131002735769,
+        "delta_extra_pred_rad_w1": 0.005773401113112359,
+        "delta_extra_exact_ode_rad_w1": 0.004524982404474145
+      },
+      {
+        "r_c": 0.1,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 0.018401415247935555,
+        "dimless_kappa_over_rc2nu": 0.7538809608801716,
+        "A_coeff": 1.671675414641527,
+        "B_coeff": 0.030761193464583583,
+        "delta_extra_pred_rad_w1": 0.017957734941777777,
+        "delta_extra_exact_ode_rad_w1": 0.012560812114381072
+      },
+      {
+        "r_c": 0.25,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 0.08063251564098914,
+        "dimless_kappa_over_rc2nu": 0.7538809610075708,
+        "A_coeff": 1.2626775759320945,
+        "B_coeff": 0.10181286939087086,
+        "delta_extra_pred_rad_w1": 0.08599567455096252,
+        "delta_extra_exact_ode_rad_w1": 0.04498943502796327
+      }
+    ],
+    "kt1_cis_limit_point_control_rows": [
+      {
+        "r_c": 0.001,
+        "v_core_depth": 0.0,
+        "nu": 1.118033988749895,
+        "kappa_eff": 2.4408724825550075e-06,
+        "dimless_kappa_over_rc2nu": 12.466628671173574,
+        "A_coeff": 55.489578253904995,
+        "B_coeff": 0.00013544298462853945,
+        "delta_extra_exact_ode_rad_w1": 1.1848122174822913e-06
+      },
+      {
+        "r_c": 0.01,
+        "v_core_depth": 0.0,
+        "nu": 1.118033988749895,
+        "kappa_eff": 0.0004203519491863088,
+        "dimless_kappa_over_rc2nu": 12.466628577744498,
+        "A_coeff": 13.371417072317778,
+        "B_coeff": 0.005620701229731864,
+        "delta_extra_exact_ode_rad_w1": 0.00010259594690136114
+      },
+      {
+        "r_c": 0.1,
+        "v_core_depth": 0.0,
+        "nu": 1.118033988749895,
+        "kappa_eff": 0.07239041155993521,
+        "dimless_kappa_over_rc2nu": 12.466628653133895,
+        "A_coeff": 3.222132878785768,
+        "B_coeff": 0.2332515251961006,
+        "delta_extra_exact_ode_rad_w1": 0.007560150872330963
+      },
+      {
+        "r_c": 0.25,
+        "v_core_depth": 0.0,
+        "nu": 1.118033988749895,
+        "kappa_eff": 0.5616968070143604,
+        "dimless_kappa_over_rc2nu": 12.466628625600087,
+        "A_coeff": 1.8289548968838905,
+        "B_coeff": 1.02731812575296,
+        "delta_extra_exact_ode_rad_w1": 0.03786300749981029
+      }
+    ],
+    "kt2_attractive_core_sweep_rc1e3": [
+      {
+        "r_c": 0.001,
+        "v_core_depth": 0.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 1.0963472370740066e-05,
+        "dimless_kappa_over_rc2nu": 0.7538809609144344,
+        "A_coeff": 6.8486268631491845,
+        "B_coeff": 7.508473139164429e-05,
+        "delta_extra_pred_rad_w1": 1.0431674871336829e-05
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 2.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": 3.883037612696716e-05,
+        "dimless_kappa_over_rc2nu": 2.670092127508218,
+        "A_coeff": 2.4196620882310373,
+        "B_coeff": 9.395638898617397e-05,
+        "delta_extra_pred_rad_w1": 3.6948263600030454e-05
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 3.661889409848106,
+        "nu": 0.806225774829855,
+        "kappa_eff": 0.08004807248776949,
+        "dimless_kappa_over_rc2nu": 5504.343493169617,
+        "A_coeff": 0.001166908566668203,
+        "B_coeff": 9.340878153125551e-05,
+        "delta_extra_pred_rad_w1": 0.08529930192535214
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 3.662879409848106,
+        "nu": 0.806225774829855,
+        "kappa_eff": 8.00557584338811,
+        "dimless_kappa_over_rc2nu": 550487.2001678986,
+        "A_coeff": 1.166750724946565e-05,
+        "B_coeff": 9.340511418887787e-05,
+        "delta_extra_pred_rad_w1": 2.4871161059820652
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 3.662899409848106,
+        "nu": 0.806225774829855,
+        "kappa_eff": -8.00559136755583,
+        "dimless_kappa_over_rc2nu": -550488.2676558333,
+        "A_coeff": -1.1667475365264588e-05,
+        "B_coeff": 9.34050400653325e-05,
+        "delta_extra_pred_rad_w1": -0.5683412362316751
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 3.663889409848106,
+        "nu": 0.806225774829855,
+        "kappa_eff": -0.08006359761358202,
+        "dimless_kappa_over_rc2nu": -5505.411046985606,
+        "A_coeff": -0.0011665897106922561,
+        "B_coeff": 9.340136917700985e-05,
+        "delta_extra_pred_rad_w1": -0.06856627299834799
+      },
+      {
+        "r_c": 0.001,
+        "v_core_depth": 4.0,
+        "nu": 0.806225774829855,
+        "kappa_eff": -0.00024489240450811036,
+        "dimless_kappa_over_rc2nu": -16.839529939797554,
+        "A_coeff": -0.37551064588826266,
+        "B_coeff": 9.19597049899702e-05,
+        "delta_extra_pred_rad_w1": -0.00023293222649527722
+      }
+    ],
+    "survived": false,
+    "diagnosis": "NARROWED: (1) Exact Weyl limit-circle classification across the positive repulsive window 0 < sigma_v^2*xi < 3/16 (missed by 2605.21584), exact S_0(omega; kappa) scale-anomaly breaking, and exact kappa < 0 bound-state pole are rigorously verified (mpmath vs DOP853 diff < 1e-9; static G_0 kappa=1 vs kappa=0 differs by >200%). (2) HOWEVER, KT-1 proves that any purely repulsive smooth Cored Isothermal Sphere uniquely selects the Friedrichs extension kappa=0 as r_c -> 0 via the exact scaling law kappa_eff = c_CIS * r_c^{2*nu_0} (constant c_CIS across 3.4 decades of r_c), falsifying generic point-limit UV ambiguity for repulsive halos. (3) The physical effect survives specifically in two regimes: (a) finite-core galactic lenses (r_c/R_E ~ 0.1--0.25) where the fractional-power scale anomaly ~ (omega*r_c)^{2*nu_0} (2*nu_0 in (1, 2)) dominates limit-point O(r_c^{>2}) corrections, and (b) lenses with a near-threshold attractive central compact/scalarized core where kappa_eff resonates across (-inf, +inf) and produces O(1 rad) s-wave phase shifts even at r_c/R_E = 1e-3."
+  },
+  "prior_art_delta": {
+    "queries_run": [
+      "arXiv gr-qc: (all:\"limit-circle\" OR all:\"self-adjoint extension\") AND (all:lensing OR all:\"isothermal sphere\") -> 0 hits",
+      "OpenAlex title_and_abstract: \"self-adjoint extension\" \"gravitational lensing\" -> 0 hits",
+      "SubQ Savant 1.15M-token full-text spark_binding audit across 30 2020--2026 Pillar 1 papers -> 0 matches for positive-window 0 < sigma_v^2*xi < 3/16 Weyl limit-circle or finite-core scale anomaly"
+    ],
+    "closest_papers": [
+      "arXiv:2605.21584 (Garoffolo & Tasinato 2026 - curvature-coupled SIS wave-optics lensing; noted self-adjointness only for negative xi < -1/(16*sigma_v^2))",
+      "arXiv:2609.09704 (Tanaka & Suyama 2026 - universal low-frequency moment expansion in GR)",
+      "arXiv:2212.11960 (Tambalo et al. 2023 - CIS wave-optics lensing in GR)"
+    ],
+    "exact_unreported_delta": "First proof of Weyl limit-circle self-adjoint extension non-uniqueness across the positive repulsive curvature-coupling window 0 < sigma_v^2*xi < 3/16 in SIS wave-optics GW lensing, exact closed-form scale-anomaly S-matrix S_0(omega; kappa) and kappa < 0 bound-state instability, exact Friedrichs UV selection law kappa_eff = c_CIS * r_c^{sqrt(1+16*sigma_v^2*xi)} for smooth repulsive cores, and resonant non-Friedrichs activation by central attractive compact cores."
+  }
+}

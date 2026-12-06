@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track10_grqc_bromwich_qnm_causal_asymmetry",
+  "stream_id": "ws_14_bromwich_qnm_stability",
+  "timestamp_utc": "2026-12-06T07:38:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 3 P2 micro-polish items from final Gemini R4 PASS audit were also applied and recompiled cleanly."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 25,
+    "synced_macros": 317,
+    "bibtex_references": 48,
+    "arxiv_bundle_files": 8,
+    "expanded_abstract_chars_limit": 1920
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "a5371f96-d14e-4a98-83d7-c346692c94d6",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 9, "P2": 7},
+        "key_catches": [
+          "P0-1: Asymptotically flat Schwarzschild continuum energy-space spectrum fills the closed lower half-plane sigma_{H_E}(L_s) = {Im omega <= 0}; Warnick (2015) smooth regularity applies to AdS, requiring Theorem 1(2) to be restricted cleanly to C_+ with direct algebraic cancellation on a dense core and citations to Gajic & Warnick (2020, 2024).",
+          "P1-1: Plain-Language Summary conflated raw 3G SNR thresholds (36--45) with causal-BP ground/space range (80--97).",
+          "P1-2: unsrt.bst stripped arXiv eprint fields on 2025--2026 preprints in main.bbl.",
+          "P1-3: Macro-expanded abstract exceeded 1,920-character arXiv ceiling.",
+          "P1-4: Reflectivity-dependent cavity-depth onset (|a| >= 12M for R_ECO >= 0.50 vs. 16M for weak reflectors R_ECO <= 0.30).",
+          "P1-5: |a| = 40M slope-ratio lower bound is Dirichlet R_ECO = 1.0 (5.51x), not R_ECO = 0.05 (5.54x).",
+          "P1-6: Raw internal workflow jargon ('Stage 2/3') in prose.",
+          "P1-7: Theorem 3(1) needed explicit compact-support hypothesis for exact vanishing, and Theorem 3(2) needed note that +i I_V^2/(4z^3) is a first-Born truncation artifact.",
+          "P1-8: Stress Test I late-edge +15M taper degradation (16.6% for 6M ramp, 4.9% for 10M ramp) omitted.",
+          "P1-9: Similarity transform kappa_2 = 10^4 vs. energy-norm kappa_{G_E} > 10^4 distinction + un-synced 0.0889 in Table 4."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "c7f6e282-cb39-4c5d-a617-58e3cee3866d",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 3, "P2": 6},
+        "key_catches": [
+          "P0-1: Factor-of-2 causal-support error in Theorem 3(1) (Delta_supp must be w_0 + 2w_V rather than w_0 + w_V) and domain-of-dependence geometry (J^-(t, r_{*,obs}) is disjoint from supp(delta V * psi_0), not supp(delta V)).",
+          "P1-1: Invalid core-for-L_Z -> core-for-L_Z^3 deduction in Theorem 1(2) proof (fixed via semigroup core theorem using strictly outflowing boundary characteristics) and omitted 1-line proof of Cayley factorization T_+^R T_-^R = (beta_l I - i L_Z) U_Z.",
+          "P1-2: Abstract and Conclusions conflated weak-Born WKB-DWBA error (<= 0.0199) with finite-amplitude sigma = 2M prompt-flux floor (rho_c >= 0.8446), contradicting w = 1.5M benchmark rho_c = 0.8261.",
+          "P1-3: Internal artifact filename '02_solve.json' in Table 4 caption and lab kill-test codes 'KT1--KT4' in Figures 3--4 and captions."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "4f555380-987e-4bda-b4bb-58b006283a57",
+        "verdict": "FAIL",
+        "counts": {"P0": 0, "P1": 2, "P2": 4},
+        "key_catches": [
+          "P1-1: Abstract grammatically conflated Stress Test II SNR thresholds (computed at a = -30M, R_ECO = 0.726) with Stress Test III noiseless depth/reflectivity onset (|a| >= 12M, R_ECO >= 0.50).",
+          "P1-2: Plain-Language Summary attributed the a = -30M >800x collapse and 100x local contrast to all cavities >= 12M.",
+          "P2-1: Swapped outgoing/ingoing adjectives on hyperboloidal characteristic speeds c_+ >= 0 (ingoing toward H+) and c_- <= 0 (outgoing toward scri+).",
+          "P2-2/P2-4: Added N = 100 qualifier to Abstract Cayley product and shifted Fig. 3a legend to uncover the -5M hard-truncation point."
+        ]
+      },
+      {
+        "round": 4,
+        "conversation_id": "641d552c-b138-47d9-8b19-affcff322593",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 3},
+        "key_catches": [
+          "P2-1: Fig. 2 caption r_obs -> r_{*,obs} tortoise subscript.",
+          "P2-2: Abstract EP2 metric qualifier ('slope err.').",
+          "P2-3: Plain-Language Summary 'very weak reflectors' -> 'weak reflectors'."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "da5f9c952729c12a",
+    "bundle_file_count": 15,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2004.06434 (Jaramillo et al. 2021)",
+        "2111.05415 (Gasperin & Jaramillo 2022)",
+        "2205.08547 (Berti et al. 2022)",
+        "2405.10270 (Oshita 2024)",
+        "2604.13182 (Minucci et al. 2026)",
+        "2610.06954 (Zhang, Guo & Cai 2026)",
+        "2611.05472 (Rosato & Pani 2026)",
+        "2612.03836 (Berti et al. 2026 Spectroscopy Review)"
+      ]
+    },
+    "prompt_tokens": 355362,
+    "runs": [
+      {
+        "label": "initial_mega_audit_truncated",
+        "status": "truncated_length",
+        "cost_usd": 0.051965,
+        "latency_s": 213.5,
+        "note": "Exhaustive line-by-line prompt exhausted reasoning budget before closing JSON; split into bounded single-focus queries per subq-savant playbook."
+      },
+      {
+        "label": "three_question_batch_truncated",
+        "status": "truncated_length",
+        "cost_usd": 0.068313,
+        "latency_s": 356.2,
+        "note": "Combined 3-question batch hit max_tokens ceiling; split into independent Q1 and Q2 calls with max_tokens=131072."
+      },
+      {
+        "label": "Q1_math_code_json_parity",
+        "status": "completed_stop",
+        "prompt_tokens": 355362,
+        "completion_tokens": 34529,
+        "reasoning_tokens": 32759,
+        "visible_tokens": 1770,
+        "cost_usd": 0.052801,
+        "latency_s": 200.3,
+        "reported_counts": {"P0": 0, "P1": 1, "P2": 7},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 7},
+        "verified_false_positives": [
+          "Claimed \\KtThreeRatioRThirtyATwelve was missing from generated_numbers.tex (verified false: macro existed and compiled cleanly).",
+          "In P2-6, partially bled '14-probe Kerr / s=0' context from bundled prior-art paper 2610.06954 while validly flagging un-synced 0.0889 and 'within MC variance' wording."
+        ]
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "status": "completed_stop",
+        "prompt_tokens": 355376,
+        "completion_tokens": 17896,
+        "reasoning_tokens": 17128,
+        "visible_tokens": 768,
+        "cost_usd": 0.044486,
+        "latency_s": 122.7,
+        "reported_counts": {"P0": 0, "P1": 0, "P2": 3},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 3},
+        "prior_art_overlap_verdict": "Zero prior overlap across all 8 full-text cited LaTeX papers; 3 subtle full-text attribution refinements applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.097287,
+    "total_cost_usd_all_runs": 0.217565
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [
+      "Plain-Language Summary raw 3G vs. causal-BP SNR range conflation.",
+      "Reflectivity-dependent 12M (R_ECO >= 0.50) vs. 16M (R_ECO <= 0.30) cavity-depth onset.",
+      "Un-synced hand-typed 0.0889 in Table 4."
+    ],
+    "unique_gemini_catches": [
+      "Asymptotically flat Schwarzschild continuum lower-half-plane spectrum sigma_{H_E}(L_s) = {Im omega <= 0} and AdS-only Warnick (2015) proof core gap (R1 P0-1).",
+      "Factor-of-2 causal-support width error Delta_supp = w_0 + 2w_V and exact domain-of-dependence geometry in Theorem 3(1) (R2 P0-1).",
+      "Core-for-L_Z vs. core-for-L_Z^3 semigroup-core proof gap and omitted Cayley factorization proof in Theorem 1(2) (R2 P1-1).",
+      "Abstract/Plain-Language Summary regime conflations for exterior-shell rho_c, benchmark SNR vs. depth onset, and deep-cavity collapse vs. 12M threshold (R2 P1-2, R3 P1-1, R3 P1-2).",
+      "Internal artifact filename ('02_solve.json') and lab kill-test codes ('KT1--KT4') in figures/captions, plus arXiv abstract length cap and unsrt.bst missing arXiv IDs (R1 P1-2/3/6, R2 P1-3)."
+    ],
+    "unique_savant_catches": [
+      "Full-text cross-check against Berti et al. (2022, 2205.08547 Sec. IV) echo-visibility criterion (~9 sqrt(3) M / |a| >= 8M).",
+      "Full-text magnitude and sign-reversal qualification of Zhang, Guo & Cai (2026, 2610.06954: ~0.8 decades in H^2 with probe-dependent sign reversals).",
+      "Full-text credit split between Rosato/Oshita greybody stability and Kyutoku, Motohashi & Tanaka (2023, 2206.00671) real-axis formulation in Berti et al. (2026, 2612.03836).",
+      "Finite-N Chebyshev Lumer--Phillips bound approach from above (+0.02% / +6.2%) due to non-SBP Clenshaw--Curtis quadrature.",
+      "Explicit tortoise-coordinate notation r_{*,init} and r_{*,obs} across code-to-paper check.",
+      "Explicitly highlighting that causal Butterworth filtering degrades flat-floor ET-D/CE by 1.8--2.3x and removing unsupported 'within MC variance' claim on 2x FFT padding check."
+    ]
+  }
+}

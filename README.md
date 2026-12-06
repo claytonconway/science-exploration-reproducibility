@@ -1,10 +1,10 @@
-# Cross-Disciplinary Science Exploration: Open Reproducibility Archive (`v2.2.0`)
+# Cross-Disciplinary Science Exploration: Open Reproducibility Archive (`v3.0.0`)
 
 [![Domain Smoke Tests](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml/badge.svg)](https://github.com/claytonconway/science-exploration-reproducibility/actions/workflows/smoke.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641734.svg)](https://doi.org/10.5281/zenodo.24641734)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-An open, domain-organized, self-verifying computational research archive containing executable verification scripts, deterministic JSON datasets, `13` Wave 1 fast-falsification scout capsules across three discovery campaigns, a permanent `31`-entry Claim Ledger (preserving `13` falsified dead ends alongside `18` verified theorems and caveated discoveries), and `9` standalone technical reports with **Plain-Language Summaries** across **Condensed Matter**, **Cheminformatics**, **Materials Informatics**, **Biophysics**, **Photonics**, and **Structural Biology**.
+An open, domain-organized, self-verifying computational research archive containing executable verification scripts, deterministic JSON datasets, `19` Wave 1 fast-falsification scout capsules across four discovery campaigns, a permanent `43`-entry Claim Ledger (preserving `19` falsified dead ends alongside `24` verified theorems and caveated discoveries), and `12` standalone technical reports with **Plain-Language Summaries** across **Condensed Matter**, **Cheminformatics**, **Materials Informatics**, **Biophysics**, **Photonics**, **Structural Biology**, and **Gravitational Physics**.
 
 ***
 
@@ -13,15 +13,15 @@ An open, domain-organized, self-verifying computational research archive contain
 This archive is produced through a **human-directed, AI-assisted falsification-first symbolic and numerical workflow** designed so that nothing relies on credentials or authority:
 
 - **Falsify first, promote second:** Every exploration begins as a disposable fast-falsification scout (`campaigns/`) tasked with breaking its own headline hypothesis against matched negative controls before any formal derivation or report is written.
-- **Self-verifying proofs & dual solvers:** Every analytical theorem and numerical table in `domains/` is backed by executable Python, `SymPy`, `NumPy`/`SciPy` (`HiGHS`), `55`--`65`-digit `mpmath`, `fractions.Fraction`, `RDKit`, `scikit-learn`, and `BioPython` scripts with independent solver cross-checks and un-clamped conservation residuals logged in `results.json`.
-- **Permanent negative-result memory:** The [Claim Ledger](ledger/CLAIMS.md) (`ledger/claims.json`) permanently preserves **retracted / falsified claims (`RETRACTED`)** (`CLM-WS01-RET-01` through `CLM-WS13-RET-01`) and their quantitative root causes so others never waste time repeating dead ends.
+- **Self-verifying proofs & dual solvers:** Every analytical theorem and numerical table in `domains/` is backed by executable Python, `SymPy`, `NumPy`/`SciPy` (`HiGHS`), `50`--`65`-digit `mpmath`, `fractions.Fraction`, `RDKit`, `scikit-learn`, and `BioPython` scripts with independent solver cross-checks and un-clamped conservation residuals logged in `results.json`.
+- **Permanent negative-result memory:** The [Claim Ledger](ledger/CLAIMS.md) (`ledger/claims.json`) permanently preserves **retracted / falsified claims (`RETRACTED`)** (`CLM-WS01-RET-01` through `CLM-WS19-RET-01`) and their quantitative root causes so others never waste time repeating dead ends.
 - **Plain-Language Accessibility:** Every technical report begins on Page 2 with a jargon-free **Plain-Language Summary** explaining what question was asked, what failed, what worked, and why it matters.
 
 Independent scrutiny, reproduction, issue reports, and reuse of any solver or dataset are warmly welcomed.
 
 ***
 
-## Plain-Language Guide to the Archive (`9` Domain Studies + `3` Purely Falsified Scouts)
+## Plain-Language Guide to the Archive (`12` Domain Studies + `6` Preserved Scout Explorations)
 
 1. **Condensed Matter ([superionic-shot-noise-tur](domains/condensed-matter/superionic-shot-noise-tur/)):** In the fastest ceramic battery electrolytes, lithium ions slide forward together like linked train cars (`3--4` at a time) rather than hopping one by one, yet ordinary electrical impedance tests cannot tell the difference. Naive DC noise tests on thick battery pellets fail because crystal grain boundaries act like tollbooths that back up traffic and muffle the signal (`CLM-WS01-RET-01`). Driving an ultrathin `15--30 nm` nanoscale pore with a fast alternating voltage unjams the traffic pile-up so high-frequency current crackle ("shot noise") counts the exact ion-train length in milliseconds without overheating the crystal.
 2. **Cheminformatics I ([zero-fluorine-electrolyte-cliffs](domains/cheminformatics/zero-fluorine-electrolyte-cliffs/)):** High-energy "anode-free" lithium batteries normally rely on fluorinated solvents (`PFAS`) to stay stable. Auditing public battery tables showed that merging data from different lab protocols creates fake single-atom "breakthroughs" (`CLM-WS03-RET-01`), and uncovered `76` placeholder rows in an active-learning archive. Within strictly matched `1.0 M LiFSI` cells, lengthening a fluorine-free ether's bridge between two oxygen atoms by one carbon (`5`-ring glyme to `6`-ring `1,3-diether`) loosens its grip on `Li+` just enough to protect the cell, pointing to eight PFAS-free solvent candidates led by `1-ethoxy-3-methoxypropane`.
@@ -32,7 +32,10 @@ Independent scrutiny, reproduction, issue reports, and reuse of any solver or da
 7. **Photonics ([nonreciprocal-ep-sum-rule](domains/photonics/nonreciprocal-ep-sum-rule/)):** Magnetic and topological "Weyl" materials act as one-way mirrors for infrared heat, while optical "Exceptional Points" (`EPs`) merge cavities into flat-topped filters. We proved an exact `1/N` area-conservation law showing why combining them for broadband `8--13 um` sky cooling fails (`CLM-WS02-RET-01`): flattening the peak squeezes total bandwidth by `1/N`, causing net heating on a warm-ground vertical wall in full 3D light. Conversely, that exact bandwidth squeeze makes `Zero-EP2` and `Zero-EP3` stacks ideal for `500 K` narrowband thermal diodes and thermophotovoltaics (`90%` window selectivity at `95.4%` one-way contrast).
 8. **Structural Biology I ([foldseek-twilight-attrition-benchmark](domains/structural-biology/foldseek-twilight-attrition-benchmark/)):** Ultra-fast 3D protein shape search (`Foldseek`) finds `16.2x` more distant cousins (`< 25%` sequence identity) than sequence search, inspiring hopes of finding ready-made `PFAS`-degrading enzymes or repurposable off-patent FDA drugs. Testing `8,222` alignments showed **`0` out of `7,712`** twilight hits work off the shelf (`CLM-WS04-RET-01`, `CLM-WS05-RET-01`), even with flexing pocket side chains, due to four independent walls. A 4-step pre-filter screens all `8,222` hits in `0.89 s` (`2,494x` faster than brute-force 3D docking).
 9. **Structural Biology II ([archaeal-nife4s4-co2r-twilight-boundary](domains/structural-biology/archaeal-nife4s4-co2r-twilight-boundary/)):** Why did structural searches for bulky `PFAS`-degrading enzymes hit `0%` survival, and can 3D search uncover genuine carbon-dioxide-reducing metalloenzymes hidden below `25%` sequence identity? Across `6,577` Foldseek alignments and `58` atomic 3D structures (`30` X-ray crystals, `1` cryo-EM structure, `27` AlphaFold v6 models), `100%` of cross-fold `CATH50` domains (`0/778`), `100%` of structure-only formate dehydrogenase PDB hits (`0/123`), and `17/18` (`94.4%`) of structure-only carbon monoxide dehydrogenase PDB hits (`10` `[4Fe-2S-2O]` hybrid-cluster prismanes pinched below `83.8` degrees + `7` cofactor-less fold decoys) failed (`CLM-WS11-RET-01`). However, `14/18` (`77.8%`) `< 25%` archaeal and metagenomic `[NiFe4S4]` `CdhA`/ferredoxin-clade scaffolds (`11.9%--17.5%` identity, led by sequence-invisible crystal `PDB: 3CF4` and uncultivated `MSBL1` archaeon `AF:A0A133U9R6`, sub-`0.3 A` donor superposition) clear all `3` physical gates (`13.80x` lower `0.40 A` jitter sign-flip rate than surface curvature; `1.000` `ROC-AUC` and `1.000` `PR-AUC` across `25` distinct crystal constructs and `15` out-of-template `< 25%` twilight crystals) by sheltering their oxygen-sensitive `[NiFe4S4]` cluster behind bent hydrophobic gas channels (`1.16--1.40 A` static throats dilated by `~0.25 A` thermal side-chain breathing vs. `0%` straight-line sightlines and `0%` bulky `C6--C8` chains).
-10. **Preserved Campaign 2 & Campaign 3 Scout Kills (`campaigns/`):** Pairing mirror-image topological optical stacks (`CLM-WS06-RET-01`) loses to ordinary non-topological graded coatings (`0.686` vs. `0.752` infrared emission); saddle-shaped 3D surface curvature around plastic-eating enzyme active sites (`CLM-WS10-RET-01`) flips sign in `47.6%` of `42` crystal structures under a `2 A` patch shift (`p = 0.86`); and non-Hermitian `EP2` photonic `MOF` gas sensors fail across all `3,291` crystals (`CLM-WS13-RET-01`) because a single standard resonant `MOF` mirror already hits the exact passive quantum sensitivity limit while `1--5 nm` film roughness degrades `EP2` dark-null contrast by `20x--38x` relative to a non-EP two-bounce `MOF` mirror.
+10. **Gravitational Physics I ([bromwich-qnm-causal-asymmetry](domains/gravity/bromwich-qnm-causal-asymmetry/)):** When two black holes merge, the newly formed remnant rings like a struck bell, yet tiny distant matter bumps or near-horizon changes can shatter its ringing frequencies across the complex plane. A natural hope that smooth exponential time damping would wash out all distant disturbances equally failed: an exterior matter shell between the black hole and Earth imprints an unavoidable zero-delay timing shift as the main wave passes straight through it, abrupt start-time cuts distort strain-to-curvature equivalence by over `50%`, and current Advanced LIGO ringdown loudness is swamped by noise. Causality instead cleanly separates interior near-horizon echo cavities (which collapse over `800`-fold under increased time damping, `100`-fold below an equal-energy local shift) from prompt light-ring or exterior-shell shifts, while staying immune to colliding-mode amplitude blowups and ten-thousandfold coordinate-reshuffling artifacts.
+11. **Gravitational Physics II ([feedback-decoupled-optomechanical-gie](domains/gravity/feedback-decoupled-optomechanical-gie/)):** Proposed space laser interferometers hanging two gram-scale gold mirrors side by side hit a paradox where raising laser power from `60` to `500` nanowatts quadruples predicted gravity-induced entanglement yet plunges month-long detection below `10%`. Raising feedback damping under a naive time-reversed filter injects a phantom backward force that kills detection, while warming the cryostat to `4 K` backfires once a strict statistical guardrail against classical-gravity noise is enforced (making `2 K` the true certified peak). Dividing out the electronically known feedback response cancels the bare mechanical resonance identically (cutting bias below one part in a trillion), and tuning feedback damping to half the estimator bandwidth aligns position-variance and cross-covariance errors (`+0.96` correlation) so they cancel inside the uncertainty determinant, shrinking scatter `18`-fold, beating an omniscient cross-covariance oracle by `24%`, and lifting month-long high-power detection over sevenfold (above `61%`).
+12. **Gravitational Physics III ([symbiotic-screening-causality](domains/gravity/symbiotic-screening-causality/)):** Combining Chameleon and Galileon screening into a single dark-energy field appeared to heal the pure-Galileon breakdown inside cosmic voids roughly tenfold. Factoring out a known fourfold kinetic rescaling and locating where negative-energy ghosts strike along a void's inner wall shrinks genuine ghost-free widening to `1.76`-fold, and an exact mathematical sum rule proves `100%` of surviving voids carry faster-than-light ripples. Adding the quartic self-interaction mandated by high-energy scattering positivity collapses static galaxy-halo profiles near two inverse halo radii with zero slower-than-light halo solutions across all seven regimes tested, while quadrupole tides suppress halo-edge forces and erode void ghost margins. Unfolding the coupling into a two-field theory with a strictly positive kinetic metric restores exact light-speed propagation and zero ghosts everywhere with an eightfold halo-core stiffening, trading superluminality for a computable low-frequency tachyonic mixing ceiling.
+13. **Preserved Campaign 2, Campaign 3 & Campaign 4 Scout Explorations (`campaigns/`):** Pairing mirror-image topological optical stacks loses to ordinary non-topological graded coatings (`0.686` vs. `0.752` infrared emission); saddle-shaped 3D surface curvature around plastic-eating enzyme active sites flips sign in `47.6%` of `42` crystal structures under a `2 A` patch shift (`p = 0.86`); non-Hermitian coupled-cavity optical sponge gas sensors fail across all `3,291` crystals because a single resonant mirror already hits the passive quantum sensitivity ceiling while nanometer film roughness ruins dark-null contrast `20x--38x`; and three preserved Campaign 4 gravity scouts map (a) repulsive-core boundary selection vs. attractive compact-core resonances in wave-optics gravitational lensing, (b) `17/32` two-layer nanoparticle counterexamples overturning an extreme-branch collapse-model conjecture plus thermal dilution limits on kick kurtosis, and (c) an exact all-order `20:5:7` spectral-moment lock obstructing simple single-slope spin-`2` ultraviolet completions.
 
 ***
 
@@ -51,24 +54,27 @@ Each domain study below is structured as a standalone Technical Note capsule (wi
 | **Photonics** | [nonreciprocal-ep-sum-rule/](domains/photonics/nonreciprocal-ep-sum-rule/) | [report.pdf](domains/photonics/nonreciprocal-ep-sum-rule/report.pdf) (23 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651464.svg)](https://doi.org/10.5281/zenodo.24651464) | Exact $(2\pi/N)\gamma_N$ `Zero-EP_N` area law, $\mathrm{SU}(1,1)$ Mobius contrast (`0.9544`), 3D Berreman cooling no-go vs. `500 K` narrowband rectifier (`CLM-WS02-01`, `CLM-WS02-02`, `CLM-WS02-RET-01`) |
 | **Structural Biology** | [foldseek-twilight-attrition-benchmark/](domains/structural-biology/foldseek-twilight-attrition-benchmark/) | [report.pdf](domains/structural-biology/foldseek-twilight-attrition-benchmark/report.pdf) (20 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24651468.svg)](https://doi.org/10.5281/zenodo.24651468) | Exact $\mathrm{SO}(3)$ $4\sigma_3$ chiral gap, `16.21x` `< 25%` recall vs. `0 / 7,712` survival across 4 walls, `0.9778` de-rep `ROC-AUC`, `2,494x` pre-filter (`CLM-WS0405-01`, `CLM-WS0405-02`, `CLM-WS04-RET-01`, `CLM-WS05-RET-01`) |
 | **Structural Biology** | [archaeal-nife4s4-co2r-twilight-boundary/](domains/structural-biology/archaeal-nife4s4-co2r-twilight-boundary/) | [report.pdf](domains/structural-biology/archaeal-nife4s4-co2r-twilight-boundary/report.pdf) (23 pp) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721729.svg)](https://doi.org/10.5281/zenodo.24721729) | $\theta_{\mathrm{crit}} = 83.844^\circ$ chelate pinch (`10` `HCP` prismanes + `7` decoys fail), `14/18` `< 25%` archaeal `[NiFe4S4]` survivors ([archaeal_nife4s4_mining_catalog.csv](domains/structural-biology/archaeal-nife4s4-co2r-twilight-boundary/archaeal_nife4s4_mining_catalog.csv)), `0.50 A` curved-tunnel rescue, `1.000` crystal `ROC-AUC` (`CLM-WS11-01`, `CLM-WS11-02`, `CLM-WS11-RET-01`) |
+| **Gravitational Physics** | [bromwich-qnm-causal-asymmetry/](domains/gravity/bromwich-qnm-causal-asymmetry/) | [report.pdf](domains/gravity/bromwich-qnm-causal-asymmetry/report.pdf) (25 pp) | [`10.5281/zenodo.24899047`](https://zenodo.org/records/24899047) (Concept [`24899046`](https://doi.org/10.5281/zenodo.24899046)) | Causal Cayley--Darboux bounds (`1.663`/`2.192` vs. `10,049x` interior similarity blowup), exact `EP2` residue cancellation, `866.7x` ECO collapse vs. zero-delay exterior Born shift (`CLM-WS14-01`, `CLM-WS14-02`, `CLM-WS14-RET-01`) |
+| **Gravitational Physics** | [feedback-decoupled-optomechanical-gie/](domains/gravity/feedback-decoupled-optomechanical-gie/) | [report.pdf](domains/gravity/feedback-decoupled-optomechanical-gie/report.pdf) (27 pp) | [`10.5281/zenodo.24899051`](https://zenodo.org/records/24899051) (Concept [`24899050`](https://doi.org/10.5281/zenodo.24899050)) | Exact $D_{\mathrm{cl}} I_{\mathrm{cl}} \equiv D_{\mathrm{open}} I_{\mathrm{open}}$ (`<= 4.90e-13` bias), `18.43x` Bartlett variance collapse (`24.2%` below exact-$V_{qp}$ oracle, `O500` `8.5% -> 62.65%`), CQ margin bounds (`CLM-WS16-01`, `CLM-WS16-02`, `CLM-WS16-RET-01`) |
+| **Gravitational Physics** | [symbiotic-screening-causality/](domains/gravity/symbiotic-screening-causality/) | [report.pdf](domains/gravity/symbiotic-screening-causality/report.pdf) (27 pp) | [`10.5281/zenodo.24899053`](https://zenodo.org/records/24899053) (Concept [`24899052`](https://doi.org/10.5281/zenodo.24899052)) | Universal acoustic trace sum rule (`100%` void superluminality), exact `8/9` central ghost ratio (`70.7%` inner-wall / `1.76x` widening), Xu--Zhou positivity Tricomi collapse (`Lambda_UV*R <= 2.04`), two-field canonical unfolding (`CLM-WS18-01`, `CLM-WS18-02`, `CLM-WS18-RET-01`) |
 
 ***
 
 ## Quick Start (`< 60 s` Verification: Full Archive or Per-Domain)
 
-Install either the full cross-domain suite (`requirements/all.txt`) or only the lightweight dependencies for a specific realm (`requirements/core.txt` for `condensed-matter`, `photonics`, and `biophysics`; `requirements/materials-informatics.txt`; `requirements/cheminformatics.txt`; or `requirements/structural-biology.txt`):
+Install either the full cross-domain suite (`requirements/all.txt`) or only the lightweight dependencies for a specific realm (`requirements/core.txt` for `condensed-matter`, `photonics`, `biophysics`, and `gravity`; `requirements/materials-informatics.txt`; `requirements/cheminformatics.txt`; or `requirements/structural-biology.txt`):
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Option A: Verify the entire archive across all 6 realms / 9 domain capsules (< 2 s)
+# Option A: Verify the entire archive across all 7 realms / 12 domain capsules (< 2 s)
 pip install -r requirements/all.txt
 python3 -B run_smoke_tests.py
 
 # Option B: Verify a single scientific realm with minimal dependencies
-pip install -r requirements/core.txt
-python3 -B run_smoke_tests.py --domain biophysics
+pip install -r requirements/gravity.txt
+python3 -B run_smoke_tests.py --domain gravity
 ```
 
 ***
@@ -82,14 +88,15 @@ python3 -B run_smoke_tests.py --domain biophysics
 ├── LICENSE                      # MIT License (code)
 ├── .licenses/                   # Third-party database & dataset license attributions
 ├── pyproject.toml               # Modular core + per-domain optional extras
-├── requirements/                # core.txt, materials-informatics.txt, biophysics.txt, cheminformatics.txt, structural-biology.txt, all.txt
+├── requirements/                # core.txt, gravity.txt, materials-informatics.txt, biophysics.txt, cheminformatics.txt, structural-biology.txt, all.txt
 ├── src/                         # Shared runtime watchdog & thread-cap helpers (runtime_guard.py)
 ├── run_smoke_tests.py           # < 2 s verification suite (full archive or --domain <realm>)
-├── ledger/                      # 31-claim ledger (CLAIMS.md + claims.json, incl. 13 RETRACTED)
+├── ledger/                      # 43-claim ledger (CLAIMS.md + claims.json, incl. 19 RETRACTED)
 ├── campaigns/
 │   ├── 2026-11-openalex-structural-holes/     # Campaign 1 tournament JSONs + 5 Wave-1 scout capsules (sbx_01..05)
 │   ├── 2026-11-serendipity-convergences/      # Campaign 2 serendipity JSON + 5 Wave-1 scout capsules (sbx_06..10)
-│   └── 2026-11-campaign3-triadic-holes/       # Campaign 3 triadic JSONs + 3 Wave-1 scout capsules (sbx_11..13)
+│   ├── 2026-11-campaign3-triadic-holes/       # Campaign 3 triadic JSONs + 3 Wave-1 scout capsules (sbx_11..13)
+│   └── 2026-12-campaign4-gravity-savant/      # Campaign 4 gravity corpus reports, Savant telemetry, dual-family audits + 6 scouts (sbx_14..19)
 └── domains/
     ├── condensed-matter/superionic-shot-noise-tur/
     ├── cheminformatics/
@@ -99,10 +106,20 @@ python3 -B run_smoke_tests.py --domain biophysics
     ├── materials-informatics/throat-vcg-mof-prescreening/
     ├── biophysics/dyson-schur-floquet-enzyme-nogo/
     ├── photonics/nonreciprocal-ep-sum-rule/
-    └── structural-biology/
-        ├── foldseek-twilight-attrition-benchmark/
-        └── archaeal-nife4s4-co2r-twilight-boundary/
+    ├── structural-biology/
+    │   ├── foldseek-twilight-attrition-benchmark/
+    │   └── archaeal-nife4s4-co2r-twilight-boundary/
+    └── gravity/
+        ├── bromwich-qnm-causal-asymmetry/
+        ├── feedback-decoupled-optomechanical-gie/
+        └── symbiotic-screening-causality/
 ```
+
+***
+
+## AI-Assisted Workflow Disclosure
+
+For transparency and knowledge sharing, large language models were used as research and engineering assistants in producing the studies in this archive (never as co-authors). In Campaign 4 (Gravity, Tracks X--XII), Subquadratic's `SubQ Savant 1.4` (`subq-savant-1.4`) assisted with full-text multi-paper literature synthesis and independent cross-family auditing of code-to-equation parity and prior-art attribution (telemetry recorded in `campaigns/2026-12-campaign4-gravity-savant/SAVANT_EVAL.md`), and Google Gemini (via Google Antigravity) assisted with workflow orchestration, code scaffolding, manuscript drafting, and multi-round blinded adversarial critique. No theorem, numerical result, or reference relies on unverified model output: every analytical claim is checked symbolically in `SymPy`, every reported number is generated by deterministic dual-solver Python scripts synchronized automatically into LaTeX macros, and every citation is verified against upstream arXiv/DOI records. The author directs the research program and takes full responsibility for all published content.
 
 ***
 

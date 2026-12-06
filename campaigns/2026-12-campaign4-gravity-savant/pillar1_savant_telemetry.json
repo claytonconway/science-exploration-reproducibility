@@ -1,0 +1,128 @@
+{
+  "pillar": "C4-P1",
+  "title": "Strong-Field Black Hole Perturbation Theory, QNM Spectral Instability/Ringdown & Wave-Optics GW Lensing",
+  "bundle_id": "06f69a4e6e2ebc66",
+  "bundle_sha256": "06f69a4e6e2ebc66298d2e7c6f493430517eec7a41dcccbf2a55617c1f53c93c",
+  "model": "subq-savant-1.4",
+  "reasoning_effort": "low",
+  "corpus_paper_count": 30,
+  "corpus_clean_bytes": 3770563,
+  "bundle_total_files": 40,
+  "cold_tokens": 1148321,
+  "cold_cost_usd": 0.119247,
+  "cold_latency_s": 70.212,
+  "total_savant_runs": 6,
+  "total_savant_usd": 0.622684,
+  "total_prompt_tokens": 6889934,
+  "total_cached_tokens": 1148160,
+  "overall_cache_hit_pct": 16.66,
+  "warm_queries": [
+    {
+      "label": "query:1/3 (MCP timed out after Q1)",
+      "prompt_tokens": 1148227,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.119929,
+      "latency_s": 77.222,
+      "finish_reason": "stop",
+      "notes": "System prompt differed from audit:serendipity_tension, warming the query prefix."
+    },
+    {
+      "label": "Q1: Cross-subfield contradiction matrix (CLI)",
+      "prompt_tokens": 1148227,
+      "cached_tokens": 1148160,
+      "cache_hit_pct": 99.99,
+      "cost_usd": 0.016842,
+      "latency_s": 62.679,
+      "finish_reason": "stop",
+      "notes": "99.99% prefix cache hit (7.1x cheaper than cold)."
+    },
+    {
+      "label": "Q2: Cross-program tool collision (CLI)",
+      "prompt_tokens": 1148308,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.11833,
+      "latency_s": 55.034,
+      "finish_reason": "stop",
+      "notes": "Cache miss on 1.15M prefix (different question prompt or backend replica routing)."
+    },
+    {
+      "label": "Q3: Falsifiability & local-oracle triage (CLI)",
+      "prompt_tokens": 1148321,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.123125,
+      "latency_s": 102.56,
+      "finish_reason": "stop",
+      "notes": "Cache miss on 1.15M prefix; delivered 3 deeply grounded white-space candidates."
+    },
+    {
+      "label": "audit:spark_binding (Full-text novelty gate, CLI)",
+      "prompt_tokens": 1148530,
+      "cached_tokens": 0,
+      "cache_hit_pct": 0.0,
+      "cost_usd": 0.125211,
+      "latency_s": 123.056,
+      "finish_reason": "stop",
+      "notes": "Verified 0 full-text matches across all 30 Pillar 1 papers for both WS-14 and WS-15 mechanisms."
+    }
+  ],
+  "unique_savant_findings": [
+    "Identified exact cross-paper norm-dependence collision across 2004.06434 vs 2111.05415 vs 2205.08547 vs 2610.06954 (where Kerr s=+-2 resolvents differ up to 0.82 decades and reverse ordering at 2/14 probes) and proposed exact intertwining condition-number bounds.",
+    "Surfaced the exact positive-coupling Weyl limit-circle omission in 2605.21584 (Garoffolo & Tasinato 2026), which noted self-adjointness ambiguity only for negative xi < -1/(16*sigma_v^2) while overlooking the positive repulsive limit-circle window 0 < sigma_v^2*xi < 3/16.",
+    "Cross-collided science-exploration CLM-WS02-01 (EP Butterworth 1/N area law), CLM-WS07-01 (Schur complement collapse), and Gallier Ch. 17 Prop. 17.7 (indefinite inner product no-go for skew-adjoint hyperboloidal QNM operators in 2604.13182).",
+    "Performed full-text 30-paper spark_binding novelty verification with exact LaTeX equation labels, separating already-reported subcomponents (TSI in 2610.06954, start time u_S in 2611.05472, negative-xi footnote in 2605.21584) from genuinely unreported mechanisms."
+  ],
+  "serendipity_convergence": {
+    "scan_lenses": [
+      "Acoustic Waveguides, Horn Tapers & Phononic Bandgaps (Move D, cand_0, grounded)",
+      "Intertidal & Abyssal Marine Biomechanics (Move B, cand_2, grounded)",
+      "Auction Mechanism Design & Market Circuit Breakers (Move C, cand_1, partial)",
+      "Glass Tempering, Shot-Peening & Martensitic Phase Memory (Move A, cand_3, partial)"
+    ],
+    "blindness_audit": "4/4 verified_clean (0 forbidden tool calls)",
+    "mechanical_convergence": "cand_0 (wave_signal_physics) and cand_2 (organismal_biomechanics) converged structurally on [boundary_decoupling AND reversible_dissipation_deadband] (auto-clique blocked only by lexical negation of forbidden_luxuries in prose); both grounded cleanly onto BH ringdown scattering.",
+    "ambient_spark_banked": "SPK-20261206-7F1A (Move A Anomaly: Causal Reflective-vs-Transmissive Asymmetry under Bromwich complex-frequency damping)"
+  },
+  "prior_art_caught_prebuild": [
+    "Collision 3 (2401.15516 vs 2405.10270 on quadratic QNM parity ratio) was flagged by Savant Q1 as ALREADY RESOLVED inside 2405.10270 and 2505.23895 Eq. eq:quadraticRatio_schwarschild, saving us from re-discovering an already-closed gap.",
+    "Savant spark_binding confirmed 2610.06954 already proved s=+-2 isospectral-not-isopseudospectral numerically in Kerr H^2, focusing WS-14 strictly on the unreported Chandrasekhar-Darboux intertwining condition-number bound and Bromwich complex group-delay invariant.",
+    "Savant spark_binding confirmed 2605.21584 already flagged negative-xi < -1/(16*sigma_v^2) self-adjointness in a footnote, focusing WS-15 strictly on the unreported positive repulsive window 0 < sigma_v^2*xi < 3/16, exact S_0(omega; kappa) scale anomaly, and smooth-core Friedrichs UV selection."
+  ],
+  "scout_verdicts": [
+    {
+      "lane_id": "WS-14",
+      "sandbox_dir": "sandbox/sbx_14_bromwich_qnm_stability",
+      "verdict": "NARROWED",
+      "headline_metrics": {
+        "leaver_vs_hyp_err": 4.42577396735238e-13,
+        "rw_vs_z_isospectral_diff": 5.538441566794914e-13,
+        "darboux_intertwining_defect": 5.88301208159865e-11,
+        "darboux_kappa_GE": 203.93919591799425,
+        "eco_vs_local_contrast_g0p10": 93.48054610972773,
+        "eco_collapse_g0p015_to_g0p10": 866.7227914212509,
+        "ext_bump_born_rms_ratio": 1.0912018204429186,
+        "kt1_hard_trunc_to_taper_err": [0.5763, 0.009163],
+        "kt2_snr30_vs_snr300_sep_z": [0.36, 6.46]
+      },
+      "recommend_wave2": true
+    },
+    {
+      "lane_id": "WS-15",
+      "sandbox_dir": "sandbox/sbx_15_weyl_limit_circle_lensing",
+      "verdict": "NARROWED",
+      "headline_metrics": {
+        "gr_coulomb_err": 5.899174816256171e-38,
+        "gr_helmholtz_err": 9.6184064720192e-26,
+        "mpmath_vs_dop853_max_diff": 9.740385465345538e-08,
+        "static_G0_k1_vs_k0_rel_diff": 3.057709925546463,
+        "S0_scale_disp_k0_vs_k1": [0.0, 1.9543557026762088],
+        "cis_c_const_spread_3p4_dec": 5.09e-10,
+        "kt1_repulsive_rc0p10_delta_rad": 0.012560812114381072,
+        "kt2_attractive_core_rc1e3_max_delta_rad": 2.4871
+      },
+      "recommend_wave2": true
+    }
+  ]
+}

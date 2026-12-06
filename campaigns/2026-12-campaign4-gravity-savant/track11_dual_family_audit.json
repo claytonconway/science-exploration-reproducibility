@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track11_quantph_feedback_decoupled_gie",
+  "stream_id": "ws_16_feedback_gie_detectability",
+  "timestamp_utc": "2026-12-06T11:47:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 3 P2 micro-polishes from final Gemini R5 PASS audit and all 1 P1 + 9 P2 verified genuine catches from SubQ Savant Q1+Q2 were applied, synced, and recompiled cleanly with 0 warnings and 0 Overfull hboxes."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 27,
+    "pdf_bytes": 2193093,
+    "synced_macros": 470,
+    "bibtex_references": 52,
+    "arxiv_bundle_files": 8,
+    "expanded_abstract_chars": 1884,
+    "expanded_abstract_chars_limit": 1920
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 5,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "9b5251dd-8fdf-4411-a139-238b709de0c2",
+        "verdict": "FAIL",
+        "counts": {"P0": 2, "P1": 4, "P2": 7},
+        "key_catches": [
+          "P0-1: Wrong definition of zeta_+ = S_ww^+/alpha_+^2 instead of S_ww^+/Omega_+ in Eq. (9) homodyne angle formula.",
+          "P0-2: Zero-gravity row in Table 7 listed True beta = 0.00 instead of 1 - (det V^+ - 1)^2 = 0.85, and duplicated Blind Nom. FP when no blind fixed-Omega_- simulation was run.",
+          "P1-1: Sign error in high-frequency limit of G_fb(omega) (-g_fb*omega_fb instead of +g_fb*omega_fb).",
+          "P1-2: Misquoted Ref. 2612.06073 53.0% unphysicality as differential-mode-only rather than two-mode physicality det V^pm >= 1.",
+          "P1-3: Theorem hygiene and proof gaps (moved Gaussian rejection approximation out of Theorem 3 into Remark 2.3; added explicit reversed-limit proof in Theorem 2 Part 3; added smooth O(Gamma/gamma_theta) proof in Theorem 2 Part 1).",
+          "P1-4: Conflated 'naive detection' with unmargined decoupled detection at 4 K in Plain-Language Summary.",
+          "P2-1..7: Protected {Peres--Horodecki} and {Gaussian} in refs.bib, aligned SDE auxiliary state dJ_-/dt = -omega_fb J_- + I_-, fixed duplicated mode labels, and clarified Table 1/7 ratios and trial counts."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "89661873-8ebd-45a3-8b4d-929671cb049f",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 2, "P2": 5},
+        "key_catches": [
+          "P0-1: Factor-of-2 error in leading O(omega_fb^-1) coefficient of Sigma_02(eps=0) inside Proof of Theorem 2 Part 3(a); replaced with exact rational I_2(omega; eps=0, omega_fb) and exact K_6 - Omega^2 K_4 = 1/(4*gamma_theta) integration giving Sigma_02 = V_qq^2*gamma_theta/(T*Omega*omega_fb) + O(omega_fb^-2) and rho(eps=0) = sqrt(gamma_theta/omega_fb) + O(omega_fb^-3/2) -> 0.",
+          "P1-1: Missing entangled-baseline hypothesis and unproved existence/uniqueness of Delta S_ww^CQ > 0 in Theorem 3 Part 1.",
+          "P1-2: Unproved first clause of Theorem 1 Part 3(a) (O(Gamma/gamma_theta) bias of unadjusted open-loop conjugation); added exact derivation mapping Omega*g_fb -> Gamma.",
+          "P2-1..5: Fixed off-by-one citation Eqs. (A12)--(A13) of 2612.06073, defined D_0/D_1/D_2 in Lemma 3, added diagonal positivity note in Theorem 3 Part 2, fixed -0.000 negative-zero display in Table 2, and removed unused fractional macro."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "8f127731-0daa-4672-8c36-ffd8197ac975",
+        "verdict": "CONDITIONAL_PASS",
+        "counts": {"P0": 0, "P1": 1, "P2": 4},
+        "key_catches": [
+          "P1-1: Proved strict monotonicity and divergence of nu_-^2 in Theorem 3 Part 1 rigorously via controllability of (A_- - K_- C_-, b), Lagrangian partial-transpose kernel span{e_{Q+}, e_{P-}}, Williamson symplectic variational principle, and large-S_ww^- scaling det V^- ~ S_ww^-/lambda_theta^-, nu_-^2 ~ (S_ww^-)^{1/4} -> inf.",
+          "P2-1..4: Fixed 'amplitude' -> 'noise power / spectral density' for 1/f PSD ratio r, added Gamma >= 0 qualifier to Routh--Hurwitz polynomial, reconciled baseline naive MC seed span (8.5%--8.8%), and noted comment stripping for arXiv tarball staging."
+        ]
+      },
+      {
+        "round": 4,
+        "conversation_id": "5a505ed6-7945-4721-88db-17acac684490",
+        "verdict": "CONDITIONAL_PASS",
+        "counts": {"P0": 0, "P1": 3, "P2": 4},
+        "key_catches": [
+          "P1-1: Fixed shared theorem/lemma counter collision so theorems render as Theorem 1--3 and prior-art baselines as Lemmas 1--3 matching subsection headings.",
+          "P1-2: Qualified strict oracle beating in Theorem 2 Part 3(a) to 'all sufficiently small eps > 0' and added explicit O(eps) vs O(eps^2) proof step.",
+          "P1-3: Fixed 'four-mode' -> 'two-mode (4x4)' terminology and proved global strict monotonicity of nu_- via finite-difference Williamson inequality avoiding degeneracy-point differentiability assumptions.",
+          "P2-1..4: Added Williamson (1936) citation to refs.bib, clarified Theorem 1 Part 3 subtraction phrasing and H_q^naive inline definition, and clarified Figure 2(c) shared horizontal axis in caption."
+        ]
+      },
+      {
+        "round": 5,
+        "conversation_id": "46a9bf5a-800a-4452-a886-bb502e0cc6e5",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 3},
+        "key_catches": [
+          "P2-1: Added synthetic finite-Gamma benchmark parameters (Omega=1, lambda_theta=0.5, L_theta=0.3, S_ww=4.0, omega_fb=10*Omega) to Remark 2.1.",
+          "P2-2: Noted independent 4,000-trial seed for the 0% gain-mismatch CQ boundary check (53.1% vs 51.73%).",
+          "P2-3: Eliminated symbol reuse for c_light and CARE cross-vector L_cross = (0, L_theta)^T."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "c4a96ec527fa4c3b",
+    "bundle_file_count": 14,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2612.06073 (Hatakeyama 2026)",
+        "2605.26240 (Miki, Li & Chen 2026)",
+        "2203.01982 (Oppenheim, Sparaciari, Soda & Weller-Davies 2023)",
+        "2307.07536 (Schut et al. 2023)",
+        "2609.10697 (Rizaldy et al. 2026)",
+        "2604.19696 (Gundhi, Infantino & Bassi 2026)",
+        "2611.17260 (Donadi, Lobo & Fadel 2026)"
+      ]
+    },
+    "prompt_tokens_q1": 418699,
+    "prompt_tokens_q2": 418810,
+    "runs": [
+      {
+        "label": "initial_527k_bundle_timeout",
+        "bundle_id": "82f3c5ad40da537b",
+        "status": "timeout_420s",
+        "cost_usd": 0.0,
+        "latency_s": 420.0,
+        "note": "Initial 15-file 527K-token bundle exceeded 420s wall-clock cap during cold prefill+reasoning; pruned large review papers to a focused 14-file 382K-token bundle c4a96ec527fa4c3b."
+      },
+      {
+        "label": "Q1_equation_code_json_parity",
+        "bundle_id": "c4a96ec527fa4c3b",
+        "status": "completed_stop",
+        "prompt_tokens": 418699,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 37789,
+        "reasoning_tokens": 37105,
+        "visible_tokens": 684,
+        "cost_usd": 0.060764,
+        "latency_s": 318.857,
+        "reported_counts": {"P0": 0, "P1": 0, "P2": 5},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 4},
+        "verified_false_positives": [
+          "Claimed main.tex contained conflicting d_min = 157 um vs 147 um (verified false via grep: those numbers exist only in bundled prior-art paper 2307_07536.tex, cross-file context bleed)."
+        ]
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "bundle_id": "c4a96ec527fa4c3b",
+        "status": "completed_stop",
+        "prompt_tokens": 418810,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 23213,
+        "reasoning_tokens": 21338,
+        "visible_tokens": 1875,
+        "cost_usd": 0.053488,
+        "latency_s": 208.625,
+        "reported_counts": {"P0": 2, "P1": 1, "P2": 5},
+        "verified_true_counts": {"P0": 0, "P1": 1, "P2": 5},
+        "verified_false_positives": [
+          "Claimed main.tex reproduced 2612.06073 paragraphs ('A60', '136 of 200', '166 of 200') and 13-setting Table allsettings without citation (verified false via grep: zero occurrences in main.tex; Savant confused the bundled 2612_06073.tex file itself with main.tex)."
+        ],
+        "prior_art_overlap_verdict": "Zero genuine prior-art overlap on Theorems 1--3 across all 7 full-text cited LaTeX papers; 1 genuine P1 attribution refinement (Lemma 3) and 5 genuine P2 full-text citation refinements applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.114252,
+    "total_cost_usd_all_runs": 0.114252
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [
+      "O500 oracle seed spread (58.7%--59.2%) and Theorem 2 Part 3(a) explicit oracle-beating proof detail."
+    ],
+    "unique_gemini_catches": [
+      "Wrong zeta_+ = S_ww^+/alpha_+^2 vs S_ww^+/Omega_+ definition (R1 P0-1).",
+      "Table 7 zero-gravity true beta = 0.85 vs 0.00 and duplicated blind FP cell (R1 P0-2).",
+      "Exact factor-of-2 error in Sigma_02(eps=0) and exact correlation rho(eps=0) = sqrt(gamma_theta/omega_fb) + O(omega_fb^-3/2) (R2 P0-1).",
+      "Strict uniqueness and divergence proof of Delta S_ww^CQ > 0 via controllability, Lagrangian partial-transpose kernel, finite-difference Williamson variational principle, and (S_ww^-)^{1/4} scaling (R3 P1-1, R4 P1-3).",
+      "Shared theorem/lemma counter collision (R4 P1-1), G_fb(inf) = +g_fb*omega_fb sign (R1 P1-1), open-loop Gamma > 0 bias proof (R2 P1-2), and Ref. 2612.06073 Eqs. (A12)--(A13) & two-mode 53.0% physicality accuracy."
+    ],
+    "unique_savant_catches": [
+      "Full-text attribution precision in Lemma 3: Oppenheim et al. (2203.01982) proves the CQ decoherence-diffusion trade-off ensuring separability rather than the two-mode Gaussian polynomial witness bound beta(V) <= 1 directly (Q2 P1-1).",
+      "Full-text miscategorization of Rizaldy et al. (2609.10697), Donadi et al. (2611.17260), and Gundhi et al. (2604.19696) in Section 1 citation grouping (Q2 P2-1..3).",
+      "Full-text distinction of Schut et al. (2307.07536) 1 um SiN/Au conducting plate vs our 10 um gold-coated shield + two-surface patch budget (Q2 P2-4).",
+      "Full-text contrast against Miki, Li & Chen (2605.26240) Gaussian generation threshold g_G > 2*gamma_m*N_th (Q2 P2-5).",
+      "Linearized vs full Gaussian Isserlis oracle provenance (1.697702 vs 1.697824) and exact 4.4x vs 'quadruples' E_N ratio in Abstract (Q1 P2-3..4)."
+    ]
+  }
+}
