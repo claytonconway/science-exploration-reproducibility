@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_19_farkas_su2_half_completeness",
+  "title": "Exact Rational Farkas IIS Certificates, All-Order 20:5:7 Wigner-6j Moment Locks, Universal-Regge-Slope No-Go Theorem for J=2 Lower-Only Gravitational Completions, and 1,012-Subset SU(2) Completeness Census",
+  "status": "verified",
+  "updated_at": "2026-12-06",
+  "conventions": {
+    "mandelstam_and_partial_waves": "Matching Lindwasser, Rodina & Rumbutis (arXiv:2610.31665) verbatim: s + t + u = 0, z = s + t/2 = (s - u)/2, q^2 = -t > 0, Gegenbauer polynomial G_ell^(D)(1 + 2t/M_n^2) normalized by G_ell^(D)(1) = 1 (lambda = (D - 3)/2), Bose selection j + ell even for identical real integer-J scalars, positive residues r_{n,j,ell} >= 0.",
+    "wigner_6j_recoupling_and_graviton_weights": "P_j^s = sum_K (M_{s,t})_{jK} P_K^t with (M_{s,t})_{jK} = (-1)^j (2j+1) {J J j; J J K}, M_{u,t} = M_{s,t} W (W_{KK} = (-1)^K), C_{j,2k} = 2 (M_{s,t})_{j,2k}. Lower-only graviton expansion sum_{j=0}^J w_j^(J) C_j = e_0 = (1, 0, ..., 0)^T; half-integer J = L + 1/2 complex multiplet uses R_{jK} = (-1)^(2L+1+j+K) (2j+1) {J J j; J J K}.",
+    "inverse_mass_spectral_moments": "Casimir x_ell = ell*(ell + D - 3); Pi_{p,eps}(x) = prod_{a=0}^{p-1} [x - (2a + eps)*(2a + eps + D - 3)] (eps = j mod 2); order-p high-spin moment N_j^(p) = <Pi_{p, j mod 2}>_j^(3p+1) = sum_{n,ell} r_{n,j,ell} M_n^{-(6p+2)} Pi_{p, j mod 2}(x_ell) >= 0."
+  },
+  "parameters": {
+    "mpmath_dps": 58,
+    "max_taylor_degree_k": 20,
+    "dimensions_audited": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "subset_census_J_values": [
+      "1/2",
+      "1",
+      "3/2",
+      "2",
+      "5/2",
+      "3",
+      "7/2",
+      "4"
+    ]
+  },
+  "quantities": {
+    "baseline_exceptional_integer_zero_count": {
+      "value": 4,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of integer (J, j <= J) graviton-weight zeros: (2,0), (3,1), (3,2), (5,2)",
+      "precision_digits": 16
+    },
+    "baseline_half_integer_zero_count_J1h_to_J15h": {
+      "value": 0,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of half-integer graviton-weight zeros across J = 1/2..15/2",
+      "precision_digits": 16
+    },
+    "baseline_w1_J2": {
+      "value": 0.25,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 1/4 graviton weight w_1^(2)",
+      "precision_digits": 16
+    },
+    "baseline_w2_J2": {
+      "value": 0.35,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 7/20 graviton weight w_2^(2)",
+      "precision_digits": 16
+    },
+    "baseline_w0_J3_half": {
+      "value": -0.5,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational -1/2 lower-only graviton weight w_0^(3/2)",
+      "precision_digits": 16
+    },
+    "baseline_w1_J3_half": {
+      "value": 0.8333333333333334,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 5/6 lower-only graviton weight w_1^(3/2)",
+      "precision_digits": 16
+    },
+    "baseline_catalan_bound_B2_J6": {
+      "value": 1.2919463087248322,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 385/298 (> 1) App. B.1 nonvanishing floor at J = 6",
+      "precision_digits": 16
+    },
+    "baseline_j1_N0_p2_D4": {
+      "value": 0.4840774340577131,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact (99/16)*zeta(5) - 3*zeta(2)*zeta(3) for explicit J=1 amplitude in D=4",
+      "precision_digits": 16
+    },
+    "baseline_j1_N1_p2_D4": {
+      "value": 0.10757276312393624,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact (11/8)*zeta(5) - (2/3)*zeta(2)*zeta(3) for explicit J=1 amplitude in D=4",
+      "precision_digits": 16
+    },
+    "baseline_j1_N0_over_N1_ratio": {
+      "value": 4.5,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 9/2 singlet-to-triplet moment ratio for J=1 lower-only",
+      "precision_digits": 16
+    },
+    "baseline_j1_r_n3_j0_l0_D4": {
+      "value": 1.05,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 21/20 = 1.05 partial-wave residue at (n=3, j=0, l=0) in D=4",
+      "precision_digits": 16
+    },
+    "baseline_j1_r_n3_j0_l0_D10": {
+      "value": 0.022727272727272728,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 1/44 > 0 partial-wave residue at (n=3, j=0, l=0) in D=10",
+      "precision_digits": 16
+    },
+    "baseline_j1_r_n3_j0_l0_D11": {
+      "value": -0.024609375,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational -63/2560 = -0.024609375 first negative residue in D=11",
+      "precision_digits": 16
+    },
+    "th1_farkas_iis_omission_certificates_D4_5_6_8_10": {
+      "value": 20,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of float-free Sturm/Taylor-shift certified Farkas IIS proofs in Stage 1",
+      "precision_digits": 16
+    },
+    "th1_minimal_null_count_J2_omit0_k6": {
+      "value": 1,
+      "uncertainty_or_tol": 0.0,
+      "units": "nonzero RREF jet-basis coordinates in minimal k=6 functional for (J=2, j_omit=0) (1 active sector j=2 vs 2 sectors j=1,2 in 2610.31665 Eq. (13))",
+      "precision_digits": 16
+    },
+    "th1_minimal_null_count_J3_omit1_k7": {
+      "value": 2,
+      "uncertainty_or_tol": 0.0,
+      "units": "nonzero RREF jet-basis coordinates in minimal k=7 functional for (J=3, j_omit=1)",
+      "precision_digits": 16
+    },
+    "th1_minimal_null_count_J3_omit2_k7": {
+      "value": 1,
+      "uncertainty_or_tol": 0.0,
+      "units": "nonzero RREF jet-basis coordinates in minimal k=7 functional for (J=3, j_omit=2)",
+      "precision_digits": 16
+    },
+    "th1_minimal_null_count_J5_omit2_k6": {
+      "value": 2,
+      "uncertainty_or_tol": 0.0,
+      "units": "nonzero RREF jet-basis coordinates in minimal k=6 functional for (J=5, j_omit=2)",
+      "precision_digits": 16
+    },
+    "th2_j2_moment_lock_N0_over_N2": {
+      "value": 2.857142857142857,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 20/7 singlet-to-quintet moment ratio for all p >= 2, D >= 4",
+      "precision_digits": 16
+    },
+    "th2_j2_moment_lock_N1_over_N2": {
+      "value": 0.7142857142857143,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 5/7 triplet-to-quintet moment ratio for all p >= 2, D >= 4",
+      "precision_digits": 16
+    },
+    "th2_j2_moment_lock_N0_over_N1": {
+      "value": 4.0,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 4 singlet-to-triplet moment ratio for all p >= 2, D >= 4",
+      "precision_digits": 16
+    },
+    "th2_eta_crit_farkas_wall": {
+      "value": 2.857142857142857,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact Farkas infeasibility threshold eta_crit = 20/7",
+      "precision_digits": 16
+    },
+    "th2_stirling_envelope_K_star": {
+      "value": 0.613500348223723,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact variational root-product envelope constant K_* = max_{xi >= 1} (xi+1)^(xi+1)/(e^2*xi^3*(xi-1)^(xi-1)) < 1",
+      "precision_digits": 16
+    },
+    "th2_deg7_cross_spin_ratio_D4": {
+      "value": 12.857142857142858,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact rational 90/7 = 15*(D+2)/7 ratio <Pi_{3,0}>_0^(8) / <Pi_{2,0}>_2^(8) in D=4",
+      "precision_digits": 16
+    },
+    "th2_deg7_cross_spin_ratio_D10": {
+      "value": 25.714285714285715,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact rational 180/7 = 15*(D+2)/7 ratio <Pi_{3,0}>_0^(8) / <Pi_{2,0}>_2^(8) in D=10",
+      "precision_digits": 16
+    },
+    "th3_j3_odd_moment_lock_N1_over_N3": {
+      "value": 4.666666666666667,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact rational 14/3 odd-channel moment ratio tilde{N}_1^(p) / tilde{N}_3^(p) at J=3",
+      "precision_digits": 16
+    },
+    "th3_j4_lower_only_negative_weight_w3": {
+      "value": -0.39285714285714285,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational -11/28 negative lower-only graviton weight w_3^(4) at J=4",
+      "precision_digits": 16
+    },
+    "th3_lower_only_all_nonneg_integer_J_count_up_to_10": {
+      "value": 3,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of integer J in {1..10} with w_j^(J) >= 0 for all j <= J (namely J = 1, 2, 3)",
+      "precision_digits": 16
+    },
+    "th3_lower_only_strictly_pos_integer_J_count_up_to_10": {
+      "value": 1,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of integer J in {1..10} with w_j^(J) > 0 for all j <= J (uniquely J = 1)",
+      "precision_digits": 16
+    },
+    "stage2_dual_solver_total_comparisons": {
+      "value": 100,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of HiGHS vs exact DomainMatrix(QQ) primal/dual comparisons (0 disagreements)",
+      "precision_digits": 16
+    },
+    "kt1_dim_K20_J1": {
+      "value": 15,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent crossing nulls at Taylor degree k = 20 for J = 1 (exact k - 5)",
+      "precision_digits": 16
+    },
+    "kt1_cumulative_nulls_k4_to_20_J1": {
+      "value": 120,
+      "uncertainty_or_tol": 0.0,
+      "units": "cumulative independent crossing nulls across degrees k = 4..20 for J = 1",
+      "precision_digits": 16
+    },
+    "kt1_dim_K20_J2": {
+      "value": 25,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent crossing nulls at Taylor degree k = 20 for J = 2 (exact floor((5k-24)/3))",
+      "precision_digits": 16
+    },
+    "kt1_cumulative_nulls_k4_to_20_J2": {
+      "value": 200,
+      "uncertainty_or_tol": 0.0,
+      "units": "cumulative independent crossing nulls across degrees k = 4..20 for J = 2",
+      "precision_digits": 16
+    },
+    "kt1_dim_K20_J3": {
+      "value": 35,
+      "uncertainty_or_tol": 0.0,
+      "units": "independent crossing nulls at Taylor degree k = 20 for J = 3 (exact floor((7k-34)/3))",
+      "precision_digits": 16
+    },
+    "kt1_cumulative_nulls_k4_to_20_J3": {
+      "value": 280,
+      "uncertainty_or_tol": 0.0,
+      "units": "cumulative independent crossing nulls across degrees k = 4..20 for J = 3",
+      "precision_digits": 16
+    },
+    "kt2_moment_suppression_M0_over_M_delta1_p2": {
+      "value": 2.866877572807609,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless p=2 moment ratio M_even^(2,0) / M_even^(2,1) under n^-1 singlet damping",
+      "precision_digits": 6
+    },
+    "kt2_regge_slope_alpha0_over_alpha2_eta1_delta1_p2": {
+      "value": 1.4736332448609337,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless required singlet-to-quintet Regge slope ratio at p=2, eta=1, delta=1",
+      "precision_digits": 6
+    },
+    "kt2_regge_slope_alpha0_over_alpha2_eta1_delta2_p2": {
+      "value": 1.681476344328121,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless required singlet-to-quintet Regge slope ratio at p=2, eta=1, delta=2",
+      "precision_digits": 6
+    },
+    "kt2_regge_slope_alpha0_over_alpha2_matched_g0_delta1_p2": {
+      "value": 1.5228888977692554,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless required singlet-to-quintet Regge slope ratio at p=2, g_0 = (7/20)*g_G, delta=1",
+      "precision_digits": 6
+    },
+    "kt2_regge_slope_alpha0_over_alpha2_eta1_delta1_p3": {
+      "value": 1.3607709236392143,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless required singlet-to-quintet Regge slope ratio at p=3, eta=1, delta=1",
+      "precision_digits": 6
+    },
+    "kt2_regge_slope_alpha0_over_alpha2_eta1_delta1_p6": {
+      "value": 1.2044106110131443,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless required singlet-to-quintet Regge slope ratio at p=6, eta=1, delta=1 (showing p-drift)",
+      "precision_digits": 6
+    },
+    "kt3_critical_dimension_D_crit": {
+      "value": 10,
+      "uncertainty_or_tol": 0.0,
+      "units": "spacetime dimension upper boundary for partial-wave positivity of explicit J=1 and J=2 Euler towers",
+      "precision_digits": 16
+    },
+    "kt3_all_D4_to_D11_farkas_iis_certificates": {
+      "value": 32,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of exact rational Farkas IIS omission proofs across all 8 dimensions D = 4..11",
+      "precision_digits": 16
+    },
+    "kt3_j2_S013_min_residue_D11": {
+      "value": -0.024609375,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational -63/2560 minimum partial-wave residue of J=2 S={0,1,3} tower in D=11",
+      "precision_digits": 16
+    },
+    "kt4_total_nonempty_subsets_audited": {
+      "value": 1012,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of nonempty subsets S tested across J in {1/2, 1, 3/2, 2, 5/2, 3, 7/2, 4}",
+      "precision_digits": 16
+    },
+    "kt4_total_sturm_certified_farkas_subset_kills": {
+      "value": 32,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of graviton-positive + singlet subsets killed at k=7 by exact rational Sturm Farkas IIS certificates (22 at J=3, 10 at J=4)",
+      "precision_digits": 16
+    },
+    "kt4_surviving_subsets_J2": {
+      "value": 8,
+      "uncertainty_or_tol": 0.0,
+      "units": "surviving subsets through degree k <= 8 out of 31 for integer J = 2 (min |S| = 3 = J + 1)",
+      "precision_digits": 16
+    },
+    "kt4_surviving_subsets_J3": {
+      "value": 18,
+      "uncertainty_or_tol": 0.0,
+      "units": "surviving subsets through degree k <= 8 out of 127 for integer J = 3 (min |S| = 4 = J + 1)",
+      "precision_digits": 16
+    },
+    "kt4_surviving_subsets_J4": {
+      "value": 62,
+      "uncertainty_or_tol": 0.0,
+      "units": "surviving subsets through degree k <= 8 out of 511 for integer J = 4 (min |S| = 4 = J < J + 1; {0,1,5,7} and {0,3,5,7} certified in exact Fraction through k = 12)",
+      "precision_digits": 16
+    },
+    "kt4_surviving_subsets_J3_half_to_J7_half": {
+      "value": 80,
+      "uncertainty_or_tol": 0.0,
+      "units": "surviving subsets through degree k = 8 across half-integer J in {3/2, 5/2, 7/2} (4 + 18 + 58 = 80; all min |S| = floor(J)+1)",
+      "precision_digits": 16
+    },
+    "kt4_j4_min_feasible_cardinality": {
+      "value": 4,
+      "uncertainty_or_tol": 0.0,
+      "units": "minimum feasible subset cardinality |S|_min at J = 4 (realized by {0,1,5,7} and {0,3,5,7})",
+      "precision_digits": 16
+    },
+    "kt4_j4_cardinality_4_survivor_count": {
+      "value": 2,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of cardinality-4 feasible subsets at J = 4 ({0,1,5,7} and {0,3,5,7})",
+      "precision_digits": 16
+    },
+    "kt4_j4_S0157_graviton_weight_w7": {
+      "value": 0.1746031746031746,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 11/63 graviton weight w_7 on S = {0, 1, 5, 7} at J = 4",
+      "precision_digits": 16
+    },
+    "kt4_j4_S0357_graviton_weight_w7": {
+      "value": 0.030303030303030304,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact rational 1/33 graviton weight w_7 on S = {0, 3, 5, 7} at J = 4",
+      "precision_digits": 16
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "stage1_integer_w_lu_vs_barycentric_J1_to_J8_residual": 0.0,
+      "stage1_half_integer_w_lagrange_vs_unitary_6j_J1h_to_J15h_residual": 0.0,
+      "stage1_theorem1_symbolic_D_polynomial_identity_residual": 0.0,
+      "stage1_theorem2_symbolic_20_5_7_kernel_and_farkas_residual": 0.0,
+      "stage1_theorem3_s3_rank_odd_K_and_j4_dependency_residual": 0.0,
+      "stage2_primal_exact_qq_crossing_residual_80_solves": 0.0,
+      "stage3_kt4_all_172_survivors_and_j4_card4_exact_fraction_residual": 0.0
+    },
+    "solver_cross_checks": {
+      "stage1_j1_p2_moments_closed_zeta_vs_55d_series_diff": 2.032203426676529e-60,
+      "stage2_gegenbauer_jets_exact_qq_vs_58d_mpmath_max_rel_diff": 1.102167084438489e-56,
+      "stage2_highs_lp_vs_domainmatrix_qq_disagreement_rate": 0.0,
+      "stage2_explicit_j1_pochhammer_D_scaling_max_diff": 0.0,
+      "stage3_kt2_highs_vs_exact_20_over_7_wall_disagreement_rate": 0.0,
+      "stage3_kt3_55d_mpmath_trig_quad_vs_exact_gegenbauer_max_diff": 5.0978941156238473e-57
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_J1_universal_regge_slope_positive_control_vs_J2_no_go",
+        "matched_components": "Identical twice-subtracted gravitational dispersion framework, identical DomainMatrix(QQ) + equilibrated HiGHS crossing-null pipeline across D in {4, 5, 6, 8, 10} and degrees k = 6..20, and identical canonical Euler beta block V(x,y) = (x^2 + xy + y^2)*Gamma(-x)*Gamma(-y)/Gamma(-x-y), comparing lower-only J = 1 (S = {0, 1}) against lower-only J = 2 (S = {0, 1, 2}).",
+        "treatment_result": "For J = 2 lower-only (S = {0, 1, 2}), w_0^(2) = 0 while w_1^(2) = 1/4, w_2^(2) = 7/20, yet Theorem 2 locks N_0^(p) : N_1^(p) : N_2^(p) = 20 : 5 : 7 for all p >= 2 and D >= 4, creating an exact Farkas infeasibility wall at eta_crit = 20/7 and forcing alpha'_0 / alpha'_2 > 1 (e.g. 1.47363 at p = 2, eta = 1, delta = 1, drifting to 1.20441 at p = 6).",
+        "control_result": "For J = 1 lower-only (S = {0, 1}), BOTH sectors carry positive graviton weights w_0^(1) = 1/2 > 0 and w_1^(1) = 1/3 > 0; the Wigner-6j moment lock N_0^(p) : N_1^(p) = 9 : 2 matches the canonical 3:1 even-to-odd Euler spin ratio (1/2)*3 : (1/3)*1 = 9 : 2 at universal Regge slope alpha'_0 / alpha'_1 === 1.000000000000000 across all p >= 2 and 4 <= D <= 10 (exact D=4 p=2 residual = 0.0).",
+        "conclusion": "Proves that the J = 2 universal-Regge-slope obstruction originates specifically from the mismatch between the vanishing singlet graviton weight w_0^(2) = 0 and the strictly positive 20:5:7 Wigner-6j high-spin moment lock, rather than from any generic artifact of lower-only truncation."
+      },
+      {
+        "control_id": "MC2_J2_S013_higher_isospin_common_slope_control_vs_S012_lower_only",
+        "matched_components": "Identical external isospin J = 2 (5-component real multiplet), identical subset cardinality |S| = 3, and identical common-slope delta-tensor Euler ansatz (g_G/10)*[T_st V(s,t) + T_su V(s,u) + T_tu V(t,u)], comparing S = {0, 1, 3} (containing higher isospin j = 3 > J) against lower-only S = {0, 1, 2}.",
+        "treatment_result": "Replacing j = 3 by j = 2 (lower-only S = {0, 1, 2}) forces w_0^(2) = 0 and N_0^(p) : N_1^(p) : N_2^(p) = 20 : 5 : 7, making any common-slope regular Euler or single-scale eta < 20/7 completion infeasible for all D >= 4.",
+        "control_result": "Including higher isospin j = 3 (S = {0, 1, 3}) restores positive singlet graviton weight w_0 = 1/2 alongside w_1 = w_3 = 1/5, satisfies 4*N_0^(p) == 9*N_1^(p) + 21*N_3^(p) identically at universal Regge slope alpha'_0 = alpha'_1 = alpha'_3 = 1, and achieves 100% partial-wave nonnegativity across 4 <= D <= 10 (breaking only at D = 11 with r_{3,0,0} = -63/2560).",
+        "conclusion": "Isolates how a single higher-isospin sector j = 3 > J resolves the w_0^(2) = 0 zero-pole paradox at common Regge slope while sharing the exact same D_crit = 10 Lorentz partial-wave boundary."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Extended Degree k = 6..20 Single-Degree & Cumulative Multi-Mass Crossing-Null Audit Across D = 4, 5, 6, 10): Test whether pushing non-forward crossing nulls up to Taylor degree k = 20 (up to 200 cumulative homogeneous equations for J = 2) kills unconstrained J = 2 lower-only exchange or breaks the closed-form nullspace growth and cross-degree moment locks.",
+        "passed": true,
+        "metric": 200.0,
+        "notes": "SURVIVES & HONORS CLM-WS19-RET-01: Exact DomainMatrix(QQ) nullspace dimensions match dim K_k^(1) = k - 5 (120 cumulative through k = 20), dim K_k^(2) = floor((5k - 24)/3) (200 cumulative), and dim K_k^(3) = floor((7k - 34)/3) (280 cumulative) with 0 mismatches across 51 (J, k) pairs. Unconstrained J = 2 lower-only S = {0, 1, 2} remains 100% feasible through k = 20 in both single-degree exact-QQ RREF witnesses (all D in {4,5,6,10}) and 200-equation cumulative multi-mass solves, while non-forward k = 7 crossing nulls enforce the exact cross-spin-degree identity 7*<Pi_{3,0}>_0^(8) == 15*(D + 2)*<Pi_{2,0}>_2^(8) for all D >= 4."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Sharp eta_crit = 20/7 Farkas Phase Transition, Finite Spin-Cutoff L_cap Scaling & Multi-Trajectory Regge-Slope Splitting): Test whether the eta_crit = 20/7 wall shifts with dimension D, moment order p, or spin cutoff L_cap, and quantify the anomalous singlet-to-quintet Regge-slope ratio alpha'_0 / alpha'_2 > 1 required by two-slope sub-gravitational towers.",
+        "passed": true,
+        "metric": 2.857142857142857,
+        "notes": "EXACT PHASE TRANSITION & SLOPE DRIFT VERIFIED: Exact rational Farkas duals prove infeasibility with positive margin 20 - 7*eta > 0 for every rational eta < 20/7 = 2.857142857..., matching HiGHS LP sweeps across eta in [0.1, 5.0] (zoomed to [2.8570, 2.8573]), D in {4,5,6,10}, and p in {2,3,4} with 0/204 disagreements. Under cumulative k = 6..9 and k = 6..12,15 constraints on a single mass scale, bounded spin cutoffs L_cap <= 10 (at k <= 9) and L_cap <= 16 (at k <= 12, 15) become strictly infeasible while larger L_cap achieves exact 20/7. In 55-digit mpmath sub-gravitational Regge-tower models (r_{n,0,l} ~ n^-delta), matching 20:7 at eta = 1 requires alpha'_0 / alpha'_2 = 1.47363 (delta = 1) or 1.68148 (delta = 2) at p = 2 (1.52289 and 1.80200 at matched base coupling g_0 = (7/20)*g_G), drifting monotonically to 1.20441 (delta = 1) at p = 6 and ruling out any constant-ratio fixed-damping single-trajectory Euler completion."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Spacetime Dimension D = 4..11 Sweep & D_crit = 10 Positivity Boundary): Test whether exceptional omission Farkas IIS certificates, the 20:5:7 Wigner-6j lock, or explicit J = 1 (S={0,1}) and J = 2 (S={0,1,3}) Euler partial-wave positivity break down across D = 4, 5, 6, 7, 8, 9, 10, 11.",
+        "passed": true,
+        "metric": 10.0,
+        "notes": "CLEAN SEPARATION OF ALL-D GROUP THEORY VS D_CRIT = 10 LORENTZ POSITIVITY: All 32/32 exact rational Farkas IIS omission certificates ((2,0),(3,1),(3,2),(5,2) across D = 4..11) and 8/8 DomainMatrix(QQ) 20:5:7 moment locks hold identically for ALL D >= 4 (including D = 11!). By contrast, exact Gegenbauer decompositions (cross-checked against 55-digit mpmath trigonometric quadrature to 5.10e-57 max diff) prove that both explicit J = 1 S={0,1} and J = 2 S={0,1,3} Euler amplitudes are strictly nonnegative across all integer dimensions 4 <= D <= 10 (with r_{3,0,0}(D=10) = 1/44 > 0) and turn negative at D = 11 with r_{3,0,0}(D=11) = -63/2560 = -0.024609375."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Exhaustive 1,012-Subset Completeness Census Across J in {1/2, 1, 3/2, 2, 5/2, 3, 7/2, 4} in the Non-Oscillatory Graviton-Weight Cone w_j >= 0): Test all nonempty subsets S of SU(2) channels under e_0 in cone{C_j : j in S} plus exact crossing nulls to map the subset-feasibility phase diagram and test whether |S| >= floor(J) + 1 holds universally for arbitrary non-contiguous subsets.",
+        "passed": true,
+        "metric": 1012.0,
+        "notes": "EXACT ZERO-GAP CENSUS IN THE w_j >= 0 GRAVITON CONE & J = 4 CARDINALITY-4 DISCOVERY: Within the non-oscillatory nonnegative graviton-weight cone (w_j := lim_{q->0+} q^2 F_j(q)/g_G >= 0, e_0 in cone{C_j : j in S}), across all 501 nonempty subsets for J in {1/2, 1, 3/2, 2, 5/2, 3, 7/2}, |S|_min = floor(J) + 1 holds universally (0 survivors of size <= floor(J); for half-integer J >= 3/2, w_{L-1} < 0 excludes lower-only S = {0..L} from the w_j >= 0 cone and forces max(S) > J; at J = 3, all 4 higher-isospin size-3 graviton-positive subsets {0,1,5},{0,3,4},{0,3,5},{0,3,6} plus {0,1,3},{0,2,3} have linearly independent {C_j} and are unconditionally killed at k = 7, among 22 graviton-positive + singlet subsets killed at k = 7 by exact Sturm-certified Farkas IIS proofs alongside 10 more at J = 4, totaling 32 beyond singlet-balance kills, with 0 additional kills at k = 8 and 172/172 exact Fraction primal witnesses). At J = 4 (511 subsets, floor(J) + 1 = 5), the Wigner-6j odd-sector dependency 11*C_1^(4) - 14*C_3^(4) - 5*C_5^(4) + 8*C_7^(4) = 0 creates 4 size-4 signed graviton-span subsets containing j = 0: {0,1,3,5} (w_1 = -1/24 < 0) and {0,1,3,7} (w_3 = -1/5 < 0) fail graviton positivity (and independently fail explicit Sturm-certified k = 6 Farkas IIS), whereas {0,1,5,7} and {0,3,5,7} (|S| = 4 = J < J + 1) SURVIVE with strictly positive graviton weights ([1/2, 25/126, 1/14, 11/63] and [1/2, 25/99, 16/99, 1/33]), positive all-p moment rays ([189,25,9,22] and [297,50,32,6]), and exact Fraction (0/1 residual) multi-tier positive discrete spectra certified at k = 9 (12 nulls) and k = 12 (21 nulls), while uniform spin caps L_cap <= 101 are infeasible at k = 12."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Tree-level meromorphic four-scalar scattering amplitudes in D >= 4 Minkowski spacetime for massless SU(2) spin/isospin-J scalars coupled to massless Einstein graviton exchange, obeying isolated massive poles above a gap M_n >= Delta > 0, unitary partial-wave positivity r_{n,j,ell} >= 0, full s-t-u crossing symmetry (s <-> t plus U(1)-charged u-channel crossing for complex half-integer J), and standard fixed-t twice-subtracted high-energy behavior A(s,t) = o(|s|^2) for t < 0.",
+      "caveats": [
+        "Finite-Degree Bootstrap Feasibility vs. Analytic Meromorphic Realizability (CLM-WS19-RET-01): Unconstrained J = 2 lower-only exchange (S = {0, 1, 2}) and the two J = 4 cardinality-4 subsets ({0, 1, 5, 7} and {0, 3, 5, 7}) admit exact rational positive discrete spectral measures satisfying all finite-degree crossing nulls tested (k <= 20 for J = 2; k <= 12 via multi-tier high-spin hierarchies up to ell = 200,000 for J = 4). Whether an analytic crossing-symmetric meromorphic S-matrix (beyond discrete finite-moment measures and outside the universal-slope Euler class) realizes these spectra remains open.",
+        "Non-Oscillatory Graviton-Weight Cone (w_j >= 0) vs. High-Impact-Parameter Bessel Oscillations: In KT4, graviton-positivity exclusions (w_j < 0, including lower-only S_low for J >= 4 integer and J >= 3/2 half-integer) and overcomplete forced-sector identifications classify spectra within the non-oscillatory forward cone w_j = lim_{q->0+} q^2 F_j(q)/g_G >= 0 (e_0 in cone{C_j : j in S}). As noted in arXiv:2610.31665 (Conclusions) and CHARTER.md, finite-q smeared graviton dispersion relations alone do not automatically exclude negative weights w_j < 0 if high-impact-parameter towers (b_n = 2*ell_n/M_n ~ O(1/q)) tune negative oscillatory Bessel lobes of G_ell^(D)(1 - 2*q^2/M_n^2), whereas size-3 J = 3 Farkas IIS kills with linearly independent {C_j} hold unconditionally.",
+        "Tree-Level Pole-Gap Assumption vs. Massless Loop Branch Cuts: Following arXiv:2610.31665, both the q -> 0 graviton-pole matching relation and the central-moment crossing nulls expand around z = t = 0 below a strict mass gap Delta > 0 after subtracting tree-level massless graviton and Yang-Mills poles. Including massless gravitational or gauge loop cuts (e.g. s^2 log(-t)/t and non-analytic threshold discontinuities) requires smeared finite-t dispersive functionals rather than t = 0 Taylor jets.",
+        "Four-Scalar Channel Scope vs. Recursive Mixed-Isospin Completeness: All theorems and the 1,012-subset census constrain the four-point amplitude of a single external scalar multiplet J. In a full UV theory, scattering the newly forced massive higher-spin states against external scalars or against themselves imposes additional mixed-representation bootstrap constraints that could eliminate non-contiguous subsets such as J = 4 {0, 1, 5, 7} and {0, 3, 5, 7}."
+      ]
+    }
+  }
+}

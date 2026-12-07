@@ -1,0 +1,2468 @@
+{
+  "stream_id": "ws_19_farkas_su2_half_completeness",
+  "stage": "01_derive",
+  "status": "PASS",
+  "runtime_seconds": 14.458,
+  "symbolic_identity_count": 24,
+  "max_symbolic_or_55d_residual": 2.032203426676529e-60,
+  "residuals": {
+    "integer_w_lu_vs_barycentric_J1_to_J8_residual": 0.0,
+    "catalan_J6_bounds_identity_residual": 0.0,
+    "half_integer_w_lagrange_vs_6j_L0_to_L7_residual": 0.0,
+    "half_integer_clebsch_gordan_projector_recoupling_residual": 0.0,
+    "j1_legendre_orthogonality_vs_triangle_projection_residual": 0.0,
+    "j1_harmonic_moment_generating_fn_n1_to_6_residual": 0.0,
+    "j1_euler_zeta_9_to_2_moment_lock_symbolic_residual": 0.0,
+    "j1_euler_zeta_vs_indep_integral_series_55d_residual": 2.032203426676529e-60,
+    "theorem1_20_of_20_farkas_iis_sturm_taylor_failure_count": 0.0,
+    "theorem1_all_D_symbolic_polynomial_identity_residual": 0.0,
+    "theorem1_all_D_degree_minimality_primal_witness_residual": 0.0,
+    "theorem1_all_D_singleton_rref_minimality_residual": 0.0,
+    "s3_wigner_6j_involution_and_3cycle_residual": 0.0,
+    "even_channel_cauchy_hierarchy_matrix_identity_residual": 0.0,
+    "j2_lower_only_lambda_20_5_7_kernel_residual": 0.0,
+    "j2_25_of_25_domainmatrix_20_5_7_failure_count": 0.0,
+    "j2_degree7_cross_spin_lock_all_D_symbolic_residual": 0.0,
+    "j2_eta_crit_20_over_7_farkas_identity_residual": 0.0,
+    "theorem2_casimir_diff_of_squares_bound_identity_residual": 0.0,
+    "theorem2_stirling_envelope_K_star_stationarity_55d_residual": 0.0,
+    "theorem2_finite_p_riemann_envelope_violation_count": 0.0,
+    "general_J_s3_rank_and_nullity_law_J1_to_J10_residual": 0.0,
+    "odd_channel_cauchy_hierarchy_J1_to_J4_p2_p3_residual": 0.0,
+    "antisymmetric_pair_and_J4_odd_dependency_identity_residual": 0.0
+  },
+  "baseline_parity": {
+    "integer_graviton_weights_J1_to_J8": {
+      "1": [
+        "1/2",
+        "1/3"
+      ],
+      "2": [
+        "0",
+        "1/4",
+        "7/20"
+      ],
+      "3": [
+        "1/2",
+        "0",
+        "0",
+        "3/7"
+      ],
+      "4": [
+        "-2/3",
+        "1/2",
+        "11/42",
+        "-11/28",
+        "143/252"
+      ],
+      "5": [
+        "2",
+        "-1",
+        "0",
+        "13/12",
+        "-13/12",
+        "26/33"
+      ],
+      "6": [
+        "-5",
+        "13/4",
+        "-1/4",
+        "-2",
+        "34/11",
+        "-51/22",
+        "323/286"
+      ],
+      "7": [
+        "431/30",
+        "-142/15",
+        "34/15",
+        "68/15",
+        "-1292/165",
+        "3230/429",
+        "-646/143",
+        "323/195"
+      ],
+      "8": [
+        "-42",
+        "59/2",
+        "-19/2",
+        "-19/2",
+        "551/26",
+        "-589/26",
+        "437/26",
+        "-437/52",
+        "2185/884"
+      ]
+    },
+    "half_integer_graviton_weights_J1h_to_J15h": {
+      "1/2": [
+        "1"
+      ],
+      "3/2": [
+        "-1/2",
+        "5/6"
+      ],
+      "5/2": [
+        "11/6",
+        "-7/6",
+        "14/15"
+      ],
+      "7/2": [
+        "-17/4",
+        "15/4",
+        "-9/4",
+        "33/28"
+      ],
+      "9/2": [
+        "127/10",
+        "-319/30",
+        "77/10",
+        "-143/35",
+        "143/90"
+      ],
+      "11/2": [
+        "-461/12",
+        "403/12",
+        "-299/12",
+        "559/36",
+        "-65/9",
+        "221/99"
+      ],
+      "13/2": [
+        "1717/14",
+        "-1517/14",
+        "589/7",
+        "-391/7",
+        "2363/77",
+        "-969/77",
+        "3230/1001"
+      ],
+      "15/2": [
+        "-3217/8",
+        "8653/24",
+        "-11509/40",
+        "1615/8",
+        "-969/8",
+        "68153/1144",
+        "-2261/104",
+        "7429/1560"
+      ]
+    },
+    "exceptional_integer_zeros": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "half_integer_zeros": [],
+    "catalan_J6_bounds_exact": {
+      "B1": "132/91",
+      "B2": "385/298",
+      "B3": "301/22",
+      "min_abs_h_lower_bound": "385/298"
+    },
+    "j1_explicit_amplitude_positivity_D4_to_D11": {
+      "D=4": {
+        "D": 4,
+        "min_residue_exact": "1/30",
+        "min_residue_float": 0.03333333333333333,
+        "min_residue_50d": "0.033333333333333333333333333333333333333333333333333",
+        "min_loc_n_j_l": [
+          1,
+          1,
+          3
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=5": {
+        "D": 5,
+        "min_residue_exact": "1/24",
+        "min_residue_float": 0.041666666666666664,
+        "min_residue_50d": "0.041666666666666666666666666666666666666666666666667",
+        "min_loc_n_j_l": [
+          1,
+          1,
+          3
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=6": {
+        "D": 6,
+        "min_residue_exact": "1/21",
+        "min_residue_float": 0.047619047619047616,
+        "min_residue_50d": "0.047619047619047619047619047619047619047619047619048",
+        "min_loc_n_j_l": [
+          1,
+          1,
+          3
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=7": {
+        "D": 7,
+        "min_residue_exact": "5/96",
+        "min_residue_float": 0.052083333333333336,
+        "min_residue_50d": "0.052083333333333333333333333333333333333333333333333",
+        "min_loc_n_j_l": [
+          1,
+          1,
+          3
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=8": {
+        "D": 8,
+        "min_residue_exact": "960125/21051576",
+        "min_residue_float": 0.04560822429636622,
+        "min_residue_50d": "0.045608224296366219802260885360791990110384134660512",
+        "min_loc_n_j_l": [
+          10,
+          0,
+          0
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=9": {
+        "D": 9,
+        "min_residue_exact": "9698365/594542592",
+        "min_residue_float": 0.01631231324803051,
+        "min_residue_50d": "0.016312313248030512841710758377425044091710758377425",
+        "min_loc_n_j_l": [
+          10,
+          0,
+          0
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=10": {
+        "D": 10,
+        "min_residue_exact": "208647/43563520",
+        "min_residue_float": 0.0047894890036434155,
+        "min_residue_50d": "0.0047894890036434154081212904742316507022389375330552",
+        "min_loc_n_j_l": [
+          9,
+          0,
+          0
+        ],
+        "negative_state_count_n1_to_10": 0,
+        "all_nonnegative": true
+      },
+      "D=11": {
+        "D": 11,
+        "min_residue_exact": "-63/2560",
+        "min_residue_float": -0.024609375,
+        "min_residue_50d": "-0.024609375",
+        "min_loc_n_j_l": [
+          3,
+          0,
+          0
+        ],
+        "negative_state_count_n1_to_10": 4,
+        "all_nonnegative": false
+      }
+    },
+    "j1_explicit_euler_zeta_moments_D4_p2": {
+      "N0_p2_symbolic": "(99/16)*zeta(5) - 3*zeta(2)*zeta(3)",
+      "N1_p2_symbolic": "(11/8)*zeta(5) - (2/3)*zeta(2)*zeta(3)",
+      "N0_p2_50d": "0.48407743405771306458406762299752219860673378943768",
+      "N1_p2_50d": "0.10757276312393623657423724955500493302371861987504",
+      "exact_ratio_N0_over_N1": "9/2"
+    }
+  },
+  "theorem1_farkas_iis": {
+    "dimensions_certified": [
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "total_certificates_verified": 20,
+    "all_iis_irreducible_and_degree_minimal": true,
+    "certificates": [
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 2,
+        "j_omit": 0,
+        "j_req": 2,
+        "degree_k": 6,
+        "D": 4,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "5*x*(x - 6)/7"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "5/7",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 1,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 4,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "7*(x - 12)*(x - 2)/3"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/3",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 4,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "(x - 30)*(x - 12)*(x - 2)/18",
+          "3": "7*(x - 12)*(x - 2)/3"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 3,
+            "leading_coeff_x": "1/18",
+            "sturm_root_free_from_ell": 7,
+            "taylor_shift_M0": 3,
+            "taylor_shift_ell0": 7,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3,
+              5
+            ]
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/3",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 5,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 6,
+        "D": 4,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "8/9",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "(x - 12)*(x - 2)/2",
+          "4": "x*(x - 6)/2",
+          "5": "0"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/2",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          },
+          "4": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/2",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          },
+          "5": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 2,
+        "j_omit": 0,
+        "j_req": 2,
+        "degree_k": 6,
+        "D": 5,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "8*x*(x - 8)/21"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "8/21",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 1,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 5,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "56*(x - 15)*(x - 3)/45"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "56/45",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 5,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "8*(x - 35)*(x - 15)*(x - 3)/315",
+          "3": "56*(x - 15)*(x - 3)/45"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 3,
+            "leading_coeff_x": "8/315",
+            "sturm_root_free_from_ell": 7,
+            "taylor_shift_M0": 3,
+            "taylor_shift_ell0": 7,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3,
+              5
+            ]
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "56/45",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 5,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 6,
+        "D": 5,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "8/9",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "4*(x - 15)*(x - 3)/15",
+          "4": "4*x*(x - 8)/15",
+          "5": "0"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "4/15",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          },
+          "4": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "4/15",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          },
+          "5": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 2,
+        "j_omit": 0,
+        "j_req": 2,
+        "degree_k": 6,
+        "D": 6,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "5*x*(x - 10)/21"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "5/21",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 1,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 6,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "7*(x - 18)*(x - 4)/9"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/9",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 6,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "(x - 40)*(x - 18)*(x - 4)/72",
+          "3": "7*(x - 18)*(x - 4)/9"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 3,
+            "leading_coeff_x": "1/72",
+            "sturm_root_free_from_ell": 7,
+            "taylor_shift_M0": 3,
+            "taylor_shift_ell0": 7,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3,
+              5
+            ]
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/9",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 5,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 6,
+        "D": 6,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "8/9",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "(x - 18)*(x - 4)/6",
+          "4": "x*(x - 10)/6",
+          "5": "0"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/6",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          },
+          "4": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/6",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          },
+          "5": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 2,
+        "j_omit": 0,
+        "j_req": 2,
+        "degree_k": 6,
+        "D": 8,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "5*x*(x - 14)/42"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "5/42",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 1,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 8,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "7*(x - 24)*(x - 6)/18"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/18",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 8,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "(x - 50)*(x - 24)*(x - 6)/180",
+          "3": "7*(x - 24)*(x - 6)/18"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 3,
+            "leading_coeff_x": "1/180",
+            "sturm_root_free_from_ell": 7,
+            "taylor_shift_M0": 3,
+            "taylor_shift_ell0": 7,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3,
+              5
+            ]
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/18",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 5,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 6,
+        "D": 8,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "8/9",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "(x - 24)*(x - 6)/12",
+          "4": "x*(x - 14)/12",
+          "5": "0"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/12",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          },
+          "4": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/12",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          },
+          "5": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 2,
+        "j_omit": 0,
+        "j_req": 2,
+        "degree_k": 6,
+        "D": 10,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 2,
+        "dual_weights_exact": [
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "1": "0",
+          "2": "x*(x - 18)/14"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/14",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 1,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 10,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "-1",
+          "-3/4",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "2": "0",
+          "3": "7*(x - 30)*(x - 8)/30"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "2": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/30",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 3,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 7,
+        "D": 10,
+        "nnz_nulls_used": 1,
+        "total_nulls_at_k": 5,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "(x - 60)*(x - 30)*(x - 8)/360",
+          "3": "7*(x - 30)*(x - 8)/30"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 3,
+            "leading_coeff_x": "1/360",
+            "sturm_root_free_from_ell": 7,
+            "taylor_shift_M0": 3,
+            "taylor_shift_ell0": 7,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3,
+              5
+            ]
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "7/30",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          }
+        },
+        "degree_k_minimal": true
+      },
+      {
+        "verified_exact_rational": true,
+        "iis_irreducible_minimal": true,
+        "J": 5,
+        "j_omit": 2,
+        "j_req": 3,
+        "degree_k": 6,
+        "D": 10,
+        "nnz_nulls_used": 2,
+        "total_nulls_at_k": 4,
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "8/9",
+          "1"
+        ],
+        "certified_polynomials": {
+          "0": "0",
+          "1": "0",
+          "3": "(x - 30)*(x - 8)/20",
+          "4": "x*(x - 18)/20",
+          "5": "0"
+        },
+        "sturm_and_taylor_shift_proofs": {
+          "0": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "1": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          },
+          "3": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/20",
+            "sturm_root_free_from_ell": 5,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 5,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              1,
+              3
+            ]
+          },
+          "4": {
+            "is_identically_zero": false,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": true,
+            "degree_x": 2,
+            "leading_coeff_x": "1/20",
+            "sturm_root_free_from_ell": 4,
+            "taylor_shift_M0": 2,
+            "taylor_shift_ell0": 4,
+            "taylor_shift_all_coeffs_nonneg": true,
+            "finite_zeros_ell": [
+              0,
+              2
+            ]
+          },
+          "5": {
+            "is_identically_zero": true,
+            "nonneg_all_ell": true,
+            "strictly_pos_high_ell": false,
+            "degree_x": 0,
+            "leading_coeff_x": "0",
+            "taylor_shift_M0": 0,
+            "finite_zeros_ell": []
+          }
+        },
+        "degree_k_minimal": true
+      }
+    ],
+    "universal_symbolic_D_identities": {
+      "J=2_omit_0_k=6": {
+        "1": "0",
+        "2": "40*x*(-2*D + x + 2)/(7*D*(D - 2))"
+      },
+      "J=3_omit_1_k=7": {
+        "0": "0",
+        "2": "0",
+        "3": "56*(-3*D + x)*(-D + x + 2)/(3*D*(D - 2))"
+      },
+      "J=3_omit_2_k=7": {
+        "0": "0",
+        "1": "8*(-3*D + x)*(-5*D + x - 10)*(-D + x + 2)/(3*D*(D - 2)*(D + 2))",
+        "3": "56*(-3*D + x)*(-D + x + 2)/(3*D*(D - 2))"
+      },
+      "J=5_omit_2_k=6": {
+        "0": "0",
+        "1": "0",
+        "3": "4*(-3*D + x)*(-D + x + 2)/(D*(D - 2))",
+        "4": "4*x*(-2*D + x + 2)/(D*(D - 2))",
+        "5": "0"
+      },
+      "J=3_omit_2_k=7_all_D_exact": {
+        "0": "0",
+        "1": "5*(-3*D + x)*(-5*D + x - 10)*(-D + x + 2)",
+        "3": "35*(D + 2)*(-3*D + x)*(-D + x + 2)",
+        "dual_weights_in_QQ_D": [
+          "0",
+          "0",
+          "0",
+          "15*D*(D**2 - 4)/8",
+          "0"
+        ]
+      },
+      "J=5_omit_2_k=6_jreq5_1null_all_D": {
+        "0": "0",
+        "1": "0",
+        "3": "0",
+        "4": "36*x*(-2*D + x + 2)/(5*D*(D - 2))",
+        "5": "99*(-3*D + x)*(-D + x + 2)/(10*D*(D - 2))",
+        "dual_weights_exact": [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "moment_identity": "8*N_4^(2) + 11*N_5^(2) == 0"
+      }
+    }
+  },
+  "theorem2_20_5_7_lock": {
+    "L2_lower_only_matrix": [
+      [
+        "-4/5",
+        "9/5",
+        "1"
+      ],
+      [
+        "1/5",
+        "9/10",
+        "-17/14"
+      ],
+      [
+        "1/5",
+        "-6/5",
+        "2/7"
+      ]
+    ],
+    "L2_lower_only_rank": 2,
+    "unique_kernel_ray_N0_N1_N2": [
+      20,
+      5,
+      7
+    ],
+    "eta_crit_singlet_to_quintet_exact": "20/7",
+    "eta_crit_singlet_to_quintet_float": 2.857142857142857,
+    "triplet_to_quintet_ratio_exact": "5/7",
+    "stirling_envelope_xi_star_50d": "1.1647414545521878292908344008181647954486720209245",
+    "stirling_envelope_K_star_50d": "0.61350034822372300988727912491054205562740367581839",
+    "stirling_envelope_K_star_float": 0.613500348223723,
+    "degree7_cross_spin_identity_all_D": "7 * <Pi_{3,0}>_0^(8) == 15*(D + 2) * <Pi_{2,0}>_2^(8)",
+    "domainmatrix_verified_grid_count": 25,
+    "domainmatrix_checks": [
+      {
+        "D": 4,
+        "p": 2,
+        "degree_k": 6,
+        "num_nulls": 2,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 4,
+        "p": 3,
+        "degree_k": 9,
+        "num_nulls": 7,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 4,
+        "p": 4,
+        "degree_k": 12,
+        "num_nulls": 12,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 4,
+        "p": 5,
+        "degree_k": 15,
+        "num_nulls": 17,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 4,
+        "p": 6,
+        "degree_k": 18,
+        "num_nulls": 22,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 5,
+        "p": 2,
+        "degree_k": 6,
+        "num_nulls": 2,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 5,
+        "p": 3,
+        "degree_k": 9,
+        "num_nulls": 7,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 5,
+        "p": 4,
+        "degree_k": 12,
+        "num_nulls": 12,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 5,
+        "p": 5,
+        "degree_k": 15,
+        "num_nulls": 17,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 5,
+        "p": 6,
+        "degree_k": 18,
+        "num_nulls": 22,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 6,
+        "p": 2,
+        "degree_k": 6,
+        "num_nulls": 2,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 6,
+        "p": 3,
+        "degree_k": 9,
+        "num_nulls": 7,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 6,
+        "p": 4,
+        "degree_k": 12,
+        "num_nulls": 12,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 6,
+        "p": 5,
+        "degree_k": 15,
+        "num_nulls": 17,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 6,
+        "p": 6,
+        "degree_k": 18,
+        "num_nulls": 22,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 8,
+        "p": 2,
+        "degree_k": 6,
+        "num_nulls": 2,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 8,
+        "p": 3,
+        "degree_k": 9,
+        "num_nulls": 7,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 8,
+        "p": 4,
+        "degree_k": 12,
+        "num_nulls": 12,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 8,
+        "p": 5,
+        "degree_k": 15,
+        "num_nulls": 17,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 8,
+        "p": 6,
+        "degree_k": 18,
+        "num_nulls": 22,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 10,
+        "p": 2,
+        "degree_k": 6,
+        "num_nulls": 2,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 10,
+        "p": 3,
+        "degree_k": 9,
+        "num_nulls": 7,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 10,
+        "p": 4,
+        "degree_k": 12,
+        "num_nulls": 12,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 10,
+        "p": 5,
+        "degree_k": 15,
+        "num_nulls": 17,
+        "exact_20_5_7_verified": true
+      },
+      {
+        "D": 10,
+        "p": 6,
+        "degree_k": 18,
+        "num_nulls": 22,
+        "exact_20_5_7_verified": true
+      }
+    ]
+  },
+  "theorem3_general_J_dichotomy": {
+    "s3_moment_hierarchy_table_J1_to_J10": [
+      {
+        "J": 1,
+        "dim_pair_space": 3,
+        "trace_M": 0,
+        "s3_multiplicities": {
+          "n_trivial": 1,
+          "n_sign": 0,
+          "n_standard_2d": 1
+        },
+        "rank_Lambda_full": 1,
+        "rank_Lambda_lower_only": 1,
+        "nullity_Lambda_lower_only": 1,
+        "lower_only_moment_basis_rays": [
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "J": 2,
+        "dim_pair_space": 5,
+        "trace_M": -1,
+        "s3_multiplicities": {
+          "n_trivial": 1,
+          "n_sign": 0,
+          "n_standard_2d": 2
+        },
+        "rank_Lambda_full": 2,
+        "rank_Lambda_lower_only": 2,
+        "nullity_Lambda_lower_only": 1,
+        "lower_only_moment_basis_rays": [
+          [
+            20,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "J": 3,
+        "dim_pair_space": 7,
+        "trace_M": 1,
+        "s3_multiplicities": {
+          "n_trivial": 2,
+          "n_sign": 1,
+          "n_standard_2d": 2
+        },
+        "rank_Lambda_full": 2,
+        "rank_Lambda_lower_only": 2,
+        "nullity_Lambda_lower_only": 2,
+        "lower_only_moment_basis_rays": [
+          [
+            15,
+            5,
+            9,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "J": 4,
+        "dim_pair_space": 9,
+        "trace_M": 0,
+        "s3_multiplicities": {
+          "n_trivial": 2,
+          "n_sign": 1,
+          "n_standard_2d": 3
+        },
+        "rank_Lambda_full": 3,
+        "rank_Lambda_lower_only": 3,
+        "nullity_Lambda_lower_only": 2,
+        "lower_only_moment_basis_rays": [
+          [
+            420,
+            91,
+            231,
+            66,
+            0
+          ],
+          [
+            1428,
+            525,
+            825,
+            0,
+            286
+          ]
+        ]
+      },
+      {
+        "J": 5,
+        "dim_pair_space": 11,
+        "trace_M": -1,
+        "s3_multiplicities": {
+          "n_trivial": 2,
+          "n_sign": 1,
+          "n_standard_2d": 4
+        },
+        "rank_Lambda_full": 4,
+        "rank_Lambda_lower_only": 4,
+        "nullity_Lambda_lower_only": 2,
+        "lower_only_moment_basis_rays": [
+          [
+            360,
+            114,
+            234,
+            39,
+            65,
+            0
+          ],
+          [
+            2970,
+            297,
+            1287,
+            572,
+            0,
+            260
+          ]
+        ]
+      },
+      {
+        "J": 6,
+        "dim_pair_space": 13,
+        "trace_M": 1,
+        "s3_multiplicities": {
+          "n_trivial": 3,
+          "n_sign": 2,
+          "n_standard_2d": 4
+        },
+        "rank_Lambda_full": 4,
+        "rank_Lambda_lower_only": 4,
+        "nullity_Lambda_lower_only": 3,
+        "lower_only_moment_basis_rays": [
+          [
+            63,
+            21,
+            45,
+            9,
+            17,
+            0,
+            0
+          ],
+          [
+            462,
+            33,
+            231,
+            88,
+            0,
+            68,
+            0
+          ],
+          [
+            338,
+            637,
+            -637,
+            -728,
+            0,
+            0,
+            1292
+          ]
+        ]
+      },
+      {
+        "J": 7,
+        "dim_pair_space": 15,
+        "trace_M": 0,
+        "s3_multiplicities": {
+          "n_trivial": 3,
+          "n_sign": 2,
+          "n_standard_2d": 5
+        },
+        "rank_Lambda_full": 5,
+        "rank_Lambda_lower_only": 5,
+        "nullity_Lambda_lower_only": 3,
+        "lower_only_moment_basis_rays": [
+          [
+            43659,
+            10692,
+            30294,
+            7667,
+            10659,
+            3230,
+            0,
+            0
+          ],
+          [
+            779779,
+            290290,
+            563992,
+            109395,
+            256139,
+            0,
+            67830,
+            0
+          ],
+          [
+            94101,
+            41104,
+            84048,
+            16524,
+            42636,
+            0,
+            0,
+            -4522
+          ]
+        ]
+      },
+      {
+        "J": 8,
+        "dim_pair_space": 17,
+        "trace_M": -1,
+        "s3_multiplicities": {
+          "n_trivial": 3,
+          "n_sign": 2,
+          "n_standard_2d": 6
+        },
+        "rank_Lambda_full": 6,
+        "rank_Lambda_lower_only": 6,
+        "nullity_Lambda_lower_only": 3,
+        "lower_only_moment_basis_rays": [
+          [
+            5616,
+            1833,
+            4199,
+            988,
+            1976,
+            247,
+            437,
+            0,
+            0
+          ],
+          [
+            21060,
+            2860,
+            13338,
+            3705,
+            3705,
+            2850,
+            0,
+            874,
+            0
+          ],
+          [
+            96356,
+            23868,
+            75582,
+            20995,
+            33915,
+            8398,
+            0,
+            0,
+            -4370
+          ]
+        ]
+      },
+      {
+        "J": 9,
+        "dim_pair_space": 19,
+        "trace_M": 1,
+        "s3_multiplicities": {
+          "n_trivial": 4,
+          "n_sign": 3,
+          "n_standard_2d": 6
+        },
+        "rank_Lambda_full": 6,
+        "rank_Lambda_lower_only": 6,
+        "nullity_Lambda_lower_only": 4,
+        "lower_only_moment_basis_rays": [
+          [
+            5148,
+            1716,
+            4004,
+            1001,
+            2093,
+            299,
+            575,
+            0,
+            0,
+            0
+          ],
+          [
+            3564,
+            440,
+            2376,
+            615,
+            759,
+            552,
+            0,
+            230,
+            0,
+            0
+          ],
+          [
+            87924,
+            17748,
+            74052,
+            22253,
+            38709,
+            12512,
+            0,
+            0,
+            -10350,
+            0
+          ],
+          [
+            23142,
+            9975,
+            24795,
+            5225,
+            14421,
+            3059,
+            0,
+            0,
+            0,
+            -2415
+          ]
+        ]
+      },
+      {
+        "J": 10,
+        "dim_pair_space": 21,
+        "trace_M": 0,
+        "s3_multiplicities": {
+          "n_trivial": 4,
+          "n_sign": 3,
+          "n_standard_2d": 7
+        },
+        "rank_Lambda_full": 7,
+        "rank_Lambda_lower_only": 7,
+        "nullity_Lambda_lower_only": 4,
+        "lower_only_moment_basis_rays": [
+          [
+            463320,
+            121836,
+            355212,
+            90896,
+            179400,
+            48875,
+            46575,
+            14490,
+            0,
+            0,
+            0
+          ],
+          [
+            11893200,
+            4362336,
+            9384000,
+            2391356,
+            5278500,
+            635375,
+            1988235,
+            0,
+            420210,
+            0,
+            0
+          ],
+          [
+            52814718,
+            19007391,
+            43825419,
+            11382976,
+            25774260,
+            3863080,
+            7964325,
+            0,
+            0,
+            -630315,
+            0
+          ],
+          [
+            63396978,
+            21172701,
+            51805545,
+            14004056,
+            29676900,
+            4752605,
+            9221850,
+            0,
+            0,
+            0,
+            -930465
+          ]
+        ]
+      }
+    ],
+    "integer_lower_only_sign_classification_J1_to_J15": [
+      {
+        "J": 1,
+        "w_Jm1": "1/2",
+        "w_J": "1/3",
+        "all_nonnegative": true,
+        "all_strictly_positive": true
+      },
+      {
+        "J": 2,
+        "w_Jm1": "1/4",
+        "w_J": "7/20",
+        "all_nonnegative": true,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 3,
+        "w_Jm1": "0",
+        "w_J": "3/7",
+        "all_nonnegative": true,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 4,
+        "w_Jm1": "-11/28",
+        "w_J": "143/252",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 5,
+        "w_Jm1": "-13/12",
+        "w_J": "26/33",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 6,
+        "w_Jm1": "-51/22",
+        "w_J": "323/286",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 7,
+        "w_Jm1": "-646/143",
+        "w_J": "323/195",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 8,
+        "w_Jm1": "-437/52",
+        "w_J": "2185/884",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 9,
+        "w_Jm1": "-1035/68",
+        "w_J": "2415/646",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 10,
+        "w_Jm1": "-70035/2584",
+        "w_J": "103385/18088",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 11,
+        "w_Jm1": "-107880/2261",
+        "w_J": "26970/3059",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 12,
+        "w_Jm1": "-72819/874",
+        "w_J": "299367/21850",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 13,
+        "w_Jm1": "-33263/230",
+        "w_J": "66526/3105",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 14,
+        "w_Jm1": "-517297/2070",
+        "w_J": "2022161/60030",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": 15,
+        "w_Jm1": "-1435082/3335",
+        "w_J": "717541/13485",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      }
+    ],
+    "half_integer_lower_only_sign_classification_J1h_to_J23h": [
+      {
+        "J": "1/2",
+        "w_Lm1": null,
+        "w_L": "1",
+        "all_nonnegative": true,
+        "all_strictly_positive": true
+      },
+      {
+        "J": "3/2",
+        "w_Lm1": "-1/2",
+        "w_L": "5/6",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "5/2",
+        "w_Lm1": "-7/6",
+        "w_L": "14/15",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "7/2",
+        "w_Lm1": "-9/4",
+        "w_L": "33/28",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "9/2",
+        "w_Lm1": "-143/35",
+        "w_L": "143/90",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "11/2",
+        "w_Lm1": "-65/9",
+        "w_L": "221/99",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "13/2",
+        "w_Lm1": "-969/77",
+        "w_L": "3230/1001",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "15/2",
+        "w_Lm1": "-2261/104",
+        "w_L": "7429/1560",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "17/2",
+        "w_Lm1": "-4370/117",
+        "w_L": "2185/306",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "19/2",
+        "w_Lm1": "-4347/68",
+        "w_L": "14007/1292",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "21/2",
+        "w_Lm1": "-1550775/14212",
+        "w_L": "413540/24871",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      },
+      {
+        "J": "23/2",
+        "w_Lm1": "-49445/266",
+        "w_L": "22475/874",
+        "all_nonnegative": false,
+        "all_strictly_positive": false
+      }
+    ],
+    "nonnegative_lower_only_J_set": [
+      "1/2",
+      "1",
+      "2",
+      "3"
+    ],
+    "strictly_positive_lower_only_J_set": [
+      "1/2",
+      "1"
+    ],
+    "j4_odd_dependency_identity": "11*C_1^(4) - 14*C_3^(4) - 5*C_5^(4) + 8*C_7^(4) == 0",
+    "j4_cardinality_4_positive_graviton_subsets": {
+      "[0, 1, 5, 7]": {
+        "graviton_weights": [
+          "1/2",
+          "25/126",
+          "1/14",
+          "11/63"
+        ],
+        "all_p_even_moment_ray": [
+          189,
+          25,
+          9,
+          22
+        ],
+        "euler_Ls_cap_Lt_dim": 0
+      },
+      "[0, 3, 5, 7]": {
+        "graviton_weights": [
+          "1/2",
+          "25/99",
+          "16/99",
+          "1/33"
+        ],
+        "all_p_even_moment_ray": [
+          297,
+          50,
+          32,
+          6
+        ],
+        "euler_Ls_cap_Lt_dim": 0
+      }
+    }
+  }
+}

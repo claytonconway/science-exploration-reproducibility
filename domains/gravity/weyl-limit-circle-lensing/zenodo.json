@@ -1,0 +1,50 @@
+{
+  "study_slug": "weyl-limit-circle-lensing",
+  "domain": "gravity",
+  "pdf_filename": "weyl-limit-circle-lensing.pdf",
+  "metadata": {
+    "title": "Weyl Limit-Circle Self-Adjoint Extensions, Universal Hypergeometric Friedrichs Selection, Attractive-Core Resonance Escape, and Three-Dimensional Near-Zone Bounds in Curvature-Coupled Wave-Optics Gravitational-Wave Lensing",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.1.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> When gravitational waves pass through a funnel-shaped galactic mass distribution in theories with direct curvature coupling, the central curvature barrier remains active down to arbitrarily low frequencies and breaks standard paraxial diffraction integrals. Operator analysis reveals that moderately steep repulsive funnels (0 &lt; sigma_v^2 * xi &lt; 3/16) place the spherical wave mode in a Weyl limit-circle regime allowing a continuous circle of distinct self-adjoint reflection rules at a mathematical point, raising the question of whether realistic smoothed cores retain a boundary ambiguity. An exact convexity theorem and four smoothed halo models prove that every rounded repulsive core no steeper than the outer funnel automatically relaxes back to the standard scale-invariant Friedrichs rule as the core shrinks, leaving only a fractional-power phase shift (omega*r_c)^(2*nu_0), whereas negative extension parameters trigger exponential tachyonic wave blowup. Unlocking large stable phase shifts requires a short-range attractive central pocket (such as a stiff trace-reversed core with pressure exceeding one-third energy density, since Newtonian gravity alone is four orders of magnitude too weak at sub-wavelength scales) tuned near its first zero-energy resonance. Even then, because only the spherical monopole wave mode feels the central boundary freedom, 3D spherical spreading dilutes cosmological 100 Mpc lens signals below 3.1e-14, restricting detectable anomalies to near-zone encounters within roughly 1-3 gravitational wavelengths for LISA and 1-10 wavelengths for Einstein Telescope and Cosmic Explorer.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves for (g^{mu nu} nabla_mu nabla_nu - xi R) phi = 0 on SIS/CIS lenses (41/41 SymPy zero residuals, 65-digit mpmath + DOP853 + Langer Radau + 1+1D Darboux Crank-Nicolson PDEs): (1) l = 0 is Weyl limit-circle on 0 &lt; x = sigma_v^2 * xi &lt; 3/16 (nu_0 in (1/2, 1)) while l &gt;= 1 are limit-point, with anomalous omega^(2*nu_0) dispersion on kappa in R \\ {0} and a unique Macdonald tachyonic bound state for kappa &lt; 0 (Richardson PDE parity 6.20e-9); (2) any nontrivial core 0 &lt;= V_{r_c} &lt;= 4x/r^2 with integrable defect yields kappa_eff(r_c) = c_W r_c^(2*nu_0) -&gt; 0+ (c_W &gt; 0; exact 2F1 constants c_CIS = 0.777470 and c_Plum = 1.429769 at x = 0.10) and fractional (omega*r_c)^(2*nu_0) IR phase scaling (20.13x above limit-point control at omega*r_c = 1e-4); and (3) attractive cores obey c_W'(v) &gt; 0 across discrete resonances v_crit^(n) (Lorentzian-CIS v_crit^(1) = 4.318677, width ~ (omega*r_c)^(2*nu_0)), while 3D monopole dilution |Delta F_ref| ~ |sin Delta_delta_0| R / (omega r_o r_s) suppresses 100 Mpc macromodels to 3.09e-14 and leaves near-zone r_s = 1 lambda_GW encounters detectable under 6-parameter Fisher marginalization at SNR_5sigma = 565.0 (LISA), 223.0 (ET-D), and 273.6 (CE). Attached files include the 29-page standalone PDF technical report and MIT-licensed executable verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/SciPy/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "gravitational-wave lensing",
+      "wave optics",
+      "modified gravity",
+      "Weyl limit-circle criterion",
+      "self-adjoint extensions",
+      "Friedrichs extension",
+      "hypergeometric functions",
+      "tachyonic instability",
+      "LISA",
+      "Einstein Telescope",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/weyl-limit-circle-lensing",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24951935,
+  "doi": "10.5281/zenodo.24951935",
+  "conceptdoi": "10.5281/zenodo.24951934",
+  "zenodo_url": "https://zenodo.org/record/24951935"
+}

@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_17_coreshell_csl_dp_inversion",
+  "title": "Exact 2x2 SPD Generalized Rayleigh-Quotient Refutation of the Davila--Milburn Core-Shell CSL/DP Inversion Conjecture, Shell Double-Crossing Asymptotics, and Thermal-Dilution Bounds on Non-Gaussian Unravelling Kurtosis",
+  "status": "verified",
+  "updated_at": "2026-12-06",
+  "conventions": {
+    "si_and_grw_constants": "hbar = 1.054571817e-34 J*s, G = 6.67430e-11 m^3*kg^-1*s^-2, m_u = 1.66053906660e-27 kg, k_B = 1.380649e-23 J*K^-1, c = 299792458 m*s^-1; GRW reference lambda = 1e-17 s^-1, r_C = 1e-7 m, ell_* = G*m_u^2/(lambda*hbar) = 1.745129893e-13 m.",
+    "dimensionless_geometry": "Matching Davila & Milburn (arXiv:2608.05972) Sec. V--VI verbatim: s = R / r_C > 0, a = Delta_x / R > 0 (with half-diameter ratio bar_a = Delta_x / (2R) = a/2, so overlap-to-disjoint contact occurs at a = 2 <=> bar_a = 1, and Table I slice is a = 1 <=> bar_a = 1/2).",
+    "kernels_and_amplification": "K_CSL^varrho(s,a) = (4/sqrt(pi)) int_0^oo q^2 e^{-q^2} |F_varrho(q s)|^2 (1 - sinc(q s a)) dq; K_DP^varrho(a) = (2/pi) int_0^oo |F_varrho(u)|^2 (1 - sinc(u a)) du; Q_varrho(s,a) = K_CSL^varrho / K_DP^varrho; A_{f,eta}(s,a) = Q_{f,eta}(s,a) / Q_hom(s,a).",
+    "affine_rayleigh_coordinate": "For core radius fraction f = R_core/R in (0,1) and density contrast eta = rho_core/rho_shell in [M^-1, M], w(eta) = (eta - 1)*f^3 and t(eta) = w(eta)/(1 + w(eta)) give F_{f,eta}(u) = (1 - t)*F_sph(u) + t*F_sph(f*u)."
+  },
+  "parameters": {
+    "contrast_bound_M_default": 100.0,
+    "r_C_nm": 100.0,
+    "mpmath_dps": 58,
+    "kt4_N_traj": 200000,
+    "kt4_T_gas_He_K": 4.0,
+    "kt4_dielectric_IR_loss_zeta": 0.1
+  },
+  "quantities": {
+    "baseline_ell_star_m": {
+      "value": 1.7451298930014306e-13,
+      "uncertainty_or_tol": 1e-28,
+      "units": "m (exact G*m_u^2/(lambda*hbar) matching 2608.05972 1.745129893e-13 m)",
+      "precision_digits": 16
+    },
+    "baseline_x_star_nm": {
+      "value": 1.9111841101116465,
+      "uncertainty_or_tol": 1e-15,
+      "units": "nm (resolved GRW point-particle crossover matching 2608.05972 1.911184110 nm)",
+      "precision_digits": 16
+    },
+    "baseline_K_DP_sph_a1": {
+      "value": 0.31875,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless (exact rational 51/160 at a = Delta_x / R = 1)",
+      "precision_digits": 16
+    },
+    "baseline_table1_dense_s0p2": {
+      "value": 0.24362759548271745,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (2608.05972 Table I reports 0.244)",
+      "precision_digits": 15
+    },
+    "baseline_table1_dense_s10": {
+      "value": 3.480411354207203,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (2608.05972 Table I reports 3.480)",
+      "precision_digits": 15
+    },
+    "baseline_table1_shell_s0p2": {
+      "value": 1.2444631109420112,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (2608.05972 Table I reports 1.244)",
+      "precision_digits": 15
+    },
+    "baseline_table1_shell_s10": {
+      "value": 1.7850459003668955,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless (2608.05972 Table I reports 1.785)",
+      "precision_digits": 15
+    },
+    "ce1_s2p0_a0p2_f_star": {
+      "value": 0.6575554051442135,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless core radius fraction R_core / R (55-digit certified)",
+      "precision_digits": 15
+    },
+    "ce1_s2p0_a0p2_eta_star": {
+      "value": 1.7630444755927999,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless core-to-shell density ratio rho_core / rho_shell (55-digit certified)",
+      "precision_digits": 15
+    },
+    "ce1_s2p0_a0p2_A_star": {
+      "value": 1.0608135986845433,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal profile amplification factor A*",
+      "precision_digits": 15
+    },
+    "ce1_s2p0_a0p2_sup_shell": {
+      "value": 1.0016834116445597,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless unrestricted supremum on eta = 1/M = 0.01 branch",
+      "precision_digits": 12
+    },
+    "ce1_s2p0_a0p2_sup_core": {
+      "value": 1.0001157952711388,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless unrestricted supremum on eta = M = 100 branch",
+      "precision_digits": 12
+    },
+    "ce1_s2p0_a0p2_gain_pct": {
+      "value": 5.903081388050923,
+      "uncertainty_or_tol": 1e-10,
+      "units": "percent interior gain above both extreme branches at s=2.0, a=0.2, M=100",
+      "precision_digits": 10
+    },
+    "ce2_s2p5_a0p2_f_star": {
+      "value": 0.6627443191703329,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless core radius fraction R_core / R (55-digit certified)",
+      "precision_digits": 15
+    },
+    "ce2_s2p5_a0p2_eta_star": {
+      "value": 2.3143457237700025,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless core-to-shell density ratio rho_core / rho_shell (55-digit certified)",
+      "precision_digits": 15
+    },
+    "ce2_s2p5_a0p2_A_star": {
+      "value": 1.1157153275932818,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal profile amplification factor A*",
+      "precision_digits": 15
+    },
+    "ce2_s2p5_a0p2_gain_pct": {
+      "value": 10.644922001396074,
+      "uncertainty_or_tol": 1e-10,
+      "units": "percent peak interior gain above both extreme branches at s=2.5, a=0.2, M=100",
+      "precision_digits": 10
+    },
+    "ce3_s3p0_a0p2_A_star": {
+      "value": 1.1669076524103372,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal profile amplification factor A* at s=3.0, a=0.2",
+      "precision_digits": 15
+    },
+    "ce3_s3p0_a0p2_eta_star": {
+      "value": 3.253630447566137,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal density ratio eta* at s=3.0, a=0.2",
+      "precision_digits": 15
+    },
+    "ce3_s3p0_a0p2_gain_pct": {
+      "value": 7.999281395174045,
+      "uncertainty_or_tol": 1e-10,
+      "units": "percent interior gain above both extreme branches at s=3.0, a=0.2, M=100",
+      "precision_digits": 10
+    },
+    "ce4_s2p5_a1p0_A_star": {
+      "value": 1.0371397410590821,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal profile amplification factor A* at s=2.5, a=1.0",
+      "precision_digits": 15
+    },
+    "ce4_s2p5_a1p0_eta_star": {
+      "value": 2.589989250492853,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal density ratio eta* at s=2.5, a=1.0",
+      "precision_digits": 15
+    },
+    "ce4_s2p5_a1p0_gain_pct": {
+      "value": 1.0768391574700498,
+      "uncertainty_or_tol": 1e-10,
+      "units": "percent interior gain above both extreme branches on Davila-Milburn a=1 slice",
+      "precision_digits": 10
+    },
+    "shell_double_cross_s1": {
+      "value": 1.2043745160184591,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless downward crossing root s_{*,1} for shell (f=0.8, eta=0.1, a=1.0)",
+      "precision_digits": 15
+    },
+    "shell_double_cross_s2": {
+      "value": 4.877299888089802,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless upward crossing root s_{*,2} for shell (f=0.8, eta=0.1, a=1.0)",
+      "precision_digits": 15
+    },
+    "shell_double_cross_A_s0": {
+      "value": 1.2131200640907325,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact s -> 0+ limit of A_{0.8, 0.1}(s, 1.0)",
+      "precision_digits": 15
+    },
+    "shell_double_cross_A_sinf": {
+      "value": 2.5893323489331954,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact s -> oo Plancherel L^2 limit of A_{0.8, 0.1}(s, 1.0)",
+      "precision_digits": 15
+    },
+    "dense_core_table1_crossing_s": {
+      "value": 4.018697913107889,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless unique crossing root s_* for Table I dense core (f=0.2, eta=100, a=1.0)",
+      "precision_digits": 15
+    },
+    "kt1_20layer_phys_A_ce2": {
+      "value": 1.1428166192399085,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless 20-shell bounded nonnegative optimal A at s=2.5, a=0.2",
+      "precision_digits": 8
+    },
+    "kt1_20layer_rayleigh_ceiling_ce2": {
+      "value": 1.1428166192399098,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless 20-shell unconstrained SPD generalized eigenvalue ceiling at s=2.5, a=0.2",
+      "precision_digits": 15
+    },
+    "kt1_2layer_saturation_of_20layer_ce2_pct": {
+      "value": 81.02371293280586,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent of 20-shell physical excess (A-1) captured by simple 2-layer core-shell at CE2",
+      "precision_digits": 6
+    },
+    "kt1_20layer_phys_A_ce1": {
+      "value": 1.076929702171821,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless 20-shell bounded nonnegative optimal A at s=2.0, a=0.2",
+      "precision_digits": 8
+    },
+    "kt2_al2o3_sio2_R200_A": {
+      "value": 1.060740091245156,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless A for 200 nm Al2O3/SiO2 (f=0.66, eta=1.7955, dx=40 nm)",
+      "precision_digits": 12
+    },
+    "kt2_zro2_sio2_R250_A": {
+      "value": 1.1139108223710765,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless A for 250 nm ZrO2/SiO2 (f=0.66, eta=2.5818, dx=50 nm)",
+      "precision_digits": 12
+    },
+    "kt2_hfo2_sio2_R300_A": {
+      "value": 1.160053182286731,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless A for 300 nm HfO2/SiO2 (f=0.66, eta=4.40, dx=60 nm)",
+      "precision_digits": 12
+    },
+    "kt2_au_sio2_R200_A": {
+      "value": 0.8319786044895968,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless A for 200 nm Au/SiO2 (f=0.66, eta=8.7727, dx=40 nm)",
+      "precision_digits": 12
+    },
+    "kt2_hollow_sio2_R200_A": {
+      "value": 0.310679626434424,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless A for 200 nm hollow SiO2 (f=0.85, eta=0.001, dx=40 nm)",
+      "precision_digits": 12
+    },
+    "kt2_polydisp_5pct_mean_A_al2o3": {
+      "value": 1.059956494608897,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless ensemble mean A under 5% Gaussian core-radius polydispersity",
+      "precision_digits": 8
+    },
+    "kt2_interdiff_10nm_A_zro2": {
+      "value": 1.1209738464300028,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless A under sigma_int = 0.04 R (10 nm) graded erfc interdiffusion on 250 nm ZrO2/SiO2",
+      "precision_digits": 6
+    },
+    "kt2_eccentricity_0p3_rot_avg_A": {
+      "value": 1.113742927076266,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless S^2-averaged A at prolate eccentricity e = 0.3 on 250 nm ZrO2/SiO2",
+      "precision_digits": 6
+    },
+    "kt3_wavepacket_0p05R_gain_ce2_pct": {
+      "value": 9.06037690278869,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent interior gain retained at sigma_wp = 0.05 R on CE2",
+      "precision_digits": 5
+    },
+    "kt3_wavepacket_0p20R_gain_ce2_pct": {
+      "value": 0.9903544601216149,
+      "uncertainty_or_tol": 0.0001,
+      "units": "percent interior gain retained at sigma_wp = 0.20 R on CE2",
+      "precision_digits": 5
+    },
+    "kt3_wavepacket_0p50R_fixed_zro2_A": {
+      "value": 1.0375416062635747,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless A for fixed 250 nm ZrO2/SiO2 at broad wavepacket sigma_wp = 0.50 R (interior gain = 0.0%)",
+      "precision_digits": 5
+    },
+    "th3_mu_opt_clean_r0": {
+      "value": 0.37551401183690436,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless optimal kick number minimizing exact H1 5-sigma shot count at r_bg = 0",
+      "precision_digits": 15
+    },
+    "th3_min_N5sigma_H1_clean_r0": {
+      "value": 1395.4856354881213,
+      "uncertainty_or_tol": 1e-12,
+      "units": "shots (exact global minimum 5-sigma self-SNR shot count at mu_opt = 0.375514, r_bg = 0)",
+      "precision_digits": 12
+    },
+    "kt4_gamma2_mc_mu1_clean": {
+      "value": 2.979262904282857,
+      "uncertainty_or_tol": 0.05490901565316938,
+      "units": "dimensionless Fisher sample excess kurtosis at mu=1, r_bg=0 (exact = 3.0)",
+      "precision_digits": 4
+    },
+    "kt4_N5sigma_null_10x_dilution": {
+      "value": 976066.6666666666,
+      "uncertainty_or_tol": 1e-09,
+      "units": "shots required for 5-sigma Gaussian-null rejection at mu=1, D_bg/D_CSL=10 (honoring CLM-WS17-RET-01)",
+      "precision_digits": 12
+    },
+    "kt4_N5sigma_H1_10x_dilution": {
+      "value": 1056498.691460055,
+      "uncertainty_or_tol": 1e-09,
+      "units": "shots required for 5-sigma H1 eighth-moment SNR at mu=1, D_bg/D_CSL=10",
+      "precision_digits": 12
+    },
+    "kt4_R200_GRW_P_gas_10x_Pa": {
+      "value": 8.512246673646454e-14,
+      "uncertainty_or_tol": 1e-22,
+      "units": "Pa (4 K He gas pressure where D_gas = 10 D_CSL for 200 nm Al2O3/SiO2 under minimal GRW)",
+      "precision_digits": 8
+    },
+    "kt4_R200_GRW_T_int_10x_K": {
+      "value": 184.98353664677128,
+      "uncertainty_or_tol": 1e-06,
+      "units": "K (internal blackbody temperature where D_bb = 10 D_CSL for 200 nm Al2O3/SiO2 under minimal GRW)",
+      "precision_digits": 8
+    },
+    "kt4_R50_GRW_P_gas_10x_Pa": {
+      "value": 1.2827328211226373e-15,
+      "uncertainty_or_tol": 1e-24,
+      "units": "Pa (4 K He gas pressure where D_gas = 10 D_CSL for 50 nm Al2O3/SiO2 under minimal GRW)",
+      "precision_digits": 8
+    },
+    "kt4_heisenberg_min_sigma_x0_nm": {
+      "value": 22.360679774997894,
+      "uncertainty_or_tol": 1e-12,
+      "units": "nm (minimum initial wavepacket coherence width r_C/(2*sqrt(5)) so initial sigma_p0^2 <= 10*(2 D_CSL*tau) = 10 sigma_p,CSL^2 at mu=1)",
+      "precision_digits": 12
+    },
+    "kt4_single_He_per_collision_impulse_ratio": {
+      "value": 1565.7385250369282,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless ratio sigma_{p,z,coll}/sigma_{p,CSL} for diffuse 4 K He collision recoil",
+      "precision_digits": 10
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "stage1_max_symbolic_residual_across_48_identities": 0.0,
+      "homogeneous_eta1_identity_max_residual_70pt_grid": 0.0,
+      "multilayer_N2_to_N20_homogeneous_identity_max_residual": 2.220446049250313e-16,
+      "ce1_to_ce4_55d_2d_stationarity_max_grad_norm": 9.740502153066297e-29,
+      "k_dp_cross_c3_continuity_residual_at_1_minus_f": 0.0,
+      "k_dp_cross_c3_continuity_residual_at_1_plus_f": 0.0
+    },
+    "solver_cross_checks": {
+      "scipy_quad_vs_55d_mpmath_max_abs_diff": 6.106226635438361e-15,
+      "composite_gl_vs_adaptive_scipy_quad_max_diff": 6.328271240363392e-15,
+      "closed_erf_csl_vs_55d_fourier_bessel_max_diff": 6.995671748854138e-59,
+      "closed_rational_dp_vs_55d_realquad_max_diff": 1.1869459682199748e-66,
+      "ce1_to_ce4_55d_closed_vs_fourier_max_diff": 2.8934531835943164e-56,
+      "graded_interdiffusion_zero_width_vs_sharp_diff": 1.02784447619797e-12,
+      "kt4_poisson_hermite_vs_cgf_kurtosis_diff": 5.329070518200751e-15
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_homogeneous_sphere_composition_null",
+        "matched_components": "Identical outer radius R, identical superposition ratio a = Delta_x / R, identical Gauss-Legendre / 85d mpmath N-layer shell bases (N = 2, 3, 5, 10, 20), setting rho_core = rho_shell (eta = 1).",
+        "treatment_result": "Optimal interior moderate-core profiles achieve A* = 1.060814 (+5.903% over extremes at s=2.0, a=0.2), A* = 1.115715 (+10.645% at s=2.5, a=0.2), A* = 1.166908 (+7.999% at s=3.0, a=0.2), and A* = 1.037140 (+1.077% at s=2.5, a=1.0).",
+        "control_result": "Homogeneous control (eta = 1) gives A === 1.000000000000000 across all 70 (s, a) grid points (max residual 0.0) and all N-layer bases up to N = 20 (max residual = 2.22e-16).",
+        "conclusion": "Proves that 100% of the interior amplification originates from non-uniform radial mass placement via the 2x2 SPD generalized Rayleigh mechanism, with zero quadrature or discretization artifact."
+      },
+      {
+        "control_id": "MC2_matched_continuous_gaussian_diffusion_vs_poisson_kicks",
+        "matched_components": "Identical ensemble second momentum cumulant kappa_2 = 2*(D_CSL + D_bg)*tau = mu*sigma_p^2*(1 + r_bg), identical small-Delta_x quadratic decoherence rate, and identical sample size N_traj = 200,000 across all 7 kick counts mu in [0.2, 20.0].",
+        "treatment_result": "Compound-Poisson random-unitary kicks obey gamma_2^obs = (3/mu)*(1 + r_bg)^-2 (at mu=1, r_bg=0: MC hat_gamma_2 = 2.9793 vs exact 3.0000, two-sample Gaussian-null Z = 191.6).",
+        "control_result": "Continuous Wiener diffusion control yields hat_gamma_2 = +0.0106 at mu=1 (within 1-sigma Gaussian null SE = 0.0110 across all mu).",
+        "conclusion": "Confirms Theorem 3: fourth-cumulant excess kurtosis cleanly separates finite-rate Poisson jump dynamics from continuous Gaussian diffusion at matched heating when D_bg / D_CSL <= 10."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Contrast-Bound M Sweep & Multi-Shell Radial Generalization): Test whether interior 2D counterexamples vanish at smaller or larger contrast bounds M in [1.5, 10^4] or are strongly outperformed by N-shell radial profiles (N = 3, 5, 10, 20).",
+        "passed": true,
+        "metric": 81.02371293280586,
+        "notes": "SURVIVES & QUANTIFIED: CE1 (eta*=1.7630) remains a strict 2D interior counterexample for every M >= 1.8 through M = 10^4 (evaluated down to min(f, 1-f) = 1e-8 in the disjoint SPD basis); CE2 (eta*=2.3143) for all M >= 2.5; CE3 (eta*=3.2536) and CE4 (eta*=2.5900) for all M >= 3.5. Optimizing N = 20 uniform concentric shells in 85-digit mpmath reaches A_phys^(20) = 1.142817 at CE2 (vs 2-layer A* = 1.115715; unconstrained 20-shell Rayleigh ceiling = 1.142817), so a 2-layer step core-shell captures 81.02% (79.05% on CE1) of the N = 20 uniform-shell excess (A-1), with finer subdivisions developing a non-monotonic outer-skin spike (rho_20 > rho_19) from Newton-shell gravitational shielding."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Crystallographic Nanoparticle Engineering & Fabrication Tolerances): Test whether real oxide/metal/silica densities, +/-5%--10% core-radius polydispersity, 10--20 nm graded chemical interdiffusion, or prolate spheroidal eccentricity e <= 0.4 destroy the interior optimum.",
+        "passed": true,
+        "metric": 1.060740091245156,
+        "notes": "SURVIVES REALISTIC FABRICATION: Standard crystallographic oxides sit naturally in the moderate-contrast interior sweet spot: 200 nm Al2O3/SiO2 (eta=1.80) achieves A = 1.0607 (+27.5% above Au/SiO2 A = 0.8320, and 3.41x above hollow SiO2 A = 0.3107), 250 nm ZrO2/SiO2 (eta=2.58) achieves A = 1.1139, and 300 nm HfO2/SiO2 (eta=4.40) achieves A = 1.1601. Because f* is a smooth interior maximum (H_eig_max < 0), 5% Gaussian polydispersity shifts mean A by < 0.2% (1.0600 vs 1.0607), a 10 nm (0.04 R) graded erfc interface retains A = 1.1210, and S^2-averaged e = 0.3 spheroidal eccentricity retains A = 1.1137."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (Finite-Wavepacket Interferometer Dispersion & Rotational Alignment Averaging): Test whether finite CoM wavepacket width sigma_wp in Talbot-Lau / Stern-Gerlach interferometry or yolk-shell core decentering d_off washes out the interior core-shell advantage.",
+        "passed": true,
+        "metric": 9.06037690278869,
+        "notes": "BOUNDARY MAPPED CLEANLY: Cooled wavepackets with sigma_wp/R <= 0.05 retain +9.060% Brent-polished interior gain on CE2 (+0.990% at sigma_wp/R = 0.20, fixed ZrO2/SiO2 A = 1.1008), and S^2-averaged core decentering d_off = 0.05 R retains A = 1.1125. Conversely, broad uncooled wavepackets (sigma_wp/R >= 0.30--0.50) regularize high-u Newtonian DP core self-energy alongside broadening r_C,eff = sqrt(r_C^2 + sigma_wp^2), collapsing the strict interior gain on CE2 to 0.000% onto the extreme dense-core boundary eta* = M (sup_core = 1.0400 at 0.30 R, 1.1210 at 0.50 R; fixed ZrO2/SiO2 A = 1.0290 at 0.30 R, 1.0375 at 0.50 R)."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Stochastic Trajectory Simulation & Cryogenic Gas/Blackbody Thermal Dilution Wall): Test Open Problem 2 kurtosis discrimination across N_traj = 200,000 trajectories, mu in [0.2, 20], and D_bg/D_CSL in [0, 50], mapping physical cryogenic He gas pressure and blackbody temperature ceilings.",
+        "passed": true,
+        "metric": 1056498.691460055,
+        "notes": "EXACT DILUTION & THREE EXPERIMENTAL WALLS VERIFIED (permanently honoring CLM-WS17-RET-01): N_traj=200,000 compound-Poisson + thermal trajectories match gamma_2^obs = (3/mu)(1+r)^-2 and Theorem 3's eighth-moment variance law across all (mu, r) (Euler-Maruyama SDE parity diff 0.0049, 0.14 sigma within SE 0.0341). At mu=1, D_bg/D_CSL = 10 requires 9.761e+05 shots (Gaussian null) / 1.056e+06 shots (exact H1 eighth-moment SNR), killing practical kurtosis discrimination above D_bg/D_CSL ~ 10. Under minimal GRW on 200 nm (50 nm) Al2O3/SiO2, D_bg <= 10 D_CSL requires P_gas <= 8.51e-14 Pa (1.28e-15 Pa) at 4 K He (rare hits mu_He = 4.08e-06 << 1 requiring 5-sigma single-hit recoil vetoing against 1566x diffuse per-collision 1D RMS impulse, vs 812x bulk thermal momentum), T_int <= 185.0 K (115.8 K, emitting mu_bb = 12226.8 >> 1 soft IR photons as a true Gaussian bath), short pulses tau_mu1 = 1.45e-04 s at point-kick-equivalent rate gamma_eff = 6.91e+03 s^-1 (exact finite-size jump rate Gamma_tot = 1.26e+04 s^-1, sixth-moment kurtosis softening j_CSL/g_CSL = 0.530 at 200 nm vs 0.956 at 50 nm), and Heisenberg decompression sigma_x0 >= 22.36 nm."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Non-relativistic rigid macroscopic mass-proportional CSL (localization scale r_C) compared against the continuous-density Newtonian self-energy Diosi-Penrose proxy E_G*tau/hbar of Davila & Milburn (arXiv:2608.05972), extended to finite CoM wavepacket widths, graded interfaces, homothetic spheroids, and compound-Poisson + Gaussian thermal momentum dynamics.",
+      "caveats": [
+        "Macroscopic Step-Density vs. Atomic-Lattice DP Regularization: Following arXiv:2608.05972, K_DP^varrho evaluates the Newtonian self-energy of the macroscopic radial profile varrho(r). In microscopic nucleonic DP models with explicit short-distance cutoff R_0 (e.g. R_0 ~ 0.05--100 nm), identical intra-atomic self-energies add a composition-weighted constant for Delta_x >> a_lattice when R_0 << R_core, whereas R_0 comparable to R damps high-u DP modes analogously to the Gaussian factor exp(-(sigma_wp/R)^2 u^2) mapped in KT3.",
+        "Relative Amplification vs. Simultaneous Absolute Observability: Profile engineering shifts the geometry-only ratio Xi_CSL/DP = (R/ell_*)*Q_varrho(s,a) by up to +12.8% above extreme core-shell branches (+10.645% on CE2; +27.5% for Al2O3/SiO2 over Au/SiO2 at R=200 nm), but at minimal GRW (lambda = 1e-17 s^-1, R = 200 nm, dx = 40 nm, tau = 1 s) Lambda_CSL = 2.73e2 whereas Lambda_DP = 5.31e-4 (and near the Xi_CSL/DP = 1 sub-nm crossover both exponents are << 1), requiring larger masses or longer free-fall times to resolve DP standalone.",
+        "Single-Time Trace Linearity & Environmental Kurtosis Wall (CLM-WS17-RET-01): Unconditional single-time momentum cumulants depend solely on the ensemble Lindblad generator; thus excess kurtosis gamma_2 separates finite-rate Poisson jump kernels from continuous Gaussian diffusion at matched heating 2*D_CSL, whereas separating objective CSL localization from state-independent random-unitary kicks at the identical finite-r_C kernel requires trajectory-conditioned state-width or multi-time protocols, and kurtosis is practically extinguished once Gaussian thermal/initial/readout variance exceeds D_bg / D_CSL ~ 10."
+      ]
+    }
+  }
+}

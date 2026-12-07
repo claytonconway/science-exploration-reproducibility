@@ -1,0 +1,40 @@
+# Weyl Limit-Circle Self-Adjoint Extensions, Universal Hypergeometric Friedrichs Selection, Attractive-Core Resonance Escape, and Three-Dimensional Near-Zone Bounds in Curvature-Coupled Wave-Optics Gravitational-Wave Lensing
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24951934.svg)](https://doi.org/10.5281/zenodo.24951934)
+
+**Scientific Realm:** Gravitational Physics & Wave-Optics GW Lensing (`domains/gravity/`)  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24951934`](https://doi.org/10.5281/zenodo.24951934) | `v3.1.0` Record [`10.5281/zenodo.24951935`](https://zenodo.org/records/24951935) (Archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
+**Standalone Technical Report:** [report.pdf](report.pdf) (`29` pages, `412` synced macros, `64` references)  
+**Ledger Claims:** `CLM-WS15-01` (`PROVEN_ANALYTIC`), `CLM-WS15-02` (`CAVEATED`), `CLM-WS15-RET-01` (`RETRACTED`)
+
+***
+
+## Plain-Language Summary
+
+**The everyday question.** When ripples of spacetime from a distant colliding black-hole pair pass through an intervening galaxy or dark-matter clump, gravity bends and diffracts those waves much as a glass lens bends light. In Einstein's general relativity, long-wavelength gravitational ripples barely notice small, sharp features near the center of a lens because standard gravitational bending weakens steadily as the wave frequency drops. In broader theories where spacetime ripples also feel local background curvature directly, however, a funnel-shaped galactic density profile creates a steep central barrier whose strength does not fade away at low frequencies. Recent work showed that this persistent central force breaks standard thin-lens diffraction formulas and solved the wave equation by assuming the wave vanishes smoothly at the singular tip of the funnel. That left a fundamental physical question unresolved: when the repulsive central barrier is only moderately steep, does the singular funnel tip actually force a single unique reflection law, or can microscopic physics hidden inside the core imprint a new, frequency-dependent phase shift on passing gravitational ripples?
+
+**What failed and what worked.** Our initial physical intuition failed a decisive mathematical test. Once operator theory revealed that moderately steep repulsive funnels do allow a continuous circle of distinct, energy-conserving reflection rules for spherical waves at a mathematical point, it was tempting to suspect that smoothing out the sharp tip into a realistic, flat-topped dark-matter core might leave behind an appreciable ambiguity even when the core is much smaller than a wavelength. Instead, an exact convexity proof and four distinct smoothed halo models showed that every rounded repulsive core that remains no steeper than the outer funnel automatically relaxes back to the standard zero-reflection rule as the core shrinks, leaving only a tiny, fractional-power phase shift proportional to core size raised to an irrational exponent between one and two, while any negative reflection parameter triggers runaway exponential wave blowup. What worked to unlock large, stable phase shifts was introducing a short-range attractive pocket at the very center of the repulsive funnel (such as a compact core whose internal pressure exceeds one-third of its energy density so that its net spacetime curvature reverses sign, whereas ordinary Newtonian gravity alone is four orders of magnitude too weak at sub-wavelength scales). Tuning that central pocket just shy of its first trapped-wave resonance amplifies the spherical phase shift to full strength without triggering runaway instability. Even then, a second physical filter intervenes: because only the purely spherical wave mode feels the central reflection freedom while all angled wave modes are rigidly locked, the scattered core signal spreads out in three dimensions like sound from a tiny monopole speaker, fading inversely with distance from the lens.
+
+**Why it matters.** These results draw a sharp boundary between where central-core modified-gravity wave effects are invisible and where they can genuinely be hunted by gravitational-wave observatories. For ordinary galaxy lenses located millions of light-years away from both the binary source and Earth, three-dimensional spherical spreading dims even a maximally resonant core signal to a few parts in a hundred trillion, permanently protecting large-scale lensing forecasts from central boundary-condition ambiguity. Conversely, when a compact binary orbits or flies within a few gravitational wavelengths of a resonant curvature core (roughly one to three wavelengths for space-based observatories and up to ten wavelengths for next-generation ground-based detectors), the anomalous fractional-frequency phase shift survives parameter degeneracies with binary masses and arrival times, placing near-zone environmental encounters within reach of loud merger detections.
+
+***
+
+## Capsule Contents & Quick Verification
+
+- `report.pdf`: Standalone technical report (`29` pages, Plain-Language Summary, `3` analytical theorems, `3`-solver scattering + `1+1D` Darboux Crank--Nicolson PDE verification, and `3`-observatory Fisher audit).
+- `CHARTER.md`, `REPORT.md` & `REFEREE_AUDIT.md`: Stream hypothesis charter, verification report, and referee audit record.
+- `01_derive.py` (`01_derive.json`): Symbolic `SymPy` (`41/41` exact zero residuals) and `65`-digit `mpmath` proofs of positive-coupling s-wave Weyl limit-circle non-uniqueness on $0 < x = \sigma_v^2\xi < 3/16$ ($\nu_0 \in (1/2, 1)$), unitary $U(1)$ anomalous dispersion $S_0(\omega; \kappa)$ and $\kappa < 0$ Macdonald tachyonic bound state, Wronskian-convexity Friedrichs UV selection ($c_W > 0$, closed-form ${}_2F_1$ constants $c_{\mathrm{CIS}} = 0.777470$ and $c_{\mathrm{Plum}} = 1.429769$ at $x = 0.10$), Herglotz--Wronskian attractive-core resonance escape ($c_W'(v) > 0$, $v_{\mathrm{crit}}^{(1)} = 4.318677$), and exact two-Hankel 3D Helmholtz monopole dilution.
+- `02_solve.py` (`02_solve.json`): `225` scattering states cross-checked across `55`-digit `mpmath`, physical-radius `DOP853`, and Langer log-radius `Radau` (`<= 8.32e-10`; cross-solver inward Jost unitarity `2.58e-11`), plus Darboux-renormalized `1+1D` Crank--Nicolson PDE evolution (`8.09e-11` energy drift; Richardson tachyonic growth parity `6.20e-9`).
+- `03_kill_tests.py` (`03_kill_tests.json`, `results.json`): Multi-profile smooth repulsive core universality across CIS, Plummer, Quartic flat-top, and Burkert-matched halos (`KT1`), attractive-core resonance fine-tuning $\Delta v / v_{\mathrm{crit}}^{(1)} \propto (\omega r_c)^{2\nu_0}$ and smooth-core `1+1D` PDE supercritical blowup (`3.06e-9` Richardson parity, `KT2`), 3D spherical spreading dilution (`<= 3.09e-14` at `100 Mpc`) and co-present Newtonian vs. trace-reversed stiff-matter core ceilings (`KT3`), and 6-parameter Fisher marginalization across `LISA`, `ET-D`, and `Cosmic Explorer` (`KT4`).
+- `04_figures.py` & `figures/`: `300 DPI` publication figures (`fig1`--`fig4`).
+
+```bash
+# Run domain-isolated smoke check from reproducibility archive root:
+python3 -B run_smoke_tests.py --domain gravity
+```
+
+***
+
+## AI-Assisted Workflow Disclosure
+
+Subquadratic's `SubQ Savant 1.4` (`subq-savant-1.4`) assisted with full-text multi-paper literature synthesis and independent cross-family auditing of code-to-equation parity and prior-art attribution, and Google Gemini (via Google Antigravity) assisted with workflow orchestration, code scaffolding, manuscript drafting, and multi-round blinded adversarial critique. No analytical theorem, numerical value, or bibliographic citation rests on unverified model output: all theorems are proved explicitly and verified symbolically in `SymPy`, all quantitative outputs come from deterministic dual-solver Python scripts synchronized automatically into LaTeX macros, and all references were verified against upstream arXiv/DOI records. The author takes full responsibility for all scientific content.

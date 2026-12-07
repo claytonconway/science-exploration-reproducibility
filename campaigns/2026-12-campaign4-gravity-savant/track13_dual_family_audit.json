@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track13_quantph_coreshell_csl_dp_inversion",
+  "stream_id": "ws_17_coreshell_csl_dp_inversion",
+  "timestamp_utc": "2026-12-07T00:31:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 1 P0 + 2 P1 + 4 P2 catches from Gemini R1, all 1 P0 + 2 P1 + 3 P2 catches from Gemini R2, all 3 text P2 polishes from Gemini R3 PASS, and all genuine mathematical, numerical-framing, and prior-art attribution P1/P2 catches from SubQ Savant Q1 and Q2 were applied, synced (434 active macros, 0 drift), and recompiled cleanly with 0 errors, 0 warnings, and 0.0 pt Overfull hboxes."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 25,
+    "pdf_bytes": 2043325,
+    "synced_macros": 434,
+    "bibtex_references": 57,
+    "arxiv_bundle_files": 8,
+    "arxiv_bundle_bytes": 1887404,
+    "expanded_abstract_chars": 1912,
+    "expanded_abstract_chars_limit": 1920,
+    "max_overfull_hbox_pt": 0.0
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 3,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "0708927c-e815-4477-b788-693b0e38814a",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 2, "P2": 4},
+        "key_catches": [
+          "P0-1: Fixed thin-shell DP crossover root in Remark 2.1 (hand-typed 0.6761 contradicted g(2/3) = 16/81 > 0 where true root is a_thin = 0.6619 < 2/3); replaced with exact self-contained rational factorization g(a) = a^4 - 10(3a-2)(a-2) and bracket a_thin in (1/2, 2/3), and eliminated remaining un-synced prose floats.",
+          "P1-1: Corrected 10^3 SI unit-prefix error on helium gas pressure ceiling in Plain-Language Summary (8.51e-14 Pa at 200 nm is 85.1 fPa = 0.0851 pPa, below a tenth of a picopascal rather than a tenth of a femtopascal; 1.28 fPa at 50 nm).",
+          "P1-2: Fixed two finite-N algebraic slips in Proof of Theorem 3(3): applied Cauchy-Schwarz plus Wilkins' inequality [1/N, (N^2-3N+3)/(N(N-1))] to obtain exact range [-2(N-1)/(N-3), N] and |gamma2_hat| <= max(N, 6) <= N + 2 for all N >= 4, and corrected E[N M_1^2 M_3^2] = N^-2 mu_8 + ((N-1)/N^2)(2 mu_4^2 + mu_6).",
+          "P2-1..4: Fixed Wilkins1944 BibTeX Jr. syntax ('Wilkins, Jr., J. Ernest'), changed 'published hollow-shell benchmarks' to 'tabulated shell-weighted benchmarks' in Abstract, wrote coherent intra-nuclear DP offset scaling (<A> m_u / m)[R / (sqrt(pi) R_0 K_DP(a))], and added nonzero radial integral and positive sigma_p, tau conditions in Proposition 1(2) and Theorem 3."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "4c6a31f9-042d-4adb-8cda-4434ef13cf3e",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 2, "P2": 3},
+        "key_catches": [
+          "P0-1: Fixed factor-of-sqrt(pi) typo in Proof of Theorem 2(2) intermediate 3D Fourier integral prefactor (1/(2 pi^2 s^3) -> 1/(2 pi^{3/2} s^3) with explicit u = R k definition so (2 pi)^3 / (2 pi^{3/2} s^3) = 4 pi^{3/2} / s^3 matches Eq. 2.21).",
+          "P1-1: Removed false universal inequality j_CSL(s)/g_CSL(s) <= 1 for arbitrary nonnegative spherical profiles (violated by bimodal core-plus-outer-skin profiles for s > sqrt(10), e.g. 1.0143 at theta=0.80, s=4.0), scoping j_CSL/g_CSL < 1 accurately to homogeneous spheres and monotone two-layer oxide profiles.",
+          "P1-2: Scoped Remark 2.1's a > 2 sign statement to the piecewise difference K_DP^thin(a) - K_DP^sph(a) (equalling -1/5 < 0 on a > 2) rather than the polynomial a/4 - K_DP^sph(a).",
+          "P2-1..3: Scoped Theorem 3(1) trace-class duality to bounded quantum observables (including spectral projectors and characteristic unitaries), noted that D_bg <= 10 D_CSL is a conservative necessary ceiling at 200 nm under j_CSL/g_CSL = 0.530 softening, and aligned Section 3.1 precision label to 58-digit Fourier-Bessel quadrature."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "6da53617-2ff1-4c03-ae54-451de51e1268",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 3},
+        "key_catches": [
+          "P2-1: Replaced misleading interval notation [1.0598, 1.0601] for +-5% core-radius shifts around interior maximum 1.0607 with explicit endpoint values 1.0601 (-5%) and 1.0598 (+5%).",
+          "P2-2: Clarified lattice-spacing hierarchy vs empirical R_0 bounds in Section 6.1 (R_0 >= 0.5 nm >= a_lattice already merges into the smooth continuum).",
+          "P2-3: Tightened Plain-Language Summary fraction for mu_opt(0) = 0.375514 from 'one-third' to 'three-eighths' (0.375)."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "de123f831008fd6b",
+    "bundle_file_count": 15,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2608.05972 (Davila & Milburn 2026)",
+        "2611.17260 (Donadi, Lobo & Fadel 2026)",
+        "2611.05044 (Wang, Pedernales & Plenio 2026)",
+        "2611.06893 (Fadel & Vinante 2026)",
+        "2611.31247 (Miki, Chen, Ma, Liu & Shahriar 2026)",
+        "2608.10890 (Li, Li, Zhao, Eshaqi-Sani & Li 2026)",
+        "2609.10697 (Rizaldy, Sheehy, Zhou & Mazumdar 2026)",
+        "2612.00435 (Woodworth, Newton & Marino 2026)"
+      ]
+    },
+    "prompt_tokens_q1": 398206,
+    "prompt_tokens_q2": 398179,
+    "batch_cache_hit_pct": 49.99,
+    "runs": [
+      {
+        "label": "Q1_equation_code_json_parity",
+        "bundle_id": "de123f831008fd6b",
+        "status": "completed_stop",
+        "prompt_tokens": 398206,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 90349,
+        "reasoning_tokens": 87749,
+        "visible_tokens": 2600,
+        "cost_usd": 0.084995,
+        "latency_s": 1035.445,
+        "reported_counts": {"P0": 0, "P1": 2, "P2": 8},
+        "verified_true_counts": {"P0": 0, "P1": 2, "P2": 7},
+        "verified_false_positives": [
+          "Q1 P2-3 questioned fixed 12-point Gauss-Legendre shell quadrature near f -> 1e-8 without checking that u <= 10.5*s <= 63 gives half-interval (1-f)/2 * u <= 31.5 where 12-point GL on smooth r^2 sinc(u r) is accurate to ~1e-15 (already cross-checked against adaptive SciPy QUADPACK to 6.33e-15 and 58-digit mpmath to 6.11e-15)."
+        ]
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "bundle_id": "de123f831008fd6b",
+        "status": "completed_stop",
+        "prompt_tokens": 398179,
+        "cached_tokens": 398080,
+        "cache_hit_pct": 99.98,
+        "completion_tokens": 69707,
+        "reasoning_tokens": 66707,
+        "visible_tokens": 3000,
+        "cost_usd": 0.038844,
+        "latency_s": 728.893,
+        "reported_counts": {"P0": 0, "P1": 1, "P2": 11},
+        "verified_true_counts": {"P0": 0, "P1": 1, "P2": 9},
+        "verified_unverifiable_from_raw_tex_note": [
+          "Savant Q2 honestly noted that non-bundled standard references (e.g. RomeroIsart2011PRA, WisemanMilburn2009) could not be checked from the 8 bundled 2026 .tex files; Romero-Isart PRA 84, 052121 (2011) and Wiseman & Milburn CUP (2009) were independently verified."
+        ],
+        "verified_false_positives": [
+          "Q2 F8 flagged internal BibTeX citation key string Johansson2013mpmath vs entry year 2023 (mpmath 1.3.0); unsrt.bst prints numeric [56] only, never the internal key string."
+        ],
+        "prior_art_overlap_verdict": "Zero prior-art overlap on Theorems 1--3, Proposition 1, closed-form C^3 rational DP and erf/Gaussian CSL kernels, 58-digit interior counterexamples B1--B4, Table I shell double-crossing valley, 20-shell saturation, or eighth-moment kurtosis dilution/variance laws across all 8 full-text cited 2026 LaTeX preprints; all genuine P1/P2 scope and attribution refinements applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.123839,
+    "total_cost_usd_all_runs": 0.259667,
+    "all_runs_note": "Includes two earlier MCP RPC 180s client-timeout runs on de123f831008fd6b ($0.090872 + $0.044956) before switching to CLI AGY_TIMEOUT=1500/1200 with incremental --out-dir flushing."
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [],
+    "unique_gemini_catches": [
+      "Remark 2.1 thin-shell DP crossover root error (0.6761 -> exact rational bracket a_thin in (1/2, 2/3) from g(a) = a^4 - 10(3a-2)(a-2)) (R1 P0-1).",
+      "Plain-Language Summary 10^3 SI prefix error on helium gas pressure (85.1 fPa = 0.0851 pPa < 0.1 pPa rather than < 0.1 fPa) (R1 P1-1).",
+      "Finite-N Wilkins bound [-2(N-1)/(N-3), N] and E[N M_1^2 M_3^2] coefficient 2*mu_4^2 + mu_6 in Proof of Theorem 3(3) (R1 P1-2).",
+      "Factor-of-sqrt(pi) prefactor typo 1/(2 pi^2 s^3) -> 1/(2 pi^{3/2} s^3) in Proof of Theorem 2(2) (R2 P0-1).",
+      "Counterexample to universal j_CSL(s)/g_CSL(s) <= 1 via bimodal core-plus-outer-skin profile at s > sqrt(10) (R2 P1-1) and Remark 2.1 a > 2 piecewise K_DP^thin - K_DP^sph scoping (R2 P1-2)."
+    ],
+    "unique_savant_catches": [
+      "Explicit distinction between 58-digit local stationarity/Hessian certification and dense 309-node logarithmic-grid + 58-digit Brent 1D boundary optimization (Q1 P1-1) plus 10^-7 strict-threshold label clarity (Q1 P2-8).",
+      "Missing analytical 3D isotropic jump-kernel CGF derivation (<k_z^2> = k^2/3, <k_z^4> = k^4/5) connecting sixth q-moment j_CSL(s) to fourth momentum cumulant kappa_4 in gamma_2^finite = (3/mu)(j_CSL/g_CSL) (Q1 P1-2).",
+      "Benchmark-specific wavepacket collapse qualification in Abstract/Intro/Conclusions: sigma_wp/R >= 0.30 collapses B2 to eta*=M whereas B1 selects eta*=M^-1 at 0.30 before eta*=M at 0.50, and 81.02% 20-shell saturation is static (sigma_wp=0) (Q1 P2-7 / Q2 P1-1 & F4).",
+      "Uniform integrability of sqrt(N)(gamma2_hat - gamma2) needed to prove o(N^-1/2) bias and N Var(gamma2_hat) -> sigma^2 from N E[(gamma2_hat - gamma2)^2] -> sigma^2 in Proof of Theorem 3(3), plus explicit w_- = 0 contact derivation and non-uniform remainder exponent c(a) = (a-2)^2/4 at a = 2 in Theorem 2(2) (Q1 P2-1, P2-2 / Q2 F7).",
+      "Prior-art attribution precision on Davila & Milburn (2608.05972): exact scope of Conjecture 1 (maximizer clause refuted while small-s shell / large-s core ordering confirmed), exact scope of Problem 2 (random-unitary noise vs objective localization, distinct from our companion Poisson-vs-Wiener benchmark), qualitative dense-core crossing credit, and Table I 1.244/1.785 vs recomputed 1.244463/1.785046 attribution (Q1 P2-4..6 / Q2 F2, F3, F5, F6, F9, F10, F11)."
+    ]
+  }
+}

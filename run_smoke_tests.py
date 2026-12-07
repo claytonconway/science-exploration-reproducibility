@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Self-contained, domain-modular smoke test suite for science-exploration-reproducibility (v3.0.0).
+"""Self-contained, domain-modular smoke test suite for science-exploration-reproducibility (v3.1.0).
 
 Validates:
 1. Campaign baselines & scouts (Campaign 1--4 baselines + 19 Wave-1 scout capsules).
-2. Claim Ledger integrity (43 claims incl. 19 permanently preserved RETRACTED claims) & zero em-dashes / path leaks.
+2. Claim Ledger integrity (49 claims incl. 19 permanently preserved RETRACTED claims) & zero em-dashes / path leaks.
 3. Python syntax compilation across all scripts in the selected domain(s) and shared runtime helpers.
-4. Domain capsule completeness (12 capsules across 7 realms: results.json kill-tests, standalone report.pdf)
+4. Domain capsule completeness (15 capsules across 7 realms: results.json kill-tests, standalone report.pdf)
    & live algebraic/numerical invariant checks.
 
 Usage:
-    python3 -B run_smoke_tests.py                                 # Verify entire archive (all 7 realms / 12 capsules)
+    python3 -B run_smoke_tests.py                                 # Verify entire archive (all 7 realms / 15 capsules)
     python3 -B run_smoke_tests.py --domain gravity                # Verify a single scientific realm
 """
 
@@ -85,6 +85,9 @@ DOMAIN_CAPSULES: dict[str, list[Path]] = {
         ARCHIVE_ROOT / "domains" / "gravity" / "bromwich-qnm-causal-asymmetry",
         ARCHIVE_ROOT / "domains" / "gravity" / "feedback-decoupled-optomechanical-gie",
         ARCHIVE_ROOT / "domains" / "gravity" / "symbiotic-screening-causality",
+        ARCHIVE_ROOT / "domains" / "gravity" / "coreshell-csl-dp-inversion",
+        ARCHIVE_ROOT / "domains" / "gravity" / "farkas-su2-half-completeness",
+        ARCHIVE_ROOT / "domains" / "gravity" / "weyl-limit-circle-lensing",
     ],
 }
 
@@ -158,6 +161,9 @@ def check_campaigns_and_ledger() -> str:
         "track10_dual_family_audit.json",
         "track11_dual_family_audit.json",
         "track12_dual_family_audit.json",
+        "track13_dual_family_audit.json",
+        "track14_dual_family_audit.json",
+        "track15_dual_family_audit.json",
     ):
         c4_p = c4_dir / req_c4
         if not c4_p.is_file():
@@ -559,6 +565,66 @@ def _check_gravity() -> None:
     assert r18["quantities"]["void_dynamical_ghost_free_widening"]["value"] < 1.8
     assert r18["quantities"]["kt1_halo_Lambda_R_fold_3null"]["value"] < 2.1
     assert r18["quantities"]["kt4_twofield_halo_max_f_psi"]["value"] > 8.0
+
+    # Study 4: coreshell-csl-dp-inversion (Track XIII / WS-17)
+    cdir_17 = DOMAIN_CAPSULES["gravity"][3]
+    r17 = _verify_capsule_common(cdir_17)
+    # Exact rational homogeneous-sphere DP kernel K_DP^sph(a = 1) = 51/160 = 0.31875
+    assert abs(r17["quantities"]["baseline_K_DP_sph_a1"]["value"] - 51.0 / 160.0) == 0.0
+    # Live 2x2 SPD generalized Rayleigh-quotient interior maximizer & generalized-eigenvector check
+    a_csl = np.array([[1.0, 0.96], [0.96, 1.18]], dtype=float)
+    a_dp = np.array([[1.0, 0.84], [0.84, 1.09]], dtype=float)
+    eigvals, eigvecs = linalg.eigh(a_csl, a_dp)
+    v_top = eigvecs[:, -1]
+    t_star = float(v_top[1] / (v_top[0] + v_top[1]))
+    assert 0.0 < t_star < 1.0
+    v_aff = np.array([1.0 - t_star, t_star], dtype=float)
+    rq_star = float((v_aff @ a_csl @ v_aff) / (v_aff @ a_dp @ v_aff))
+    assert abs(rq_star - float(eigvals[-1])) < 1e-14
+    # Exact CGF excess-kurtosis thermal dilution & Gaussian-null 5-sigma shot count at mu=1, D_bg/D_CSL=10
+    gamma2_dil10 = (3.0 / 1.0) * (1.0 + 10.0) ** (-2)
+    n5_null_exact = 24.0 * 25.0 / (gamma2_dil10**2)
+    assert abs(n5_null_exact - r17["quantities"]["kt4_N5sigma_null_10x_dilution"]["value"]) < 1e-9
+    assert r17["quantities"]["ce2_s2p5_a0p2_gain_pct"]["value"] > 10.6
+    assert r17["quantities"]["kt2_al2o3_sio2_R200_A"]["value"] > r17["quantities"]["kt2_au_sio2_R200_A"]["value"]
+
+    # Study 5: farkas-su2-half-completeness (Track XIV / WS-19)
+    cdir_19 = DOMAIN_CAPSULES["gravity"][4]
+    r19 = _verify_capsule_common(cdir_19)
+    # Exact J=1 weight-5 Euler-zeta moment lock 2*N_0^(2) == 9*N_1^(2) & J=2 20:5:7 lock
+    n0_j1 = r19["quantities"]["baseline_j1_N0_p2_D4"]["value"]
+    n1_j1 = r19["quantities"]["baseline_j1_N1_p2_D4"]["value"]
+    assert abs(2.0 * n0_j1 - 9.0 * n1_j1) < 1e-14
+    assert abs(r19["quantities"]["th2_j2_moment_lock_N0_over_N2"]["value"] - 20.0 / 7.0) < 1e-15
+    assert abs(r19["quantities"]["th2_j2_moment_lock_N1_over_N2"]["value"] - 5.0 / 7.0) < 1e-15
+    assert abs(r19["quantities"]["baseline_j1_r_n3_j0_l0_D11"]["value"] - (-63.0 / 2560.0)) == 0.0
+    # Live variational root-product envelope constant K_* = max_{xi >= 1} (xi+1)^(xi+1)/(e^2*xi^3*(xi-1)^(xi-1))
+    xi_s = 1.1647
+    for _ in range(12):
+        f_xi = math.log((xi_s + 1.0) / (xi_s - 1.0)) - 3.0 / xi_s
+        df_xi = -2.0 / (xi_s**2 - 1.0) + 3.0 / (xi_s**2)
+        xi_s -= f_xi / df_xi
+    k_star_live = ((xi_s + 1.0) ** (xi_s + 1.0)) / ((math.e**2) * (xi_s**3) * ((xi_s - 1.0) ** (xi_s - 1.0)))
+    assert abs(k_star_live - r19["quantities"]["th2_stirling_envelope_K_star"]["value"]) < 1e-14
+    assert r19["quantities"]["kt4_total_nonempty_subsets_audited"]["value"] == 1012
+    assert r19["quantities"]["kt4_j4_cardinality_4_survivor_count"]["value"] == 2
+
+    # Study 6: weyl-limit-circle-lensing (Track XV / WS-15)
+    cdir_15 = DOMAIN_CAPSULES["gravity"][5]
+    r15 = _verify_capsule_common(cdir_15)
+    # Exact positive Weyl limit-circle threshold x_crit = 3/16, tachyonic pole q_b, and Lorentzian-CIS resonances
+    assert abs(r15["quantities"]["th1_weyl_limit_circle_upper_coupling_x_crit"]["value"] - 3.0 / 16.0) == 0.0
+    x_bench = 0.10
+    nu0 = 0.5 * math.sqrt(1.0 + 16.0 * x_bench)
+    assert 0.5 < nu0 < 1.0 and 0.5 * math.sqrt(9.0 + 16.0 * x_bench) > 1.5
+    assert abs(nu0 - r15["quantities"]["th1_benchmark_x0p10_bessel_index_nu0"]["value"]) < 1e-15
+    qb_neg0p5 = 2.0 * (2.0 * math.gamma(1.0 + nu0) / math.gamma(1.0 - nu0)) ** (1.0 / (2.0 * nu0))
+    assert abs(qb_neg0p5 - r15["quantities"]["th1_tachyonic_bound_momentum_qb_kappa_neg0p5"]["value"]) < 1e-14
+    assert abs(qb_neg0p5 - r15["quantities"]["stage2_pde_kappa_neg0p5_q_richardson"]["value"]) / qb_neg0p5 < 1e-8
+    assert abs((0.5 + nu0) * (2.5 + nu0) - r15["quantities"]["th3_v_crit_1_lorentzian_cis_x0p10"]["value"]) < 1e-14
+    assert abs((2.5 + nu0) * (4.5 + nu0) - r15["quantities"]["th3_v_crit_2_lorentzian_cis_x0p10"]["value"]) < 1e-13
+    assert r15["quantities"]["kt3_cosmological_100Mpc_max_abs_Delta_F_1mHz"]["value"] < 1e-13
+    assert r15["quantities"]["kt4_etd_resonant_rs1_lambda_SNR5_marg6"]["value"] < 250.0
 
 
 DOMAIN_CHECKERS = {

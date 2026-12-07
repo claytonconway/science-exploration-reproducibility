@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track15_grqc_weyl_limit_circle_lensing",
+  "stream_id": "ws_15_weyl_limit_circle_lensing",
+  "timestamp_utc": "2026-12-07T15:20:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 2 P0 + 4 P1 + 4 P2 catches from Gemini R1, all 2 P0 + 4 P1 + 4 P2 catches from Gemini R2, all 1 P1 + 3 P2 catches from Gemini R3, all 1 P1 + 2 P2 catches from Gemini R4, all 1 P1 + 4 P2 manuscript catches from Gemini R5, all 2 P2 manuscript polishes from Gemini R6 PASS, and all genuine mathematical, Fisher-range, and prior-art attribution P1/P2 catches from SubQ Savant Q1 and Q2 were applied, synced (412 active macros, 0 drift), and recompiled cleanly with 0 errors, 0 warnings, and 0.0 pt Overfull hboxes."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 29,
+    "pdf_bytes": 2160737,
+    "synced_macros": 412,
+    "bibtex_references": 64,
+    "arxiv_bundle_files": 8,
+    "arxiv_bundle_bytes": 1835151,
+    "expanded_abstract_chars": 1883,
+    "expanded_abstract_chars_limit": 1920,
+    "max_overfull_hbox_pt": 0.0
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 6,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "99f2e262-7307-438c-b2e0-51be114f6f66",
+        "verdict": "REVISE",
+        "counts": {"P0": 2, "P1": 4, "P2": 4},
+        "key_catches": [
+          "P0-1: Fixed Darboux factorization sign (1/2 - nu_0)(1/2 - nu_0 - 1) and variation-of-parameters prefactor -r^{nu_0 - 1/2} int_0^r s^{1/2 - nu_0} f(s) ds in Proof of Theorem 1(3).",
+          "P0-2: Fixed radial Green delta sign [+delta(r_o - r_s)], subleading large-z spherical Hankel modulus (nu_0^2 - 1/4)/(4 z^2), and small-z prefactor -i 2^{nu_0 - 1/2} pi^{-1/2} Gamma(nu_0) z^{-nu_0 - 1/2} in Proof of Theorem 3(3).",
+          "P1-1: Added direct fixed-nu_0 = 1 inner/outer split at r_m = r_c (omega r_c)^{-1/2} in Proof of Theorem 2(3)(b) proving (pi w_4 / 8)(omega r_c)^2 ln(2/(omega r_c)) without limit interchange.",
+          "P1-2: Added v <= 0 convexity check A(v) > 0, inward Sturm nodal motion with nodes entering from +infinity at v_crit^(n), and Gamma(1 - n - nu_0) != 0 nonvanishing verification in Proof of Theorem 3(1)--(2).",
+          "P1-3..4 & P2-1..4: Corrected Table 4 ET-D/CE 100 Mpc r_s/lambda_GW,ref to 5.15e17 and synced LisaCosmoRsLamSci, aligned compiled equation citations to 2605.21584.tex (Eqs. 115--116, 118--119, 137), added Krein/Friedrichs quadratic-form ordering justification, renamed j_{-lambda_0} -> j_{-lambda_0 - 1}, and wrote rest-frame energy density epsilon_core with V_curv = +xi R < 0."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "c95b5052-92bb-4df3-8bf5-d8fda83a4380",
+        "verdict": "REVISE",
+        "counts": {"P0": 2, "P1": 4, "P2": 4},
+        "key_catches": [
+          "P0-1: Replaced wrong double-factorial O(sigma_v^0) parenthetical on main.tex:232 with exact O(sigma_v^0) inner perturbative coefficients a_l^reg = -[2(3 + 2 lambda_l)]^{-1}, a_l^irreg = -[2(1 - 2 lambda_l)]^{-1}, and b_l^reg = b_l^irreg = 0 matching 01_derive.py and Eqs. (93)--(100) of 2605.21584.tex.",
+          "P0-2: Fixed inner-zone scaling exponent in Proof of Theorem 2(3) for nu_l > 1 from (omega r_c)^{1 + nu_l} to dimensional omega (omega r_c)^{2 nu_l} (giving O((omega r_c)^{2 nu_l}) = o((omega r_c)^2) in Delta delta_l).",
+          "P1-1: Aligned Section 2.3 baseline evaluation points and point-mass Fermat minimum phase exp(-i w phi_m(y)) with 01_derive.py (r_</r_> = 0.25, cos gamma = 0.3, omega r_> = 1.7; y = 0.6 at w = 1e-10; y = 0.8 at w = 80; l = 0 monopole scope at omega = 1e-30).",
+          "P1-2..4: Corrected Figure 3(a) caption horizontal axis to fractional distance below threshold (v_crit^(1) - v)/v_crit^(1), corrected Eq. (150) -> Eqs. (154)--(155) of 2605.21584.tex for unlensed free-propagator normalization, and added explicit local Section 3.1 attribution to classical 1D homogeneous Bessel operator theory.",
+          "P2-1..4: Added finite-frequency O((omega r_c)^{1 + nu_0}) = o((omega r_c)^{2 nu_0}) inner-matching bound in Proof of Theorem 3(1), labeled non-executed PDE rows kappa in {+0.25, +4.00} explicitly as Analytic in Table 1, clarified Figure 4(a) plotted axis omega r_s in [0.05, 10^8], and removed hardcoded SNR ratio literals in Section 4.4 prose."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "ca1ad556-0507-4059-be6c-f90df8ee6eeb",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 1, "P2": 3},
+        "key_catches": [
+          "P1-1: Distinguished 65-digit Wronskian matching against the exact convergent outer Frobenius 2F1 basis at rho_m = 40 (8.32e-64 parity in 01_derive.py) from double-precision ODE matching against the five-term truncated outer Frobenius expansion at rho_m = 60 (1.34e-12 parity in 02_solve.py).",
+          "P2-1: Stated physical dimension [length]^{2 nu_0} of kappa (kappa = kappa_0^{SIS,MG} r_0^{2 nu_0} relative to Eq. 115 of 2605.21584.tex) in Theorem 1(1)(b) and fiducial length unit r_0 = 1 in Section 4.1.",
+          "P2-2..3: Added explicit normalized formulas for M_min and SNR_{5sigma}^{unmarg} in Section 4.4 and removed redundant open-interval clause in Theorem 3(1)."
+        ]
+      },
+      {
+        "round": 4,
+        "conversation_id": "d6d7dd2b-1c3d-4ad3-9059-e1c03cd357be",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 1, "P2": 2},
+        "key_catches": [
+          "P1-1: Made EFT-motivation and EFT-scope parentheticals in Sections 2.1 and 5.1 dimensionally homogeneous for dimensionless coupling xi (replacing xi ~ M_Pl^{-2} with dimensionless (l_Pl / L_curv)^2 << 1).",
+          "P2-1..2: Added explicit r_m = r_c (omega r_c)^{-1/2} intermediate matching split for nu_l > 1 in Proof of Theorem 2(3)(b) and unified exponent ordering r^{-1} r^{1/2 - nu_0} in Proof of Theorem 1(2)."
+        ]
+      },
+      {
+        "round": 5,
+        "conversation_id": "41eae5ff-85c0-44fb-9b40-2e3fbb59ef3a",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 1, "P2": 5},
+        "key_catches": [
+          "P1-1: Fixed evaluation point of ContrastLcLpZeroPOneThree (1.661) on main.tex:703 from RcRangeMaxTwo (0.25) to omega r_c = 10^{-1} matching Table 2.",
+          "P2-1..4: Clarified isometrically preserved spatial L^2 norm under radial Liouville map in Section 2.2, added omega r_c = 0.01 evaluation point and factor of 4 in v_Newt = 4(omega r_c)^2 C < 2(omega r_c)^2, stated zero initial velocity partial_t u(0, r) = 0 in Section 4.3 and dimensionless z integrand in Proof of Theorem 2(3), credited Ref. [1]'s qualitative finite-core Love-number remark after Eq. (116), and brace-protected German nouns in Weyl1910 and Friedrichs1934 in refs.bib."
+        ]
+      },
+      {
+        "round": 6,
+        "conversation_id": "394a73e3-79c0-4de0-8272-12729d5005ef",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 3},
+        "key_catches": [
+          "P2-1: Added explicit linear anomaly parameterization h(f; theta_anom) = h_base + theta_anom (h_anom - h_base) and subtraction-free quadratic Schur handoff for M_min <= 10^{-6} in Section 4.4.",
+          "P2-2: Clarified punctured-domain Laplacian terminology for U_L^{SIS}(r) in Section 2.1."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "6ee01ae784c1e04c",
+    "bundle_file_count": 16,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2605.21584 (Garoffolo & Tasinato 2026a, modified-gravity wave-optics lensing)",
+        "2611.22618 (Garoffolo & Tasinato 2026b, beyond the point lens)",
+        "2609.09704 (Tanaka & Suyama 2026, low-frequency wave optics)",
+        "2212.11960 (Tambalo, Zumalacarregui, Dai & Cheung 2023)",
+        "2512.23933 (Li, Hou & Zhao 2025, spin-wave optics BH scattering)",
+        "2610.18958 (Santos & Vujeva 2026, strong-field Kerr wave optics)",
+        "2008.12814 (Ezquiaga, Holz & Zumalacarregui 2021)",
+        "2509.08099 (LVK Collaboration 2026, GW250114 ringdown spectroscopy)",
+        "2611.05472 (Kuntz et al. 2026, start time of ringdown)"
+      ]
+    },
+    "prompt_tokens_q1": 478140,
+    "prompt_tokens_q2": 478275,
+    "batch_cache_hit_pct": 0.0,
+    "runs": [
+      {
+        "label": "Q1_equation_code_json_parity",
+        "bundle_id": "6ee01ae784c1e04c",
+        "status": "completed_stop",
+        "prompt_tokens": 478140,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 81660,
+        "reasoning_tokens": 79788,
+        "visible_tokens": 1872,
+        "cost_usd": 0.088644,
+        "latency_s": 1341.79,
+        "reported_counts": {"P0": 0, "P1": 0, "P2": 11},
+        "verified_true_counts": {"P0": 0, "P1": 0, "P2": 10},
+        "verified_false_positives": [
+          "Q1 P2-4 suggested that differentiating Eq. (14) (eq:th1_proof_vop) to obtain u'(r) = (1/2 + nu_0) c_+ r^{nu_0 - 1/2} + (1/2 - nu_0) c_- r^{-nu_0 - 1/2} + o(r^{1/2}) required pointwise control of r f(r) beyond f in L^2(0, 1); direct differentiation shows that the two Leibniz endpoint terms at s = r cancel identically (-r^{1/2 - nu_0} r^{1/2 + nu_0} f(r) + r^{1/2 + nu_0} r^{1/2 - nu_0} f(r) == 0), leaving only the two integrals bounded by Cauchy-Schwarz as o(r^{1/2}) for every f in L^2(0, 1) (explicitly noted in main.tex:328)."
+        ]
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "bundle_id": "6ee01ae784c1e04c",
+        "status": "completed_stop",
+        "prompt_tokens": 478275,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 77603,
+        "reasoning_tokens": 72595,
+        "visible_tokens": 5008,
+        "cost_usd": 0.086629,
+        "latency_s": 1333.05,
+        "reported_counts": {"P0": 0, "P1": 2, "P2": 15},
+        "verified_true_counts": {"P0": 0, "P1": 2, "P2": 9},
+        "verified_unverifiable_from_raw_tex_note": [
+          "Savant Q2 P2-1 and P2-12 were positive verification headings confirming content-level equation/footnote accuracy (including the (3 - 2 lambda_l) vs (2 lambda_l + 5) discrepancy in Eq. 99 of 2605.21584.tex and the finite-core Love-number remark after Eq. 116) and exact title/author agreement across all 9 bundled .tex sources.",
+          "Savant Q2 honestly noted (P2-2) that compiled integer equation numbers in 2605.21584.tex could not be recovered from raw un-compiled TeX labels alone; all cited numbers (including Eq. 12 = eq:diff_GR, clarified in main.tex:230 as the general thin-lens diffraction integral integrated for a point mass) were independently verified via pdflatex + bibtex .aux compilation of 2605.21584.tex.",
+          "Savant Q2 honestly noted (P2-13, P2-14) that journal/DOI fields and non-bundled bibliography entries (e.g. CarrilloGonzalez2026Scattering = arXiv:2511.15797, Phys. Rev. D 113, 024024, 2026) lay outside the 9 bundled .tex files; all 64 BibTeX entries were verified against upstream arXiv/Crossref records and raw bibliography.bib files in the Pillar 1 archive."
+        ],
+        "verified_false_positives": [
+          "Q2 P2-15 suggested switching unpublished arXiv entries from @article with journal = {arXiv:...} to @misc with eprint/archivePrefix only; under standard TeX Live unsrt.bst (required by jheppub.sty), eprint and archivePrefix are ignored, so keeping arXiv:... in journal/note is necessary for arXiv identifiers to render in main.bbl."
+        ],
+        "prior_art_overlap_verdict": "Zero prior-art overlap across all 9 full-text cited LaTeX sources (including 2605.21584.tex, 2611.22618.tex, 2609.09704.tex, and 2212.11960.tex) on the positive-coupling SIS monopole Weyl limit-circle synthesis (0 < x < 3/16, anomalous U(1) S_0(omega; kappa), 3D static Green shift, Darboux-renormalized FEM hyperbolic blowup), Theorem 2 universal nonnegative-core Friedrichs selection (c_W > 0, closed-form 2F1 constants c_CIS and c_Plum, two-term (omega r_c)^{2 nu_0} to Weber-Schafheitlin crossover and nu_0 = 1 pole cancellation), Theorem 3 Herglotz-Wronskian attractive-core resonance escape ladder and exact 3D two-Hankel near-zone monopole dilution bound, or the three-observatory 6/7-parameter Fisher audit; all genuine P1/P2 scope and framing catches applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.175273,
+    "total_cost_usd_all_runs": 0.175273,
+    "all_runs_note": "Both Q1 and Q2 completed cleanly in a single sequential AGY_TIMEOUT=2700 savant_cli.py query pass on target-isolated bundle 6ee01ae784c1e04c with zero retries or failed runs."
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [
+      "Exact verification of the (3 - 2 lambda_l) vs (2 lambda_l + 5) small-frequency irregular coefficient transcription in Eq. (99) of Garoffolo & Tasinato (2605.21584.tex) and its harmless O(sigma_v^0) truncation before the Love-number matching.",
+      "Explicit prior-art framing distinguishing classical 1D homogeneous Bessel Sturm-Liouville operator theory from the SIS multipole, core-matching, Darboux-FEM hyperbolic, and 3D wave-optics synthesis (Gemini R2 P1-4 in Section 3.1; Savant Q2 P1-2 extending that framing into the Abstract).",
+      "Finite-core static Love-number attribution and quantitative reconciliation of core-scale kappa_0^{core} = c_W > 0 with halo-scale kappa_0^{SIS,MG}(r_c) = c_W (r_c / r_0)^{2 nu_0} -> 0^+ (Gemini R5 P2-4; Savant Q2 P2-6)."
+    ],
+    "unique_gemini_catches": [
+      "Wrong double-factorial O(sigma_v^0) parenthetical on main.tex:232 replaced with exact -[2(3 + 2 lambda_l)]^{-1}, -[2(1 - 2 lambda_l)]^{-1}, and 0, plus wrong inner-zone scaling exponent (omega r_c)^{1 + nu_l} -> omega (omega r_c)^{2 nu_l} in Proof of Theorem 2(3) (R2 P0-1, P0-2).",
+      "Darboux expansion sign and variation-of-parameters prefactor in Proof of Theorem 1(3), plus radial Green delta sign and subleading large-z spherical Hankel modulus (nu_0^2 - 1/4)/(4 z^2) in Proof of Theorem 3(3) (R1 P0-1, P0-2).",
+      "Direct fixed-nu_0 = 1 inner/outer cutoff proof of logarithmic pole cancellation in Proof of Theorem 2(3)(b) and Sturm nodal entry / Gamma(1 - n - nu_0) != 0 verification in Proof of Theorem 3(1)--(2) (R1 P1-1, P1-2).",
+      "Distinction between 65-digit exact outer Frobenius 2F1 matching at rho_m = 40 (8.32e-64) and 5-term truncated outer Frobenius ODE matching at rho_m = 60 (1.34e-12), Section 2.3 baseline parameter parity with 01_derive.py, dimensional homogeneity of dimensionless xi in EFT parentheticals, and omega r_c = 10^{-1} evaluation point of ContrastLcLpZeroPOneThree (R2 P1-1; R3 P1-1; R4 P1-1; R5 P1-1).",
+      "Compiled .aux equation counter alignment against 2605.21584.tex (Eqs. 154--155 vs Eq. 150) and Figure 3(a)/4(a) axis caption precision (R2 P1-2, P1-3, P2-3)."
+    ],
+    "unique_savant_catches": [
+      "Detector-dependent near-zone detectability range in Section 4.4, Plain-Language Summary, and Conclusions: distinguishing ET-D (223.0 to 2105.0) and CE 40 km (273.6 to 2594.6) across r_s ~ 1--10 lambda_GW,ref from LISA (565.0 to 1613.0 across r_s ~ 1--3 lambda_GW,ref, vs 4460.0 at 10 lambda_GW,ref) (Q2 P1-1; Q1 P2-11).",
+      "Abstract alignment with Theorem 1(2) and Theorem 2(1): extending omega^{2 nu_0} dispersion in Abstract and Conclusions from kappa in (0, infinity) to all kappa in R \\ {0}, including nontrivial core + integrable defect hypotheses in the Abstract, and noting the continuous x = 0 (nu_0 = 1/2) GR boundary in Section 3.1 (Q1 P2-1, P2-2, P2-3).",
+      "Plain-Language Summary core-bound precision ('no steeper than the outer funnel' for 0 <= V_{r_c}(r) <= 4x/r^2, since cores denser than 4x/r^2 can reverse the sign of B_W) (Q2 P2-3).",
+      "Exact equation-to-code normalization parity in Section 4.4 Fisher prose (dividing derivative columns by ||h_base|| across log-tabulated F_PM and Delta delta_0 grids rather than enforcing ||h_base|| = 1, and framing 100 Mpc SNR_{5sigma}^{marg} ~ 10^{14}--10^{19} values as formal linearized Schur extrapolations) (Q1 P2-7, P2-8, P2-9).",
+      "Explicit physical distinction between interior resonance parameter v_Newt = 4(omega r_c)^2 C << v_crit^(1) and exterior 1/r Newtonian tail phase shift (0.0277 rad << pi/2), flat-space Euclidean distance convention note on 100 Mpc dilution bounds, and explicit contextualization against 2609.09704 (Born vs dressed fractional scaling) and 2611.22618 (finite-distance spherical wavefront curvature) in Remarks 3.1--3.2 (Q2 P2-4, P2-5, P2-9, P2-10, P2-11)."
+    ]
+  }
+}

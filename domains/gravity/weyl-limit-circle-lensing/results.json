@@ -1,0 +1,447 @@
+{
+  "schema_version": "1.0",
+  "stream_id": "ws_15_weyl_limit_circle_lensing",
+  "title": "Weyl Limit-Circle Self-Adjoint Extensions, Universal Hypergeometric Friedrichs UV Selection, Attractive-Core Resonance Escape, and 3D Near-Zone GW Lensing Bounds in Curvature-Coupled Modified Gravity",
+  "status": "verified",
+  "updated_at": "2026-12-07",
+  "conventions": {
+    "metric_and_wave_eq": "c = 1, signature (-,+,+,+) matching intent/global.md and Garoffolo & Tasinato (arXiv:2605.21584) Eq. (eq:Metric): ds^2 = -(1 + 2 U_L) dt^2 + (1 - 2 U_L) dr^2, R = 2 Delta U_L, (Box - xi R) phi = 0 -> [nabla^2 + omega^2(1 - 4 U_L) - 2 xi Delta U_L] phi_omega = 0.",
+    "sis_and_radial_operator": "U_L^SIS(r) = 2 sigma_v^2 ln(r/r_0), Delta U_L^SIS = 2 sigma_v^2 / r^2, x := sigma_v^2 xi, V_curv = 4x / r^2. Radial Liouville map u_l = r phi_l gives tau_l = -d^2/dr^2 + [l(l+1) + 4x]/r^2 = -d^2/dr^2 + (nu_l^2 - 1/4)/r^2 with nu_l = sqrt((2l+1)^2 + 16x)/2 = lambda_l + 1/2.",
+    "extensions_and_amplification": "On 0 < x < 3/16 (nu_0 in (1/2, 1)), u(r) = c_+ r^(1/2+nu_0) + c_- r^(1/2-nu_0) + o(r^(3/2)) with self-adjoint BC c_- = kappa c_+ (kappa in R U {inf}; kappa = 0 Friedrichs, kappa = inf Krein-von Neumann). 3D Green shift Delta F_ref(omega; r_o, r_s; kappa) = [G_omega^ref(kappa) - G_omega^ref(0)] / (exp(i*omega*R)/R)."
+  },
+  "parameters": {
+    "x_benchmark": 0.1,
+    "x_limit_point_control": 0.25,
+    "mpmath_dps": 65,
+    "stage2_scattering_states": 225,
+    "kt1_rc_range": [
+      0.0001,
+      0.25
+    ],
+    "kt4_detectors": [
+      "LISA",
+      "ET_D",
+      "CE_40km"
+    ]
+  },
+  "quantities": {
+    "baseline_gr_coulomb_rel_err_55d": {
+      "value": 9.07062835298974e-66,
+      "uncertainty_or_tol": 1e-55,
+      "units": "dimensionless relative error of partial-wave sum vs 1/|r - r_s|",
+      "precision_digits": 55
+    },
+    "baseline_gr_helmholtz_rayleigh_rel_err_55d": {
+      "value": 3.6864578175545575e-53,
+      "uncertainty_or_tol": 1e-50,
+      "units": "dimensionless relative error of outgoing Rayleigh sum vs exp(i*w*R)/R",
+      "precision_digits": 52
+    },
+    "baseline_point_mass_y0_modulus_sq_err_55d": {
+      "value": 1.3131885574685028e-66,
+      "uncertainty_or_tol": 1e-55,
+      "units": "dimensionless relative error of |F_PM(w,0)|^2 vs pi*w/(1 - exp(-pi*w))",
+      "precision_digits": 55
+    },
+    "baseline_friedrichs_ir_continuity_err": {
+      "value": 7.039965022337427e-49,
+      "uncertainty_or_tol": 1e-45,
+      "units": "dimensionless relative difference of 2605.21584 G_w^ref(kappa=0) at w=1e-30 vs G_0^MG",
+      "precision_digits": 48
+    },
+    "stage1_symbolic_identities_verified": {
+      "value": 41,
+      "uncertainty_or_tol": 0.0,
+      "units": "count of exact SymPy symbolic identities with 0.0 residual",
+      "precision_digits": 16
+    },
+    "th1_weyl_limit_circle_upper_coupling_x_crit": {
+      "value": 0.1875,
+      "uncertainty_or_tol": 0.0,
+      "units": "dimensionless exact rational 3/16 upper boundary of positive s-wave Weyl limit-circle window",
+      "precision_digits": 16
+    },
+    "th1_benchmark_x0p10_bessel_index_nu0": {
+      "value": 0.806225774829855,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless s-wave Bessel index nu_0 = sqrt(1 + 16*x)/2 at x = 0.10",
+      "precision_digits": 16
+    },
+    "th1_friedrichs_phase_shift_x0p10_rad": {
+      "value": -0.48101832227265734,
+      "uncertainty_or_tol": 1e-16,
+      "units": "rad (scale-invariant Friedrichs s-wave phase shift delta_0^F at x = 0.10)",
+      "precision_digits": 16
+    },
+    "th1_kvn_kappa_inf_extra_phase_x0p10_rad": {
+      "value": 2.5328329713402113,
+      "uncertainty_or_tol": 1e-16,
+      "units": "rad (scale-invariant Krein-von Neumann kappa=inf extra phase pi*nu_0 at x = 0.10)",
+      "precision_digits": 16
+    },
+    "th1_tachyonic_bound_momentum_qb_kappa_neg0p5": {
+      "value": 1.1208821200949033,
+      "uncertainty_or_tol": 1e-15,
+      "units": "inverse length q_b(kappa=-0.5) at x = 0.10 (55-digit certified)",
+      "precision_digits": 15
+    },
+    "th1_macdonald_bound_state_norm_rel_err_55d": {
+      "value": 2.1919087527969806e-54,
+      "uncertainty_or_tol": 1e-52,
+      "units": "dimensionless 55d quadrature vs closed-form pi*nu_0/(2*sin(pi*nu_0)) norm parity",
+      "precision_digits": 53
+    },
+    "th2_c_CIS_asymptotic_x0p10": {
+      "value": 0.7774703847296541,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact closed-form hypergeometric CIS constant c_CIS(nu_0) at x = 0.10",
+      "precision_digits": 16
+    },
+    "th2_c_CIS_naive_2term_rho5000_x0p10": {
+      "value": 0.753880959712494,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact 2F1 evaluation of bare 2-term matching at rho_m = 5000 (reconciling Wave 1 0.7538809609)",
+      "precision_digits": 16
+    },
+    "th2_c_Plummer_asymptotic_x0p10": {
+      "value": 1.4297686095570872,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless exact closed-form hypergeometric Plummer core constant c_Plum(nu_0) at x = 0.10",
+      "precision_digits": 16
+    },
+    "th3_v_crit_1_lorentzian_cis_x0p10": {
+      "value": 4.318677324489565,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact first zero-energy resonance (1/2+nu_0)*(5/2+nu_0) of Lorentzian-CIS core",
+      "precision_digits": 15
+    },
+    "th3_v_crit_2_lorentzian_cis_x0p10": {
+      "value": 17.543580423808987,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless exact second zero-energy resonance (5/2+nu_0)*(9/2+nu_0) of Lorentzian-CIS core",
+      "precision_digits": 15
+    },
+    "th3_v_crit_1_square_well_x0p10": {
+      "value": 3.043483090009832,
+      "uncertainty_or_tol": 1e-15,
+      "units": "dimensionless first zero-energy resonance of piecewise square-well + 4x/r^2 core",
+      "precision_digits": 15
+    },
+    "stage2_max_S0_diff_mpmath_vs_dop853_225states": {
+      "value": 9.948762481391006e-09,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless max |S0_mpmath - S0_DOP853| across 225 (x, kappa, omega) states",
+      "precision_digits": 8
+    },
+    "stage2_max_S0_diff_mpmath_vs_langer_radau_225states": {
+      "value": 8.319338350922457e-10,
+      "uncertainty_or_tol": 1e-09,
+      "units": "dimensionless max |S0_mpmath - S0_Radau| across 225 (x, kappa, omega) states",
+      "precision_digits": 9
+    },
+    "stage2_nontautological_jost_unitarity_residual": {
+      "value": 2.5849100637742595e-11,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless | |S_0| - 1 | from cross-solver inward DOP853 H^(1) vs Radau H^(2) matching",
+      "precision_digits": 10
+    },
+    "stage2_local_optical_theorem_rel_err": {
+      "value": 1.4285495374163095e-12,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless relative residual of Im G_{w,l=0}(r_s, r_s) optical-theorem identity",
+      "precision_digits": 11
+    },
+    "stage2_pde_stable_max_L2_ratio": {
+      "value": 1.0,
+      "uncertainty_or_tol": 1e-06,
+      "units": "dimensionless max_t ||Phi(t)||_{L2} / ||Phi(0)||_{L2} across kappa in {0, 0.5, 1.0, inf}",
+      "precision_digits": 6
+    },
+    "stage2_pde_kappa_neg0p5_q_N1600": {
+      "value": 1.1208837959240283,
+      "uncertainty_or_tol": 1e-05,
+      "units": "inverse length fitted tachyonic growth rate at kappa = -0.5 on N = 1600 Darboux FEM grid (exact 1.120882)",
+      "precision_digits": 6
+    },
+    "stage2_pde_kappa_neg0p5_q_richardson": {
+      "value": 1.1208821131468056,
+      "uncertainty_or_tol": 1e-08,
+      "units": "inverse length 2-grid Richardson-extrapolated PDE growth rate (rel err 6.20e-09 vs exact 55d q_b)",
+      "precision_digits": 9
+    },
+    "kt1_c_Quartic_x0p10": {
+      "value": 0.18785776943299676,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless positive core constant c_Quartic for 4x/(r^4 + r_c^4)^(1/2) at x = 0.10",
+      "precision_digits": 11
+    },
+    "kt1_c_Burkert_x0p10": {
+      "value": 1.0176483307179542,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless positive core constant c_Burkert for non-even Burkert-inner-matched core at x = 0.10",
+      "precision_digits": 11
+    },
+    "kt1_quartic_deep_ir_phase_exponent": {
+      "value": 1.6124582252069242,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless fitted log-log slope d ln(Delta_delta_0) / d ln(omega*r_c) (exact 2*nu_0 = 1.612452)",
+      "precision_digits": 5
+    },
+    "kt1_limit_point_l0_x0p25_phase_exponent": {
+      "value": 1.9673681076060272,
+      "uncertainty_or_tol": 0.01,
+      "units": "dimensionless fitted log-log slope on limit-point control x = 0.25 (Weber-Schafheitlin analytic 2.0)",
+      "precision_digits": 3
+    },
+    "kt1_higher_multipole_l1_phase_exponent": {
+      "value": 2.000541517989202,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless fitted log-log slope on l = 1 control at x = 0.10 (analytic 2.0)",
+      "precision_digits": 4
+    },
+    "kt1_contrast_lc_vs_lp_rc1e4": {
+      "value": 20.126252223085437,
+      "uncertainty_or_tol": 0.0001,
+      "units": "dimensionless ratio of x=0.10 limit-circle to x=0.25 limit-point CIS phase shift at r_c = 1e-4",
+      "precision_digits": 5
+    },
+    "kt1_contrast_lc_vs_lp_rc0p10": {
+      "value": 1.6614493931766103,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless ratio of x=0.10 limit-circle to x=0.25 limit-point CIS phase shift at r_c = 0.10",
+      "precision_digits": 6
+    },
+    "kt2_v_crit_1_gaussian_cis_x0p10": {
+      "value": 3.662889409848085,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless first zero-energy resonance depth of Gaussian-CIS core at x = 0.10",
+      "precision_digits": 11
+    },
+    "kt2_lorentzian_tuning_frac_rc1e2_for_1rad": {
+      "value": 0.0028814144459162576,
+      "uncertainty_or_tol": 1e-08,
+      "units": "dimensionless fractional tuning window Delta_v / v_crit^(1) for stable Delta_delta_0 >= 1 rad at omega*r_c = 1e-2",
+      "precision_digits": 8
+    },
+    "kt2_lorentzian_tuning_frac_rc1e3_for_1rad": {
+      "value": 7.008994717981302e-05,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless fractional tuning window Delta_v / v_crit^(1) for stable Delta_delta_0 >= 1 rad at omega*r_c = 1e-3",
+      "precision_digits": 8
+    },
+    "kt2_lorentzian_tuning_frac_rc1e4_for_1rad": {
+      "value": 1.7106749381296248e-06,
+      "uncertainty_or_tol": 1e-11,
+      "units": "dimensionless fractional tuning window Delta_v / v_crit^(1) for stable Delta_delta_0 >= 1 rad at omega*r_c = 1e-4",
+      "precision_digits": 7
+    },
+    "kt2_tuning_window_empirical_exponent": {
+      "value": 1.613219118138948,
+      "uncertainty_or_tol": 0.001,
+      "units": "dimensionless power-law slope of Delta_v / v_crit^(1) vs omega*r_c (exact 2*nu_0 = 1.612452)",
+      "precision_digits": 4
+    },
+    "kt2_smooth_pde_supercritical_q_fem_parity_rel_err": {
+      "value": 1.2031429438469317e-06,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless max relative difference between 1+1D smooth-core PDE growth slope and semi-discrete FEM bound-state eigenvalue",
+      "precision_digits": 6
+    },
+    "kt2_smooth_pde_richardson_vs_continuum_q_rel_err": {
+      "value": 3.0593708791313583e-09,
+      "uncertainty_or_tol": 1e-05,
+      "units": "dimensionless max relative difference between 2-grid Richardson-extrapolated 1+1D PDE growth slope and continuum shooting bound-state root",
+      "precision_digits": 6
+    },
+    "kt3_cosmological_100Mpc_max_abs_Delta_F_1mHz": {
+      "value": 3.0916089355170505e-14,
+      "uncertainty_or_tol": 1e-20,
+      "units": "dimensionless unitary upper ceiling on |Delta F_ref| at r_s = r_o = 100 Mpc, f = 1 mHz",
+      "precision_digits": 8
+    },
+    "kt3_hierarchical_1pc_max_abs_Delta_F_1mHz": {
+      "value": 1.5462876729288626e-06,
+      "uncertainty_or_tol": 1e-12,
+      "units": "dimensionless unitary upper ceiling on |Delta F_ref| at r_s = 1 pc, r_o = 100 Mpc, f = 1 mHz",
+      "precision_digits": 8
+    },
+    "kt3_near_zone_1_lambdaGW_resonant_abs_Delta_F": {
+      "value": 0.15954653190429322,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless |Delta F_ref| at r_s = 1 lambda_GW (~2 AU at 1 mHz), unitary resonance |sin Delta_delta_0| = 1",
+      "precision_digits": 8
+    },
+    "kt3_near_zone_0p2_lambdaGW_resonant_abs_Delta_F": {
+      "value": 0.8307580491631102,
+      "uncertainty_or_tol": 1e-10,
+      "units": "dimensionless |Delta F_ref| at r_s = 0.2 lambda_GW, unitary resonance |sin Delta_delta_0| = 1",
+      "precision_digits": 8
+    },
+    "kt3_compact_newtonian_C0p45_effective_v_Newt_rc0p01": {
+      "value": 0.00018,
+      "uncertainty_or_tol": 1e-16,
+      "units": "dimensionless Newtonian effective core depth 4*(omega*r_c)^2*(G*M_core/r_c) at C = 0.45, omega*r_c = 0.01 (<< v_crit = 4.319)",
+      "precision_digits": 12
+    },
+    "kt4_lisa_resonant_rs1_lambda_SNR5_marg6": {
+      "value": 565.0183909574492,
+      "uncertainty_or_tol": 0.1,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA at r_s = 1 lambda_GW,ref (resonant sub-wavelength core r_c = 0.01 lambda_GW)",
+      "precision_digits": 5
+    },
+    "kt4_lisa_resonant_rs10_lambda_SNR5_marg6": {
+      "value": 4460.047791823969,
+      "uncertainty_or_tol": 0.5,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA at r_s = 10 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_lisa_resonant_rs100_lambda_SNR5_marg6": {
+      "value": 24343.915530637703,
+      "uncertainty_or_tol": 2.0,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA at r_s = 100 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_lisa_repulsive_cis_rc0p01_rs1_lambda_SNR5_marg6": {
+      "value": 14568.95345388529,
+      "uncertainty_or_tol": 5.0,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA at r_s = 1 lambda_GW,ref (matched repulsive CIS r_c = 0.01 lambda_GW)",
+      "precision_digits": 5
+    },
+    "kt4_lisa_repulsive_cis_rc0p05_rs1_lambda_SNR5_marg6": {
+      "value": 2370.2169598115156,
+      "uncertainty_or_tol": 1.0,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA at r_s = 1 lambda_GW,ref (repulsive CIS r_c = 0.05 lambda_GW)",
+      "precision_digits": 5
+    },
+    "kt4_lisa_far_100Mpc_macromodel_SNR5_marg6": {
+      "value": 768204176059541.1,
+      "uncertainty_or_tol": 100000000.0,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in LISA for cosmological r_s = 100 Mpc lens (undetectable)",
+      "precision_digits": 5
+    },
+    "kt4_etd_resonant_rs1_lambda_SNR5_marg6": {
+      "value": 222.97598254758927,
+      "uncertainty_or_tol": 0.1,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in ET-D at r_s = 1 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_etd_resonant_rs10_lambda_SNR5_marg6": {
+      "value": 2104.9924086901988,
+      "uncertainty_or_tol": 0.5,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in ET-D at r_s = 10 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_ce_resonant_rs1_lambda_SNR5_marg6": {
+      "value": 273.55509943269067,
+      "uncertainty_or_tol": 0.1,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in CE 40 km at r_s = 1 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_ce_resonant_rs10_lambda_SNR5_marg6": {
+      "value": 2594.648241683541,
+      "uncertainty_or_tol": 0.5,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in CE 40 km at r_s = 10 lambda_GW,ref (resonant core)",
+      "precision_digits": 5
+    },
+    "kt4_ce_repulsive_cis_rc0p01_rs1_lambda_SNR5_marg6": {
+      "value": 86934.14774817128,
+      "uncertainty_or_tol": 5.0,
+      "units": "SNR required for 6-parameter marginalized 5-sigma detection in CE 40 km at r_s = 1 lambda_GW,ref (matched repulsive CIS r_c = 0.01 lambda_GW)",
+      "precision_digits": 5
+    }
+  },
+  "verification": {
+    "conservation_residuals": {
+      "stage1_max_symbolic_residual_across_41_identities": 0.0,
+      "bound_state_pole_denominator_residual_55d": 0.0,
+      "helmholtz_3d_green_shift_identity_residual_55d": 0.0,
+      "max_s_matrix_unitarity_residual_mpmath": 2.039157646249539e-56,
+      "max_s_matrix_unitarity_residual_dop853": 2.220446049250313e-16,
+      "max_s_matrix_unitarity_residual_radau": 2.220446049250313e-16,
+      "nontautological_inward_jost_unitarity_residual": 2.5849100637742595e-11,
+      "max_symplectic_wronskian_rel_drift_dop853": 2.2459811788166917e-13,
+      "max_symplectic_wronskian_rel_drift_radau": 1.5476508963274682e-13,
+      "inward_jost_wronskian_rel_drift": 2.942268084829287e-11,
+      "local_optical_theorem_rel_residual": 1.4285495374163095e-12,
+      "partial_wave_3d_l1_to_l44_cancellation_residual": 5.818752735521074e-47,
+      "darboux_1p1d_pde_max_scale_normalized_energy_drift": 8.089861798259745e-11
+    },
+    "solver_cross_checks": {
+      "s0_mpmath_55d_vs_physical_dop853_max_diff": 9.948762481391006e-09,
+      "s0_mpmath_55d_vs_langer_radau_max_diff": 8.319338350922457e-10,
+      "s0_physical_dop853_vs_langer_radau_max_diff": 1.0460306109334828e-08,
+      "hypergeometric_cW_mpmath_58d_vs_dop853_max_rel_diff": 1.4992985329682814e-12,
+      "hypergeometric_cW_mpmath_58d_vs_radau_max_rel_diff": 3.47242344000118e-12,
+      "kt1_4profile_cW_dop853_vs_radau_max_rel_diff": 4.931822180397714e-12,
+      "kt2_resonant_scattering_dop853_vs_radau_max_diff": 1.0706954212125197e-09,
+      "kt2_smooth_core_bound_state_dop853_vs_radau_rel_diff": 7.528038454795461e-14,
+      "kt3_coupled_newtonian_dop853_vs_radau_max_diff": 9.506470090292485e-10,
+      "darboux_1p1d_pde_tachyonic_q_N1600_vs_exact_rel_diff": 1.4950984541383215e-06,
+      "darboux_1p1d_pde_tachyonic_q_richardson_vs_exact_rel_diff": 6.198776417446187e-09,
+      "smooth_core_1p1d_pde_tachyonic_q_vs_fem_eigenvalue_rel_diff": 1.2031429438469317e-06,
+      "smooth_core_1p1d_pde_richardson_vs_continuum_ode_rel_diff": 3.0593708791313583e-09
+    },
+    "matched_controls": [
+      {
+        "control_id": "MC1_friedrichs_kappa0_and_kvn_kappainf_scale_invariant_controls",
+        "matched_components": "Identical positive Weyl limit-circle coupling x = 0.10 (nu_0 = 0.806226), identical radial operator -d^2/dr^2 + 4x/r^2, and identical frequency sweep omega in [0.03, 12.0] and 1+1D Crank-Nicolson PDE grid.",
+        "treatment_result": "Non-Friedrichs extensions kappa in R \\ {0} break dilation covariance with exact anomalous dispersion alpha(omega; kappa) ~ omega^(2*nu_0) (|Delta S_0| = 1.954 across omega = 0.5..1.5 at kappa = 1.0), while negative extensions kappa < 0 trigger exponential tachyonic growth exp(+q_b t) (q_b = 1.120882 at kappa = -0.5, PDE N=1600 q = 1.120884, Richardson q = 1.12088211).",
+        "control_result": "Scale-invariant endpoints kappa = 0 (Friedrichs, implicit in arXiv:2605.21584) and kappa = inf (Krein-von Neumann) exhibit exact 0.0 frequency dispersion across all omega > 0 and strictly bounded oscillatory 1+1D evolution (max ||Phi(t)||_{L2} / ||Phi(0)||_{L2} = 1.0000).",
+        "conclusion": "Confirms Theorem 1: anomalous wave-optics phase dispersion arises exclusively on kappa in R \\ {0}, and hyperbolic stability restricts admissible self-adjoint extensions to the Krein-Friedrichs nonnegative interval kappa in [0, +inf]."
+      },
+      {
+        "control_id": "MC2_weyl_limit_point_coupling_and_higher_multipole_controls",
+        "matched_components": "Identical Cored Isothermal Sphere regularization V_CIS(r) = 4x/(r^2 + r_c^2), identical core radius grid r_c in [1e-4, 0.25], and identical dual-solver Hankel phase extraction at omega = 1.0, shifting either coupling to x_LP = 0.25 > 3/16 (nu_0 = 1.1180 > 1, l = 0) or angular momentum to l = 1, 2 (nu_1 = 1.6279, nu_2 = 2.5788 > 1 at x = 0.10).",
+        "treatment_result": "Positive Weyl limit-circle s-wave (l = 0, x = 0.10, 2*nu_0 = 1.61245) exhibits fractional-power phase scaling (quartic flat-core exponent 1.61246; CIS exceeds limit-point l=0 control by 20.13x at r_c = 1e-4 and 1.661x at r_c = 0.10).",
+        "control_result": "All Weyl limit-point controls obey analytic Weber-Schafheitlin O((omega*r_c)^2) Born scaling (empirical IR slopes: 1.967 for l=0 x=0.25; 2.0005 for l=1 x=0.10; 2.0032 for l=2 x=0.10) and cancel identically in 3D extension differences (l=1..44 sum diff 5.82e-47).",
+        "conclusion": "Confirms Theorem 2: non-analytic fractional-power (omega*r_c)^(2*nu_0) core sensitivity is unique to the positive Weyl limit-circle s-wave window 0 < x < 3/16."
+      },
+      {
+        "control_id": "MC3_far_zone_cosmological_macromodel_vs_near_zone_diffraction",
+        "matched_components": "Identical curvature coupling x = 0.10, identical resonant s-wave core phase shift Delta_delta_0(f_ref) = 1.20 rad at r_c = 0.01 lambda_GW,ref, and identical LISA / ET-D / CE waveforms and 6-parameter Fisher marginalization, moving source-lens separation from near-zone r_s = 1..100 lambda_GW to cosmological r_s = 100 Mpc.",
+        "treatment_result": "Near-zone flyby/embedded sources achieve 6-parameter marginalized 5-sigma detectability at SNR_5sigma = 565.0 (r_s = 1 lambda_GW) to 4460.0 (r_s = 10 lambda_GW) in LISA, 223.0 in ET-D, and 273.6 in CE.",
+        "control_result": "Far-zone macromodel galaxy lensing (r_s = 100 Mpc) is diluted by 3D spherical spreading O(1/(omega*r_s)) to |Delta F_ref| <= 3.09e-14, requiring unphysical SNR_5sigma = 7.68e+14 in LISA.",
+        "conclusion": "Confirms Theorem 3 & KT3--KT4: s-wave curvature-core boundary anomalies are purely near-zone wave-diffraction observables and completely vanish in cosmological macromodel GW lensing."
+      }
+    ],
+    "kill_tests": [
+      {
+        "id": "KT1",
+        "hypothesis_attacked": "KT1 (Multi-Profile Smooth Repulsive Core Universality Across 4 Decades r_c in [1e-4, 0.25]): Test whether smooth non-CIS repulsive halo cores (Plummer central-cavity, quartic flat-top, non-even Burkert-matched) can evade Friedrichs selection kappa_eff -> 0 or induce negative tachyonic c_W < 0.",
+        "passed": true,
+        "metric": 20.126252223085437,
+        "notes": "UNIVERSAL FRIEDRICHS SELECTION VERIFIED (permanently honoring CLM-WS15-RET-01): All 4 nonnegative repulsive profiles yield strictly positive c_W > 0 (CIS c_CIS = 0.777470, 2F1 parity 2.11e-12; Plummer c_Plum = 1.429769, 2F1 parity 2.64e-12; Quartic c_Quart = 0.187858; Burkert c_Burk = 1.017648; DOP853 vs Radau max rel diff 4.93e-12), forcing kappa_eff(r_c) = c_W r_c^(2*nu_0) -> 0 as r_c -> 0+ while producing fractional-power (omega*r_c)^(2*nu_0) finite-core phase shifts (quartic IR slope 1.61246 vs exact 2*nu_0 = 1.61245; 20.13x larger than x=0.25 limit-point control at r_c=1e-4 and 1.661x at r_c=0.10)."
+      },
+      {
+        "id": "KT2",
+        "hypothesis_attacked": "KT2 (Attractive Compact/Scalarized Core Resonance Fine-Tuning & Dynamic Tachyonic Wall): Quantify the exact attractive-core depth tuning window Delta_v / v_crit^(1) required for stable O(1 rad) phase shifts at r_c in {1e-4, 1e-3, 1e-2} and test dynamic stability across v > v_crit^(1) in 1+1D PDE evolution.",
+        "passed": true,
+        "metric": 1.613219118138948,
+        "notes": "FINE-TUNING & TACHYONIC BOUNDARY MAPPED EXACTLY: Crossing v_crit^(1) (exact Lorentzian-CIS 4.318677, Gaussian-CIS 3.662889) drives Delta_delta_0 up to pi*nu_0 = 2.533 rad on the dynamically stable side v < v_crit^(1), but achieving stable Delta_delta_0 >= 1 rad requires fractional tuning Delta_v / v_crit^(1) = 2.88e-03 (r_c=1e-2), 7.01e-05 (r_c=1e-3), and 1.71e-06 (r_c=1e-4), obeying power-law exponent 1.6132 (exact 2*nu_0 = 1.6125). In regular-origin 1+1D Crank-Nicolson PDE evolution, all v < v_crit^(1) remain strictly bounded (max L2 ratio <= 1.00), while all v > v_crit^(1) immediately trigger exponential tachyonic growth matching semi-discrete FEM eigenvalues within 1.20e-06 and true continuum Wronskian-shooting roots (via 2-grid Richardson extrapolation) within 3.06e-09."
+      },
+      {
+        "id": "KT3",
+        "hypothesis_attacked": "KT3 (3D Geometric Distance Dilution & Co-Present Newtonian Potential V_grav + V_curv): Test whether 3D spherical spreading kills s-wave core anomalies at cosmological lens distances and whether Newtonian gravity 4*omega^2*U_L alters core selection or triggers resonance.",
+        "passed": true,
+        "metric": 0.15954653190429322,
+        "notes": "TWO SHARP ASTROPHYSICAL GUARDRAILS ESTABLISHED: (1) Exact 3D Helmholtz propagation dilutes s-wave anomalies as R/(omega*r_o*r_s) ~ 1/(omega*r_<), capping unitary resonance at |Delta F_ref| <= 3.09e-14 for cosmological 100 Mpc lenses and 1.55e-06 at 1 pc (1 mHz), while retaining O(1) amplitudes in near-zone diffraction (0.1595 at r_s = 1 lambda_GW, 0.8308 at 0.2 lambda_GW). (2) Co-present halo Newtonian gravity 4*omega^2*U_L^CIS preserves static c_W as omega -> 0 (DOP853 vs Radau diff 9.51e-10), and an a fortiori weak-field evaluation of 4*omega^2*U_core up to relativistic compactness C = G*M_core/r_c = 0.45 caps purely Newtonian core depth at v_Newt = 1.80e-04 << v_crit^(1) = 4.319 at omega*r_c = 0.01, whereas a weak-field stiff (super-radiation, w_eos > 1/3) trace-reversed core (R = 8*pi*G*(rho - 3p) < 0) generates an omega^0 attractive depth v_trace ~ 6*(3*w_eos - 1)*C*(x/sigma_v^2) reaching O(1) already at weak-field compactness C ~ sigma_v^2/x << 1."
+      },
+      {
+        "id": "KT4",
+        "hypothesis_attacked": "KT4 (Realistic Detector-Band SNR & Fisher-Matrix Parameter Degeneracy Audit Across LISA, ET-D & CE): Test whether waveform marginalization over (ln A_0, t_c, phi_c, ln M_c, point-mass w_PM, eikonal 1/f phase) washes out near-zone s-wave curvature-core anomalies in LISA, ET-D, and Cosmic Explorer.",
+        "passed": true,
+        "metric": 565.0183909574492,
+        "notes": "SURVIVES NEAR-ZONE FISHER MARGINALIZATION; KILLED IN FAR-ZONE: Evaluated via exact full-ODE finite-core s-wave phase curves across the full detector bands at matched sub-wavelength core radius r_c = 0.01 lambda_GW,ref, near-zone resonant cores achieve 6-parameter marginalized 5-sigma detection at SNR_5sigma = 565.0 (r_s = 1 lambda_GW) and 4460.0 (r_s = 10 lambda_GW) in LISA (degeneracy penalty 6.91x), 223.0 / 2105.0 in ET-D, and 273.6 / 2594.6 in CE 40 km, whereas matched unresonated repulsive CIS cores at r_c = 0.01 lambda_GW,ref (r_s = 1 lambda_GW) require SNR_5sigma = 14569.0 (LISA) to 86934.1 (CE), and 100 Mpc macromodel lenses are completely undetectable (SNR_5sigma > 1e14)."
+      }
+    ],
+    "domain_of_validity": {
+      "regime": "Scalarized parallel-transported gravitational-wave polarization propagation EFT (Box - xi R) phi = 0 of Garoffolo & Tasinato (arXiv:2605.21584) around spherically symmetric Singular and Cored Isothermal Sphere lenses in the positive Weyl limit-circle s-wave coupling window 0 < x = sigma_v^2 * xi < 3/16 (nu_0 in (1/2, 1)), verified across static limits, finite-frequency 3D Helmholtz diffraction, regular-origin smooth repulsive/attractive cores, and 1+1D hyperbolic wave evolution.",
+      "caveats": [
+        "EFT Cutoff & Dimensionless Coupling Scale: The linear curvature-coupled wave equation requires frequencies omega << Lambda_UV and background curvature radii L_curv >> Lambda_UV^-1. Achieving dimensionless coupling x = sigma_v^2 * xi in (0, 3/16) in astrophysical halos requires ultralight dark-sector curvature mediators (m ~ r_c^-1) or effective dark-matter medium refractivity rather than Planck-suppressed local R^2 operators.",
+        "Preserved Retracted Boundary (CLM-WS15-RET-01): Smooth nonnegative repulsive dark-matter cores (0 <= V_{r_c}(r) <= 4x/r^2) uniquely select the Friedrichs extension kappa = 0 in the singular core limit r_c -> 0+ via kappa_eff(r_c) = c_W * r_c^(2*nu_0) (c_W > 0), eliminating generic O(1) point-limit phase ambiguity for purely repulsive halos.",
+        "Resonant Fine-Tuning, Weak-Field Compactness Scope & Nonlinear Tachyonic Saturation: Evaluating the linearized weak-field Newtonian term 4*omega^2*U_core (|U_L| << 1) up to C = G*M_core/r_c = 0.45 serves strictly as an a fortiori order-of-magnitude ceiling (v_Newt = 4*(omega*r_c)^2*C <= 1.80e-4 << v_crit^(1) at omega*r_c = 0.01), whereas a stiff (super-radiation, w_eos > 1/3) trace-reversed core (R = 8*pi*G*(rho - 3p) < 0 for p = w_eos*rho) generates an omega^0 attractive depth v_trace ~ 6*(3*w_eos - 1)*C*(x/sigma_v^2) even for xi > 0, reaching v_crit^(1) ~ O(1) already at weak-field compactness C ~ sigma_v^2/x << 1 where the linearized metric remains strictly valid. Achieving O(1 rad) stable phase shifts requires tuning within Delta_v / v_crit^(1) ~ (omega*r_c)^(2*nu_0) below threshold, while v > v_crit^(1) triggers linear exponential tachyonic growth exp(+q_b t) requiring nonlinear backreaction to saturate.",
+        "Monopole 3D Spherical Dilution Guardrail: Because non-Friedrichs self-adjoint extensions act exclusively in the l = 0 s-wave (while all l >= 1 are strictly Weyl limit-point), 3D spherical spreading dilutes |Delta F_ref| as O(1/(omega*r_<)), restricting observational sensitivity across LISA, ET-D, and CE strictly to near-zone embedded or flyby GW sources (r_< <= 10^2 lambda_GW) and excluding cosmological macromodel galaxy lenses."
+      ]
+    }
+  }
+}

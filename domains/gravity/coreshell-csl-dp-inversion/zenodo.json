@@ -1,0 +1,48 @@
+{
+  "study_slug": "coreshell-csl-dp-inversion",
+  "domain": "gravity",
+  "pdf_filename": "coreshell-csl-dp-inversion.pdf",
+  "metadata": {
+    "title": "Generalized Rayleigh-Quotient Refutation of the Core-Shell CSL/DP Inversion Conjecture, Shell Double-Crossing Asymptotics, and Thermal-Dilution Kurtosis Bounds",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.1.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> When a microscopic glass or ceramic bead is placed into a quantum superposition of two locations at once, two rival theories predict spontaneous loss of interference: continuous spontaneous localization (a universal spatial noise field with a hundred-nanometer blur scale) and Diosi-Penrose gravitational self-attraction. Because total mass and waiting time cancel out of their ratio for a rigid sphere, recent work conjectured that two-layer core-shell nanoparticles always maximize discrimination at the most extreme available density contrast (the heaviest possible core or a nearly hollow shell), and asked how to distinguish random momentum kicks from objective collapse. Exact mathematical analysis overturns both shortcuts while providing clean design rules. First, rewriting the two-layer ratio as a 2x2 positive-definite generalized Rayleigh quotient proves that moderate-density cores beat both extreme branches across sizes around two to four times the blur scale by up to 12.76 percent, a sweet spot inhabited naturally by standard ceramic oxides (Al2O3/SiO2, ZrO2/SiO2, HfO2/SiO2) and robust to manufacturing polydispersity, graded interfaces, and mild eccentricity when the wavepacket is cooled below 0.30 R, while tabulated shell benchmarks actually dip below a uniform sphere across an intermediate size valley. Second, exact eighth-moment cumulant statistics show that excess momentum kurtosis separates discrete Poisson kicks from continuous diffusion with a global clean 5-sigma floor of 1,395.5 shots at 0.3755 kicks per run, whereas 10x background thermal diffusion inflates the budget past 1.05 million shots and forces 4 K helium pressure below 85.1 femtopascals at 200 nm alongside single-hit recoil vetoes.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Proves the exact 2x2 SPD generalized Rayleigh-quotient decomposition of A_{f,eta}(s,a) in t(eta) = (eta-1)f^3/[1+(eta-1)f^3] with closed-form C^3 rational DP and erf/Gaussian CSL Gram entries (48/48 SymPy zero residuals; 65-digit quadrature parity &lt;= 7.00e-59), certifies strict 2D interior counterexamples to Conjecture 1 of Davila &amp; Milburn (arXiv:2608.05972) at 18/70 benchmark and 119/600 phase-map points (+10.645% at s=2.5, a=0.2; +12.760% at s=2.5, a=0.05; 81.02% 20-shell saturation), derives small-s and large-s Plancherel asymptotics explaining Table I shell double-crossing on s in (1.037, 4.853), and proves exact CGF kurtosis dilution gamma_2^obs = (3/mu)(1 + D_bg/D_CSL)^-2 and eighth-moment sample variance verified against 200,000 compound-Poisson + Euler-Maruyama trajectories. Attached files include the 25-page standalone PDF technical report and MIT-licensed executable verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/SciPy/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "continuous spontaneous localization",
+      "Diosi-Penrose model",
+      "levitated optomechanics",
+      "core-shell nanoparticles",
+      "generalized Rayleigh quotient",
+      "quantum unravellings",
+      "non-Gaussian kurtosis",
+      "tabletop quantum gravity",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/coreshell-csl-dp-inversion",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24951919,
+  "doi": "10.5281/zenodo.24951919",
+  "conceptdoi": "10.5281/zenodo.24951918",
+  "zenodo_url": "https://zenodo.org/record/24951919"
+}

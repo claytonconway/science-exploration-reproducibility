@@ -1,7 +1,9 @@
 # Bromwich Complex-Frequency Spectroscopy, Causal Reflective-vs-Transmissive Asymmetry, Exceptional-Point Cancellation, and Cayley--Darboux Resolvent Bounds in Black Hole Ringdown
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899046.svg)](https://doi.org/10.5281/zenodo.24899046)
+
 **Scientific Realm:** Gravitational Physics & Black Hole Perturbation Theory (`domains/gravity/`)  
-**Zenodo Technical Note:** Pending Mint (`v3.0.0` ready; archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24899046`](https://doi.org/10.5281/zenodo.24899046) | `v3.0.0` Record [`10.5281/zenodo.24899047`](https://zenodo.org/records/24899047) (Archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`25` pages, `317` synced macros, `48` references)  
 **Ledger Claims:** `CLM-WS14-01` (`PROVEN_ANALYTIC`), `CLM-WS14-02` (`CAVEATED`), `CLM-WS14-RET-01` (`RETRACTED`)
 

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "campaign": "2026-12-campaign4-gravity-savant",
+  "track": "track14_hepth_farkas_su2_half_completeness",
+  "stream_id": "ws_19_farkas_su2_half_completeness",
+  "timestamp_utc": "2026-12-07T09:05:00Z",
+  "final_verdict": "PASS",
+  "final_defect_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "note": "All 4 P1 + 5 P2 catches from Gemini R1, all 1 P0 + 3 P1 + 3 P2 catches from Gemini R2, all 3 P1 + 3 P2 catches from Gemini R3, all 1 P1 + 4 P2 catches from Gemini R4, all 3 P2 polishes from Gemini R5 PASS, and all genuine mathematical, solver-scope, and prior-art attribution P1/P2 catches from SubQ Savant Q1 and Q2 were applied, synced (503 active macros, 0 drift), and recompiled cleanly with 0 errors, 0 warnings, and 0.0 pt Overfull hboxes."
+  },
+  "manuscript_metrics": {
+    "pdf_pages": 27,
+    "pdf_bytes": 2028065,
+    "synced_macros": 503,
+    "bibtex_references": 75,
+    "arxiv_bundle_files": 8,
+    "arxiv_bundle_bytes": 1735206,
+    "expanded_abstract_chars": 1913,
+    "expanded_abstract_chars_limit": 1920,
+    "max_overfull_hbox_pt": 0.0
+  },
+  "family_a_gemini_referee_critic": {
+    "agent_type": "referee-critic",
+    "blinded_cold_review": true,
+    "rounds_completed": 5,
+    "rounds": [
+      {
+        "round": 1,
+        "conversation_id": "029d63b6-7077-4713-bb93-50665747a040",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 4, "P2": 5},
+        "key_catches": [
+          "P1-1: Replaced divergent power-law leading-edge quintet witness r_{n,2,l_n} ~ n^gamma in Proof of Theorem 2(3)(b) with convergent stretched-exponential leading-edge tower c_2 exp(-kappa n^theta) (1/2 < theta < 1), and replaced infinite-tower parenthetical at (J,k) = (3,6) in Proof of Theorem 1 with exact canonical RREF dual elimination (y_0 = 0 => P_0 = P_3 = 0) plus explicit 2-state degree-6 moment witness on {0,3}.",
+          "P1-2: Aligned Theorem 2(3)(b) statement to liminf and stated common-mass-support / level-indexed (mu_{n,0} >= mu_{n,2} -> infinity) single-trajectory hypotheses explicitly.",
+          "P1-3: Distinguished single-degree k in {6,7,8,9,12} moment certifications and sector-budget normalization sum_l m_{j,l}^{(k+1)} = w_j^{(S)} from cumulative checks on J = 4 subsets S_A and S_B.",
+          "P1-4: Scoped Plain-Language Summary and Section 5.1 finite-order survival claims to verified degree cutoffs (k <= 20 at J = 2; single degrees up to k = 12 at J = 4).",
+          "P2-1..5: Fixed 0 <= K <= 2J and 0 <= p <= k ranges in Definition 3.1, added explicit definitions of T_{st}^{abcd}, T_{su}^{abcd}, T_{tu}^{abcd} and r_hat_{n,l}^{(even)}(D), clarified (a,b;e,f) = (a,c;d,b) in Proof of Theorem 3(3), clarified complex half-integer fixed-t s <-> t null scope vs Appendix D.3 realified dispersion and attributed Eq. (C.3) in Theorem 1 Case 2, and removed internal Stage-1/2/3 labels."
+        ]
+      },
+      {
+        "round": 2,
+        "conversation_id": "d60e1bcf-ed81-4eeb-a096-def1f28cd30f",
+        "verdict": "FAIL",
+        "counts": {"P0": 1, "P1": 3, "P2": 3},
+        "key_catches": [
+          "P0-1: Fixed wrong degree-2 Racah polynomial printed in Proof of Theorem 2(2) at J = 2 (1 - 5y/12 + y^2/48, which was Appendix B.1's h(y), corrected to R_2(y) = 1 - 23y/84 + y^2/84).",
+          "P1-1: Corrected t-channel projector leg transposition (W implements transposition (2 3), b <-> c, i.e. s <-> u at fixed t, while M W implements (3 4), t <-> u).",
+          "P1-2: Supplied explicit all-D degree-6 Farkas left duals u_1, u_2 in Proof of Theorem 3(3) yielding N_0^{(2)} + 36 N_1^{(2)} = 0 on {0,1,3,5} and 2 N_0^{(2)} + 15 N_3^{(2)} = 0 on {0,1,3,7}.",
+          "P1-3: Distinguished k in {6,7,8} high-spin census witnesses from k in {9,12} w_j^{(S)}-normalized multi-tier moment witnesses on J = 4 subsets S_A and S_B.",
+          "P2-1..3: Aligned Remark 3.1 precision label to 55-digit, renamed t-channel row index k -> r (K = 2r, Lambda_{r,j}^{(J)}, K = 2r + 1), and clarified finite-truncation sector-budget proxy sum_l m_{j,l}^{(k+1)} = w_j^{(S)}."
+        ]
+      },
+      {
+        "round": 3,
+        "conversation_id": "407d9f46-617e-45e0-b7ee-5da59aa60764",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 3, "P2": 3},
+        "key_catches": [
+          "P1-1: Replaced wrong printed dual vector y = D(D-2)(D+2)(-63/32, 63/8, 175/16) at (J,k) = (2,7) in Proof of Theorem 2(2) with exact support-1 vector y = D(D-2)(D+2)(0, 21/4, 0) in Definition 3.1's (K,m)-ordered canonical RREF basis.",
+          "P1-2: Fixed factor-of-4 slip r_{2,0,4}(4) = 1/35 -> 4/35 in Proof of Proposition 1(2) and added elementary rational proof N_0^{(2)}(4) > 41/1536 > 0.",
+          "P1-3: Updated Section 4.4 and Table 4 caption with exact census witness specifications (cone-forced sectors S_forced, integer k in {6,7,8} floor >= 1, half-integer k = 8 joint graviton-pole normalization + floor >= 1/100).",
+          "P2-1..3: Replaced undefined R_{j K} with (M_{s,t}^{half})_{j K}, denoted order-p required slope ratio as (alpha'_0/alpha'_2)_p, and updated Table 1 Row 8 grid to D in {4,5,6,8,10}."
+        ]
+      },
+      {
+        "round": 4,
+        "conversation_id": "d4f3f933-ebb2-4d25-8c69-7e30c6ae5e20",
+        "verdict": "REVISE",
+        "counts": {"P0": 0, "P1": 1, "P2": 4},
+        "key_catches": [
+          "P1-1: Added explicit Q_j == 0 branch, existential quantifier exists M_0 in Z_{>= 0}, and 2-sentence (<=) and (=>) equivalence proof for general Q_j in Q[m] in Theorem 1.",
+          "P2-1..4: Renamed C_{su}^{(J)} -> C_{tu}^{(J)}, specified nonzero pivot RREF rows in Definition 3.1 and cited Eqs. (7)--(9) in Theorems 1--2, added Mansfield2025TenD/Lindwasser2026HalfCompleteness citation and 1-line top-spin verification [xi^{2p+2}](R_{2p,t} + R_{2p,u}) = 2 p^{2p+2}/(2p)! > 0 in Theorem 2(3)(b), matched italic S_l to Figure 1(a) y-axis, and clarified active Bose-allowed spin positivity (0 <= l <= deg R_{n,j}, 1 <= n <= 10) in Figure 3 caption."
+        ]
+      },
+      {
+        "round": 5,
+        "conversation_id": "96e5aa92-077e-47a7-a011-a7b4a982bdc6",
+        "verdict": "PASS",
+        "counts": {"P0": 0, "P1": 0, "P2": 3},
+        "key_catches": [
+          "P2-1: Restricted derivative divergence condition lim_{M -> +infinity} Q_j^{(r)}(M) = +infinity in Proof of Theorem 1 to 0 <= r < deg Q_j.",
+          "P2-2: Explicitly noted trivial I_5^{(j)} = 0 => R_j^{(p)} = 0 case in Proof of Theorem 2(3)(b).",
+          "P2-3: Brace-protected {Swampland} and {Weak} {Gravity} {Conjecture} capitalization in refs.bib."
+        ]
+      }
+    ]
+  },
+  "family_b_subq_savant": {
+    "model": "subq-savant-1.4",
+    "bundle_id": "62a2f3f828ec4aba",
+    "bundle_file_count": 15,
+    "bundle_contents": {
+      "manuscript_files": ["main.tex", "generated_numbers.tex", "refs.bib"],
+      "code_and_data_files": ["01_derive.py", "02_solve.py", "03_kill_tests.py", "results.json"],
+      "full_text_prior_art_tex_papers": [
+        "2610.31665 (Lindwasser, Rodina & Rumbutis 2026)",
+        "2306.06639 (Xu & Zhou 2023)",
+        "2307.04784 (Carrillo Gonzalez, de Rham, Jaitly, Pozsgay & Tokareva 2024)",
+        "2512.13780 (Bellazzini, Berman, Isabella, Riva, Romano & Sciotti 2025)",
+        "2603.15755 (Fernandez, Ruhdorfer & Serra 2026)",
+        "2605.00089 (Bucciotti, Creminelli, Longo, McBlain & Trincherini 2026)",
+        "2610.19149 (Dong 2026a)",
+        "2611.14721 (Dong 2026b)"
+      ]
+    },
+    "prompt_tokens_q1": 471918,
+    "prompt_tokens_q2": 472012,
+    "batch_cache_hit_pct": 0.0,
+    "runs": [
+      {
+        "label": "Q1_equation_code_json_parity",
+        "bundle_id": "62a2f3f828ec4aba",
+        "status": "completed_stop",
+        "prompt_tokens": 471918,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 79560,
+        "reasoning_tokens": 77161,
+        "visible_tokens": 2399,
+        "cost_usd": 0.086972,
+        "latency_s": 595.92,
+        "reported_counts": {"P0": 0, "P1": 2, "P2": 8},
+        "verified_true_counts": {"P0": 0, "P1": 2, "P2": 7},
+        "verified_false_positives": [
+          "Q1 P2-4 conjectured that some of the 10 J = 4 crossing Farkas kills in Table 4 might occur at k = 6 because {0,1,3,5} and {0,1,3,7} are killed at k = 6 in Part C; direct inspection of 03_kill_tests.json (census_by_J for J = 4) confirmed crossing_farkas_killed_k6 = 0, crossing_farkas_killed_k7 = 10, crossing_farkas_killed_k8 = 0 because {0,1,3,5} and {0,1,3,7} have w_j < 0 and are already eliminated in Column 4 (graviton_positivity_infeasible = 145) before reaching the crossing Farkas stage."
+        ]
+      },
+      {
+        "label": "Q2_full_text_prior_art_attribution",
+        "bundle_id": "62a2f3f828ec4aba",
+        "status": "completed_stop",
+        "prompt_tokens": 472012,
+        "cached_tokens": 0,
+        "cache_hit_pct": 0.0,
+        "completion_tokens": 42660,
+        "reasoning_tokens": 39570,
+        "visible_tokens": 3090,
+        "cost_usd": 0.068531,
+        "latency_s": 362.09,
+        "reported_counts": {"P0": 0, "P1": 1, "P2": 7},
+        "verified_true_counts": {"P0": 0, "P1": 1, "P2": 5},
+        "verified_unverifiable_from_raw_tex_note": [
+          "Savant Q2 honestly noted (Q2 P2-4) that subequation dot-numbers in Appendices A and D of 2610.31665.tex could not be inferred reliably from raw un-compiled TeX alone; all cited appendix numbers (Eq. A.5, Eqs. A.19--A.20, Eq. D.3, Eqs. D.8--D.10) were independently verified via pdflatex -draftmode .aux inspection of 2610.31665.tex.",
+          "Savant Q2 honestly noted (Q2 P2-7) that non-bundled bibliography entries (e.g. HuangLindwasser2026, Calisto2026Equivalence, Peng2026Sampling, Rodina2026RealEFThedron, HaringZhiboedov2024Pole, CaronHuotLi2025UniversalCutoff) were outside the 8 bundled .tex files; all 75 BibTeX entries were independently verified against upstream arXiv/Crossref metadata and 2610.31665 bibliography keys."
+        ],
+        "verified_false_positives": [],
+        "prior_art_overlap_verdict": "Zero prior-art overlap on Proposition 1 closed-form weight-5 Euler-zeta moments, Theorem 1 canonical RREF minimality and single-sector (2,0) / support-1 (5,2) certificates, Theorem 2 all-even-K hierarchy, 20:5:7 moment lock across all p >= 2 and D >= 4, variational K_* linear-Regge bound, and two-slope Euler Regge drift, Theorem 3 S_3 rank law nullity = floor(J/3) + 1, odd-K hierarchy, and J = 4 cardinality-4 subset discovery ({0,1,5,7} and {0,3,5,7}), or the 1,012-subset completeness census across all 8 full-text cited LaTeX preprints; all genuine P1/P2 scope and attribution refinements applied."
+      }
+    ],
+    "total_cost_usd_completed_q1_q2": 0.155503,
+    "total_cost_usd_all_runs": 0.155503,
+    "all_runs_note": "Both Q1 and Q2 completed cleanly in a single sequential AGY_TIMEOUT=2700 savant_cli.py query pass on target-isolated bundle 62a2f3f828ec4aba (an initial invocation without AGY_TIMEOUT was terminated locally at 420s before first token and recorded no completed usage entry)."
+  },
+  "dual_family_complementarity": {
+    "shared_genuine_catches": [],
+    "unique_gemini_catches": [
+      "Wrong degree-2 Racah polynomial printed in Proof of Theorem 2(2) at J = 2 (1 - 5y/12 + y^2/48 -> R_2(y) = 1 - 23y/84 + y^2/84) (R2 P0-1).",
+      "Wrong printed (J,k) = (2,7) dual vector in Proof of Theorem 2(2) ((-63/32, 63/8, 175/16) -> exact support-1 vector (0, 21/4, 0) in Definition 3.1's (K,m)-ordered canonical RREF basis) (R3 P1-1).",
+      "Factor-of-4 residue slip r_{2,0,4}(4) = 1/35 -> 4/35 and elementary rational positivity proof N_0^{(2)}(4) > 41/1536 > 0 in Proof of Proposition 1(2) (R3 P1-2).",
+      "Divergent power-law leading-edge quintet witness in Proof of Theorem 2(3)(b) replaced by convergent stretched-exponential tower c_2 exp(-kappa n^theta) (1/2 < theta < 1), plus liminf alignment and level-indexed single-trajectory hypotheses (R1 P1-1, P1-2).",
+      "Projector leg transposition W = (2 3) (s <-> u at fixed t) vs M W = (3 4) (t <-> u), explicit all-D degree-6 Farkas left duals u_1, u_2 on {0,1,3,5} and {0,1,3,7} in Proof of Theorem 3(3), and general Q_j in Q[m] (including Q_j == 0) equivalence proof in Theorem 1 (R2 P1-1, P1-2; R4 P1-1)."
+    ],
+    "unique_savant_catches": [
+      "Explicit qualification that the 1,012-subset census in D = 4 certifies survivors per degree (k in {6,7,8} for integer J and k = 8 for half-integer J) rather than cumulatively across all degrees, plus correction of Abstract Sturm-kill attribution from J <= 7/2 to J <= 4 (22 kills at J = 3 plus 10 at J = 4) (Q1 P1-1, P2-3; Q2 P2-6).",
+      "Explicit scoping of finite-spin-cap infeasibility results (L_cap <= 4, 10, 16 in Section 4.2 and uniform L_cap <= 101 with high-spin floor sum_{l >= 9} m_{7,l}^{(13)} >= 1 in Section 4.4) to equilibrated HiGHS LP checks rather than exact-Q Farkas certificates (Q1 P1-2).",
+      "Distinction between exact-Q cumulative multi-mass RREF certification (110 equations through k = 16 in D = 4; 60 equations through k = 12 in D in {5,6,8,10}) and HiGHS 10^-10 LP certification (200 equations at k = 20) in both Abstract and Plain-Language Summary (Q2 P1-1; Q1 P2-6).",
+      "Prior-art attribution precision on Lindwasser, Rodina & Rumbutis (2610.31665): correcting Eq. (13) label from 'universal singlet identity' (which is Eq. 15) to 'J = 2 degree-6 singlet balance identity', crediting the implicit p = 2 (k = 6) 1D ray in K_6^{(2)}, and framing D_crit = 10 explicitly as reconfirmed (Q2 P2-1, P2-2, P2-3).",
+      "Algebraic self-contained uniqueness proof in Section 3.4 that {0,1,5,7} and {0,3,5,7} are the unique two subsets of {0,...,8} with 0 in S and |S| <= 4 satisfying e_0 in cone{C_j^{(4)} : j in S}, scoping of Regge-slope non-constancy to evaluated delta in {1,2} benchmarks, and renaming \\ThTwoXiStarTwelve -> \\ThTwoXiStarFiftyD (Q2 P2-5; Q1 P2-2, P2-5)."
+    ]
+  }
+}

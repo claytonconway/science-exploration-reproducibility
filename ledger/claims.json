@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "program_name": "White-Space Structural-Hole Research Program (science-exploration)",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "claims": [
     {
       "id": "CLM-WS02-RET-01",
@@ -914,6 +914,136 @@
       "audited_by": "referee-critic (3 cold rounds: 0 P0, 0 P1, 5 P2) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
       "updated_at": "2026-12-06",
       "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS17-01",
+      "stream": "ws_17_coreshell_csl_dp_inversion",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact symbolic (48/48 SymPy zero residuals) and 55-to-65-digit mpmath proofs establish: (1) under F_{f,eta}(u) = (1-t)F_sph(u) + t F_sph(f*u), the core-shell CSL/DP amplification A_{f,eta}(s,a) is an exact generalized Rayleigh quotient of 2x2 symmetric positive-definite Gram matrices (with closed-form C^3 rational A_{DP,01} matching 65d quadrature to 1.19e-66 and closed-form erf+Gaussian A_{CSL,ij} matching 65d Fourier-Bessel to 7.00e-59), whose derivative dA/dt has exact degree-2 numerator with branch-safe interior/boundary maximizer criteria; (2) exact s -> 0+ Taylor and s -> infinity Plancherel L^2 asymptotics (with O(s^-2) homogeneous remainder -9*sqrt(pi)*(a^2-2)/(2a) for 0 < a < 2, O(s^-3) for a > 2, and exact critical dense-core threshold 0 < t_crit(f,a) < 1 for a >= 2) explain shell double-crossing vs high-contrast dense-core crossing; and (3) compound-Poisson random-unitary momentum kicks matched to Gaussian CSL diffusion obey exact excess kurtosis gamma_2^obs = (3/mu)*(1 + D_bg/D_CSL)^-2 and exact eighth-moment delta-method sample variance (global clean 5-sigma self-SNR minimum 1,395.5 shots at mu_opt = 0.375514).",
+      "evidence_paths": [
+        "streams/ws_17_coreshell_csl_dp_inversion/01_derive.json",
+        "streams/ws_17_coreshell_csl_dp_inversion/02_solve.json",
+        "streams/ws_17_coreshell_csl_dp_inversion/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XIII (quant-ph) Theorems 1--3 (2x2 SPD Generalized Rayleigh-Quotient Structure & Exact Interior Criterion, Small-s/Large-s Asymptotics & Shell Double-Crossing, Cumulant Generating Function & Eighth-Moment Kurtosis Variance Law)",
+      "depends_on": [],
+      "caveats": [
+        "Theorems 1--3 hold in non-relativistic rigid macroscopic mass-proportional CSL vs continuous-density Newtonian self-energy Diosi-Penrose decoherence (arXiv:2608.05972) and single-time compound-Poisson + Gaussian momentum dynamics; nucleonic DP cutoffs R_0 ~ R or multi-time state-conditioned protocols require explicit extension."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold rounds: 0 P0, 0 P1, 3 P2) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS17-02",
+      "stream": "ws_17_coreshell_csl_dp_inversion",
+      "status": "CAVEATED",
+      "statement": "Across 55-to-85-digit mpmath vs SciPy QUADPACK / composite Gauss-Legendre (diff <= 6.33e-15) down to min(f, 1-f) = 1e-8 in the subtraction-free disjoint shell-core basis: (1) strict 2D interior dense-core (1 < eta* < M) counterexamples refute the Davila-Milburn Core-Shell Inversion Conjecture at 18/70 benchmark and 119/600 phase-map points by up to +12.760% (CE1 s=2, a=0.2: A*=1.060814, +5.903%; CE2 s=2.5, a=0.2: A*=1.115715, +10.645%; CE3 s=3, a=0.2: A*=1.166908, +7.999%; CE4 s=2.5, a=1: A*=1.037140, +1.077%), while Table I's shell (f=0.9, eta=0.02, a=1) double-crosses A=1 at s = 1.0372 and 4.8525 (dipping to 0.6970); (2) a 2-layer step core-shell captures 79.05% (CE1) to 81.02% (CE2) of the N=20 uniform-shell excess (A-1); (3) crystallographic 200 nm Al2O3/SiO2 (A=1.0607, +27.5% over Au/SiO2 0.8320, 3.41x over hollow SiO2 0.3107), 250 nm ZrO2/SiO2 (1.1139), and 300 nm HfO2/SiO2 (1.1601) survive 5% polydispersity (1.0600), 10 nm erfc interdiffusion (1.1210), e=0.3 spheroids (1.1137), and cooled wavepackets sigma_wp/R <= 0.05 (+9.060% gain); and (4) N_traj = 200,000 compound-Poisson + Euler-Maruyama trajectories confirm Theorem 3 within 0.14 sigma across mu in [0.2, 20] and D_bg/D_CSL in [0, 50].",
+      "evidence_paths": [
+        "streams/ws_17_coreshell_csl_dp_inversion/03_kill_tests.json",
+        "streams/ws_17_coreshell_csl_dp_inversion/results.json",
+        "streams/ws_17_coreshell_csl_dp_inversion/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XIII (quant-ph) Section 4 (55-Digit Interior Counterexamples CE1--CE4, Shell Double-Crossing, N=20 Concentric Shells, Crystallographic Oxides & KT1--KT4 Boundaries)",
+      "depends_on": [],
+      "caveats": [
+        "Preserves CLM-WS17-RET-01 permanently: Davila & Milburn's boundary-extremality conjecture fails at 18/70 benchmark (119/600 phase-map) points; uncooled wavepackets sigma_wp/R >= 0.30 collapse CE2 interior gain onto eta* = M; N=20 uniform shells develop an outer Newton-shell skin spike (rho_20/rho_19 = 4.06 on CE1); and excess-kurtosis discrimination is practically killed above D_bg/D_CSL ~ 10 (1.056e6 H1 shots at mu=1), requiring P_He(4 K) <= 8.51e-14 Pa with single-hit recoil vetoing (1,566x diffuse 1D RMS impulse), T_int <= 185.0 K, tau = 1.45e-4 s, and sigma_x0 >= 22.36 nm on 200 nm Al2O3/SiO2 under minimal GRW."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (4 cold rounds: 0 P0, 0 P1, 3 P2) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-06",
+      "created_at": "2026-12-06"
+    },
+    {
+      "id": "CLM-WS19-01",
+      "stream": "ws_19_farkas_su2_half_completeness",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact symbolic/rational (21 exact 0.0 SymPy/DomainMatrix(QQ) residuals + 55-to-62-digit mpmath checks to 2.03e-60) proofs establish: (1) float-free Sturm/Taylor-shift Farkas IIS polynomial certificates over Q(D) prove infeasibility of all 4 exceptional omissions (2,0), (3,1), (3,2), (5,2) for every D >= 4 with minimal canonical RREF jet supports (1, 2, 1, 2) (isolating 1 active sector j=2 on (2,0) at k=6 vs 2 sectors in arXiv:2610.31665 Eq. 13, plus a 1-null j_req=5 certificate on (5,2)) and explicit k-1 degree-minimality witnesses; (2) the even-channel Cauchy residue hierarchy Lambda^(J) N^(p) = 0 has rank 2 on J=2 lower-only j in {0,1,2}, locking N_0^(p) : N_1^(p) : N_2^(p) = 20 : 5 : 7 for all p >= 2 and D >= 4, creating an exact Farkas wall at eta_crit = 20/7 against w_0^(2) = 0 and proving via the unconditional b_{4,0;0} < infinity linear-Regge envelope limsup [(2p)^{p-2} N_j^(p)]^{1/p} <= K_*(alpha'_j)^3 (K_* = 0.6135003482) that any sub-gravitational singlet tower must violate universal Regge slope (alpha'_0 > alpha'_2); and (3) for general integer J, rank(Lambda^(J)) = rank(Lambda_{<=J}^(J)) = J - floor(J/3), while w_{J-1}^(J) < 0 (J >= 4) and w_{L-1}^(L+1/2) < 0 (J >= 3/2) leave J in {1/2, 1} as the unique strictly positive lower-only spins (with J=1 matching N_0^(2) = (99/16)zeta(5) - 3*zeta(2)zeta(3) = (9/2)N_1^(2) at universal slope).",
+      "evidence_paths": [
+        "streams/ws_19_farkas_su2_half_completeness/01_derive.json",
+        "streams/ws_19_farkas_su2_half_completeness/02_solve.json",
+        "streams/ws_19_farkas_su2_half_completeness/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XIV (hep-th) Theorems 1--3 (Float-Free Exact-Q(D) Farkas IIS Omission Certificates, All-p/All-D 20:5:7 Wigner-6j Cauchy Hierarchy & Universal-Regge-Slope No-Go Theorem, General-J S_3 Rank & Sign-Alternation Laws)",
+      "depends_on": [
+        "CLM-WS12-01"
+      ],
+      "caveats": [
+        "Theorems 1--3 hold for tree-level meromorphic four-scalar amplitudes in D >= 4 Minkowski spacetime with isolated massive poles above a gap Delta > 0, unitary partial-wave positivity, s-t-u crossing, and o(|s|^2) fixed-t dispersion behavior (arXiv:2610.31665); massless loop branch cuts or oscillatory high-impact-parameter Bessel towers outside the non-oscillatory w_j >= 0 cone require smeared finite-t dispersive functionals."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (5 cold rounds: 0 P0, 0 P1, 0 P2 remaining) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-07",
+      "created_at": "2026-12-07"
+    },
+    {
+      "id": "CLM-WS19-02",
+      "stream": "ws_19_farkas_su2_half_completeness",
+      "status": "CAVEATED",
+      "statement": "Across 100 HiGHS LP vs exact DomainMatrix(QQ) solves (0 disagreements), 245 58d Gegenbauer jet checks (<= 1.10e-56), and an exact Fraction Bland-Simplex zero-gap census of all 1,012 nonempty subsets across J in {1/2, 1, 3/2, 2, 5/2, 3, 7/2, 4}: (1) single-degree nullspace dimensions obey dim K_k^(1) = k-5 (120 cumulative through k=20), dim K_k^(2) = floor((5k-24)/3) (200 cumulative), dim K_k^(3) = floor((7k-34)/3) (280 cumulative), and dim K_k^half = max(0, (k-7)(L+1)) with 0/87 mismatches and k=7 cross-spin lock 7<Pi_{3,0}>_0^(8) = 15(D+2)<Pi_{2,0}>_2^(8); (2) HiGHS + exact-Q verify eta_crit = 20/7 (0/204 disagreements; single-mass L_cap <= 16 infeasible at k <= 12,15) and two-slope Euler models require alpha'_0/alpha'_2 = 1.47363 at p=2 (eta=1, delta=1) drifting to 1.20441 at p=6; (3) all 32/32 Farkas IIS proofs and 20:5:7 locks hold across D=4..11 while explicit J=1 S={0,1} and J=2 S={0,1,3} Euler towers stay positive in 4 <= D <= 10 (r_{3,0,0}(10)=+1/44) and break at D=11 (-63/2560); and (4) within the non-oscillatory w_j >= 0 cone, |S|_min = floor(J)+1 holds across all 501 subsets for J <= 7/2 (including 32 Sturm-certified k=7 Farkas kills across J=3,4), whereas at J=4 the odd-sector dependency 11 C_1^(4) - 14 C_3^(4) - 5 C_5^(4) + 8 C_7^(4) = 0 yields two exact-Fraction cardinality-4 survivors {0,1,5,7} and {0,3,5,7} through k=12.",
+      "evidence_paths": [
+        "streams/ws_19_farkas_su2_half_completeness/03_kill_tests.json",
+        "streams/ws_19_farkas_su2_half_completeness/results.json",
+        "streams/ws_19_farkas_su2_half_completeness/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XIV (hep-th) Section 4 (KT1--KT4 Degree-20 Nullspace Laws, 20/7 Phase Transition & Slope Drift, D_crit = 10 Boundary, and Zero-Gap 1,012-Subset Census)",
+      "depends_on": [
+        "CLM-WS12-01"
+      ],
+      "caveats": [
+        "Preserves CLM-WS19-RET-01 permanently: unconstrained J=2 lower-only exchange remains 100% feasible through Taylor degree k=20 (200 cumulative crossing nulls) as discrete positive spectral measures, whereas eta < 20/7 is strictly infeasible; whether an analytic crossing-symmetric meromorphic S-matrix realizes J=2 S={0,1,2} or the two J=4 cardinality-4 non-oscillatory subsets ({0,1,5,7}, {0,3,5,7}, requiring L_cap > 101 at k=12 and multi-tier spins) under mixed-representation bootstrap remains open."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (5 cold rounds: 0 P0, 0 P1, 0 P2 remaining) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-07",
+      "created_at": "2026-12-07"
+    },
+    {
+      "id": "CLM-WS15-01",
+      "stream": "ws_15_weyl_limit_circle_lensing",
+      "status": "PROVEN_ANALYTIC",
+      "statement": "Exact symbolic (41/41 SymPy zero residuals) and 55-to-65-digit mpmath proofs establish: (1) for repulsive curvature coupling x = sigma_v^2 * xi > 0 on SIS lenses, l = 0 is Weyl limit-circle at r -> 0+ with deficiency indices (1,1) iff 0 < x < 3/16 (nu_0 in (1/2, 1)) while all l >= 1 are Weyl limit-point, yielding a unitary U(1) S-matrix S_0(omega; kappa) whose scale covariance holds iff kappa in {0, inf}, with anomalous dispersion alpha ~ omega^(2*nu_0) for kappa in R\\{0} and a unique Macdonald tachyonic bound state E_b = -q_b(kappa)^2 < 0 for every kappa < 0; (2) Wronskian convexity proves that every smooth nonnegative repulsive core 0 <= V_{r_c}(r) = r_c^-2 W(r/r_c) <= 4x/r^2 induces kappa_eff(r_c) = c_W r_c^(2*nu_0) with c_W > 0 (exact Gauss hypergeometric closed forms c_CIS = 0.7774703847296541 and c_Plum = 1.4297686095570872 at x=0.10, analytically reconciling finite-radius rho_m^-0.3875 decay) so kappa_eff -> 0 selects Friedrichs while finite r_c > 0 yields fractional (omega*r_c)^(2*nu_0) IR phase shifts dominating O((omega*r_c)^2) limit-point channels; and (3) Herglotz-Wronskian monotonicity c_W'(v) > 0 drives simple-pole resonance escapes across discrete zero-energy thresholds v_crit^(n) (exact Lorentzian-CIS v_crit^(1) = (1/2+nu_0)(5/2+nu_0) = 4.318677324), while the exact 3D two-Hankel Helmholtz shift obeys |Delta F_ref| ~ |sin Delta_delta_0| R / (omega r_o r_s).",
+      "evidence_paths": [
+        "streams/ws_15_weyl_limit_circle_lensing/01_derive.json",
+        "streams/ws_15_weyl_limit_circle_lensing/02_solve.json",
+        "streams/ws_15_weyl_limit_circle_lensing/results.json"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XV (gr-qc) Theorems 1--3 (Positive-Coupling Weyl Limit-Circle Window & Tachyonic Pole, Universal Hypergeometric Friedrichs UV Selection & Fractional Finite-Core Scaling, Attractive-Core Resonance Escape & Exact 3D Two-Hankel Amplification Shift)",
+      "depends_on": [],
+      "caveats": [
+        "Theorems 1--3 hold in the linearized curvature-coupled GW propagation EFT (Box - xi R) phi = 0 of Garoffolo & Tasinato (arXiv:2605.21584) around spherically symmetric isothermal lenses for omega << Lambda_UV; realizing x = sigma_v^2 * xi in (0, 3/16) astrophysically requires ultralight curvature mediators or dark-sector refractive media rather than Planck-suppressed local R^2 terms."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (3 cold rounds: 0 P0, 0 P1, all 5 P2s applied) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-07",
+      "created_at": "2026-12-07"
+    },
+    {
+      "id": "CLM-WS15-02",
+      "stream": "ws_15_weyl_limit_circle_lensing",
+      "status": "CAVEATED",
+      "statement": "Across 225 scattering states cross-checked across 55d mpmath, physical DOP853 (diff <= 9.95e-9), and Langer log-radius Radau (diff <= 8.32e-10; inward Jost unitarity 2.58e-11, optical theorem 1.43e-12) plus a Darboux-renormalized 1+1D Crank-Nicolson PDE ladder (energy drift 8.09e-11, Richardson tachyonic q_b parity 6.20e-9 singular / 3.06e-9 smooth core): (1) CIS, Plummer, Quartic flat-top (c_Quart = 0.187858), and non-even Burkert-matched (c_Burk = 1.017648) cores all yield c_W > 0 (DOP853 vs Radau rel diff <= 4.93e-12) with Quartic IR phase slope 1.61246 (exact 2*nu_0 = 1.61245; CIS 20.13x above x=0.25 limit-point control at r_c=1e-4); (2) achieving stable Delta_delta_0 >= 1 rad near Lorentzian-CIS v_crit^(1) = 4.318677 (Gaussian-CIS 3.662889) requires tuning Delta_v/v_crit^(1) = 2.881e-3, 7.009e-5, and 1.711e-6 at omega*r_c = 10^-2, 10^-3, 10^-4 (slope 1.6132); and (3) near-zone resonant sub-wavelength cores (r_c = 0.01 lambda_GW,ref, r_s = 1 lambda_GW,ref) survive 6-parameter Fisher marginalization at SNR_5sigma = 223.0 (ET-D), 273.6 (CE 40 km), and 565.0 (LISA) (vs 14,569.0--86,934.1 for matched repulsive CIS cores and >10^14 at 100 Mpc).",
+      "evidence_paths": [
+        "streams/ws_15_weyl_limit_circle_lensing/03_kill_tests.json",
+        "streams/ws_15_weyl_limit_circle_lensing/results.json",
+        "streams/ws_15_weyl_limit_circle_lensing/REPORT.md"
+      ],
+      "json_key": null,
+      "paper_ref": "Track XV (gr-qc) Section 4 (Three-Solver Scattering + Darboux 1+1D PDE Ladder & KT1--KT4 Repulsive Universality, Resonance Tuning, 3D Monopole Dilution, and LISA/ET-D/CE Fisher Bounds)",
+      "depends_on": [],
+      "caveats": [
+        "Preserves CLM-WS15-RET-01 permanently: smooth nonnegative repulsive dark-matter cores uniquely select Friedrichs kappa = 0 as r_c -> 0+; 3D spherical spreading O(1/(omega r_<)) extinguishes cosmological 100 Mpc macromodel galaxy lens anomalies (|Delta F_ref| <= 3.09e-14, LISA SNR_5sigma = 7.68e14); purely Newtonian core gravity is suppressed to v_Newt <= 1.80e-4 << v_crit^(1) at omega*r_c = 0.01 (requiring stiff w_eos > 1/3 trace-reversed cores or dark-sector scalarized potentials for resonance); and supercritical cores v > v_crit^(1) trigger linear tachyonic growth exp(+q_b t)."
+      ],
+      "retraction_reason": null,
+      "audited_by": "referee-critic (3 cold rounds: 0 P0, 0 P1, all 5 P2s applied) + physics_audit_results PASS (4/4 KTs, 0 P0/P1/P2)",
+      "updated_at": "2026-12-07",
+      "created_at": "2026-12-07"
     }
   ]
 }

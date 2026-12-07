@@ -1,7 +1,9 @@
 # Zero-Bias Feedback-Decoupled Wiener Reconstruction, Impedance-Matched Spectral Cancellation, and Classical-Quantum Margin Bounds for Finite-Time Optomechanical Gravitational Entanglement
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899050.svg)](https://doi.org/10.5281/zenodo.24899050)
+
 **Scientific Realm:** Gravitational Physics & Quantum Optomechanics (`domains/gravity/`)  
-**Zenodo Technical Note:** Pending Mint (`v3.0.0` ready; archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24899050`](https://doi.org/10.5281/zenodo.24899050) | `v3.0.0` Record [`10.5281/zenodo.24899051`](https://zenodo.org/records/24899051) (Archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`27` pages, `470` synced macros, `52` references)  
 **Ledger Claims:** `CLM-WS16-01` (`PROVEN_ANALYTIC`), `CLM-WS16-02` (`CAVEATED`), `CLM-WS16-RET-01` (`RETRACTED`)
 

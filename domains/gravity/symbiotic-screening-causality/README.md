@@ -1,7 +1,9 @@
 # Acoustic Trace Sum Rules, Exact Ghost Ceilings, Triple-Crossing Positivity Collapse, Quadrupole Anisotropy, and Two-Field Canonical Unfolding in Symbiotic Vainshtein--Chameleon Screening
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24899052.svg)](https://doi.org/10.5281/zenodo.24899052)
+
 **Scientific Realm:** Gravitational Physics & Modified Gravity EFT (`domains/gravity/`)  
-**Zenodo Technical Note:** Pending Mint (`v3.0.0` ready; archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
+**Zenodo Technical Note:** Concept DOI [`10.5281/zenodo.24899052`](https://doi.org/10.5281/zenodo.24899052) | `v3.0.0` Record [`10.5281/zenodo.24899053`](https://zenodo.org/records/24899053) (Archive Concept DOI [`10.5281/zenodo.24641734`](https://doi.org/10.5281/zenodo.24641734))  
 **Standalone Technical Report:** [report.pdf](report.pdf) (`26` pages, `386` synced macros, `50` references)  
 **Ledger Claims:** `CLM-WS18-01` (`PROVEN_ANALYTIC`), `CLM-WS18-02` (`CAVEATED`), `CLM-WS18-RET-01` (`RETRACTED`)
 

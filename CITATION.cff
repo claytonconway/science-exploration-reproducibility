@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this verification suite, datasets, Claim Ledger, or technical reports in your work, please cite it as below."
 title: "Cross-Disciplinary Science Exploration: Falsification-First Open Reproducibility Archive, Verification Suite, Claim Ledger, and Technical Reports"
 type: software
-version: 3.0.0
+version: 3.1.0
 doi: "10.5281/zenodo.24641734"
-date-released: 2026-12-06
+date-released: 2026-12-07
 license: MIT
 repository-code: "https://github.com/claytonconway/science-exploration-reproducibility"
 authors:

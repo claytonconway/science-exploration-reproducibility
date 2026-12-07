@@ -1,0 +1,48 @@
+{
+  "study_slug": "farkas-su2-half-completeness",
+  "domain": "gravity",
+  "pdf_filename": "farkas-su2-half-completeness.pdf",
+  "metadata": {
+    "title": "Exact Rational Farkas Certificates, All-Order 20:5:7 Wigner-6j Moment Locks, Universal-Regge-Slope Obstructions, and Subset Completeness in Gravitational SU(2) Scattering",
+    "upload_type": "publication",
+    "publication_type": "technicalnote",
+    "version": "3.1.0",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p><strong>Plain-Language Summary.</strong> When massless particles carrying an internal SU(2) symmetry charge collide in a universe with gravity, twice-subtracted dispersion relations guarantee half-completeness: if no heavy states carry charge larger than the colliding particles, every lower charge from zero up to that halfway mark must appear. At charge one an explicit string-like formula stops at the halfway mark, whereas for charge two and higher standard single-slope formulas fail, leaving open whether high-energy physics can stop at the halfway mark for charge two and above. Testing higher-order head-on and angled consistency equations showed that discrete halfway-only solutions survive through twentieth derivative order (110 exact rational equations at degree 16; 200 linear-programming equations at degree 20) when heavy states sit on staggered spin-mass ladders. Instead, rotation algebra reveals an exact all-order 20 : 5 : 7 high-spin moment lock among the neutral, charge-one, and charge-two ladders across every energy order and every spacetime dimension D &gt;= 4. Because the neutral sector has zero net low-energy gravitational weight yet must supply 20/7 times as much high-spin weight as the charge-two gravitational ladder, an unconditional spin-versus-mass envelope bound forbids universal Regge slope and forces drifting steeper neutral slopes in damped two-slope towers. Auditing all 1,012 nonempty charge menus up to charge four within the non-oscillatory gravitational cone confirms the halfway species minimum up through charge 7/2 while uncovering two unexpected four-species menus ({0, 1, 5, 7} and {0, 3, 5, 7}) at charge four via an exact four-vector odd-charge linear dependency.</p><p><strong>Technical Summary &amp; Reproducibility.</strong> Establishes over Q(D): (1) float-free Sturm/Taylor-shift Farkas IIS certificates excluding all four exceptional graviton-weight zeros (2,0), (3,1), (3,2), (5,2) for all D &gt;= 4 with minimal canonical RREF supports (1, 2, 1, 2) and closed-form weight-5 Euler-zeta moments for J=1 (2*N_0^(2) - 9*N_1^(2) == 0); (2) the all-even-channel Cauchy residue hierarchy Lambda^(J) N^(p) = 0 locking N_0^(p) : N_1^(p) : N_2^(p) = 20 : 5 : 7 on J=2 lower-only for all p &gt;= 2 and D &gt;= 4, yielding an exact Farkas wall at eta_crit = 20/7 and unconditional linear-Regge bound with variational constant K_* = 0.6135003482; and (3) S_3 character rank law nullity(Lambda_{&lt;=J}^(J)) = floor(J/3) + 1, universal sign alternation leaving J in {1/2, 1} as the unique strictly positive lower-only spins, and a zero-primal-dual-gap exact-Fraction Bland-Simplex census of all 1,012 subsets across J in {1/2..4}. Attached files include the 27-page standalone PDF technical report and MIT-licensed executable verification capsule (.zip). <em>AI-Assisted Workflow Disclosure:</em> SubQ Savant 1.4 (subq-savant-1.4) and Google Gemini (via Google Antigravity) assisted with full-text literature synthesis, code scaffolding, drafting, and dual-family auditing; all theorems, numbers, and citations are independently verified via deterministic SymPy/DomainMatrix(QQ)/HiGHS/mpmath code and upstream arXiv/DOI records.</p>",
+    "creators": [
+      {
+        "name": "Conway, Clayton",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0002-1026-3106"
+      }
+    ],
+    "keywords": [
+      "scattering amplitudes",
+      "positivity bounds",
+      "dispersion relations",
+      "quantum gravity",
+      "Swampland completeness",
+      "Wigner 6j symbols",
+      "Farkas lemma",
+      "Regge trajectories",
+      "reproducible research"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/claytonconway/science-exploration-reproducibility/tree/main/domains/gravity/farkas-su2-half-completeness",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.24641734",
+        "relation": "isPartOf",
+        "resource_type": "software"
+      }
+    ]
+  },
+  "zenodo_record_id": 24951927,
+  "doi": "10.5281/zenodo.24951927",
+  "conceptdoi": "10.5281/zenodo.24951926",
+  "zenodo_url": "https://zenodo.org/record/24951927"
+}
